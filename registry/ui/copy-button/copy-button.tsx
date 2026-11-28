@@ -1,6 +1,7 @@
 "use client";
 
-import { Copy } from "lucide-react";
+import { CopyIcon } from "./copy-icon";
+import { cn } from "@/registry/lib/cn";
 import { useRef, type ReactNode } from "react";
 import {
   ActionButton,
@@ -63,6 +64,8 @@ export interface CopyButtonProps
    * `true`. With `false` only the glyph changes; the outcome is still announced.
    */
   swapLabel?: boolean;
+  /** Color the success glyph green. Defaults to true. */
+  greenOnSuccess?: boolean;
   /** Fired once the text is genuinely on the clipboard, not merely attempted. */
   onCopy?: (value: string) => void;
 }
@@ -74,12 +77,14 @@ export interface CopyButtonProps
  */
 export function CopyButton({
   value,
-  icon = <Copy />,
+  icon,
+  className,
   children,
   labels = { copy: "Copy", copied: "Copied", failed: "Couldn't copy" },
   onCopy,
   onSuccess,
   swapLabel = true,
+  greenOnSuccess = true,
   variant = "outline",
   size,
   ...props
@@ -97,7 +102,8 @@ export function CopyButton({
         await writeToClipboard(text);
         copied.current = text;
       }}
-      icon={icon}
+      icon={icon === undefined ? (copied) => <CopyIcon copied={copied} fitButton greenOnSuccess={greenOnSuccess} /> : icon}
+      className={cn("cursor-pointer data-[status=idle]:hover:[&_[data-slot=copy-icon]]:text-foreground", greenOnSuccess && "[&_[data-slot=action-button-check]]:text-success-500", className)}
       variant={variant}
       size={buttonSize}
       // Avoid a brief loader for fast copies; slower value resolution or clipboard

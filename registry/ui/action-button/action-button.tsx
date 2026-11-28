@@ -29,8 +29,8 @@ export interface ActionButtonProps
   error?: unknown;
   /** The resting label. */
   children?: ReactNode;
-  /** An icon shown beside the resting label. */
-  icon?: ReactNode;
+  /** A resting glyph, or one persistent glyph that animates between idle and success. */
+  icon?: ReactNode | ((succeeded: boolean) => ReactNode);
   /**
    * Which side of the label the glyph sits on — the resting icon and the pending, success,
    * and error glyphs that replace it. Defaults to `"start"`.
@@ -129,14 +129,15 @@ export function ActionButton({
   // box.
   const override = status === "idle" || pendingIconOnly ? undefined : resolvedLabels[status];
   const labelKey = pendingIconOnly ? "idle" : override == null ? "idle" : status;
-  const glyphKey = pendingIconOnly ? "idle" : status;
+  const sharedIcon = typeof icon === "function";
+  const glyphKey = pendingIconOnly || (sharedIcon && status === "success") ? "idle" : status;
   const fit = sizing === "current";
   const glyph = (
     <Morph
       activeKey={glyphKey}
       sizing={sizing}
       items={{
-        idle: icon,
+        idle: sharedIcon ? icon(status === "success") : icon,
         pending: <LoadingIndicator loader={loader} />,
         success: <AnimatedCheck />,
         error: <TriangleAlert />,

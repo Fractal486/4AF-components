@@ -9,10 +9,11 @@ description: A clipboard action with transient success feedback and icon morphin
 
 **Main export:** `CopyButton`
 
-An Action Button that copies text to the clipboard, with visual and screen-reader confirmation.
+The copy icon takes full ink on hover. After a successful copy, its two sheets merge into a green circled check for 2 seconds. Screen readers announce the outcome.
 
 | Prop | Default | Description |
 | --- | --- | --- |
+| `greenOnSuccess` | `true` | Color both the circle and check green. Set to `false` to inherit the button color for both. |
 | `labels` | `{ copy: "Copy", copied: "Copied", failed: "Couldn't copy" }` | Replace all three strings for translation. `copy` names an icon-only button; `copied` announces success and replaces a visible label when `swapLabel` is true; `failed` announces an error. |
 
 It inherits ActionButton's controlled `status` / `onStatusChange` and separate success/error
@@ -54,10 +55,13 @@ unless you opt into `focusableWhenDisabled`. `onCopy`, `onSuccess`, and `onError
 the outcome if the button unmounts before the copy finishes.
 
 `icon` replaces the resting glyph, for example to tell apart two copy buttons that copy
-different things. The success check is unchanged.
+different things. A custom glyph swaps to the check with Action Button's morph instead of the
+sheets merging; pass lucide's `Copy` for that swap on the usual copy glyph.
 
 ```tsx
 <CopyButton icon={<Link />} value={() => rows.map((row) => row.url).join("\n")} />
+
+<CopyButton icon={<Copy />} value="npm i @4af/ui" />
 ```
 
 ### Copying from somewhere else

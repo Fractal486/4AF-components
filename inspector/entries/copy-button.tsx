@@ -12,9 +12,10 @@ export const copyButtonEntry = defineEntry({
     size: select(TEXT_SIZES, "md"),
     shape: select(["rectangular", "pill"], "rectangular", "Shape"),
     withLabel: bool(false, "Show a label"),
+    greenOnSuccess: bool(true, "Green on success"),
     lazy: bool(false, "Async value"),
   },
-  render({ variant, size, shape, withLabel, lazy }) {
+  render({ variant, size, shape, withLabel, greenOnSuccess, lazy }) {
     return (
       <CopyButton
         key={withLabel ? "labelled" : "icon"}
@@ -32,6 +33,7 @@ export const copyButtonEntry = defineEntry({
         variant={variant}
         size={size}
         shape={shape}
+        greenOnSuccess={greenOnSuccess}
       >
         {withLabel ? "Copy command" : undefined}
       </CopyButton>

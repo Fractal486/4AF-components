@@ -16,6 +16,7 @@ describe("CopyButton inspector", () => {
         size: "lg",
         shape: "rectangular",
         withLabel: true,
+        greenOnSuccess: true,
         lazy: false,
       }),
     );
@@ -32,6 +33,7 @@ describe("CopyButton inspector", () => {
         size: "lg",
         shape: "rectangular",
         withLabel: false,
+        greenOnSuccess: true,
         lazy: false,
       }),
     );
