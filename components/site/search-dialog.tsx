@@ -1,6 +1,8 @@
 "use client";
 
-import { Fragment, useEffect, useMemo, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
+import { NavIcon } from "./nav-icons";
+import { selectSearchPassage, snippetDestination } from "./search-passage";
 import { ClassicLoader } from "@/registry/ui/classic-loader/classic-loader";
 import { registryComponents } from "@/lib/component-catalog";
 import { ScrollArea } from "@/registry/ui/scroll-area/scroll-area";
@@ -40,12 +42,15 @@ function matchingComponents(words: string[]) {
     .sort((a, b) => Number(!a.title.toLowerCase().startsWith(query)) - Number(!b.title.toLowerCase().startsWith(query))
       || a.title.localeCompare(b.title))
     .slice(0, PINNED_COMPONENTS)
-    .map(({ name, title }) => ({
-      id: `component-${name}`,
-      type: "page" as const,
-      url: `/docs/${name}`,
-      content: title as ReactNode,
-    }));
+    .map(({ name, title }) => {
+      const url = `/docs/${name}`;
+      return {
+        id: `component-${name}`,
+        type: "page" as const,
+        url,
+        content: <span className="flex items-center gap-2"><NavIcon href={url} />{title}</span>,
+      };
+    });
 }
 
 /** Debounced keystrokes load for ~100ms each; only a load that lasts shows the header loader. */
@@ -112,13 +117,19 @@ export default function SiteSearchDialog(props: SharedProps) {
       [components[0]?.id, "Components"],
       [allActions[0]?.id, "Actions"],
     ].filter((entry): entry is [string, string] => entry[0] !== undefined));
-    return { sections, all: [...components, ...allActions, ...(search.data?.items ?? [])] };
+    const data = search.data;
+    const results = data?.items.map((item) => item.type === "table"
+      ? { ...item, rows: item.rows.map(snippetDestination) }
+      : snippetDestination(item)) ?? [];
+    return { sections, all: [...components, ...allActions, ...results] };
   }, [search.search, search.data, resolvedTheme, setTheme, router, previewsEnabled]);
   // With rows on screen the header carries the loader; an empty panel carries it centred.
   const refreshing = useLasting(search.isLoading && items.all.length > 0);
 
   return (
-    <SearchDialog {...search} {...props}>
+    <SearchDialog {...search} {...props} onSelect={(item) => {
+      if (item.type === "text" && "hastContent" in item) selectSearchPassage(item, search.data?.query ?? search.search);
+    }}>
       {/* Matched query text in results, which Fumadocs marks as the `fd-search` highlight. Its
           own utilities for this are excluded in globals.css, because Next's CSS parser rejects
           `::highlight()`; an inline style element never goes through that parser. React

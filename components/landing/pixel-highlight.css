@@ -1,0 +1,42 @@
+/* selfsimilar.dev's name hover (pixel-highlight.tsx), ported as is: with the pointer over or
+   near the text (.is-near), or the line focused ([data-active]), squares fill the label one by
+   one, each after its own --px-delay, and the text takes the page's colour over them. */
+.pixel-link {
+  /* Solid squares in the landing sky's accent (--sky-accent, set by hero-sky.tsx), plain white
+     elsewhere, with black text over them. */
+  --link-hover-bg: var(--sky-accent, white);
+  --link-hover-color: black;
+  isolation: isolate;
+  display: inline-block;
+  position: relative;
+}
+.pixel-link-fill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  /* An optional resting backdrop, exactly the size of the hover fill. */
+  background: var(--link-rest-bg, transparent);
+  backdrop-filter: var(--link-rest-blur, none);
+}
+.pixel-link-px {
+  position: absolute;
+  background: var(--link-hover-bg);
+  opacity: 0;
+  transition: opacity step-end;
+  transition-delay: var(--px-delay);
+}
+.pixel-link:is(.is-near, [data-active]) .pixel-link-px {
+  opacity: 1;
+}
+.pixel-link-label {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  transition: color 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.pixel-link:is(.is-near, [data-active]) .pixel-link-label {
+  color: var(--link-hover-color);
+}

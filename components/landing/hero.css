@@ -1,0 +1,30 @@
+/* The landing hero's sky (app/(site)/page.tsx): Halftone Horizon's ring ramp, the focus ring's
+   blue in shades, up to the ring colour itself, then back down to near-black at the light edge,
+   as the night palette does with ember. The same in both themes. Re-read by Halftone Horizon
+   when the theme switches. */
+:root {
+  --hero-sky-0: oklch(from var(--ring) min(calc(l * 0.33), 0.99) calc(c * 0.45) calc(h - 13));
+  --hero-sky-1: oklch(from var(--ring) min(calc(l * 0.42), 0.99) calc(c * 0.56) calc(h - 9));
+  --hero-sky-2: oklch(from var(--ring) min(calc(l * 0.72), 0.99) calc(c * 0.87) calc(h - 4));
+  --hero-sky-3: var(--ring);
+  --hero-sky-4: oklch(from var(--ring) 0.3 calc(c * 0.53) calc(h - 6));
+  --hero-sky-5: oklch(from var(--ring) 0.08 calc(c * 0.074) calc(h - 11));
+  /* The component card (page.tsx), in the colour the ramp sinks to at the bottom. */
+  --hero-card: var(--hero-sky-5);
+}
+
+.hero-copy-line :is([data-slot="action-button-content"], [data-slot="action-button-group"], [data-slot="morph"]) {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.hero-copy-line [data-slot="copy-icon"] {
+  transition: opacity var(--duration-slower) var(--ease-out), filter var(--duration-slower) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .hero-copy-line[data-status="idle"]:not(:hover, :focus-visible) [data-slot="copy-icon"] {
+    opacity: 0;
+    filter: blur(3px);
+  }
+}

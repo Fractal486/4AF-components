@@ -4,13 +4,13 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Search } from "lucide-react";
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { useSearchContext } from "fumadocs-ui/contexts/search";
 import { ThemeSwitch } from "fumadocs-ui/layouts/shared/slots/theme-switch";
 import type { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import { Tooltip as BaseTooltip } from "@base-ui/react/tooltip";
 import type { NavGroup, NavItem } from "@/lib/site-nav";
-import { Kbd } from "@/registry/ui/kbd/kbd";
+import { Kbd, KbdGroup } from "@/registry/ui/kbd/kbd";
 import { cn } from "@/registry/lib/cn";
 import { Button } from "@/registry/ui/button/button";
 import {
@@ -25,15 +25,16 @@ import { GitHubMark } from "./github-mark";
 import { SidebarIcon } from "./sidebar-icon";
 import { ThemeToggle } from "./theme-toggle";
 import { SiteNavigationContent } from "./site-navigation-content";
+import "./rail-overlay.css";
 
 const FOCUS = "outline-none focus-visible:ring-2 focus-visible:ring-ring";
 /** The rail still scrolls by wheel, touch and keyboard; it just draws no scrollbar. */
 const SCROLLBAR =
   "[scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden";
 
-function Brand({ onNavigate }: { onNavigate?: () => void }) {
+function Brand({ onNavigate, iconOnly = false }: { onNavigate?: () => void; iconOnly?: boolean }) {
   return (
-    <Link href="/" onClick={onNavigate} className={cn("inline-flex h-6 items-center gap-2.5 rounded-xs text-[15px] font-semibold tracking-[-0.01em]", FOCUS)}>
+    <Link href="/" onClick={onNavigate} className={cn("inline-flex h-6 items-center gap-2.5 rounded-xs text-[15px] font-semibold tracking-[-0.01em]", iconOnly && "p-1", FOCUS)}>
       <Image
         src="/icon.png"
         alt=""
@@ -42,30 +43,44 @@ function Brand({ onNavigate }: { onNavigate?: () => void }) {
         unoptimized
         className="h-4 w-auto shrink-0 invert outline-none dark:invert-0"
       />
-      <span>4AF Components</span>
+      <span className={iconOnly ? "sr-only" : undefined}>4AF Components</span>
     </Link>
   );
 }
 
 /** `onOpen` runs first, so the drawer can close before the search dialog takes focus. */
-function SearchField({ onOpen }: { onOpen?: () => void }) {
+function SearchField({ onOpen, compact = false }: { onOpen?: () => void; compact?: boolean }) {
   const { setOpenSearch, hotKey } = useSearchContext();
   return (
     <Button
       type="button"
-      variant="outline-ghost"
+      variant={compact ? "plain" : "outline-ghost"}
       size="sm"
+      aria-label={compact ? "Search" : undefined}
       onClick={() => {
         onOpen?.();
         setOpenSearch(true);
       }}
-      className="h-7 w-full cursor-default justify-start px-2.5 text-subtle-foreground hover:text-muted-foreground"
+      className={compact
+        ? "w-fit px-1 text-muted-foreground hover:text-foreground"
+        : "h-7 w-full cursor-default justify-start px-2.5 text-subtle-foreground hover:text-muted-foreground"}
     >
-      <Search className="size-3.5" aria-hidden />
-      Search
-      <Kbd className="ms-auto">
-        {hotKey.map((key, index) => <span key={index}>{key.display}</span>)}
-      </Kbd>
+      {compact ? (
+        <KbdGroup size="md">
+          <Kbd className="self-stretch"><Search aria-hidden /></Kbd>
+          <Kbd>
+            {hotKey.map((key, index) => <span key={index}>{key.display}</span>)}
+          </Kbd>
+        </KbdGroup>
+      ) : (
+        <>
+          <Search className="size-3.5" aria-hidden />
+          Search
+          <Kbd className="ms-auto">
+            {hotKey.map((key, index) => <span key={index}>{key.display}</span>)}
+          </Kbd>
+        </>
+      )}
     </Button>
   );
 }
@@ -119,8 +134,6 @@ function focusLens(nav: HTMLElement, hovered: Element | null) {
       : -1;
   // The lens stays inside the hovered row's section: rows across a heading are untouched.
   const section = rows[center]?.closest("[data-rail-group]");
-  // The hovered row's group heading lights with it, wherever it falls in the lens.
-  const heading = section?.querySelector("[data-rail-heading]");
 
   // Where each row's first track falls along the ruler, counted in tracks.
   const starts: number[] = [];
@@ -128,7 +141,7 @@ function focusLens(nav: HTMLElement, hovered: Element | null) {
   const centerTrack = starts[center] ?? 0;
 
   rows.forEach((row, index) => {
-    const lit = row === hovered || row === heading;
+    const lit = row === hovered;
     const isHeading = row.hasAttribute("data-rail-heading");
     const inSection = (candidate: Element | undefined) =>
       section !== undefined && candidate?.closest("[data-rail-group]") === section;
@@ -404,7 +417,7 @@ function RailNav({
     content.style.translate = `0 ${-moved}px`;
     // Commit the offset before transitioning away from it.
     void content.offsetHeight;
-    content.style.transition = "translate var(--duration-base) var(--ease-out)";
+    content.style.transition = "translate var(--duration-slower) var(--ease-out)";
     content.style.translate = "";
     const done = (event: TransitionEvent) => {
       if (event.target !== content || event.propertyName !== "translate") return;
@@ -501,23 +514,22 @@ function RailNav({
                 chevron={false}
                 data-rail-row=""
                 data-rail-heading=""
-                className="m-0 block rounded-xs p-0 text-2xs leading-none font-normal text-subtle-foreground focus-visible:ring-offset-0 data-[panel-open]:text-subtle-foreground transition-[color] duration-(--duration-slow) ease-out data-lit:text-foreground data-lit:data-[panel-open]:text-foreground [&_svg]:size-3"
+                className="m-0 block cursor-default rounded-xs p-0 text-2xs leading-none font-normal text-subtle-foreground focus-visible:ring-offset-0 data-[panel-open]:text-subtle-foreground transition-[color] duration-(--duration-slow) ease-out data-lit:text-foreground data-lit:data-[panel-open]:text-foreground [&_svg]:size-3"
               >
                 <RailRow>
                 <span className="flex items-center gap-1">
                   {group.label}
-                  {/* Absent while the group is open; collapsing turns it from down to right
-                      as it fades in, so it only marks the groups that are hiding rows. The
-                      fade (300ms) brackets the turn (200ms, held 50ms): it starts before the
-                      chevron moves and finishes after it lands. Both scale with the tokens. */}
                   <ChevronDown
                     aria-hidden
-                    className="-rotate-90 [transition:rotate_var(--duration-base)_var(--ease-out)_calc(var(--duration-fast)/3),opacity_var(--duration-slow)_var(--ease-out)] group-data-[panel-open]/collapsible-trigger:rotate-0 group-data-[panel-open]/collapsible-trigger:opacity-0"
+                    className="-rotate-90 [transition:rotate_var(--duration-base)_var(--ease-out),opacity_var(--duration-slow)_var(--ease-out)] group-data-[panel-open]/collapsible-trigger:rotate-0 group-data-[panel-open]/collapsible-trigger:opacity-0 group-data-[lit]/collapsible-trigger:opacity-50 group-data-[panel-open]/collapsible-trigger:group-data-[lit]/collapsible-trigger:opacity-50"
                   />
                 </span>
                 </RailRow>
               </CollapsibleTrigger>
-              <CollapsibleContent className="flex flex-col pt-0 text-sm">
+              <CollapsibleContent
+                panelClassName="duration-(--duration-slower)"
+                className="flex flex-col pt-0 text-sm duration-(--duration-slower)"
+              >
                 {group.items.map((item) => (
                   <NavLink key={item.href} item={item} pathname={pathname} blueprints={blueprints} />
                 ))}
@@ -547,10 +559,12 @@ function RailNav({
           gradient as the colour, so rows soften progressively as they reach the edge. */}
       <div
         aria-hidden="true"
+        data-rail-edge=""
         className={cn("pointer-events-none absolute inset-x-0 top-0 h-24 bg-linear-to-b to-transparent backdrop-blur-[2.5px] [mask-image:linear-gradient(to_bottom,black,transparent)] opacity-0 transition-[opacity] duration-(--duration-fast) from-background group-data-[overflow-top]/rail-nav:opacity-100")}
       />
       <div
         aria-hidden="true"
+        data-rail-edge=""
         className={cn("pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-linear-to-t to-transparent backdrop-blur-[2.5px] [mask-image:linear-gradient(to_top,black,transparent)] opacity-0 transition-[opacity] duration-(--duration-fast) from-background group-data-[overflow-bottom]/rail-nav:opacity-100")}
       />
     </div>
@@ -575,6 +589,159 @@ function RailFooter({ repository }: { repository: string }) {
 }
 
 /**
+ * Three lines that fold into an X: the outer two meet at the centre and turn a quarter each
+ * way, the middle one draws in to nothing. Each is translated to the centre before it turns
+ * (the transform list applies right to left), so both cross exactly there.
+ */
+function MenuIcon({ open }: { open: boolean }) {
+  const line = "[transform-box:view-box] origin-center transition-[transform,opacity] duration-(--duration-base) ease-out";
+  return (
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={1.25} strokeLinecap="round" aria-hidden>
+      <path d="M2.5 4h11" className={cn(line, open && "[transform:rotate(45deg)_translateY(4px)]")} />
+      <path d="M2.5 8h11" className={cn(line, open && "opacity-0 [transform:scaleX(0)]")} />
+      <path d="M2.5 12h11" className={cn(line, open && "[transform:rotate(-45deg)_translateY(-4px)]")} />
+    </svg>
+  );
+}
+
+/**
+ * A gradient that holds `peak` up to `from`, then falls to nothing at `to` along a raised
+ * cosine, which is flat at both ends: a ramp with a kink at either end shows as a line.
+ */
+function cosineFalloff(color: (alpha: number) => string, peak: number, from: string, to: string) {
+  const steps = 12;
+  const stops = Array.from({ length: steps + 1 }, (_, step) => {
+    const t = step / steps;
+    const alpha = (peak * (1 + Math.cos(Math.PI * t))) / 2;
+    return `${color(alpha)} calc(${from} + (${to} - ${from}) * ${t})`;
+  });
+  return `linear-gradient(to right, ${color(peak)} 0, ${stops.join(", ")})`;
+}
+
+/** The blur: full under the rail, gone before the hero's text, which must stay sharp. */
+const RAIL_BLUR_MASK = cosineFalloff((alpha) => `rgb(0 0 0 / ${alpha.toFixed(3)})`, 1, "15rem", "30rem");
+/**
+ * The dimming: strongest under the rail and easing off across the whole page. Spread that
+ * wide it has no edge to see, even over the bright horizon, and dims the text only slightly.
+ */
+const RAIL_DIM = cosineFalloff(
+  (alpha) => `color-mix(in oklab, var(--background) ${(alpha * 100).toFixed(1)}%, transparent)`,
+  0.6,
+  "12rem",
+  "75vw",
+);
+
+/** The entrance stagger: the first gap between rows, and how much each later gap shrinks. */
+const ENTER_GAP = 18;
+const ENTER_QUICKEN = 0.97;
+
+/**
+ * The rail floating over the landing page's hero, at `lg`. Closed, it is only the menu button
+ * and the brand; open, the search and navigation come in over a blurred backdrop.
+ * The hero is dark in both themes, so the rail takes the dark theme's tokens.
+ */
+function OverlayRail({ nav }: { nav: NavGroup[] }) {
+  const [open, setOpen] = useState(false);
+  const { open: searchOpen } = useSearchContext();
+  const panelId = useId();
+  const railRef = useRef<HTMLElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+
+  // Number the parts top-down for the entrance's stagger, as they sit on screen when it opens:
+  // every visible row steps in after the one above it, and rows below the fold share the last
+  // visible row's turn, so the stagger never waits on rows nobody can see yet.
+  // The gaps shrink as the rows go down, so the entrance quickens: 18ms after the first row,
+  // each gap 3% shorter than the one before.
+  const numberParts = () => {
+    // Reduced motion collapses the durations; the delays go too, so everything arrives at once.
+    const still = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches === true;
+    let last = 0;
+    railRef.current
+      ?.querySelectorAll<HTMLElement>("[data-rail-enter], [data-rail-row], [data-rail-end]")
+      .forEach((part, index) => {
+        if (part.getBoundingClientRect().top < window.innerHeight) last = index;
+        const turn = Math.min(index, last + 1);
+        const delay = still ? 0 : (ENTER_GAP * (1 - ENTER_QUICKEN ** turn)) / (1 - ENTER_QUICKEN);
+        part.style.setProperty("--enter-delay", `${delay.toFixed(1)}ms`);
+      });
+  };
+
+  useEffect(() => {
+    if (!open || searchOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.defaultPrevented || !buttonRef.current?.getClientRects().length) return;
+      if (event.key === "Escape") {
+        setOpen(false);
+        buttonRef.current.focus();
+      }
+    };
+    const onClick = (event: MouseEvent) => {
+      const rail = railRef.current;
+      if (rail && !event.composedPath().includes(rail)) setOpen(false);
+    };
+    document.addEventListener("click", onClick, true);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("click", onClick, true);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open, searchOpen]);
+
+  return (
+    <aside
+      ref={railRef}
+      data-rail-overlay=""
+      data-open={open ? "" : undefined}
+      className="dark relative isolate flex h-full flex-col text-foreground max-lg:hidden"
+    >
+      {/* Blurs and dims the hero under the rail, each easing off on its own curve. */}
+      <div
+        aria-hidden
+        data-rail-backdrop=""
+        className="pointer-events-none absolute inset-y-0 start-0 -z-10 w-[30rem] backdrop-blur-md"
+        style={{ maskImage: RAIL_BLUR_MASK }}
+      />
+      <div
+        aria-hidden
+        data-rail-backdrop=""
+        className="pointer-events-none absolute inset-y-0 start-0 -z-10 w-screen"
+        style={{ backgroundImage: RAIL_DIM }}
+      />
+      <div className="flex items-center gap-2 px-4 pt-4 pb-5 [&>*]:pointer-events-auto">
+        <Button
+          ref={buttonRef}
+          variant="ghost"
+          size="icon-sm"
+          pressScale={false}
+          aria-expanded={open}
+          aria-controls={panelId}
+          aria-label={open ? "Close navigation" : "Open navigation"}
+          onClick={() => {
+            if (!open) numberParts();
+            setOpen((current) => !current);
+          }}
+          // Bare lines over the hero: the colour answers hover, no fill behind them.
+          className="text-muted-foreground hover:bg-transparent hover:text-foreground aria-expanded:bg-transparent [&_svg]:size-5"
+        >
+          <MenuIcon open={open} />
+        </Button>
+        <div data-rail-enter="" inert={!open} className="me-auto">
+          <SearchField compact onOpen={() => setOpen(false)} />
+        </div>
+        <Brand onNavigate={() => setOpen(false)} />
+      </div>
+      <div
+        id={panelId}
+        inert={!open}
+        className={cn("flex min-h-0 w-[17rem] flex-1 flex-col", open && "pointer-events-auto")}
+      >
+        <RailNav nav={nav} className="px-6 pb-8" />
+      </div>
+    </aside>
+  );
+}
+
+/**
  * The one sidebar of the site. At `lg` it is a full-height column; below it, a top bar: the
  * menu, then at the far end the rail's footer (GitHub and a theme toggle) and the logo.
  * The menu opens the brand, search, and navigation in a drawer from the left.
@@ -582,14 +749,18 @@ function RailFooter({ repository }: { repository: string }) {
 export function SiteRail({
   nav,
   repository,
+  overlay = false,
 }: {
   nav: NavGroup[];
   repository: string;
+  /** Float over the page, closed to a menu button and the brand (the landing page). */
+  overlay?: boolean;
 }) {
   const menuActions = useRef<BaseDialog.Root.Actions | null>(null);
 
   return (
     <>
+      {overlay ? <OverlayRail nav={nav} /> : (
       <aside className="flex h-full flex-col max-lg:hidden">
         <div className="flex flex-col gap-5 px-6 pt-5 pb-5">
           <Brand />
@@ -603,6 +774,7 @@ export function SiteRail({
           <RailFooter repository={repository} />
         </div>
       </aside>
+      )}
 
       <div className="flex h-14 items-center gap-2 px-3 lg:hidden">
         <Sheet actionsRef={menuActions}>
@@ -625,7 +797,7 @@ export function SiteRail({
             {/* The desktop rail's header, so the drawer reads as the same sidebar. */}
             <div className="flex flex-col gap-5 px-5 pt-5 pb-5">
               <Brand onNavigate={() => menuActions.current?.close()} />
-              <SearchField onOpen={() => menuActions.current?.close()} />
+              <SearchField compact={overlay} onOpen={() => menuActions.current?.close()} />
             </div>
             <DrawerNav
               nav={nav}
@@ -644,16 +816,7 @@ export function SiteRail({
         </Button>
         <ThemeToggle />
         <span aria-hidden className="text-border">|</span>
-        <Link href="/" aria-label="4AF Components" className={cn("rounded-xs p-1", FOCUS)}>
-          <Image
-            src="/icon.png"
-            alt=""
-            width={822}
-            height={724}
-            unoptimized
-            className="h-4 w-auto invert outline-none dark:invert-0"
-          />
-        </Link>
+        <Brand iconOnly={!overlay} />
       </div>
     </>
   );

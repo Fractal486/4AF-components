@@ -511,9 +511,11 @@
 
   /* From `lg` the playground fits the viewport and never scrolls the window (its docs scroll
      inside the frame), so the reserved gutter would only widen the frame's right margin past
-     its top and bottom ones. */
+     its top and bottom ones. The landing hero is exactly one screen there too; reserving the
+     gutter would leave an empty strip down the page's right edge, beside the sky. */
   @media (width >= 64rem) {
-    html:has([data-view]) {
+    html:has([data-view]),
+    html:has([data-hero]) {
       scrollbar-gutter: auto;
     }
   }
@@ -670,5 +672,21 @@
     .shimmer-text.animate-text-shimmer::after {
       display: none;
     }
+  }
+}
+
+.docs-passage-match {
+  padding: 0.12em 0.3em;
+  border-radius: 0.3em;
+  background-color: oklch(0.84 0.13 95 / 0.28);
+  color: inherit;
+  box-decoration-break: clone;
+  animation: docs-passage-fade var(--duration-slower) var(--ease-out) 3s forwards;
+}
+
+@keyframes docs-passage-fade {
+  to {
+    background-color: transparent;
+    padding: 0;
   }
 }

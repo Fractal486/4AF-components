@@ -10,28 +10,26 @@
      nothing in the backdrop pulls the eye away from the copy. */
   filter: grayscale(1);
   /* Soft edges rather than an oval, and long ones: each fade reaches transparent before the
-     field's own rows and columns run out, so the field's edges are never what you see. A caller with
-     copy over the artwork supplies `--hero-copy-mask`, an image that is clear where the copy
-     sits (the landing page's HeroBackdrop measures it); it's intersected with the fades. */
+     field's own rows and columns run out, so the field's edges are never what you see. Every
+     edge fades over the same distance (`--artwork-fade`), so the four sides read alike. A
+     caller with copy over the artwork supplies `--hero-copy-mask`, an image that is clear
+     where the copy sits (the landing page's HeroBackdrop measures it); it's intersected with
+     the fades. */
+  --artwork-fade: 64px;
   mask-image:
     var(--hero-copy-mask, linear-gradient(black, black)),
-    linear-gradient(to right, transparent, black 12%, black 88%, transparent),
-    linear-gradient(to bottom, transparent, black 14%, black 74%, transparent);
+    linear-gradient(to right, transparent, black var(--artwork-fade), black calc(100% - var(--artwork-fade)), transparent),
+    linear-gradient(to bottom, transparent, black var(--artwork-fade), black calc(100% - var(--artwork-fade)), transparent);
   mask-size: 100% 100%;
   mask-repeat: no-repeat;
   mask-composite: intersect;
 }
 
-/* The landing page's desktop backdrop runs behind the copy and across a whole screen, so its
-   fades are far longer: the left half stays clear for the copy, and every edge goes before
-   the field's rows and columns run out. The band on narrow screens keeps the short fades
-   above, or only the palette would show. */
+/* The landing page's window is large on a wide screen, so its fades are longer. Narrow
+   screens keep the short fades above, or only the palette would show. */
 @media (min-width: 64rem) {
   [data-hero-entrance].artwork {
-    mask-image:
-      var(--hero-copy-mask, linear-gradient(black, black)),
-      linear-gradient(to right, transparent 15%, black 50%, black 70%, transparent 96%),
-      linear-gradient(to bottom, transparent 12%, black 42%, black 58%, transparent 94%);
+    --artwork-fade: 140px;
   }
 }
 
@@ -84,6 +82,7 @@
 /* Laid back by 50°, which keeps the labels readable, and turned so the rows rise away to
    the right, out from under the copy. */
 .grid {
+  --palette-width: 560px;
   display: flex;
   align-items: flex-start;
   gap: 30px;
@@ -106,12 +105,12 @@
 /* Nudged in over its gap, so it sits inside the window. A transform rather than a margin:
    a margin would pull every column after it along too. The samples' own padding still
    keeps it apart from its neighbour. */
-.colA { width: 250px; padding-top: 540px; transform: translateX(42px); }
+.colA { width: 250px; padding-top: 564px; transform: translateX(42px); }
 /* Nudged toward the palette's column, closing that gap a little without moving the rest. */
 .colB { width: 270px; padding-top: 0; transform: translateX(12px); }
 /* As wide as the palette, which is drawn near its real size; the narrower samples above
    and below it alternate sides, so the column has no straight edge. */
-.colC { width: 560px; padding-top: 80px; }
+.colC { width: var(--palette-width); padding-top: 80px; }
 
 /* Two samples abreast in the palette's column, so the wide column is full above and
    below it rather than holding one narrow sample per row. */
@@ -159,23 +158,11 @@
   transform-style: preserve-3d;
 }
 
-/* A small review stack to the right of Link access, on the same tilted plane. */
+/* The project form starts just below the top of Contents. */
 .beside {
   position: absolute;
-  top: 0;
+  top: calc(100% + 46px);
   left: calc(100% + 30px);
-  width: 270px;
-  display: flex;
-  flex-direction: column;
-  gap: 30px;
-  transform-style: preserve-3d;
-}
-
-/* The calendar selector and export options sit beside Loading and Edit profile. */
-.besideLeft {
-  position: absolute;
-  top: 0;
-  right: calc(100% + 30px);
   width: 270px;
   display: flex;
   flex-direction: column;
@@ -191,7 +178,7 @@
   transform-style: preserve-3d;
 }
 .colD { width: 270px; padding-top: 40px; }
-.colE { width: 250px; padding-top: 150px; }
+.colE { width: 250px; padding-top: 174px; }
 
 /* No card behind each sample: the components stand on the plane as they are. Each is lifted
    by `--lift`, highest at the palette and falling away with distance from it, so the
@@ -228,14 +215,13 @@
   overflow: visible;
 }
 
-/* The palette's frame is part of the component, so it keeps its own: the real palette's
-   raised surface and hairline border. */
 .palette {
+  position: relative;
+  left: -12px;
   padding: 0;
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: 10px;
-  background: var(--surface-raised);
 }
 
 /* Still once assembled: no idle loops or mouse tracking. Loaders in the samples (the loading

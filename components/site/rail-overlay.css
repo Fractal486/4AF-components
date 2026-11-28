@@ -1,0 +1,48 @@
+/* The landing page's floating rail (site-rail.tsx, `OverlayRail`).
+
+   Opening brings the parts in top-down: each fades in, sharpens from a blur, and slides a
+   short way in from the left, a little after the one above it, the gaps shrinking as it goes
+   (`--enter-delay`, set in script as it opens).
+   Rows below the fold share the last visible row's turn (numbered in script as it opens), so
+   every visible row steps in on its own and none waits on rows offscreen.
+
+   Closing doesn't reverse that: everything fades and blurs where it stands, all at once,
+   and only once hidden steps back to the left, ready for the next opening. Rows keep their
+   own hover colour transition, undelayed. */
+[data-rail-overlay] :is([data-rail-enter], [data-rail-row], [data-rail-end]) {
+  opacity: 0;
+  filter: blur(4px);
+  translate: -10px 0;
+  transition:
+    opacity var(--duration-base) var(--ease-out),
+    filter var(--duration-base) var(--ease-out),
+    translate 0s linear var(--duration-base),
+    color var(--duration-slow) var(--ease-out);
+}
+
+[data-rail-overlay][data-open] :is([data-rail-enter], [data-rail-row], [data-rail-end]) {
+  opacity: 1;
+  filter: blur(0);
+  translate: 0 0;
+  transition:
+    opacity var(--duration-slower) var(--ease-out) var(--enter-delay, 0ms),
+    filter var(--duration-slower) var(--ease-out) var(--enter-delay, 0ms),
+    translate var(--duration-slower) var(--ease-out) var(--enter-delay, 0ms),
+    color var(--duration-slow) var(--ease-out);
+}
+
+/* The hero behind the open rail blurs and dims, easing off toward the page. */
+[data-rail-overlay] [data-rail-backdrop] {
+  opacity: 0;
+  transition: opacity var(--duration-slow) var(--ease-out);
+}
+
+[data-rail-overlay][data-open] [data-rail-backdrop] {
+  opacity: 1;
+}
+
+/* The rail's scroll-edge fades paint the page background, which over the hero reads as a
+   hard dark band; the floating rail goes without them. */
+[data-rail-overlay] [data-rail-edge] {
+  display: none;
+}

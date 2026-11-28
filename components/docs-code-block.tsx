@@ -6,14 +6,6 @@ import { cn } from "@/registry/lib/cn";
 import { CopyButton } from "@/registry/ui/copy-button/copy-button";
 import { ScrollArea } from "@/registry/ui/scroll-area/scroll-area";
 
-/** Lucide's copy glyph with the front sheet filled, so the copy reads as the solid one. */
-const COPY_ICON = (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-    <rect x="8" y="8" width="14" height="14" rx="2" fill="currentColor" />
-    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
-  </svg>
-);
-
 /** A small copy button for the tray's header strip. */
 function CodeActions({ className }: HTMLAttributes<HTMLDivElement>) {
   const ref = useRef<HTMLDivElement>(null);
@@ -26,8 +18,8 @@ function CodeActions({ className }: HTMLAttributes<HTMLDivElement>) {
       <CopyButton
         size="xs"
         variant="plain"
-        icon={COPY_ICON}
-        className="cursor-default text-muted-foreground hover:text-foreground"
+        pressScale={false}
+        className="text-muted-foreground [&_svg]:size-[13px]"
         value={() => {
           const pre = ref.current?.closest("figure")?.querySelector("pre");
           if (!pre) throw new Error("Code block content is unavailable.");
@@ -77,11 +69,11 @@ export function DocsCodeBlock({
       {/* The tray reaches up into a header strip: the language icon and title on the left, the
           copy button on the right. */}
       {title || icon || copyable ? (
-        <div className="flex h-7 items-center gap-1.5 ps-1.5 pe-0.5 pb-1 text-xs text-muted-foreground [&_svg]:size-3.5">
+        <div className="flex h-7 items-center gap-1.5 ps-1.5 pe-0.5 pb-1 text-xs text-muted-foreground">
           {typeof icon === "string" ? (
-            <div dangerouslySetInnerHTML={{ __html: icon }} />
+            <div className="[&_svg]:size-3.5" dangerouslySetInnerHTML={{ __html: icon }} />
           ) : (
-            icon
+            <span className="contents [&_svg]:size-3.5">{icon}</span>
           )}
           <figcaption className="flex-1 truncate font-mono">{title}</figcaption>
           {copyable ? <CodeActions /> : null}

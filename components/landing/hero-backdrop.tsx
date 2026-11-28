@@ -108,7 +108,7 @@ export function HeroBackdrop({ className, artworkClassName }: { className?: stri
     >
       {/* Reserve the same responsive frame before the chunk and its stylesheet arrive. */}
       <div data-hero-artwork className={cn("relative aspect-[5/4] w-full", artworkClassName)}>
-        {ready && <HeroComponentPreview entrance className="h-full aspect-auto" />}
+        {ready && <HeroComponentPreview className="h-full aspect-auto" />}
       </div>
     </div>
   );

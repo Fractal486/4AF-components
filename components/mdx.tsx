@@ -2,6 +2,7 @@ import defaultMdxComponents from "fumadocs-ui/mdx";
 import type { MDXComponents } from "mdx/types";
 import type { ComponentProps } from "react";
 import { ComponentCatalog, ComponentCount } from "@/components/component-catalog";
+import { ComponentField } from "@/components/site/component-field";
 import { ComponentReference } from "@/components/component-reference";
 import { DocsCodePre } from "@/components/docs-code-block";
 import { DocsHeading } from "@/components/docs-heading";
@@ -51,6 +52,7 @@ export function getMDXComponents(components?: MDXComponents) {
     caption: TableCaption,
     ComponentCatalog,
     ComponentCount,
+    ComponentField,
     ComponentReference,
     ...components,
   } satisfies MDXComponents;

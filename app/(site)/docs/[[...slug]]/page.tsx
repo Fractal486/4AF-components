@@ -11,6 +11,7 @@ import { ComponentPlayground } from "@/components/site/component-playground";
 import { componentDrawing } from "@/lib/drawings";
 import { NavIcon, hasNavIcon } from "@/components/site/nav-icons";
 import { PageFrame } from "@/components/site/page-frame";
+import { SearchPassage } from "@/components/site/search-passage";
 import { componentStats } from "@/lib/component-stats";
 import { siblings } from "@/lib/site-nav";
 import { source } from "@/lib/source";
@@ -65,6 +66,7 @@ export default async function Page({ params }: DocsPageProps) {
         stats={componentStats(slug[0]!)}
       >
         {drawing ? <ComponentDrawing title={page.data.title} {...drawing} /> : null}
+        <SearchPassage path={page.url} />
         <MdxContent components={getMDXComponents()} />
       </ComponentPlayground>
     );
@@ -111,6 +113,7 @@ export default async function Page({ params }: DocsPageProps) {
         </header>
 
         <div className="prose max-w-none">
+          <SearchPassage path={page.url} />
           {/* The agent skill page's install block carries the agents' logos. */}
           <MdxContent
             components={getMDXComponents(page.url === "/docs/reference/agent-skill" ? { pre: AgentsCodePre } : undefined)}

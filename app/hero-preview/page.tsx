@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { ThemeSwitch } from "fumadocs-ui/layouts/shared/slots/theme-switch";
 import { HeroComponentPreview } from "@/components/landing/hero-component-preview";
+import { HeroFrameOverlay } from "@/components/landing/hero-frame";
 
 export const metadata: Metadata = {
   title: "Hero preview — 4AF",
@@ -23,7 +24,10 @@ export default function HeroPreviewPage() {
         <h1 className="text-xl font-medium tracking-tight">Hero preview</h1>
         <p className="mt-2 text-sm text-muted-foreground">A small collection, with the command palette at the center.</p>
       </div>
-      <HeroComponentPreview className="my-auto" />
+      {/* The home page's window outlined on the whole field, the rest dimmed. */}
+      <HeroFrameOverlay>
+        <HeroComponentPreview />
+      </HeroFrameOverlay>
     </main>
   );
 }

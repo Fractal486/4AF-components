@@ -169,7 +169,7 @@ export function BlueprintCard({
                 // One fixed size for every drawing. The ground is the blueprints' own baked-in
                 // `#060606`, or its inversion `#f9f9f9` in the light theme, not a theme token,
                 // so letterboxing stays invisible when the theme's background changes.
-                "relative h-40 w-64 overflow-hidden rounded-md bg-[oklch(0.982_0_0)] dark:bg-[oklch(0.120_0_0)]",
+                "relative aspect-[8/5] w-52 overflow-hidden rounded-md bg-[oklch(0.982_0_0)] dark:bg-[oklch(0.120_0_0)]",
                 "shadow-[0_0_0_1px_rgba(0,0,0,0.08),0_14px_30px_-12px_rgba(0,0,0,0.25)]",
                 "dark:shadow-[0_0_0_1px_rgba(255,255,255,0.08),0_14px_30px_-12px_rgba(0,0,0,0.6)]",
                 // Fades in from the cursor; leaves with a fade and blur rather than retracing
