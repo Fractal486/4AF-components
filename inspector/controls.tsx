@@ -24,7 +24,7 @@ import { Slider } from "@/registry/ui/slider/slider";
 import { ScrubSlider } from "@/registry/ui/scrub-slider/scrub-slider";
 import { cn } from "@/registry/lib/cn";
 import { Ellipsis } from "lucide-react";
-import { Fragment } from "react";
+import { Fragment, useEffect } from "react";
 import type { ControlDef, ControlSchema, ControlValues } from "./schema";
 import { settingIcons } from "./control-icons";
 
@@ -175,6 +175,15 @@ function Control({
   // uncontrolled to controlled and Base UI (rightly) warns.
   const value = rawValue === undefined ? def.defaultValue : rawValue;
   const disabled = def.disabledWhen?.(values) ?? false;
+  // A select whose option stops applying (another setting changed) moves to the nearest one
+  // that still does, so the panel never shows a choice the demo isn't drawing.
+  const stale =
+    def.kind === "select" && def.disabledOptions?.(values).includes(value as string)
+      ? nearestAvailable(def.options, value as string, def.disabledOptions(values))
+      : undefined;
+  useEffect(() => {
+    if (stale !== undefined) onChange(stale);
+  }, [stale, onChange]);
   const row = cn(CONTROL_ROW, disabled && DISABLED_ROW);
 
   if (def.kind === "boolean") {
@@ -216,6 +225,7 @@ function Control({
     const labelId = `${id}-label`;
     const selectedLabel = humanizeLabel(value as string);
     const icons = settingIcons(def, label);
+    const unavailable = def.disabledOptions?.(values) ?? [];
 
     return (
       <div className={row}>
@@ -239,7 +249,7 @@ function Control({
           </SelectTrigger>
           <SelectContent>
             {def.options.map((option) => (
-              <SelectItem key={option} value={option} icon={icons?.[option]}>
+              <SelectItem key={option} value={option} icon={icons?.[option]} disabled={unavailable.includes(option)}>
                 {humanizeLabel(option)}
               </SelectItem>
             ))}
@@ -374,6 +384,13 @@ function Control({
       />
     </label>
   );
+}
+
+/** The option nearest before `current` that's still available, or the first available one. */
+function nearestAvailable(options: readonly string[], current: string, unavailable: readonly string[]) {
+  const index = options.indexOf(current);
+  const before = options.slice(0, Math.max(0, index)).reverse().find((option) => !unavailable.includes(option));
+  return before ?? options.find((option) => !unavailable.includes(option));
 }
 
 function humanizeLabel(key: string) {

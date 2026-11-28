@@ -1,26 +1,45 @@
 ---
 title: Matrix Loader
-description: A compact 4×4 or 5×5 loader of squares or dots, with ten delay patterns.
+description: A compact loader of 3×3 to 8×8 squares or dots in a box of fixed size, with ten delay patterns and five palettes.
 ---
 
 <ComponentReference name="matrix-loader" />
 
 ## API
 
-**Main export:** `MatrixLoader`, types `MatrixLoaderVariant`, `MatrixLoaderGrid`, `MatrixLoaderShape`, `MatrixLoaderSize`
+**Main export:** `MatrixLoader`, `MATRIX_LOADER_PALETTES`, `matrixLoaderGrids`, `matrixLoaderGeometry`, types `MatrixLoaderVariant`, `MatrixLoaderGrid`, `MatrixLoaderShape`, `MatrixLoaderSize`, `MatrixLoaderPalette`
 
 | Prop | Default | Description |
 | --- | --- | --- |
 | `variant` | `"scan"` | The delay pattern. See [Patterns](#patterns). |
-| `grid` | `4` | Dots per side: `4` (4×4) or `5` (5×5). Every pattern works on both. |
+| `grid` | `4` | Dots per side, from `3` (3×3) to `8` (8×8). The loader keeps its size: more dots are smaller dots. Each grid is laid out on whole device pixels for the screen it's drawn on, so every dot and gap is even, including at scaled displays such as 125%. A grid that doesn't fit the size's box on that screen falls back to the largest that does; `data-grid` reports the grid drawn. On grids larger than 5×5 a pattern's steps shrink so a sweep spans the same share of the cycle. |
 | `shape` | `"square"` | `"square"` cells or round `"dot"`s. |
-| `size` | `"sm"` | Dot size and gap: `"sm"` uses 2px / 2px, `"md"` uses 3px / 2px, and `"lg"` uses 4px / 3px. |
+| `gaps` | `true` | Space between the dots. `false` lets them touch: each dot takes an even, whole-device-pixel share of the box, so every grid fits every size. |
+| `size` | `"sm"` | The loader's overall size, whatever the grid: `"sm"` is 14px, `"md"` 18px, and `"lg"` 25px. At 4×4 these give 2px dots with 2px gaps, 3px with 2px, and 4px with 3px. |
+| `palette` | `"ink"` | The dots' color: `"ink"` (the theme's foreground), or `"red"`, `"ring"` (the default theme's focus blue), `"yellow"`, or `"purple"`. Every palette dims resting dots, even scan's and hash's, and brings only lit dots up to full. A colored palette is a heat map besides: a dot's brightness picks its color, from a dark tint at rest through the saturated color to white only at its peak, with a soft glow. |
 | `duration` | pattern's cycle | Seconds per cycle; delays scale with it. Non-positive or non-finite values fall back to the pattern's cycle. |
 | `loading` | `true` | Whether to show the spinner. `false` renders nothing, including no accessible status or reserved space. Visibility changes immediately. |
 | `label` | — | An accessible status name; omit it for a decorative loader. |
 
+With gaps, the grids each size fits:
+
+| Size | Box | Grids at 1× | At 1.25× | At 2× |
+| --- | --- | --- | --- | --- |
+| `sm` | 14px | 3, 4, 5, 7 | 3, 4, 5, 6, 8 | 3–8 |
+| `md` | 18px | 3, 4, 5, 6, 8 | 3–8 | 3–8 |
+| `lg` | 25px | 3–8 | 3–8 | 3–8 |
+
+The dot and gap fill as much of the box as they can, keeping the gap's share of a dot near the
+size's own (equal for `sm`, two thirds for `md`, three quarters for `lg`); any leftover pixels
+become a margin of at most a fifth of the box. Without gaps every grid fits every size.
+`matrixLoaderGrids(size, devicePixelRatio, gaps)` lists the grids a size draws on a display, and
+`matrixLoaderGeometry(size, grid, devicePixelRatio, gaps)` returns the layout (`dot`, `gap`, and
+the margin `pad`, in CSS px), or `null` when the grid doesn't fit. Both default to a 1× display
+with gaps. The server renders for 1×, and the client re-lays the grid after hydrating and
+whenever the window moves to a screen of another density.
+
 Native `div` props, `className`, `style`, and an element `ref` are supported. The root exposes
-`data-slot="matrix-loader"`, `data-variant`, `data-grid`, `data-shape`, and `data-size`.
+`data-slot="matrix-loader"`, `data-variant`, `data-grid`, `data-shape`, `data-gaps`, `data-palette`, and `data-size`.
 
 ## Patterns
 

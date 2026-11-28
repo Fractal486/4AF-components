@@ -1,6 +1,6 @@
-import { render } from "@testing-library/react";
+import { act, render } from "@testing-library/react";
 import { createRef } from "react";
-import { MatrixLoader } from "./matrix-loader";
+import { MatrixLoader, matrixLoaderGeometry } from "./matrix-loader";
 
 describe("MatrixLoader", () => {
   it("removes the grid, status, and ref while hidden and restores them when loading", () => {
@@ -20,15 +20,19 @@ describe("MatrixLoader", () => {
     expect(queryByRole("status", { name: "Working" })).toBeInTheDocument();
   });
 
-  it("renders the selected pattern as a 4×4 grid", () => {
+  it("renders the selected pattern as a 4×4 grid", async () => {
     const { container } = render(<MatrixLoader variant="hash" size="md" duration={2} />);
+    // Hash's random timing arrives on the next frame, after the server-matching first paint.
+    await act(async () => {
+      await new Promise((resolve) => requestAnimationFrame(resolve));
+    });
     const root = container.querySelector('[data-slot="matrix-loader"]');
     const dots = root?.querySelectorAll(":scope > i");
 
     expect(root).toHaveAttribute("data-variant", "hash");
     expect(root).toHaveAttribute("data-size", "md");
     expect(root?.getAttribute("style") ?? "").toContain("--matrix-cycle: 2s");
-    expect(root).toHaveClass("grid-cols-4", "grid-rows-4");
+    expect(root?.getAttribute("style") ?? "").toContain("--matrix-n: 4");
     expect(dots).toHaveLength(16);
     // Hash gives every dot its own random start point and cycle length once mounted.
     const timings = Array.from(dots ?? [], (dot) => (dot as HTMLElement).style.animationDuration);
@@ -43,7 +47,7 @@ describe("MatrixLoader", () => {
 
     expect(root).toHaveAttribute("data-grid", "5");
     expect(root).toHaveAttribute("data-shape", "dot");
-    expect(root).toHaveClass("grid-cols-5", "grid-rows-5");
+    expect(root?.getAttribute("style") ?? "").toContain("--matrix-n: 5");
     expect(root?.querySelectorAll(":scope > i")).toHaveLength(25);
   });
 
@@ -73,5 +77,63 @@ describe("MatrixLoader", () => {
 
     const unlabeled = render(<MatrixLoader />);
     expect(unlabeled.container.firstElementChild).toHaveAttribute("aria-hidden", "true");
+  });
+
+  it("keeps its size across grids and lays each out on whole device pixels", () => {
+    // jsdom reports a 1× display.
+    const { container, rerender } = render(<MatrixLoader grid={8} size="lg" />);
+    const root = () => container.firstElementChild as HTMLElement;
+    const style = () => root().getAttribute("style") ?? "";
+    expect(root()).toHaveAttribute("data-grid", "8");
+    expect(container.querySelectorAll(":scope > div > i")).toHaveLength(64);
+    expect(style()).toContain("--matrix-dot: 2px");
+    expect(style()).toContain("--matrix-gap: 1px");
+    const sizeClass = root().className;
+
+    rerender(<MatrixLoader grid={4} size="lg" />);
+    expect(style()).toContain("--matrix-dot: 4px");
+    expect(style()).toContain("--matrix-gap: 3px");
+    // The box comes from the size alone; only the grid's own variables change.
+    expect(root().className).toBe(sizeClass);
+
+    // At 1× a 14px box has no whole-pixel 8×8: small falls back to the largest it can draw.
+    rerender(<MatrixLoader grid={8} size="sm" />);
+    expect(root()).toHaveAttribute("data-grid", "7");
+    rerender(<MatrixLoader grid={12 as never} size="lg" />);
+    expect(root()).toHaveAttribute("data-grid", "8");
+  });
+
+  it("snaps to device pixels on scaled displays", () => {
+    // At 125% a 1px gap would be 1.25 device pixels; the layout is in whole device pixels.
+    const geometry = matrixLoaderGeometry("lg", 8, 1.25)!;
+    expect(geometry.dot * 1.25).toBe(Math.round(geometry.dot * 1.25));
+    expect(geometry.gap * 1.25).toBe(Math.round(geometry.gap * 1.25));
+    expect(matrixLoaderGeometry("sm", 8, 1)).toBeNull();
+  });
+
+  it("colors the dots from a palette, ink by default", () => {
+    const { container, rerender } = render(<MatrixLoader />);
+    const root = () => container.firstElementChild as HTMLElement;
+    expect(root()).toHaveAttribute("data-palette", "ink");
+    expect(root().getAttribute("style") ?? "").toContain("--matrix-active: var(--foreground)");
+
+    rerender(<MatrixLoader palette="red" />);
+    expect(root()).toHaveAttribute("data-palette", "red");
+    // A colored palette draws white dots through its ramp filter.
+    expect(root().getAttribute("style") ?? "").toContain("--matrix-active: white");
+    expect(root().getAttribute("style") ?? "").toMatch(/filter: url\("?#matrix-ramp-[a-zA-Z0-9-]+"?\)/);
+    expect(root().querySelector("filter feComponentTransfer")).not.toBeNull();
+    // The resting layer holds one still dot per animated dot.
+    expect(root().querySelectorAll('[data-slot="matrix-loader-rest"] > b')).toHaveLength(16);
+  });
+
+  it("lets the dots touch without gaps, so every grid fits", () => {
+    const { container } = render(<MatrixLoader grid={8} size="sm" gaps={false} />);
+    const root = container.firstElementChild as HTMLElement;
+    // At 1× a 14px box fits no 8×8 grid with gaps, but eight 1px dots fit without them.
+    expect(root).toHaveAttribute("data-grid", "8");
+    expect(root).toHaveAttribute("data-gaps", "false");
+    expect(root.getAttribute("style") ?? "").toContain("--matrix-gap: 0px");
+    expect(root.getAttribute("style") ?? "").toContain("--matrix-dot: 1px");
   });
 });

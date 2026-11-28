@@ -23,6 +23,8 @@ export type ControlDef =
       menuOf?: string;
       /** The starting value on a phone-width screen, when it differs from `defaultValue`. */
       mobileDefault?: string;
+      /** Options that don't apply to the other settings' current values, shown disabled. */
+      disabledOptions?: (values: Record<string, unknown>) => readonly string[];
     }
   | {
       kind: "multiselect";
@@ -121,6 +123,14 @@ export function onMobile<D extends { kind: "select"; options: readonly string[] 
   value: D["options"][number],
 ): D & { mobileDefault: string } {
   return { ...def, mobileDefault: value };
+}
+
+/** Disable a select's options that don't apply to the other settings' current values. */
+export function withDisabledOptions<D extends { kind: "select"; options: readonly string[] }>(
+  def: D,
+  disabledOptions: (values: Record<string, unknown>) => readonly D["options"][number][],
+): D & { disabledOptions: (values: Record<string, unknown>) => readonly string[] } {
+  return { ...def, disabledOptions };
 }
 
 /** Any number of the options, including none: related on/off settings in one row. */
