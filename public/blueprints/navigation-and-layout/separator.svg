@@ -42,10 +42,10 @@
     <style>
       .separator-bp-text, .separator-bp-label { font-family: Inter, 'Segoe UI', Arial, sans-serif; font-weight: 400; }
       .separator-bp-text { fill: #92948d; font-size: 26px; }
-      .separator-bp-label { fill: #a1a29c; font-size: 18px; }
+      .separator-bp-label { fill: #b8bab3; font: 500 24.0385px Inter, 'Segoe UI', Arial, sans-serif; font-variant-numeric: tabular-nums; }
       .separator-bp-divider { stroke: #a7a8a2; stroke-width: 2; stroke-linecap: butt; }
-      .separator-bp-measure { stroke: #6889ff; stroke-width: 1.5; }
-      .separator-bp-spacing { stroke: #6889ff; stroke-width: 1.5; stroke-dasharray: 6 7; opacity: .55; }
+      .separator-bp-measure { stroke: #6889ff; stroke-width: 1.2207; }
+      .separator-bp-spacing { stroke: #6889ff; stroke-width: 1.2207; stroke-dasharray: 4.8828 5.6966; opacity: .55; }
       @keyframes separator-bp-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
       @keyframes separator-bp-reveal { from { opacity: 0; } }
       @media (prefers-reduced-motion: no-preference) {
@@ -73,17 +73,18 @@
 
   <!-- Chosen current width: the line's exact horizontal endpoints. -->
   <path d="M180 80V100 M820 80V100 M180 90H820" class="separator-bp-measure"/>
-  <text x="500" y="73" text-anchor="middle" class="separator-bp-label">320 px</text>
+  <text x="500" y="70.673" text-anchor="middle" class="separator-bp-label">320 px</text>
 
   <!-- Above: from the neighboring line-box edge y=175 to the divider edge y=199. -->
   <path d="M138 175H158 M138 199H180 M148 175V199" class="separator-bp-measure"/>
-  <text x="124" y="193" text-anchor="end" class="separator-bp-label">12 px</text>
+  <text x="127.404" y="205.288" text-anchor="end" class="separator-bp-label">12 px</text>
 
   <!-- Below: from the divider edge y=201 to the neighboring line-box edge y=225. -->
   <path d="M138 201H180 M138 225H158 M148 201V225" class="separator-bp-measure"/>
-  <text x="124" y="220" text-anchor="end" class="separator-bp-label">12 px</text>
+  <path d="M137.019 202.404L132.392 216.285" class="separator-bp-measure"/>
+  <text x="127.404" y="262.981" text-anchor="end" class="separator-bp-label">12 px</text>
 
   <!-- Thickness label uses one uniform-weight leader from the divider's end. -->
   <path d="M820 200H874L916 246H930" class="separator-bp-measure"/>
-  <text x="942" y="252" class="separator-bp-label">1 px</text>
+  <text x="896.635" y="291.827" class="separator-bp-label">1 px</text>
 </svg>

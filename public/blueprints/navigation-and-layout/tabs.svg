@@ -40,9 +40,9 @@
       #tabs-blueprint text { font-family: Inter, 'Segoe UI', Arial, sans-serif; }
       #tabs-blueprint .tab-text { fill: #92948d; font-size: 39px; font-weight: 500; }
       #tabs-blueprint .selected-text { fill: #c7c7c2; }
-      #tabs-blueprint .label { fill: #a1a29c; font-size: 18px; }
-      #tabs-blueprint .measure { stroke: #6889ff; stroke-width: 1.5; }
-      #tabs-blueprint .spacing { stroke: #6889ff; stroke-width: 1.5; stroke-dasharray: 6 7; opacity: .55; }
+      #tabs-blueprint .label { fill: #b8bab3; font: 500 28.8462px Inter, 'Segoe UI', Arial, sans-serif; font-variant-numeric: tabular-nums; }
+      #tabs-blueprint .measure { stroke: #6889ff; stroke-width: 1.4648; }
+      #tabs-blueprint .spacing { stroke: #6889ff; stroke-width: 1.4648; stroke-dasharray: 5.8594 6.8359; opacity: .55; }
       /* Static exports and reduced-motion viewers see the complete drawing. */
       @keyframes tabs-blueprint-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
       @keyframes tabs-blueprint-reveal { from { opacity: 0; } }
@@ -95,29 +95,29 @@
 
     <!-- Track height: exactly 32 * 3 SVG units. -->
     <path d="M256.3359375 212H209 M256.3359375 308H209 M198 212V308 M187 212H209 M187 308H209" class="measure"/>
-    <text x="170" y="266" text-anchor="end" class="label">32 px</text>
+    <text x="170.192" y="277.885" text-anchor="end" class="label">32 px</text>
 
     <!-- A single 2px gap, measured between the two adjacent tab boxes. -->
     <path d="M468.1171875 212V166 M474.1171875 212V166" class="spacing"/>
     <path d="M468.1171875 148V170 M474.1171875 148V170 M468.1171875 159H474.1171875" class="measure"/>
-    <text x="471.1171875" y="137" text-anchor="middle" class="label">2 px</text>
+    <text x="475.962" y="127.885" text-anchor="middle" class="label">2 px</text>
 
     <!-- Vertical tab padding: top of tab y=218 to top of line box y=230. -->
     <path d="M852 218V230 M841 218H863 M841 230H863 M852 224 886 177H923" class="measure"/>
-    <text x="935" y="183" class="label">4 px</text>
+    <text x="925.962" y="197.115" class="label">4 px</text>
 
     <!-- Text line height, measured against Billing's line box. -->
     <path d="M907.6640625 230H1005 M907.6640625 290H1005" class="spacing"/>
     <path d="M1016 230V290 M1005 230H1027 M1005 290H1027" class="measure"/>
-    <text x="1042" y="266" class="label">20 px</text>
+    <text x="1041.346" y="277.885" class="label">20 px</text>
 
     <!-- Track padding and tab padding. Endpoints match the outer edge,
          the first tab's edge, and the first label's line box exactly. -->
     <path d="M256.3359375 308V390 M262.3359375 302V390 M292.3359375 290V390" class="spacing"/>
     <path d="M256.3359375 379H292.3359375 M256.3359375 368V390 M262.3359375 368V390 M292.3359375 368V390" class="measure"/>
     <path d="M259.3359375 391 234 422H200" class="measure"/>
-    <text x="187" y="428" text-anchor="end" class="label">2 px</text>
+    <text x="187.5" y="439.423" text-anchor="end" class="label">2 px</text>
     <path d="M277.3359375 391 303 422H345" class="measure"/>
-    <text x="358" y="428" class="label">10 px</text>
+    <text x="360.577" y="439.423" class="label">10 px</text>
   </g>
 </svg>

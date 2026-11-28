@@ -45,10 +45,10 @@
     <style>
       #stb-drawing text { font-family: Inter, 'Segoe UI', Arial, sans-serif; }
       #stb-drawing .stb-action { fill: #92948d; font-size: 36px; font-weight: 500; }
-      #stb-drawing .stb-label { fill: #a1a29c; font-size: 18px; }
+      #stb-drawing .stb-label { fill: #b8bab3; font: 500 33.6538px Inter, 'Segoe UI', Arial, sans-serif; font-variant-numeric: tabular-nums; }
       #stb-drawing .stb-ink { stroke: #a7a8a2; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-      #stb-drawing .stb-measure { stroke: #6889ff; stroke-width: 1.5; }
-      #stb-drawing .stb-spacing { stroke: #6889ff; stroke-width: 1.5; stroke-dasharray: 6 7; opacity: .55; }
+      #stb-drawing .stb-measure { stroke: #6889ff; stroke-width: 1.709; }
+      #stb-drawing .stb-spacing { stroke: #6889ff; stroke-width: 1.709; stroke-dasharray: 6.8359 7.9753; opacity: .55; }
       @keyframes stb-draw-line { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
       @keyframes stb-reveal { from { opacity: 0; } }
       /* Selection sweeps across the existing range at 0..250ms.
@@ -205,50 +205,51 @@
     <!-- Chosen content-dependent width: endpoints are the actual popup box. -->
     <path d="M199 145V167 M1201 145V167 M199 156H1201" class="stb-measure"/>
     <path d="M199 179V252 M1201 179V252" class="stb-spacing"/>
-    <text x="700" y="137" text-anchor="middle" class="stb-label">334 px</text>
+    <text x="700" y="132.404" text-anchor="middle" class="stb-label">334 px</text>
 
     <!-- Fixed shell and action heights. -->
     <path d="M124 268H146 M124 364H146 M135 268V364" class="stb-measure"/>
     <path d="M153 268H183 M153 364H183" class="stb-spacing"/>
-    <text x="112" y="322" text-anchor="end" class="stb-label">32 px</text>
+    <text x="185.096" y="374.712" text-anchor="end" class="stb-label">32 px</text>
     <path d="M1246 280H1268 M1246 352H1268 M1257 280V352" class="stb-measure"/>
     <path d="M1208 280H1238 M1208 352H1238" class="stb-spacing"/>
-    <text x="1280" y="322" class="stb-label">24 px</text>
+    <path d="M1262.019 316.827L1262.019 291.25" class="stb-measure"/>
+    <text x="1201.442" y="267.019" class="stb-label">24 px</text>
 
     <!-- Copy's horizontal inset, icon viewport, and icon-to-label gap. -->
     <path d="M211 219V241 M241 219V241 M211 230H241" class="stb-measure"/>
     <path d="M211 248V276 M241 248V291" class="stb-spacing"/>
     <path d="M226 230 204 204H160" class="stb-measure"/>
-    <text x="147" y="210" text-anchor="end" class="stb-label">10 px</text>
+    <text x="178.365" y="267.019" text-anchor="end" class="stb-label">10 px</text>
     <path d="M241 187V209 M283 187V209 M241 198H283" class="stb-measure"/>
     <path d="M283 212V291" class="stb-spacing"/>
-    <text x="262" y="180" text-anchor="middle" class="stb-label">14 px</text>
+    <text x="259.135" y="186.25" text-anchor="middle" class="stb-label">14 px</text>
     <path d="M283 219V241 M307 219V241 M283 230H307" class="stb-measure"/>
     <path d="M307 248V288" class="stb-spacing"/>
     <path d="M295 230 323 204H365" class="stb-measure"/>
-    <text x="378" y="210" class="stb-label">8 px</text>
+    <text x="380.288" y="226.635" class="stb-label">8 px</text>
 
     <!-- Icon-only action width and the actual 2px group gap. -->
     <path d="M730 219V241 M802 219V241 M730 230H802" class="stb-measure"/>
     <path d="M730 248V276 M802 248V276 M808 248V276" class="stb-spacing"/>
-    <text x="766" y="211" text-anchor="middle" class="stb-label">24 px</text>
+    <text x="763.942" y="213.173" text-anchor="middle" class="stb-label">24 px</text>
     <path d="M802 219V241 M808 219V241 M802 230H808" class="stb-measure"/>
     <path d="M805 230 834 204H871" class="stb-measure"/>
-    <text x="884" y="210" class="stb-label">2 px</text>
+    <text x="878.365" y="226.635" class="stb-label">2 px</text>
 
     <!-- The shell has 4px padding, horizontally and vertically. -->
     <path d="M199 397V419 M211 397V419 M199 408H211" class="stb-measure"/>
     <path d="M199 370V393 M211 356V393" class="stb-spacing"/>
     <path d="M205 408 181 438H147" class="stb-measure"/>
-    <text x="134" y="444" text-anchor="end" class="stb-label">4 px</text>
+    <text x="151.442" y="495.865" text-anchor="end" class="stb-label">4 px</text>
     <path d="M1214 352H1236 M1214 364H1236 M1225 352V364" class="stb-measure"/>
     <path d="M1225 358 1255 399H1278" class="stb-measure"/>
-    <text x="1291" y="405" class="stb-label">4 px</text>
+    <text x="1241.827" y="455.481" class="stb-label">4 px</text>
 
     <!-- Default sideOffset, measured from the popup to the selected range. -->
     <path d="M917 364H939 M917 388H939 M928 364V388" class="stb-measure"/>
     <path d="M899 388H911" class="stb-spacing"/>
     <path d="M928 376H977" class="stb-measure"/>
-    <text x="990" y="382" class="stb-label">8 px</text>
+    <text x="986.058" y="428.558" class="stb-label">8 px</text>
   </g>
 </svg>

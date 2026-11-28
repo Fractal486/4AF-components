@@ -18,9 +18,9 @@
        Outer blue rectangle is a measurement guide, NOT a production border. -->
   <defs><style>
     text { font-family: Inter, 'Segoe UI', Arial, sans-serif; }
-    .label { fill: #6889ff; font-size: 18px; }
-    .measure { stroke: #6889ff; stroke-width: 1.5; }
-    .spacing { stroke: #6889ff; stroke-width: 1.5; stroke-dasharray: 6 7; opacity: .55; }
+    .label { fill: #b8bab3; font: 500 31.1538px Inter, 'Segoe UI', Arial, sans-serif; font-variant-numeric: tabular-nums; }
+    .measure { stroke: #6889ff; stroke-width: 1.582; }
+    .spacing { stroke: #6889ff; stroke-width: 1.582; stroke-dasharray: 6.3281 7.3828; opacity: .55; }
     .stroke { stroke: #a7a8a2; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
     @keyframes empty-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
     @keyframes empty-reveal { from { opacity: 0; } }
@@ -122,28 +122,28 @@
 
   <!-- Representative outer width. -->
   <path d="M200 108V130 M1096 108V130 M200 119H1096" class="measure"/>
-  <text x="648" y="101" text-anchor="middle" class="label">448 px</text>
+  <text x="648" y="100.315" text-anchor="middle" class="label">448 px</text>
   <!-- Desktop padding, both axes. -->
   <path d="M139 160H161 M139 256H161 M150 160V256 M161 160H196 M161 256H292" class="measure"/>
-  <text x="131" y="214" text-anchor="end" class="label">48 px</text>
+  <text x="177.577" y="262.315" text-anchor="end" class="label">48 px</text>
   <path d="M200 699V721 M296 699V721 M200 710H296" class="measure"/>
-  <text x="248" y="746" text-anchor="middle" class="label">48 px</text>
+  <text x="246.115" y="773.238" text-anchor="middle" class="label">48 px</text>
   <!-- Icon size and combined margin/gap, kept separate for accuracy. -->
   <path d="M624 225V243 M672 225V243 M624 234H672" class="measure"/>
-  <text x="648" y="215" text-anchor="middle" class="label">24 px</text>
+  <text x="644.885" y="212.469" text-anchor="middle" class="label">24 px</text>
   <!-- Title line box, title-description gap, description line box. -->
   <path d="M1125 336H1147 M1125 388H1147 M1136 336V388" class="measure"/>
-  <text x="1160" y="368" class="label">26 px</text>
+  <text x="1124.654" y="337.085" class="label">26 px</text>
   <path d="M1020 388H1038 M1020 404H1038 M1029 388V404 M1038 396H1064" class="measure"/>
-  <text x="1077" y="402" class="label">8 px</text>
+  <text x="1074.808" y="411.854" class="label">8 px</text>
   <!-- Root gap and fixed action height. -->
   <path d="M1020 446.25H1042 M1020 494.25H1042 M1031 446.25V494.25" class="measure"/>
-  <text x="1056" y="476.25" class="label">24 px</text>
+  <text x="1049.885" y="486.623" class="label">24 px</text>
   <path d="M794 494.25H816 M794 562.25H816 M805 494.25V562.25" class="measure"/>
-  <text x="830" y="534.25" class="label">34 px</text>
+  <text x="825.577" y="548.931" class="label">34 px</text>
   <!-- Bottom padding. -->
   <path d="M1130 562.25H1152 M1130 658.25H1152 M1141 562.25V658.25" class="measure"/>
-  <text x="1165" y="616.25" class="label">48 px</text>
+  <text x="1112.192" y="661.085" class="label">48 px</text>
 </svg>
 
 

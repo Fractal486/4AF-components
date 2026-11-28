@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1000" viewBox="0 0 1280 1000" fill="none" role="img" aria-labelledby="ssb-title ssb-description" class="ssb-root">
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="-160 0 1600 1000" fill="none" role="img" aria-labelledby="ssb-title ssb-description" class="ssb-root">
   <title id="ssb-title">Select Search spacing blueprint</title>
   <desc id="ssb-description">A focused single-select whose popup fades, scales and clears its blur while its chevron turns upward, ending with Projects selected and five navigation options. Drawn at three times CSS size: a 224 pixel wide, 30 pixel high editable field, a 6 pixel offset, and a 160 pixel high panel. The panel has a 1 pixel border and 4 pixel list padding. Each single-line row is 30 pixels high, with 10 pixel horizontal padding, 14 pixel icons, an 8 pixel icon-to-label gap, and no gap between rows.</desc>
   <!--
@@ -46,11 +46,11 @@
     <style>
       .ssb-root { --ssb-outline-duration: 400ms; --ssb-detail-duration: 200ms; --ssb-annotation-delay: 800ms; --ssb-annotation-duration: 200ms; }
       .ssb-root text { font-family: Inter, 'Segoe UI', Arial, sans-serif; }
-      .ssb-label { fill: #a1a29c; font-size: 18px; }
+      .ssb-label { fill: #b8bab3; font: 500 38.4615px Inter, 'Segoe UI', Arial, sans-serif; font-variant-numeric: tabular-nums; }
       .ssb-option { fill: #92948d; font-size: 36px; letter-spacing: .36px; }
       .ssb-selected { fill: #c7c7c2; }
-      .ssb-measure { stroke: #6889ff; stroke-width: 1.5; }
-      .ssb-spacing { stroke: #6889ff; stroke-width: 1.5; stroke-dasharray: 6 7; opacity: .55; }
+      .ssb-measure { stroke: #6889ff; stroke-width: 1.9531; }
+      .ssb-spacing { stroke: #6889ff; stroke-width: 1.9531; stroke-dasharray: 7.8125 9.1146; opacity: .55; }
       .ssb-glyph { stroke: #a7a8a2; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
       @keyframes ssb-draw-line { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
       @keyframes ssb-reveal { from { opacity: 0; } }
@@ -155,7 +155,7 @@
       <circle cx="28" cy="30" r="5" fill="#060606" pathLength="1"/>
     </g>
   </defs>
-  <rect width="1280" height="1000" fill="#060606"/>
+  <rect x="-160" y="0" width="1600" height="1000" fill="#060606"/>
 
   <!-- Field and popup borders are inset by half the scaled 1px border. -->
   <rect x="305.5" y="181.5" width="669" height="87" rx="16.5" fill="#060606" stroke="#a7a8a2" stroke-width="3" pathLength="1" class="ssb-draw ssb-outline"/>
@@ -196,29 +196,30 @@
 
   <!-- Actual drawn width, fixed field height, and content-derived popup height. -->
   <path d="M304 104V126 M976 104V126 M304 115H976" class="ssb-measure"/>
-  <text x="640" y="99" text-anchor="middle" class="ssb-label">224 px</text>
+  <text x="640" y="93.077" text-anchor="middle" class="ssb-label">224 px</text>
   <path d="M241 180H263 M241 270H263 M252 180V270" class="ssb-measure"/>
-  <text x="234" y="231" text-anchor="end" class="ssb-label">30 px</text>
+  <text x="236.154" y="246.923" text-anchor="end" class="ssb-label">30 px</text>
   <path d="M241 288H263 M241 768H263 M252 288V768" class="ssb-measure"/>
-  <text x="234" y="534" text-anchor="end" class="ssb-label">160 px</text>
+  <text x="236.154" y="554.615" text-anchor="end" class="ssb-label">160 px</text>
 
   <!-- Icon slot, anchor-to-popup offset, row height, and the shared row boundary. -->
   <path d="M346 148V170 M388 148V170 M346 159H388" class="ssb-measure"/>
-  <text x="367" y="143" text-anchor="middle" class="ssb-label">14 px</text>
+  <text x="366.923" y="154.615" text-anchor="middle" class="ssb-label">14 px</text>
   <path d="M1007 270H1029 M1007 288H1029 M1018 270V288 M1029 279H1081" class="ssb-measure"/>
-  <text x="1095" y="285" class="ssb-label">6 px</text>
+  <text x="1090" y="308.462" class="ssb-label">6 px</text>
   <path d="M1007 303H1029 M1007 393H1029 M1018 303V393" class="ssb-measure"/>
-  <text x="1043" y="354" class="ssb-label">30 px</text>
+  <text x="1028.462" y="400.769" class="ssb-label">30 px</text>
   <path d="M951 573H1042" class="ssb-measure"/>
-  <text x="1056" y="579" class="ssb-label">0 px</text>
+  <text x="1059.231" y="600.769" class="ssb-label">0 px</text>
 
   <!-- List padding from inside the border; then row padding from the row edge. -->
   <path d="M307 797V817 M319 797V817 M349 797V817 M307 807H349" class="ssb-measure"/>
   <path d="M313 819 282 852H250" class="ssb-measure"/>
-  <text x="236" y="858" text-anchor="end" class="ssb-label">4 px</text>
+  <text x="243.846" y="877.692" text-anchor="end" class="ssb-label">4 px</text>
   <path d="M334 819 365 852H405" class="ssb-measure"/>
-  <text x="419" y="858" class="ssb-label">10 px</text>
+  <path d="M405.385 850L408.361 894.644" class="ssb-measure"/>
+  <text x="413.077" y="970" class="ssb-label">10 px</text>
   <!-- Single-select gap-2 is 8px; the multi-select uses a different 10px gap. -->
   <path d="M391 781V801 M415 781V801 M391 791H415 M403 803 508 852H548" class="ssb-measure"/>
-  <text x="562" y="858" class="ssb-label">8 px</text>
+  <text x="551.538" y="877.692" class="ssb-label">8 px</text>
 </svg>

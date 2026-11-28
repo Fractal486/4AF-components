@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" id="toc-bp" width="1200" height="840" viewBox="0 0 1200 840" fill="none" role="img" aria-labelledby="toc-bp-title toc-bp-desc">
+<svg xmlns="http://www.w3.org/2000/svg" id="toc-bp" width="1344" height="840" viewBox="-72 0 1344 840" fill="none" role="img" aria-labelledby="toc-bp-title toc-bp-desc">
   <title id="toc-bp-title">Table of Contents spacing blueprint</title>
   <desc id="toc-bp-desc">The active marker moves from Introduction and lengthens to span Usage and Configuration, with matching heading tones. Five headings with a straight dashed rail. Usage and its nested Configuration heading are active, joined by one continuous marker. Blue rulers show a representative 176 pixel width, 29.875 pixel rows, 6 pixel vertical padding, and 12 pixel indentation steps. The rail marker spans 52 pixels with a 4 pixel top inset. The drawing completes once in 900 milliseconds and is immediately visible with reduced motion.</desc>
   <!--
@@ -44,9 +44,9 @@
       #toc-bp text { font-family: Inter, 'Segoe UI', Arial, sans-serif; }
       #toc-bp .toc-bp-entry { fill: #92948d; font-size: 39px; font-weight: 400; dominant-baseline: central; }
       #toc-bp .toc-bp-active { fill: #c7c7c2; }
-      #toc-bp .toc-bp-label { fill: #a1a29c; font-size: 18px; }
-      #toc-bp .toc-bp-measure { stroke: #6889ff; stroke-width: 1.5; }
-      #toc-bp .toc-bp-spacing { stroke: #6889ff; stroke-width: 1.5; stroke-dasharray: 6 7; opacity: .55; }
+      #toc-bp .toc-bp-label { fill: #b8bab3; font: 500 32.3077px Inter, 'Segoe UI', Arial, sans-serif; font-variant-numeric: tabular-nums; }
+      #toc-bp .toc-bp-measure { stroke: #6889ff; stroke-width: 1.6406; }
+      #toc-bp .toc-bp-spacing { stroke: #6889ff; stroke-width: 1.6406; stroke-dasharray: 6.5625 7.6563; opacity: .55; }
       /* Static rendering and reduced motion retain every intended final opacity/dash. */
       @keyframes toc-bp-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
       @keyframes toc-bp-reveal { from { opacity: 0; } }
@@ -83,7 +83,7 @@
     </mask>
   </defs>
 
-  <rect width="1200" height="840" fill="#060606"/>
+  <rect width="1344" height="840" fill="#060606" x="-72" y="0"/>
 
   <!-- The component has no enclosing surface: only its rail, marker, and headings. -->
   <path d="M339 208V634" stroke="#a7a8a2" stroke-width="3" stroke-dasharray="9 9" stroke-linecap="round" mask="url(#toc-bp-rail-reveal)"/>
@@ -106,31 +106,32 @@
   <!-- Representative full navigation width, including the 4px end inset. -->
   <path d="M336 103V125 M864 103V125 M336 114H864" class="toc-bp-measure"/>
   <path d="M336 130V182 M864 130V182" class="toc-bp-spacing"/>
-  <text x="600" y="96" text-anchor="middle" class="toc-bp-label">176 px</text>
+  <text x="593.538" y="91.108" text-anchor="middle" class="toc-bp-label">176 px</text>
 
   <!-- Rail's top endpoint is exactly MARKER_PAD = 4px below the first row top. -->
   <path d="M280 196H329 M280 208H329 M286 196V208 M286 202 252 164H220" class="toc-bp-measure"/>
-  <text x="204" y="170" text-anchor="end" class="toc-bp-label">4 px</text>
+  <text x="215.538" y="181.569" text-anchor="end" class="toc-bp-label">4 px</text>
 
   <!-- Measured active marker centerline endpoints, excluding its round caps. -->
   <path d="M260 388H282 M260 544H282 M271 388V544" class="toc-bp-measure"/>
   <path d="M287 388H327 M287 544H327" class="toc-bp-spacing"/>
-  <text x="250" y="472" text-anchor="end" class="toc-bp-label">52 px</text>
+  <text x="260.769" y="491.723" text-anchor="end" class="toc-bp-label">52 px</text>
 
   <!-- First row's full box; second row's top padding and exact line-height. -->
   <path d="M882 196H941 M882 285.625H941 M930 196V285.625" class="toc-bp-measure"/>
-  <text x="953" y="246.8125" class="toc-bp-label">29.875 px</text>
+  <text x="952.154" y="259.108" class="toc-bp-label">29.875 px</text>
   <path d="M882 285.625H915 M882 303.625H915 M903 285.625V303.625 M903 294.625 961 288H977" class="toc-bp-measure"/>
-  <text x="991" y="294" class="toc-bp-label">6 px</text>
+  <path d="M971.538 287.538L974.363 363.792" class="toc-bp-measure"/>
+  <text x="978" y="427.108" class="toc-bp-label">6 px</text>
   <path d="M882 303.625H926 M882 357.25H926 M915 303.625V357.25" class="toc-bp-measure"/>
-  <text x="940" y="336.4375" class="toc-bp-label">17.875 px</text>
+  <text x="939.231" y="349.569" class="toc-bp-label">17.875 px</text>
 
   <!-- Base 12px text inset and the additional 12px for h3 headings. -->
   <path d="M336 658V692 M372 658V692 M408 658V692" class="toc-bp-spacing"/>
   <path d="M336 694V714 M372 694V714 M408 694V714 M336 704H408" class="toc-bp-measure"/>
   <path d="M354 716 326 755H304" class="toc-bp-measure"/>
-  <text x="290" y="761" text-anchor="end" class="toc-bp-label">12 px</text>
+  <text x="293.077" y="776.031" text-anchor="end" class="toc-bp-label">12 px</text>
   <path d="M390 716 422 755H445" class="toc-bp-measure"/>
-  <text x="459" y="761" class="toc-bp-label">12 px</text>
+  <text x="448.154" y="776.031" class="toc-bp-label">12 px</text>
 
 </svg>

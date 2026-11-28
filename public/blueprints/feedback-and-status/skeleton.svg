@@ -21,9 +21,9 @@
   <defs>
     <style>
       #sk-blueprint text { font-family: Inter, 'Segoe UI', Arial, sans-serif; }
-      #sk-blueprint .label { fill: #6889ff; font-size: 18px; }
-      #sk-blueprint .measure { stroke: #6889ff; stroke-width: 1.5; }
-      #sk-blueprint .spacing { stroke: #6889ff; stroke-width: 1.5; stroke-dasharray: 6 7; opacity: .55; }
+      #sk-blueprint .label { fill: #b8bab3; font: 500 26.4423px Inter, 'Segoe UI', Arial, sans-serif; font-variant-numeric: tabular-nums; }
+      #sk-blueprint .measure { stroke: #6889ff; stroke-width: 1.3428; }
+      #sk-blueprint .spacing { stroke: #6889ff; stroke-width: 1.3428; stroke-dasharray: 5.3711 6.2663; opacity: .55; }
       #sk-blueprint .outline, #sk-blueprint .detail { stroke: #a7a8a2; stroke-width: 2; }
       @keyframes sk-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
       @keyframes sk-reveal { from { opacity: 0; } }
@@ -50,21 +50,21 @@
     <path d="M294 236H995 M720.666667 268H995 M934 288H995 M294 236V320" class="spacing"/>
     <!-- Chosen total width. -->
     <path d="M166 143V163 M934 143V163 M166 153H934" class="measure"/>
-    <text x="550" y="134" text-anchor="middle" class="label">384 px</text>
+    <text x="550" y="138.894" text-anchor="middle" class="label">384 px</text>
     <!-- Avatar diameter. -->
     <path d="M166 369V389 M262 369V389 M166 379H262" class="measure"/>
-    <text x="214" y="411" text-anchor="middle" class="label">48 px</text>
+    <text x="198.317" y="424.471" text-anchor="middle" class="label">48 px</text>
     <!-- Horizontal gap from avatar's bounding edge to the text column. -->
     <path d="M294 369V389 M262 379H294 M278 389V435H320" class="measure"/>
-    <text x="333" y="441" class="label">16 px</text>
+    <text x="330.529" y="456.202" class="label">16 px</text>
     <!-- Full text-column width, equal to the lower bar. -->
     <path d="M934 326V389" class="spacing"/>
     <path d="M934 369V389 M294 379H934" class="measure"/>
-    <text x="614" y="411" text-anchor="middle" class="label">320 px</text>
+    <text x="613.462" y="424.471" text-anchor="middle" class="label">320 px</text>
     <!-- Bar height and vertical gap, measured at their exact boundaries. -->
     <path d="M960 236H980 M960 268H980 M970 236V268" class="measure"/>
-    <text x="992" y="258" class="label">16 px</text>
+    <text x="954.567" y="244.663" class="label">16 px</text>
     <path d="M960 288H980 M970 268V288 M970 278H987L1000 308" class="measure"/>
-    <text x="1000" y="333" class="label">10 px</text>
+    <text x="954.567" y="350.433" class="label">10 px</text>
   </g>
 </svg>

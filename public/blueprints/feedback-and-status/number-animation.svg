@@ -77,9 +77,9 @@
     <style>
       #number-animation-bp text { font-family: Inter, 'Segoe UI', Arial, sans-serif; }
       #number-animation-bp .na-content { fill: #92948d; font-size: 108px; font-weight: 500; font-variant-numeric: tabular-nums; font-feature-settings: 'tnum' 1; }
-      #number-animation-bp .na-label { fill: #6889ff; font-size: 18px; }
-      #number-animation-bp .na-ruler { stroke: #6889ff; stroke-width: 1.5; }
-      #number-animation-bp .na-guide { stroke: #6889ff; stroke-width: 1.5; stroke-dasharray: 6 7; opacity: .55; }
+      #number-animation-bp .na-label { fill: #b8bab3; font: 500 17.7885px Inter, 'Segoe UI', Arial, sans-serif; font-variant-numeric: tabular-nums; }
+      #number-animation-bp .na-ruler { stroke: #6889ff; stroke-width: 0.9033; }
+      #number-animation-bp .na-guide { stroke: #6889ff; stroke-width: 0.9033; stroke-dasharray: 3.6133 4.2155; opacity: .55; }
       @keyframes number-animation-bp-reveal { from { opacity: 0; } }
       @keyframes number-animation-bp-roll {
         from { transform: translateY(604.8px); }
@@ -156,19 +156,19 @@
   <!-- Full rolling window: 209.52 / 3 = 69.84px. -->
   <path d="M234 115.24H275 M234 324.76H275" class="na-guide"/>
   <path d="M223 115.24H245 M234 115.24V324.76 M223 324.76H245" class="na-ruler"/>
-  <text x="212" y="226" text-anchor="end" class="na-label">69.84 px</text>
+  <text x="218.798" y="231.029" text-anchor="end" class="na-label">69.84 px</text>
 
   <!-- In-flow digit cell: 151.2 / 3 = 50.4px. -->
   <path d="M465 144.4H491 M465 295.6H491" class="na-guide"/>
   <path d="M469 144.4H491 M480 144.4V295.6 M469 295.6H491" class="na-ruler"/>
-  <text x="502" y="226" class="na-label">50.4 px</text>
+  <text x="492.74" y="231.029" class="na-label">50.4 px</text>
 
   <!-- Top bleed; the identical lower bleed is deliberately not repeated. -->
   <path d="M465 115.24H491" class="na-guide"/>
   <path d="M469 115.24H491 M480 115.24V144.4 M480 129.82H520L538 104H565" class="na-ruler"/>
-  <text x="577" y="110" class="na-label">9.72 px</text>
+  <text x="578.125" y="117.183" class="na-label">9.72 px</text>
 
   <!-- Connected leader ends at the shared cell edge: zero inter-cell gap. -->
   <path d="M399.109375 295.6V368H429" class="na-ruler"/>
-  <text x="442" y="374" class="na-label">0 px</text>
+  <text x="435.817" y="380.452" class="na-label">0 px</text>
 </svg>

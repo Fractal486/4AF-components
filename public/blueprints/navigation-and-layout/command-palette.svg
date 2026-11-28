@@ -12,11 +12,11 @@
   <defs>
     <style>
       text { font-family: Inter, 'Segoe UI', Arial, sans-serif; }
-      .label { fill: #a1a29c; font-size: 18px; }
+      .label { fill: #b8bab3; font: 500 38.4615px Inter, 'Segoe UI', Arial, sans-serif; font-variant-numeric: tabular-nums; }
       .option { fill: #92948d; font-size: 26px; }
       .hint { fill: #92948d; font-size: 22px; }
-      .measure { stroke: #6889ff; stroke-width: 1.5; }
-      .spacing { stroke: #6889ff; stroke-width: 1.5; stroke-dasharray: 6 7; opacity: .55; }
+      .measure { stroke: #6889ff; stroke-width: 1.9531; }
+      .spacing { stroke: #6889ff; stroke-width: 1.9531; stroke-dasharray: 7.8125 9.1146; opacity: .55; }
       .icon { stroke: #a7a8a2; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
       .key { fill: #373833; }
       /* Static is the default for exports and reduced-motion viewers. */
@@ -157,26 +157,30 @@
 
   <!-- Overall width, header height, and row height. -->
   <path d="M128 133V155 M1472 133V155 M128 144H1472" class="measure"/>
-  <text x="800" y="128" text-anchor="middle" class="label">672 px</text>
+  <text x="800" y="123.846" text-anchor="middle" class="label">672 px</text>
   <path d="M77 212H99 M77 308H99 M88 212V308" class="measure"/>
-  <text x="67" y="266" text-anchor="end" class="label">48 px</text>
+  <path d="M80.769 257.692L80.769 213.077" class="measure"/>
+  <text x="219.231" y="185.385" text-anchor="end" class="label">48 px</text>
   <path d="M1493 376H1515 M1493 448H1515 M1504 376V448" class="measure"/>
-  <text x="1522" y="418" class="label">36 px</text>
+  <path d="M1503.846 411.538L1469.985 451.556" class="measure"/>
+  <text x="1265.385" y="523.846" class="label">36 px</text>
 
   <!-- Search icon-to-text gap, also used by command rows. -->
   <path d="M194 226V238 M214 226V238 M194 232H214 M204 225 230 184H270" class="measure"/>
-  <text x="283" y="190" class="label">10 px</text>
+  <text x="280.769" y="185.385" class="label">10 px</text>
 
   <!-- List and row padding. -->
   <path d="M130 830V866 M142 830V866 M162 830V866 M130 854H162" class="measure"/>
   <path d="M136 867 113 891H89" class="measure"/>
-  <text x="75" y="897" text-anchor="end" class="label">6 px</text>
+  <text x="173.077" y="954.615" text-anchor="end" class="label">6 px</text>
   <path d="M152 867 175 891H217" class="measure"/>
-  <text x="231" y="897" class="label">10 px</text>
+  <text x="234.615" y="908.462" class="label">10 px</text>
 
   <!-- The list's vertical padding and contiguous rows. -->
   <path d="M1458 308H1510 M1458 320H1510 M1498 308V320 M1510 314H1530" class="measure"/>
-  <text x="1542" y="320" class="label">6 px</text>
+  <path d="M1526.923 311.538L1526.923 213.077" class="measure"/>
+  <text x="1419.231" y="185.385" class="label">6 px</text>
   <path d="M1448 592H1515" class="measure"/>
-  <text x="1529" y="598" class="label">0 px</text>
+  <path d="M1511.538 588.462L1466.923 588.462" class="measure"/>
+  <text x="1296.154" y="616.154" class="label">0 px</text>
 </svg>

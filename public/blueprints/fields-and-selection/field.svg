@@ -27,9 +27,9 @@
     <style>
       .field-bp-text, .field-bp-label { font-family: Inter, 'Segoe UI', Arial, sans-serif; }
       .field-bp-text { fill: #92948d; font-size: 39px; }
-      .field-bp-label { fill: #6889ff; font-size: 18px; }
-      .field-bp-measure { stroke: #6889ff; stroke-width: 1.5; }
-      .field-bp-spacing { stroke: #6889ff; stroke-width: 1.5; stroke-dasharray: 6 7; opacity: .55; }
+      .field-bp-label { fill: #b8bab3; font: 500 31.7308px Inter, 'Segoe UI', Arial, sans-serif; font-variant-numeric: tabular-nums; }
+      .field-bp-measure { stroke: #6889ff; stroke-width: 1.6113; }
+      .field-bp-spacing { stroke: #6889ff; stroke-width: 1.6113; stroke-dasharray: 6.4453 7.5195; opacity: .55; }
       @keyframes field-bp-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
       @keyframes field-bp-reveal { from { opacity: 0; } }
       @media (prefers-reduced-motion: no-preference) {
@@ -53,25 +53,26 @@
 
   <!-- Representative width and content-dependent total height. -->
   <path d="M180 114V136 M1140 114V136 M180 125H1140" class="field-bp-measure"/>
-  <text x="660" y="107" text-anchor="middle" class="field-bp-label">320 px</text>
+  <text x="660" y="101.212" text-anchor="middle" class="field-bp-label">320 px</text>
   <path d="M180 145V178 M1140 145V178" class="field-bp-spacing"/>
   <path d="M99 190H121 M99 448H121 M110 190V448" class="field-bp-measure"/>
   <path d="M131 190H168 M131 448H168" class="field-bp-spacing"/>
-  <text x="91" y="325" text-anchor="end" class="field-bp-label">86 px</text>
+  <text x="174.519" y="304.288" text-anchor="end" class="field-bp-label">86 px</text>
 
   <!-- Line height, both 6px gaps, and the fixed input height. -->
   <path d="M1179 190H1201 M1179 250H1201 M1190 190V250" class="field-bp-measure"/>
-  <text x="1211" y="226" class="field-bp-label">20 px</text>
+  <text x="1145.481" y="202.75" class="field-bp-label">20 px</text>
   <path d="M1179 250H1201 M1179 268H1201 M1190 250V268" class="field-bp-measure"/>
-  <text x="1211" y="265" class="field-bp-label">6 px</text>
+  <path d="M1202.596 249.712L1145.518 219.814" class="field-bp-measure"/>
+  <text x="1005.865" y="202.75" class="field-bp-label">6 px</text>
   <path d="M1179 268H1201 M1179 370H1201 M1190 268V370" class="field-bp-measure"/>
-  <text x="1211" y="325" class="field-bp-label">34 px</text>
+  <text x="1132.788" y="278.904" class="field-bp-label">34 px</text>
   <path d="M1179 370H1201 M1179 388H1201 M1190 370V388" class="field-bp-measure"/>
-  <text x="1211" y="385" class="field-bp-label">6 px</text>
+  <text x="1170.865" y="355.058" class="field-bp-label">6 px</text>
   <path d="M1179 388H1201 M1179 448H1201 M1190 388V448" class="field-bp-measure"/>
-  <text x="1211" y="424" class="field-bp-label">20 px</text>
+  <text x="1145.481" y="469.288" class="field-bp-label">20 px</text>
 
   <!-- Padding ruler starts at the inside of the border, not the outer edge. -->
   <path d="M1101 496V518 M1137 496V518 M1101 507H1137" class="field-bp-measure"/>
-  <text x="1119" y="545" text-anchor="middle" class="field-bp-label">12 px</text>
+  <text x="1120.096" y="570.827" text-anchor="middle" class="field-bp-label">12 px</text>
 </svg>

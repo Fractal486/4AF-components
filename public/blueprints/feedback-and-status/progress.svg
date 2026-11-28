@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="360" viewBox="0 0 1080 360" fill="none" role="img" aria-labelledby="progress-bp-title progress-bp-desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="520" viewBox="-10 -80 1100 520" fill="none" role="img" aria-labelledby="progress-bp-title progress-bp-desc">
   <title id="progress-bp-title">Progress spacing blueprint</title>
   <desc id="progress-bp-desc">The default upload progress demo at 60 percent, drawn at twice its CSS size. The chosen width is 384 pixels, the label line is approximately 20 pixels high, the label-to-track gap is 8 pixels, and the track is 8 pixels high.</desc>
   <!-- Sources: registry/ui/progress/progress.tsx; inspector/entries/progress.tsx;
@@ -23,9 +23,9 @@
     <style>
       text { font-family: Inter, 'Segoe UI', Arial, sans-serif; }
       .progress-bp-text { fill: #92948d; font-size: 26px; }
-      .progress-bp-label { fill: #6889ff; font-size: 18px; }
-      .progress-bp-measure { stroke: #6889ff; stroke-width: 1.5; }
-      .progress-bp-spacing { stroke: #6889ff; stroke-width: 1.5; stroke-dasharray: 6 7; opacity: .55; }
+      .progress-bp-label { fill: #b8bab3; font: 500 26.4423px Inter, 'Segoe UI', Arial, sans-serif; font-variant-numeric: tabular-nums; }
+      .progress-bp-measure { stroke: #6889ff; stroke-width: 1.3428; }
+      .progress-bp-spacing { stroke: #6889ff; stroke-width: 1.3428; stroke-dasharray: 5.3711 6.2663; opacity: .55; }
       @keyframes progress-bp-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
       @keyframes progress-bp-reveal { from { opacity: 0; } }
       .progress-bp-count-frame { opacity: 0; }
@@ -42,7 +42,7 @@
       }
     </style>
   </defs>
-  <rect width="1080" height="360" fill="#060606"/>
+  <rect x="-10" y="-80" width="1100" height="520" fill="#060606"/>
   <g clip-path="url(#progress-bp-track-clip)">
     <rect x="-151.2" y="206" width="768" height="16" rx="8" fill="#353632" class="progress-bp-fill"/>
   </g>
@@ -116,16 +116,16 @@
   </g>
   <!-- Chosen rendered width. -->
   <path d="M156 99V121 M924 99V121 M156 110H924" class="progress-bp-measure"/>
-  <text x="540" y="94" text-anchor="middle" class="progress-bp-label">384 px</text>
+  <text x="540" y="90.625" text-anchor="middle" class="progress-bp-label">384 px</text>
   <!-- Label line height. -->
   <path d="M116 150H138 M116 190H138 M127 150V190" class="progress-bp-measure"/>
-  <text x="105" y="176" text-anchor="end" class="progress-bp-label">20 px</text>
+  <text x="135.433" y="175.24" text-anchor="end" class="progress-bp-label">20 px</text>
   <!-- Gap and track height use separate rulers with exact endpoints. -->
   <path d="M940 190H960 M940 206H960 M950 190V206 M960 198 979 184H997" class="progress-bp-measure"/>
-  <text x="1007" y="190" class="progress-bp-label">8 px</text>
+  <text x="965.721" y="164.663" class="progress-bp-label">8 px</text>
   <path d="M940 206H960 M940 222H960 M950 206V222 M960 214 979 241H997" class="progress-bp-measure"/>
-  <text x="1007" y="247" class="progress-bp-label">8 px</text>
+  <text x="965.721" y="291.587" class="progress-bp-label">8 px</text>
   <!-- Visible fill, not the translated indicator's underlying full width. -->
   <path d="M156 246V278 M156 267H616.8 M616.8 256V278" class="progress-bp-measure"/>
-  <text x="386.4" y="300" text-anchor="middle" class="progress-bp-label">230.4 px</text>
+  <text x="381.346" y="312.74" text-anchor="middle" class="progress-bp-label">230.4 px</text>
 </svg>

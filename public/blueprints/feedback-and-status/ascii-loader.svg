@@ -54,7 +54,7 @@
         fill: #c7c7c2;
       }
       #ascii-loader-bp .ascii-loader-bp-glyphs .ascii-loader-bp-inactive { fill: #353632; }
-      #ascii-loader-bp .ascii-loader-bp-label { fill: #a1a29c; font-size: 18px; }
+      #ascii-loader-bp .ascii-loader-bp-label { fill: #b8bab3; font: 500 29.5385px Inter, 'Segoe UI', Arial, sans-serif; font-variant-numeric: tabular-nums; }
       #ascii-loader-bp .ascii-loader-bp-ruler { stroke: #6889ff; stroke-width: 1.5; }
       #ascii-loader-bp .ascii-loader-bp-guide { stroke: #6889ff; stroke-width: 1.5; stroke-dasharray: 6 7; opacity: .55; }
       #ascii-loader-bp .ascii-loader-bp-frames { display: none; }
@@ -105,9 +105,9 @@
   <!-- Demo line box: 240 drawing units / 12 = 20 CSS px. -->
   <path d="M254.833 120H204 M254.833 360H204" class="ascii-loader-bp-guide"/>
   <path d="M203 120H225 M214 120V360 M203 360H225" class="ascii-loader-bp-ruler"/>
-  <text x="190" y="246" text-anchor="end" class="ascii-loader-bp-label">20 px</text>
+  <text x="187.077" y="258.314" text-anchor="end" class="ascii-loader-bp-label">20 px</text>
 
   <!-- Zero padding at the coincident outer and content edge. -->
   <path d="M382.366 240H425V393H467" class="ascii-loader-bp-ruler"/>
-  <text x="481" y="399" class="ascii-loader-bp-label">0 px</text>
+  <text x="476.554" y="411.914" class="ascii-loader-bp-label">0 px</text>
 </svg>

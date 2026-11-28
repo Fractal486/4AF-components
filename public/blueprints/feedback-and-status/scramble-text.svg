@@ -48,9 +48,9 @@
         font-weight: 500;
         letter-spacing: -.54px;
       }
-      #scramble-text-bp .scramble-text-bp-label { fill: #a1a29c; font-size: 18px; }
-      #scramble-text-bp .scramble-text-bp-ruler { stroke: #6889ff; stroke-width: 1.5; }
-      #scramble-text-bp .scramble-text-bp-guide { stroke: #6889ff; stroke-width: 1.5; stroke-dasharray: 6 7; opacity: .55; }
+      #scramble-text-bp .scramble-text-bp-label { fill: #b8bab3; font: 500 21.6346px Inter, 'Segoe UI', Arial, sans-serif; font-variant-numeric: tabular-nums; }
+      #scramble-text-bp .scramble-text-bp-ruler { stroke: #6889ff; stroke-width: 1.0986; }
+      #scramble-text-bp .scramble-text-bp-guide { stroke: #6889ff; stroke-width: 1.0986; stroke-dasharray: 4.3945 5.127; opacity: .55; }
       #scramble-text-bp .scramble-text-bp-frames { display: none; }
       @keyframes scramble-text-bp-frame {
         from, to { opacity: 1; }
@@ -110,9 +110,9 @@
   <!-- Line-height ruler: 78 drawing units / 3 = 26 CSS px. -->
   <path d="M702.635 130H752 M702.635 208H752" class="scramble-text-bp-guide"/>
   <path d="M730 130H752 M741 130V208 M730 208H752" class="scramble-text-bp-ruler"/>
-  <text x="766" y="175" class="scramble-text-bp-label">26 px</text>
+  <text x="763.702" y="184.76" class="scramble-text-bp-label">26 px</text>
 
   <!-- Connected leader at the shared content/outer edge measures zero padding. -->
   <path d="M207.364 169H172V258H229" class="scramble-text-bp-ruler"/>
-  <text x="243" y="264" class="scramble-text-bp-label">0 px</text>
+  <text x="235.817" y="271.298" class="scramble-text-bp-label">0 px</text>
 </svg>

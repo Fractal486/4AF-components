@@ -53,7 +53,7 @@
     <style>
       #classic-loader-bp text { font-family: Inter, 'Segoe UI', Arial, sans-serif; }
       #classic-loader-bp .classic-loader-bp-bar { fill: #c7c7c2; }
-      #classic-loader-bp .classic-loader-bp-label { fill: #a1a29c; font-size: 18px; }
+      #classic-loader-bp .classic-loader-bp-label { fill: #b8bab3; font: 500 29.5385px Inter, 'Segoe UI', Arial, sans-serif; font-variant-numeric: tabular-nums; }
       #classic-loader-bp .classic-loader-bp-ruler { stroke: #6889ff; stroke-width: 1.5; }
       #classic-loader-bp .classic-loader-bp-guide { stroke: #6889ff; stroke-width: 1.5; stroke-dasharray: 6 7; opacity: .55; }
       @keyframes classic-loader-bp-partial {
@@ -149,18 +149,18 @@
   <!-- Default medium width and height: 240 / 12 = 20 CSS px. -->
   <path d="M200 110V83 M440 110V83" class="classic-loader-bp-guide"/>
   <path d="M200 79V101 M200 90H440 M440 79V101" class="classic-loader-bp-ruler"/>
-  <text x="320" y="70" text-anchor="middle" class="classic-loader-bp-label">20 px</text>
+  <text x="314.092" y="69.268" text-anchor="middle" class="classic-loader-bp-label">20 px</text>
   <path d="M190 120H141 M190 360H141" class="classic-loader-bp-guide"/>
   <path d="M139 120H161 M150 120V360 M139 360H161" class="classic-loader-bp-ruler"/>
-  <text x="126" y="246" text-anchor="end" class="classic-loader-bp-label">20 px</text>
+  <text x="128" y="258.314" text-anchor="end" class="classic-loader-bp-label">20 px</text>
 
   <!-- The horizontal bar's thickness: 19.2 drawing units / 12 = 1.6px. -->
   <path d="M423.2 230.4H495 M423.2 249.6H495" class="classic-loader-bp-guide"/>
   <path d="M473 230.4H495 M484 230.4V249.6 M473 249.6H495" class="classic-loader-bp-ruler"/>
-  <text x="509" y="246" class="classic-loader-bp-label">1.6 px</text>
+  <text x="512" y="258.314" class="classic-loader-bp-label">1.6 px</text>
 
   <!-- Cardinal ink-to-box clearance: (440-432.8)/12 = .6px, not padding. -->
   <path d="M432.8 259.6V409 M440 370V409" class="classic-loader-bp-guide"/>
   <path d="M432.8 389V411 M432.8 400H440 M440 389V411 M436.4 412 458 434H481" class="classic-loader-bp-ruler"/>
-  <text x="495" y="440" class="classic-loader-bp-label">0.6 px</text>
+  <text x="488.369" y="447.36" class="classic-loader-bp-label">0.6 px</text>
 </svg>

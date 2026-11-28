@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="820" viewBox="0 0 1600 820" fill="none" role="img" aria-labelledby="table-bp-title table-bp-description">
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 -90 1600 1000" fill="none" role="img" aria-labelledby="table-bp-title table-bp-description">
   <title id="table-bp-title">Table spacing blueprint</title>
   <desc id="table-bp-description">A default small table with four columns, five releases, horizontal separators, and a Release history caption. The chosen width is 576 CSS pixels. Single-line header and body rows are 36 pixels high, cells have 10 pixels of horizontal padding, body text has a 20 pixel line height, and the caption has an 8 pixel top gap. Dashed blue guides mark cell boundaries and text insets. The table has no outer frame or vertical rules.</desc>
   <!--
@@ -42,15 +42,15 @@
   <defs>
     <style>
       #table-bp-root text { font-family: Inter, 'Segoe UI', Arial, sans-serif; }
-      #table-bp-root .table-bp-header { fill: #92948d; font-size: 24px; font-weight: 500; letter-spacing: .24px; }
+      #table-bp-root .table-bp-header { fill: #a7a8a2; font-size: 24px; font-weight: 500; letter-spacing: .24px; }
       #table-bp-root .table-bp-body { fill: #92948d; font-size: 26px; }
       #table-bp-root .table-bp-version { font-weight: 500; }
       #table-bp-root .table-bp-number { font-variant-numeric: tabular-nums; }
       #table-bp-root .table-bp-caption { fill: #92948d; font-size: 24px; letter-spacing: .24px; }
-      #table-bp-root .table-bp-solid { stroke: #a7a8a2; stroke-width: 2; }
-      #table-bp-root .table-bp-guide { stroke: #6889ff; stroke-width: 1.5; stroke-dasharray: 6 7; opacity: .55; }
-      #table-bp-root .table-bp-ruler { stroke: #6889ff; stroke-width: 1.5; }
-      #table-bp-root .table-bp-label { fill: #6889ff; font-size: 18px; }
+      #table-bp-root .table-bp-solid { stroke: #a7a8a2; stroke-width: 2; opacity: .75; }
+      #table-bp-root .table-bp-guide { stroke: #6889ff; stroke-width: 1.9531; stroke-dasharray: 7.8125 9.1146; opacity: .55; }
+      #table-bp-root .table-bp-ruler { stroke: #6889ff; stroke-width: 1.9531; }
+      #table-bp-root .table-bp-label { fill: #b8bab3; font: 500 38.4615px Inter, 'Segoe UI', Arial, sans-serif; font-variant-numeric: tabular-nums; }
       @keyframes table-bp-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
       @keyframes table-bp-reveal { from { opacity: 0; } }
       @media (prefers-reduced-motion: no-preference) {
@@ -68,7 +68,7 @@
     </style>
   </defs>
   <g id="table-bp-root">
-    <rect width="1600" height="820" fill="#060606"/>
+    <rect x="0" y="-90" width="1600" height="1000" fill="#060606"/>
 
     <!-- Actual 1px cell separators. No final bottom border, frame, or vertical rules. -->
     <path d="M224 249H1376" pathLength="1" class="table-bp-solid table-bp-first"/>
@@ -121,30 +121,30 @@
 
     <!-- Chosen current width, with extensions from the exact table edges. -->
     <path d="M224 166V98 M1376 166V98 M224 110H1376 M224 100V120 M1376 100V120" class="table-bp-ruler"/>
-    <text x="800" y="92" text-anchor="middle" class="table-bp-label">576 px</text>
+    <text x="800" y="80" text-anchor="middle" class="table-bp-label">576 px</text>
 
     <!-- Header height and first body text line height. -->
     <path d="M212 178H144 M212 250H144 M154 178V250 M144 178H164 M144 250H164" class="table-bp-ruler"/>
-    <text x="135" y="220" text-anchor="end" class="table-bp-label">36 px</text>
+    <text x="211.538" y="187.692" text-anchor="end" class="table-bp-label">36 px</text>
     <path d="M212 265H144 M212 305H144 M154 265V305 M144 265H164 M144 305H164" class="table-bp-ruler"/>
-    <text x="135" y="291" text-anchor="end" class="table-bp-label">20 px</text>
+    <text x="211.538" y="372.308" text-anchor="end" class="table-bp-label">20 px</text>
 
     <!-- Single-line body row height. -->
     <path d="M1388 250H1442 M1388 322H1442 M1432 250V322 M1422 250H1442 M1422 322H1442" class="table-bp-ruler"/>
-    <text x="1450" y="292" class="table-bp-label">36 px</text>
+    <text x="1388.462" y="264.615" class="table-bp-label">36 px</text>
 
     <!-- True 1px separator thickness: two endpoints, enlarged label on a short leader. -->
     <path d="M1376 392H1428 M1376 394H1428 M1418 392V394 M1418 393 1450 368H1472" class="table-bp-ruler"/>
-    <text x="1484" y="374" class="table-bp-label">1 px</text>
+    <text x="1434.615" y="433.846" class="table-bp-label">1 px</text>
 
     <!-- Horizontal padding, measured from cell edge to the actual content inset. -->
     <path d="M224 622V724 M244 622V724 M224 712H244 M224 702V722 M244 702V722 M234 724 270 750H292" class="table-bp-ruler"/>
-    <text x="304" y="756" class="table-bp-label">10 px</text>
+    <text x="296.154" y="772.308" class="table-bp-label">10 px</text>
     <path d="M1356 670V724 M1376 670V724 M1356 712H1376 M1356 702V722 M1376 702V722 M1366 724 1330 750H1308" class="table-bp-ruler"/>
-    <text x="1296" y="756" text-anchor="end" class="table-bp-label">10 px</text>
+    <text x="1296.154" y="772.308" text-anchor="end" class="table-bp-label">10 px</text>
 
     <!-- Caption margin, separate from its own 16px line box. -->
     <path d="M1388 610H1430 M1388 626H1430 M1420 610V626 M1410 610H1430 M1410 626H1430 M1430 618 1462 648H1482" class="table-bp-ruler"/>
-    <text x="1494" y="654" class="table-bp-label">8 px</text>
+    <text x="1419.231" y="710.769" class="table-bp-label">8 px</text>
   </g>
 </svg>

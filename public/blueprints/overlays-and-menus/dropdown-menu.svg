@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" id="af-ddm-blueprint" width="1200" height="1080" viewBox="0 0 1200 1080" fill="none" role="img" aria-labelledby="af-ddm-title af-ddm-desc">
+<svg xmlns="http://www.w3.org/2000/svg" id="af-ddm-blueprint" width="1600" height="1000" viewBox="-200 40 1600 1000" fill="none" role="img" aria-labelledby="af-ddm-title af-ddm-desc">
   <title id="af-ddm-title">Dropdown Menu row variants</title>
   <desc id="af-ddm-desc">The menu enters once with a fade, scale, and blur anchored to its trigger. A three-dot parent trigger opens a menu with a highlighted Profile action and keyboard shortcut, disabled Billing action, checked Show toolbar checkbox, a loading action labeled Saving with a radial spinner, selected System theme radio, unselected Light theme radio, and Transfer submenu. The component uses neutral gray tones with blue measurement guides. Two dividers separate the row groups. The chosen panel width is 224 pixels, rows are 28 pixels high, and the menu opens 6 pixels below its trigger. Drawn at three times CSS size.</desc>
   <!--
@@ -56,11 +56,11 @@
     <style>
       #af-ddm-blueprint { color: #a7a8a2; }
       #af-ddm-blueprint text { font-family: Inter, 'Segoe UI', Arial, sans-serif; }
-      #af-ddm-blueprint .af-ddm-label { fill: #a1a29c; font-size: 18px; }
+      #af-ddm-blueprint .af-ddm-label { fill: #b8bab3; font: 500 38.4615px Inter, 'Segoe UI', Arial, sans-serif; font-variant-numeric: tabular-nums; }
       #af-ddm-blueprint .af-ddm-option { fill: #92948d; font-size: 36px; letter-spacing: .36px; }
       #af-ddm-blueprint .af-ddm-key { fill: #92948d; font-size: 33px; }
-      #af-ddm-blueprint .af-ddm-measure { stroke: #6889ff; stroke-width: 1.5; }
-      #af-ddm-blueprint .af-ddm-spacing { stroke: #6889ff; stroke-width: 1.5; stroke-dasharray: 6 7; opacity: .55; }
+      #af-ddm-blueprint .af-ddm-measure { stroke: #6889ff; stroke-width: 1.9531; }
+      #af-ddm-blueprint .af-ddm-spacing { stroke: #6889ff; stroke-width: 1.9531; stroke-dasharray: 7.8125 9.1146; opacity: .55; }
       #af-ddm-blueprint .af-ddm-icon { stroke: #a7a8a2; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
       /* Static final state is the default, including reduced-motion and PNG exports.
          Outlines: 0-400ms. Details: 250-625ms. Spinner: 0-900ms. Annotations: 800-1000ms, once.
@@ -208,7 +208,7 @@
     </style>
   </defs>
 
-  <rect width="1200" height="1080" fill="#060606"/>
+  <rect x="-200" y="40" width="1600" height="1000" fill="#060606"/>
 
   <!-- The parent control, aligned to the panel's start edge. -->
   <g class="dropdown-menu-bp-button-press" style="transform-origin: 315px 181px">
@@ -296,13 +296,13 @@
   <!-- Only three measurements remain. -->
   <path d="M199 232H221 M199 250H221 M210 232V250" class="af-ddm-measure"/>
   <path d="M221 232H264 M221 250H264" class="af-ddm-spacing"/>
-  <text x="189" y="247" text-anchor="end" class="af-ddm-label">6 px</text>
+  <text x="188.462" y="256.154" text-anchor="end" class="af-ddm-label">6 px</text>
 
   <path d="M974 265H996 M974 349H996 M985 265V349" class="af-ddm-measure"/>
   <path d="M921 265H965 M921 349H965" class="af-ddm-spacing"/>
-  <text x="1007" y="313" class="af-ddm-label">28 px</text>
+  <text x="1003.846" y="333.077" class="af-ddm-label">28 px</text>
 
   <path d="M264 943V967 M936 943V967" class="af-ddm-spacing"/>
   <path d="M264 967V989 M936 967V989 M264 978H936" class="af-ddm-measure"/>
-  <text x="600" y="1012" text-anchor="middle" class="af-ddm-label">224 px</text>
+  <text x="600" y="1010" text-anchor="middle" class="af-ddm-label">224 px</text>
 </svg>

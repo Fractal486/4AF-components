@@ -39,9 +39,9 @@
     <style>
       #blur-text-bp text { font-family: Inter, 'Segoe UI', Arial, sans-serif; }
       #blur-text-bp .blur-text-bp-letter { fill: #c7c7c2; font-size: 72px; font-weight: 600; }
-      #blur-text-bp .blur-text-bp-label { fill: #a1a29c; font-size: 18px; }
-      #blur-text-bp .blur-text-bp-ruler { stroke: #6889ff; stroke-width: 1.5; }
-      #blur-text-bp .blur-text-bp-guide { stroke: #6889ff; stroke-width: 1.5; stroke-dasharray: 6 7; opacity: .55; }
+      #blur-text-bp .blur-text-bp-label { fill: #b8bab3; font: 500 24.0385px Inter, 'Segoe UI', Arial, sans-serif; font-variant-numeric: tabular-nums; }
+      #blur-text-bp .blur-text-bp-ruler { stroke: #6889ff; stroke-width: 1.2207; }
+      #blur-text-bp .blur-text-bp-guide { stroke: #6889ff; stroke-width: 1.2207; stroke-dasharray: 4.8828 5.6966; opacity: .55; }
       @keyframes blur-text-bp-enter {
         from { opacity: .25; filter: blur(15.84px); transform: translateY(32.4px); }
         to { opacity: 1; filter: blur(0px); transform: translateY(0px); }
@@ -114,19 +114,19 @@
   <!-- Chosen paragraph width, not the max-width token or the text advance. -->
   <path d="M180 150V93 M820 150V93" class="blur-text-bp-guide"/>
   <path d="M180 89V111 M180 100H820 M820 89V111" class="blur-text-bp-ruler"/>
-  <text x="500" y="80" text-anchor="middle" class="blur-text-bp-label">320 px</text>
+  <text x="500" y="83.365" text-anchor="middle" class="blur-text-bp-label">320 px</text>
 
   <!-- Total height: three adjacent 40px line boxes. -->
   <path d="M170 160H111 M170 400H111" class="blur-text-bp-guide"/>
   <path d="M109 160H131 M120 160V400 M109 400H131" class="blur-text-bp-ruler"/>
-  <text x="98" y="286" text-anchor="end" class="blur-text-bp-label">120 px</text>
+  <text x="151.442" y="323.75" text-anchor="end" class="blur-text-bp-label">120 px</text>
 
   <!-- One line height; the ruler's endpoints coincide with its boundaries. -->
   <path d="M830 160H881 M830 240H881" class="blur-text-bp-guide"/>
   <path d="M859 160H881 M870 160V240 M859 240H881" class="blur-text-bp-ruler"/>
-  <text x="894" y="206" class="blur-text-bp-label">40 px</text>
+  <text x="858.173" y="189.135" class="blur-text-bp-label">40 px</text>
 
   <!-- Zero padding: leader touches the coincident paragraph/content boundary. -->
   <path d="M500 400V459 M489 400H511" class="blur-text-bp-ruler"/>
-  <text x="500" y="486" text-anchor="middle" class="blur-text-bp-label">0 px</text>
+  <text x="502.404" y="496.827" text-anchor="middle" class="blur-text-bp-label">0 px</text>
 </svg>

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="920" viewBox="0 0 1120 920" fill="none" role="img" aria-labelledby="sa-bp-title sa-bp-description">
+<svg xmlns="http://www.w3.org/2000/svg" width="1472" height="920" viewBox="-176 0 1472 920" fill="none" role="img" aria-labelledby="sa-bp-title sa-bp-description">
   <title id="sa-bp-title">Scroll Area spacing</title>
   <desc id="sa-bp-description">A vertical Scroll Area showing its Tags demo at the top of a forty-item list, with edge fading enabled and the automatic scrollbar visible on hover. The chosen viewport is 320 pixels wide and 288 pixels tall. Each tag row is 32 pixels tall. A 10 pixel scrollbar hit area contains a 5 pixel rail, inset 3 pixels from the right edge. Blue dashed guides outline the first row and connect to its height measurement. The list fades over the final 28 pixels at the bottom; the scrollbar fades in once during the opening animation.</desc>
   <!--
@@ -56,9 +56,9 @@
     <style>
       #sa-bp-art text { font-family: Inter, 'Segoe UI', Arial, sans-serif; }
       .sa-bp-copy { fill: #92948d; font-size: 26px; }
-      .sa-bp-label { fill: #92948d; font-size: 18px; }
-      .sa-bp-measure { stroke: #6889ff; stroke-width: 1.5; }
-      .sa-bp-guide { stroke: #6889ff; stroke-width: 1.5; stroke-dasharray: 6 7; opacity: .55; }
+      .sa-bp-label { fill: #b8bab3; font: 500 35.3846px Inter, 'Segoe UI', Arial, sans-serif; font-variant-numeric: tabular-nums; }
+      .sa-bp-measure { stroke: #6889ff; stroke-width: 1.7969; }
+      .sa-bp-guide { stroke: #6889ff; stroke-width: 1.7969; stroke-dasharray: 7.1875 8.3854; opacity: .55; }
       .sa-bp-line { stroke: #a7a8a2; stroke-width: 2; }
       @media (prefers-reduced-motion: no-preference) {
         @keyframes sa-bp-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
@@ -87,7 +87,7 @@
   </defs>
 
   <g id="sa-bp-art">
-    <rect width="1120" height="920" fill="#060606"/>
+    <rect width="1472" height="920" fill="#060606" x="-176" y="0"/>
 
     <!-- Root's shadow-border outline, outside the viewport box. -->
     <rect x="239" y="179" width="642" height="578" rx="29" class="sa-bp-line sa-bp-draw sa-bp-outline" pathLength="1"/>
@@ -119,25 +119,25 @@
     <!-- Overall dimensions: endpoints are the root box, not the external shadow. -->
     <path d="M240 102V166 M880 102V166" class="sa-bp-guide"/>
     <path d="M240 110H880 M240 100V120 M880 100V120" class="sa-bp-measure"/>
-    <text x="560" y="91" text-anchor="middle" class="sa-bp-label">320 px</text>
+    <text x="560" y="85.631" text-anchor="middle" class="sa-bp-label">320 px</text>
     <path d="M144 180H226 M144 756H226" class="sa-bp-guide"/>
     <path d="M154 180V756 M144 180H164 M144 756H164" class="sa-bp-measure"/>
-    <text x="132" y="474" text-anchor="end" class="sa-bp-label">288 px</text>
+    <text x="131.846" y="481.938" text-anchor="end" class="sa-bp-label">288 px</text>
 
     <!-- First row's full height. -->
     <path d="M848 284H938 M848 348H938" class="sa-bp-guide"/>
     <path d="M928 284V348 M918 284H938 M918 348H938" class="sa-bp-measure"/>
-    <text x="948" y="322" class="sa-bp-label">32 px</text>
+    <text x="945.692" y="340.4" class="sa-bp-label">32 px</text>
 
     <!-- Rail width and right edge inset, measured directly on the rail. -->
     <path d="M864 580V606 M874 580V606 M864 593H874 M869 593 911 557H935" class="sa-bp-measure"/>
-    <text x="948" y="563" class="sa-bp-label">5 px</text>
+    <text x="945.692" y="581.015" class="sa-bp-label">5 px</text>
     <path d="M874 646V670 M880 646V670 M874 658H880 M877 658 912 686H935" class="sa-bp-measure"/>
-    <text x="948" y="692" class="sa-bp-label">3 px</text>
+    <text x="945.692" y="708.4" class="sa-bp-label">3 px</text>
 
     <!-- Full scrollbar hit width; no magnified or artificial gap. -->
     <path d="M860 770V822 M880 770V822" class="sa-bp-guide"/>
     <path d="M860 810H880 M860 800V820 M880 800V820 M870 810 909 844H935" class="sa-bp-measure"/>
-    <text x="948" y="850" class="sa-bp-label">10 px</text>
+    <text x="945.692" y="864.092" class="sa-bp-label">10 px</text>
   </g>
 </svg>

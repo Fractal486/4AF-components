@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" id="date-picker-bp-root" width="1356" height="1362" viewBox="0 0 1356 1362" fill="none" role="img" aria-labelledby="date-picker-bp-title date-picker-bp-desc">
+<svg xmlns="http://www.w3.org/2000/svg" id="date-picker-bp-root" width="2179.2" height="1362" viewBox="-411.6 0 2179.2 1362" fill="none" role="img" aria-labelledby="date-picker-bp-title date-picker-bp-desc">
   <title id="date-picker-bp-title">Date Picker spacing</title>
   <desc id="date-picker-bp-desc">The popup enters, then September changes to October with the native caption and week-grid slide and fade. An open desktop date picker with October 19, 2026 selected. The trigger and panel are 252 pixels wide. The trigger is 34 pixels high and the panel is 304 pixels high for this five-week month, including the Today footer. Blue dashed guides show the 6 pixel calendar inset, 34 pixel day cells, 3 pixel week gaps, and the 30 pixel selection inset by 2 pixels.</desc>
   <!-- Hand-authored vector drawing. Geometry and component type are drawn at 3×;
@@ -44,13 +44,13 @@
   <defs>
     <style>
       #date-picker-bp-root text { font-family: Inter, 'Segoe UI', Arial, sans-serif; }
-      #date-picker-bp-root .dpb-label { fill: #a1a29c; font-size: 20px; }
+      #date-picker-bp-root .dpb-label { fill: #b8bab3; font: 500 52.3846px Inter, 'Segoe UI', Arial, sans-serif; font-variant-numeric: tabular-nums; }
       #date-picker-bp-root .dpb-ui { fill: #92948d; font-size: 39px; }
       #date-picker-bp-root .dpb-day { fill: #92948d; font-size: 36px; font-variant-numeric: tabular-nums; letter-spacing: .36px; text-anchor: middle; }
       #date-picker-bp-root .dpb-outside { fill: #62645e; }
       #date-picker-bp-root .dpb-selected { fill: #c7c7c2; }
-      #date-picker-bp-root .dpb-measure { stroke: #6889ff; stroke-width: 1.5; }
-      #date-picker-bp-root .dpb-spacing { stroke: #6889ff; stroke-width: 1.5; stroke-dasharray: 6 7; opacity: .55; }
+      #date-picker-bp-root .dpb-measure { stroke: #6889ff; stroke-width: 2.6602; }
+      #date-picker-bp-root .dpb-spacing { stroke: #6889ff; stroke-width: 2.6602; stroke-dasharray: 10.6406 12.4141; opacity: .55; }
       #date-picker-bp-root .dpb-icon { stroke: #a7a8a2; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
       /* Final state is the default for PNG exports and reduced motion. */
       #date-picker-bp-root { --dpb-outline-duration: 400ms; --dpb-detail-duration: 200ms; --dpb-annotation-delay: 800ms; --dpb-annotation-duration: 200ms; }
@@ -146,7 +146,7 @@
     <clipPath id="dpb-weeks-clip"><rect x="303" y="493" width="750" height="590"/></clipPath>
   </defs>
   <g>
-    <rect width="1356" height="1362" fill="#060606"/>
+    <rect width="2179.2" height="1362" fill="#060606" x="-411.6" y="0"/>
 
     <!-- Outer border centre lines sit half a CSS border inside the measured box. -->
     <g>
@@ -384,54 +384,57 @@
 
     <!-- Width of both aligned border boxes. -->
     <path d="M300 79V101M1056 79V101M300 90H1056" class="dpb-measure"/>
-    <text x="678" y="74" text-anchor="middle" class="dpb-label">252 px</text>
+    <text x="678" y="105.817" text-anchor="middle" class="dpb-label">252 px</text>
 
     <!-- Trigger horizontal padding starts inside its 1px border. -->
     <path d="M303 128V150M339 128V150M303 139H339M321 128 351 112H377" class="dpb-measure"/>
-    <text x="389" y="118" class="dpb-label">12 px</text>
+    <text x="243.208" y="105.817" class="dpb-label">12 px</text>
     <path d="M224 165H246M224 267H246M235 165V267" class="dpb-measure"/>
-    <text x="213" y="223" text-anchor="end" class="dpb-label">34 px</text>
+    <text x="222.254" y="252.494" text-anchor="end" class="dpb-label">34 px</text>
 
     <!-- Gap between the trigger's bottom and the panel's outer top edge. -->
     <path d="M1056 267H1124M1056 285H1124M1113 267V285M1124 276H1150" class="dpb-measure"/>
-    <text x="1162" y="282" class="dpb-label">6 px</text>
+    <text x="1165.177" y="294.402" class="dpb-label">6 px</text>
 
     <!-- Content-dependent panel height: five week rows and the default footer. -->
     <path d="M151 285H173M151 1197H173M162 285V1197" class="dpb-measure"/>
-    <text x="140" y="748" text-anchor="end" class="dpb-label">304 px</text>
+    <text x="148.915" y="776.34" text-anchor="end" class="dpb-label">304 px</text>
 
     <!-- The caption/grid gap and the weekday line height. -->
     <path d="M1035 408H1120M1035 444H1120M1109 408V444" class="dpb-measure"/>
-    <text x="1138" y="433" class="dpb-label">12 px</text>
+    <path d="M1112.792 424.315L1372.699 399.796" class="dpb-measure"/>
+    <text x="1395.669" y="378.217" class="dpb-label">12 px</text>
     <path d="M1155 444H1177M1155 492H1177M1166 444V492" class="dpb-measure"/>
-    <text x="1188" y="475" class="dpb-label">16 px</text>
+    <text x="1186.131" y="503.94" class="dpb-label">16 px</text>
 
     <!-- The 34px day hit area and the 3px gap between week rows. -->
     <path d="M1035 501H1134M1035 603H1134M1123 501V603" class="dpb-measure"/>
-    <text x="1146" y="559" class="dpb-label">34 px</text>
+    <path d="M1123.269 550.038L1351.666 550.038" class="dpb-measure"/>
+    <text x="1374.715" y="629.663" class="dpb-label">34 px</text>
     <path d="M1035 603H1095M1035 612H1095M1084 603V612M1095 607.5 1118 641H1140" class="dpb-measure"/>
-    <text x="1152" y="648" class="dpb-label">3 px</text>
+    <text x="1144.223" y="671.571" class="dpb-label">3 px</text>
 
     <!-- Visible selection width; ruler ends align to the fill, not the cell. -->
     <path d="M327 816V840M417 816V840M327 825H417M372 825 287 802H249" class="dpb-measure"/>
-    <text x="237" y="809" text-anchor="end" class="dpb-label">30 px</text>
+    <path d="M243.208 801.485L238.681 688.32" class="dpb-measure"/>
+    <text x="232.731" y="650.617" text-anchor="end" class="dpb-label">30 px</text>
     <!-- The selection's 2px inset from the left cell edge. -->
     <path d="M321 874V896M327 874V896M321 885H327M324 896 282 923H249" class="dpb-measure"/>
-    <text x="237" y="930" text-anchor="end" class="dpb-label">2 px</text>
+    <text x="222.254" y="943.971" text-anchor="end" class="dpb-label">2 px</text>
 
     <!-- Bottom calendar padding, footer height, and its 24px button. -->
     <path d="M1053 1047H1120M1053 1083H1120M1109 1047V1083" class="dpb-measure"/>
-    <text x="1138" y="1072" class="dpb-label">12 px</text>
+    <text x="1144.223" y="1090.648" class="dpb-label">12 px</text>
     <path d="M224 1083H246M224 1194H246M235 1083V1194" class="dpb-measure"/>
-    <text x="213" y="1146" text-anchor="end" class="dpb-label">37 px</text>
+    <text x="211.777" y="1174.463" text-anchor="end" class="dpb-label">37 px</text>
     <path d="M1035 1104H1134M1035 1176H1134M1123 1104V1176" class="dpb-measure"/>
-    <text x="1146" y="1147" class="dpb-label">24 px</text>
+    <text x="1144.223" y="1216.371" class="dpb-label">24 px</text>
 
     <!-- Shared 6px panel inset and footer icon-to-text gap. -->
     <path d="M303 1209V1246M321 1209V1246M303 1234H321M312 1246 285 1265H252" class="dpb-measure"/>
-    <text x="240" y="1272" text-anchor="end" class="dpb-label">6 px</text>
+    <text x="243.208" y="1300.186" text-anchor="end" class="dpb-label">6 px</text>
     <path d="M387 1178V1246M411 1178V1246" class="dpb-spacing"/>
     <path d="M387 1223V1245M411 1223V1245M387 1234H411M399 1246 432 1265H460" class="dpb-measure"/>
-    <text x="472" y="1272" class="dpb-label">8 px</text>
+    <text x="473.7" y="1300.186" class="dpb-label">8 px</text>
   </g>
 </svg>

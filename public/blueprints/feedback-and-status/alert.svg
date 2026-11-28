@@ -19,9 +19,9 @@
     <style>
       text { font-family: Inter, 'Segoe UI', Arial, sans-serif; }
       .alert-text { fill: #92948d; font-size: 39px; }
-      .alert-label { fill: #6889ff; font-size: 18px; }
-      .alert-measure { stroke: #6889ff; stroke-width: 1.5; }
-      .alert-guide { stroke: #6889ff; stroke-width: 1.5; stroke-dasharray: 6 7; opacity: .55; }
+      .alert-label { fill: #b8bab3; font: 500 26.4423px Inter, 'Segoe UI', Arial, sans-serif; font-variant-numeric: tabular-nums; }
+      .alert-measure { stroke: #6889ff; stroke-width: 1.3428; }
+      .alert-guide { stroke: #6889ff; stroke-width: 1.3428; stroke-dasharray: 5.3711 6.2663; opacity: .55; }
       @keyframes alert-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
       @keyframes alert-reveal { from { opacity: 0; } }
       @media (prefers-reduced-motion: no-preference) {
@@ -44,13 +44,13 @@
   <text x="220" y="224" class="alert-text">Please enter a valid email address.</text>
   <!-- Top margin and actual line-box height. -->
   <path d="M123 162H143 M123 180H143 M133 162V180 M133 171H105" class="alert-measure"/>
-  <text x="92" y="177" text-anchor="end" class="alert-label">6 px</text>
+  <text x="118.99" y="158.51" text-anchor="end" class="alert-label">6 px</text>
   <path d="M963 180H985 M963 240H985 M974 180V240" class="alert-measure"/>
-  <text x="994" y="216" class="alert-label">20 px</text>
+  <text x="954.567" y="253.702" class="alert-label">20 px</text>
   <!-- Slot width, followed by the true flex gap. -->
   <path d="M160 244V289 M202 235V289 M220 252V289 M160 278H220" class="alert-measure"/>
   <path d="M181 289 162 314H130" class="alert-measure"/>
-  <text x="117" y="320" text-anchor="end" class="alert-label">14 px</text>
+  <text x="140.144" y="359.471" text-anchor="end" class="alert-label">14 px</text>
   <path d="M211 289 230 314H262" class="alert-measure"/>
-  <text x="275" y="320" class="alert-label">6 px</text>
+  <text x="267.067" y="327.74" class="alert-label">6 px</text>
 </svg>

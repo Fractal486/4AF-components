@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="960" viewBox="0 0 1280 960" fill="none" role="img" aria-labelledby="fouraf-select-bp-title fouraf-select-bp-desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="-160 -20 1600 1000" fill="none" role="img" aria-labelledby="fouraf-select-bp-title fouraf-select-bp-desc">
   <title id="fouraf-select-bp-title">Select spacing blueprint</title>
   <desc id="fouraf-select-bp-desc">A default small Select whose panel fades, scales and clears its blur below the trigger while the chevron turns upward, ending with Projects selected. Drawn at three times actual size: the trigger is 30 pixels high, the popup is 160 pixels high, and both use an example width of 224 pixels. The popup sits 6 pixels below the trigger, has a 1 pixel border and 4 pixel padding, and contains contiguous 30 pixel rows with 10 pixel horizontal padding.</desc>
   <!--
@@ -46,12 +46,12 @@
       }
       .fouraf-select-bp-text { fill: #92948d; font-size: 36px; letter-spacing: .36px; }
       .fouraf-select-bp-selected { fill: #c7c7c2; }
-      .fouraf-select-bp-label { fill: #a1a29c; font-size: 18px; }
-      .fouraf-select-bp-measure { stroke: #6889ff; stroke-width: 1.5; }
+      .fouraf-select-bp-label { fill: #b8bab3; font: 500 38.4615px Inter, 'Segoe UI', Arial, sans-serif; font-variant-numeric: tabular-nums; }
+      .fouraf-select-bp-measure { stroke: #6889ff; stroke-width: 1.9531; }
       .fouraf-select-bp-spacing {
         stroke: #6889ff;
-        stroke-width: 1.5;
-        stroke-dasharray: 6 7;
+        stroke-width: 1.9531;
+        stroke-dasharray: 7.8125 9.1146;
         opacity: .55;
       }
       /* Fully visible static defaults also serve reduced-motion viewers and PNG export. */
@@ -129,7 +129,7 @@
       }
     </style>
   </defs>
-  <rect width="1280" height="960" fill="#060606"/>
+  <rect x="-160" y="-20" width="1600" height="1000" fill="#060606"/>
 
   <!-- The field stays in place while its popup enters during the drawing sequence. -->
   <rect x="305.5" y="187.5" width="669" height="87" rx="16.5" stroke="#a7a8a2" stroke-width="3" opacity=".7" pathLength="1" class="fouraf-select-bp-draw fouraf-select-bp-outline"/>
@@ -163,32 +163,32 @@
 
   <!-- Overall chosen width: the exact outer trigger/popup edges are x=304 and x=976. -->
   <path d="M304 102V124 M976 102V124 M304 113H976 M304 135V174 M976 135V174" class="fouraf-select-bp-measure"/>
-  <text x="640" y="96" text-anchor="middle" class="fouraf-select-bp-label">224 px</text>
+  <text x="640" y="88.462" text-anchor="middle" class="fouraf-select-bp-label">224 px</text>
 
   <!-- Trigger horizontal padding starts at the inner border, x=307, not the outer edge. -->
   <path d="M307 146V176 M349 146V176 M307 157H349" class="fouraf-select-bp-measure"/>
-  <text x="328" y="140" text-anchor="middle" class="fouraf-select-bp-label">14 px</text>
+  <text x="320.769" y="150" text-anchor="middle" class="fouraf-select-bp-label">14 px</text>
 
   <!-- Fixed trigger height and content-dependent popup height for these five rows. -->
   <path d="M239 186H261 M239 276H261 M250 186V276" class="fouraf-select-bp-measure"/>
-  <text x="230" y="237" text-anchor="end" class="fouraf-select-bp-label">30 px</text>
+  <text x="236.154" y="257.692" text-anchor="end" class="fouraf-select-bp-label">30 px</text>
   <path d="M239 294H261 M239 774H261 M250 294V774" class="fouraf-select-bp-measure"/>
-  <text x="230" y="540" text-anchor="end" class="fouraf-select-bp-label">160 px</text>
+  <text x="236.154" y="550" text-anchor="end" class="fouraf-select-bp-label">160 px</text>
 
   <!-- Six CSS pixels between outer boxes; first row measures its actual 30px height. -->
   <path d="M988 276H1028 M988 294H1028 M1018 276V294" class="fouraf-select-bp-measure"/>
-  <text x="1040" y="291" class="fouraf-select-bp-label">6 px</text>
+  <text x="1043.846" y="288.462" class="fouraf-select-bp-label">6 px</text>
   <path d="M1007 309H1037 M1007 399H1037 M1026 309V399" class="fouraf-select-bp-measure"/>
-  <text x="1048" y="360" class="fouraf-select-bp-label">30 px</text>
+  <text x="1043.846" y="380.769" class="fouraf-select-bp-label">30 px</text>
 
   <!-- A single shared boundary, rather than an artificial space between adjacent rows. -->
   <path d="M949 579H1038" class="fouraf-select-bp-measure"/>
-  <text x="1054" y="585" class="fouraf-select-bp-label">0 px</text>
+  <text x="1043.846" y="596.154" class="fouraf-select-bp-label">0 px</text>
 
   <!-- Padding chain: inner border to row edge is 4px; row edge to text inset is 10px. -->
   <path d="M307 792V817 M319 792V817 M349 792V817 M307 806H349" class="fouraf-select-bp-measure"/>
   <path d="M313 819 288 844H243" class="fouraf-select-bp-measure"/>
-  <text x="229" y="850" text-anchor="end" class="fouraf-select-bp-label">4 px</text>
+  <text x="228.462" y="873.077" text-anchor="end" class="fouraf-select-bp-label">4 px</text>
   <path d="M334 819 359 844H409" class="fouraf-select-bp-measure"/>
-  <text x="423" y="850" class="fouraf-select-bp-label">10 px</text>
+  <text x="413.077" y="873.077" class="fouraf-select-bp-label">10 px</text>
 </svg>

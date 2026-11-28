@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" id="swbp" width="900" height="420" viewBox="0 0 900 420" fill="none" role="img" aria-labelledby="swbp-title swbp-description">
+<svg xmlns="http://www.w3.org/2000/svg" id="swbp" width="1008" height="630" viewBox="-54 -105 1008 630" fill="none" role="img" aria-labelledby="swbp-title swbp-description">
   <title id="swbp-title">Switch spacing</title>
   <desc id="swbp-description">The thumb stretches on hover and press, then releases and slides once from off to on as the track and thumb change tone; the final checked state is static under reduced motion. A checked Switch with its Enable notifications label, drawn at three times CSS size. The track is 36 by 20 pixels, the circular thumb is 16 pixels across, the outer inset is 2 pixels, and the label gap is 8 pixels.</desc>
   <!-- Sources:
@@ -32,10 +32,10 @@
   <defs>
     <style>
       #swbp text { font-family: Inter, 'Segoe UI', Arial, sans-serif; }
-      #swbp .swbp-label { fill: #a1a29c; font-size: 18px; }
+      #swbp .swbp-label { fill: #b8bab3; font: 500 24.2308px Inter, 'Segoe UI', Arial, sans-serif; font-variant-numeric: tabular-nums; }
       #swbp .swbp-content { fill: #c7c7c2; font-size: 39px; }
-      #swbp .swbp-measure { stroke: #6889ff; stroke-width: 1.5; }
-      #swbp .swbp-spacing { stroke: #6889ff; stroke-width: 1.5; stroke-dasharray: 6 7; opacity: .55; }
+      #swbp .swbp-measure { stroke: #6889ff; stroke-width: 1.2305; }
+      #swbp .swbp-spacing { stroke: #6889ff; stroke-width: 1.2305; stroke-dasharray: 4.9219 5.7422; opacity: .55; }
       /* Static exports and reduced-motion viewers show the completed drawing. */
       #swbp { --swbp-outline-duration: 400ms; --swbp-detail-duration: 200ms; --swbp-annotation-delay: 800ms; --swbp-annotation-duration: 200ms; }
       @keyframes swbp-draw-line { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
@@ -302,7 +302,7 @@
     <clipPath id="swbp-start-half"><rect x="267" y="186" width="24" height="48"/></clipPath>
     <clipPath id="swbp-end-half"><rect x="291" y="186" width="24" height="48"/></clipPath>
   </defs>
-  <rect width="900" height="420" fill="#060606"/>
+  <rect x="-54" y="-105" width="1008" height="630" fill="#060606"/>
 
   <!-- Fills and label stay visible while the outlines draw. -->
   <rect x="213" y="180" width="108" height="60" rx="30" fill="#353632" class="swbp-track-tone"/>
@@ -330,21 +330,21 @@
 
   <!-- Track width: 108 drawing units / 3 = 36 CSS px. -->
   <path d="M213 171V115 M321 137V115 M213 126H321" class="swbp-measure"/>
-  <text x="267" y="108" text-anchor="middle" class="swbp-label">36 px</text>
+  <text x="270.692" y="108.715" text-anchor="middle" class="swbp-label">36 px</text>
 
   <!-- Track height: endpoints coincide with the outer silhouette. -->
   <path d="M202 180H148 M202 240H148 M159 180V240" class="swbp-measure"/>
-  <text x="140" y="216" text-anchor="end" class="swbp-label">20 px</text>
+  <text x="147.115" y="225.023" text-anchor="end" class="swbp-label">20 px</text>
 
   <!-- Label gap: track right x321 to line-box left x345 = 24 units / 3. -->
   <path d="M321 137V157 M345 137V157 M321 147H345" class="swbp-measure"/>
   <path d="M333 147 360 120H385" class="swbp-measure"/>
-  <text x="399" y="126" class="swbp-label">8 px</text>
+  <text x="394.269" y="137.792" class="swbp-label">8 px</text>
 
   <!-- Thumb diameter and right inset share a dimension chain.
        Thumb: (315 - 267) / 3 = 16px. Inset: (321 - 315) / 3 = 2px. -->
   <path d="M267 242V295 M315 260V295 M321 251V295 M267 284H321" class="swbp-measure"/>
-  <text x="291" y="316" text-anchor="middle" class="swbp-label">16 px</text>
+  <text x="287.654" y="331.638" text-anchor="middle" class="swbp-label">16 px</text>
   <path d="M318 284 345 315H376" class="swbp-measure"/>
-  <text x="390" y="321" class="swbp-label">2 px</text>
+  <text x="384.577" y="331.638" class="swbp-label">2 px</text>
 </svg>

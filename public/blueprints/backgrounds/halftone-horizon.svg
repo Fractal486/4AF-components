@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="720" viewBox="0 0 1280 720" role="img" class="hh-blueprint" aria-labelledby="hh-title hh-desc">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="800" viewBox="0 -40 1280 800" role="img" class="hh-blueprint" aria-labelledby="hh-title hh-desc">
   <title id="hh-title">Halftone Horizon spacing</title>
   <desc id="hh-desc">A representative 336 by 168 pixel canvas. The sky opens light and the dark horizon enters from the top over one second. Dots on a centered 4 pixel lattice grow down the frame and merge into an arched band of light.</desc>
   <!-- Geometry: registry/ui/halftone-horizon/halftone-horizon.tsx and halftone-horizon.variants.ts.
@@ -10,9 +10,9 @@
        The illustration simplifies drift and grain and represents the ember ramp in gray ink. -->
   <defs>
     <style><![CDATA[
-      .hh-guides { stroke: #6889ff; stroke-width: 1.5; stroke-dasharray: 6 7; opacity: .55; fill: none }
-      .hh-rule { stroke: #6889ff; stroke-width: 1.5; fill: none }
-      .hh-label { fill: #a7a8a2; font: 19px Inter, 'Segoe UI', Arial, sans-serif }
+      .hh-guides { stroke: #6889ff; stroke-width: 1.5625; stroke-dasharray: 6.25 7.2917; opacity: .55; fill: none }
+      .hh-rule { stroke: #6889ff; stroke-width: 1.5625; fill: none }
+      .hh-label { fill: #b8bab3; font: 500 30.7692px Inter, 'Segoe UI', Arial, sans-serif; font-variant-numeric: tabular-nums; }
       @property --hh-shift { syntax: "<number>"; inherits: true; initial-value: 0; }
       @media (prefers-reduced-motion: no-preference) {
         /* Sweep the pattern for the full second. Round each radius to the
@@ -76,7 +76,7 @@
       <rect y="122" width="336" height="46" fill="white"/>
     </mask>
   </defs>
-  <rect width="1280" height="720" fill="#030303"/>
+  <rect width="1280" height="800" fill="#030303" x="0" y="-40"/>
   <g transform="translate(136 108) scale(3)">
     <rect width="336" height="168" fill="#151613"/>
     <g mask="url(#hh-screen)">
@@ -90,9 +90,10 @@
     <path class="hh-guides" d="M298 75V150 M310 75V150 M136 619V658 M1144 619V658 M1151 108H1185 M1151 612H1185"/>
     <path class="hh-rule" d="M298 75h12 M298 69v12 M310 69v12 M136 658H1144 M136 651v14 M1144 651v14 M1185 108V612 M1178 108h14 M1178 612h14"/>
     <g class="hh-label" text-anchor="middle">
-      <text x="304" y="58">4 px</text>
-      <text x="640" y="690">336 px</text>
-      <text x="1226" y="367">168 px</text>
+      <text x="298.462" y="46.769">4 px</text>
+      <text x="640" y="711.385">336 px</text>
+      <path d="M1190.769 363.077L1190.769 105.846" class="hh-rule"/>
+      <text x="1175.385" y="83.692">168 px</text>
     </g>
   </g>
 </svg>

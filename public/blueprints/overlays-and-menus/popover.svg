@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1160" viewBox="0 0 1200 1160" fill="none" role="img" aria-labelledby="popover-bp-title popover-bp-description">
+<svg xmlns="http://www.w3.org/2000/svg" width="1664" height="1040" viewBox="-232 124 1664 1040" fill="none" role="img" aria-labelledby="popover-bp-title popover-bp-description">
   <title id="popover-bp-title">Popover spacing blueprint</title>
   <desc id="popover-bp-description">The panel enters once with a fade, scale, blur, and slide from its trigger. An open Dimensions popover, centered 6 pixels below its trigger. The default panel is 288 pixels wide with a 1 pixel border and 16 pixel padding. Its title and description have a 4 pixel gap. Four 32 pixel inputs have 10 pixel gaps, 80 pixel label columns, and 12 pixel column gaps. A units select, aspect-ratio switch that slides once into its enabled state, and Done button complete the form. This content produces a 389 pixel panel height. Blue rulers show CSS pixel dimensions at twice actual size.</desc>
   <!--
@@ -56,9 +56,9 @@
       #popover-bp-root .popover-bp-value { fill: #c7c7c2; font-size: 26px; }
       #popover-bp-root .popover-bp-small { fill: #c7c7c2; font-size: 24px; }
       #popover-bp-root .popover-bp-stroke { stroke: #a7a8a2; stroke-width: 2; }
-      #popover-bp-root .popover-bp-measure { stroke: #6889ff; stroke-width: 1.5; }
-      #popover-bp-root .popover-bp-spacing { stroke: #6889ff; stroke-width: 1.5; stroke-dasharray: 6 7; opacity: .55; }
-      #popover-bp-root .popover-bp-label { fill: #6889ff; font-size: 18px; }
+      #popover-bp-root .popover-bp-measure { stroke: #6889ff; stroke-width: 2.0312; }
+      #popover-bp-root .popover-bp-spacing { stroke: #6889ff; stroke-width: 2.0312; stroke-dasharray: 8.125 9.4792; opacity: .55; }
+      #popover-bp-root .popover-bp-label { fill: #b8bab3; font: 500 40px Inter, 'Segoe UI', Arial, sans-serif; font-variant-numeric: tabular-nums; }
       /* Static is the complete drawing, also used by reduced-motion viewers. */
       @keyframes popover-bp-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
       @keyframes popover-bp-reveal { from { opacity: 0; } }
@@ -177,7 +177,7 @@
     </style>
   </defs>
   <g id="popover-bp-root">
-    <rect width="1200" height="1160" fill="#060606"/>
+    <rect x="-232" y="124" width="1664" height="1040" fill="#060606"/>
 
     <!-- Trigger press remains independent from the anchored panel entrance. -->
     <g class="popover-bp-button-press" style="transform-origin: 600px 200px">
@@ -193,7 +193,7 @@
     </g>
 
     <g class="popover-bp-enter">
-      <rect x="313" y="247" width="574" height="776" rx="13" class="popover-bp-stroke popover-bp-draw popover-bp-outline" pathLength="1"/>
+      <rect x="313" y="247" width="574" height="776" rx="13" fill="#111111" class="popover-bp-stroke popover-bp-draw popover-bp-outline" pathLength="1"/>
 
       <rect x="531" y="393" width="322" height="62" rx="15" class="popover-bp-stroke popover-bp-draw" pathLength="1" style="--popover-bp-delay:275ms"/>
       <rect x="531" y="477" width="322" height="62" rx="15" class="popover-bp-stroke popover-bp-draw" pathLength="1" style="--popover-bp-delay:300ms"/>
@@ -243,45 +243,48 @@
     <!-- Default bottom placement: measured from trigger edge to panel edge. -->
     <path d="M704 234H918 M888 246H918" class="popover-bp-spacing"/>
     <path d="M908 234H928 M908 246H928 M918 234V246 M928 240 949 216H968" class="popover-bp-measure"/>
-    <text x="982" y="222" class="popover-bp-label">6 px</text>
+    <text x="972" y="236.8" class="popover-bp-label">6 px</text>
 
     <!-- Overall dimensions refer to the outside of the 1px CSS border. -->
     <path d="M312 246H260 M312 1024H260" class="popover-bp-spacing"/>
     <path d="M239 246H261 M239 1024H261 M250 246V1024" class="popover-bp-measure"/>
-    <text x="228" y="641" text-anchor="end" class="popover-bp-label">389 px</text>
+    <text x="228" y="652.8" text-anchor="end" class="popover-bp-label">389 px</text>
     <path d="M312 1024V1102 M888 1024V1102" class="popover-bp-spacing"/>
     <path d="M312 1079V1101 M888 1079V1101 M312 1090H888" class="popover-bp-measure"/>
-    <text x="600" y="1122" text-anchor="middle" class="popover-bp-label">288 px</text>
+    <text x="600" y="1132.8" text-anchor="middle" class="popover-bp-label">288 px</text>
 
     <!-- Panel padding starts INSIDE the border: y248, not outer y246. -->
     <path d="M888 248H940 M854 280H940" class="popover-bp-spacing"/>
     <path d="M930 248H950 M930 280H950 M940 248V280" class="popover-bp-measure"/>
-    <text x="968" y="270" class="popover-bp-label">16 px</text>
+    <path d="M948 248L1130.4 248" class="popover-bp-measure"/>
+    <text x="1148" y="252.8" class="popover-bp-label">16 px</text>
 
     <!-- Header line boxes, header margin, fixed field height, and row gap. -->
     <path d="M854 320H940 M854 328H940 M854 368H940 M854 392H940 M854 456H940 M854 476H940" class="popover-bp-spacing"/>
     <path d="M930 320H950 M930 328H950 M940 320V328 M950 324H958" class="popover-bp-measure"/>
-    <text x="972" y="330" class="popover-bp-label">4 px</text>
+    <text x="972" y="348.8" class="popover-bp-label">4 px</text>
     <path d="M930 368H950 M930 392H950 M940 368V392" class="popover-bp-measure"/>
-    <text x="968" y="386" class="popover-bp-label">12 px</text>
+    <path d="M948 368L1130.403 364.277" class="popover-bp-measure"/>
+    <text x="1148" y="348.8" class="popover-bp-label">12 px</text>
     <path d="M930 392H950 M930 456H950 M940 392V456" class="popover-bp-measure"/>
-    <text x="968" y="430" class="popover-bp-label">32 px</text>
+    <text x="956" y="444.8" class="popover-bp-label">32 px</text>
     <path d="M930 456H950 M930 476H950 M940 456V476" class="popover-bp-measure"/>
-    <text x="968" y="474" class="popover-bp-label">10 px</text>
+    <text x="956" y="540.8" class="popover-bp-label">10 px</text>
 
     <!-- One representative column gap, led from the final input row. -->
     <path d="M506 746V766 M530 746V766 M506 756H530 M506 756H500" class="popover-bp-measure"/>
-    <text x="488" y="762" text-anchor="end" class="popover-bp-label">12 px</text>
+    <path d="M500 752L317.6 752" class="popover-bp-measure"/>
+    <text x="300" y="780.8" text-anchor="end" class="popover-bp-label">12 px</text>
 
     <!-- Settings top padding begins AFTER the 1px divider: y742. -->
     <path d="M854 742H940 M854 774H940" class="popover-bp-spacing"/>
     <path d="M930 742H950 M930 774H950 M940 742V774" class="popover-bp-measure"/>
-    <text x="968" y="764" class="popover-bp-label">16 px</text>
+    <text x="956" y="764.8" class="popover-bp-label">16 px</text>
     <path d="M854 834H940 M854 858H940" class="popover-bp-spacing"/>
     <path d="M930 834H950 M930 858H950 M940 834V858" class="popover-bp-measure"/>
-    <text x="968" y="852" class="popover-bp-label">12 px</text>
+    <text x="956" y="860.8" class="popover-bp-label">12 px</text>
     <path d="M854 898H940 M854 930H940" class="popover-bp-spacing"/>
     <path d="M930 898H950 M930 930H950 M940 898V930" class="popover-bp-measure"/>
-    <text x="968" y="920" class="popover-bp-label">16 px</text>
+    <text x="956" y="956.8" class="popover-bp-label">16 px</text>
   </g>
 </svg>

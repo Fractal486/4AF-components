@@ -25,9 +25,9 @@
     <style>
       #kbd-bp-root text { font-family: Inter, 'Segoe UI', Arial, sans-serif; }
       .kbd-bp-key { fill: #92948d; font-size: 55px; letter-spacing: 1.1px; }
-      .kbd-bp-label { fill: #6889ff; font-size: 18px; }
-      .kbd-bp-measure { stroke: #6889ff; stroke-width: 1.5; }
-      .kbd-bp-spacing { stroke: #6889ff; stroke-width: 1.5; stroke-dasharray: 6 7; opacity: .55; }
+      .kbd-bp-label { fill: #b8bab3; font: 500 21.6346px Inter, 'Segoe UI', Arial, sans-serif; font-variant-numeric: tabular-nums; }
+      .kbd-bp-measure { stroke: #6889ff; stroke-width: 1.0986; }
+      .kbd-bp-spacing { stroke: #6889ff; stroke-width: 1.0986; stroke-dasharray: 4.3945 5.127; opacity: .55; }
       @keyframes kbd-bp-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
       @keyframes kbd-bp-reveal { from { opacity: 0; } }
       /* Static and reduced-motion viewers see the completed drawing.
@@ -62,30 +62,30 @@
     <!-- Icon-only cap height. -->
     <path d="M234 182.5H184 M234 257.5H184" class="kbd-bp-spacing"/>
     <path d="M180 182.5H200 M180 257.5H200 M190 182.5V257.5" class="kbd-bp-measure"/>
-    <text x="170" y="226" text-anchor="end" class="kbd-bp-label">15 px</text>
+    <text x="175.24" y="233.413" text-anchor="end" class="kbd-bp-label">15 px</text>
 
     <!-- Gap endpoints are the actual outer edges, despite differing cap heights. -->
     <path d="M335 176.5V116 M355 174V116" class="kbd-bp-spacing"/>
     <path d="M335 110V130 M355 110V130 M335 120H355" class="kbd-bp-measure"/>
-    <text x="345" y="100" text-anchor="middle" class="kbd-bp-label">4 px</text>
+    <text x="348.317" y="94.952" text-anchor="middle" class="kbd-bp-label">4 px</text>
 
     <path d="M585.5 174V116 M665.5 174V116" class="kbd-bp-spacing"/>
     <path d="M585.5 110V130 M665.5 110V130 M585.5 120H665.5" class="kbd-bp-measure"/>
-    <text x="625.5" y="100" text-anchor="middle" class="kbd-bp-label">16 px</text>
+    <text x="625.24" y="103.606" text-anchor="middle" class="kbd-bp-label">16 px</text>
 
     <!-- Horizontal padding of the Command cap. -->
     <path d="M240 263.5V314 M260 263.5V314" class="kbd-bp-spacing"/>
     <path d="M240 300V320 M260 300V320 M240 310H260" class="kbd-bp-measure"/>
-    <text x="250" y="347" text-anchor="middle" class="kbd-bp-label">4 px</text>
+    <text x="253.125" y="354.567" text-anchor="middle" class="kbd-bp-label">4 px</text>
 
     <!-- Bottom padding on Shift. -->
     <path d="M565.5 250H576 M565.5 260H576" class="kbd-bp-spacing"/>
     <path d="M570 250H582 M570 260H582 M576 250V260 M576 260V310H516" class="kbd-bp-measure"/>
-    <text x="502" y="316" text-anchor="end" class="kbd-bp-label">2 px</text>
+    <text x="512.74" y="328.606" text-anchor="end" class="kbd-bp-label">2 px</text>
 
     <!-- Text line height. -->
     <path d="M671.5 190H709 M671.5 250H709" class="kbd-bp-spacing"/>
     <path d="M699 190H719 M699 250H719 M709 190V250" class="kbd-bp-measure"/>
-    <text x="731" y="226" class="kbd-bp-label">12 px</text>
+    <text x="729.087" y="233.413" class="kbd-bp-label">12 px</text>
   </g>
 </svg>

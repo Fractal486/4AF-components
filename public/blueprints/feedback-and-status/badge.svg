@@ -23,9 +23,9 @@
     <style>
       text { font-family: Inter, 'Segoe UI', Arial, sans-serif; }
       .badge-label { fill: #92948d; font-size: 33px; font-weight: 500; letter-spacing: .66px; }
-      .badge-measure { stroke: #6889ff; stroke-width: 1.5; }
-      .badge-spacing { stroke: #6889ff; stroke-width: 1.5; stroke-dasharray: 6 7; opacity: .55; }
-      .badge-dimension { fill: #6889ff; font-size: 16px; }
+      .badge-measure { stroke: #6889ff; stroke-width: .635; }
+      .badge-spacing { stroke: #6889ff; stroke-width: .635; stroke-dasharray: 2.5391 2.9622; opacity: .55; }
+      .badge-dimension { fill: #b8bab3; font: 500 12.5px Inter, 'Segoe UI', Arial, sans-serif; font-variant-numeric: tabular-nums; }
       /* Same phase as feedback-and-status/classic-loader.svg: q(u)=9*(2u-u*u),
          u=t/900. Opacity-only trail; speed reaches zero with the top bar bright.
          Static SVG opacities match the end pose, including reduced motion. */
@@ -124,21 +124,21 @@
   <!-- Fixed component height. -->
   <path d="M145 126H185 M145 174H185" class="badge-spacing"/>
   <path d="M140 126H156 M140 174H156 M148 126V174" class="badge-measure"/>
-  <text x="132" y="155" text-anchor="end" class="badge-dimension">16 px</text>
+  <text x="141.25" y="157.75" text-anchor="end" class="badge-dimension">16 px</text>
   <!-- Left padding; compact ruler with an outward leader. -->
   <path d="M191 120V89 M203 120V89" class="badge-spacing"/>
   <path d="M191 87V101 M203 87V101 M191 94H203 M197 94V72H170" class="badge-measure"/>
-  <text x="161" y="77" text-anchor="end" class="badge-dimension">4 px</text>
+  <text x="161.25" y="82.75" text-anchor="end" class="badge-dimension">4 px</text>
   <!-- Icon box width, not the circle's ink diameter. -->
   <path d="M203 180V208 M233 170V208" class="badge-spacing"/>
   <path d="M203 201V215 M233 201V215 M203 208H233 M218 208V235H191" class="badge-measure"/>
-  <text x="182" y="240" text-anchor="end" class="badge-dimension">10 px</text>
+  <text x="186.25" y="242.75" text-anchor="end" class="badge-dimension">10 px</text>
   <!-- Gap between icon box and label box. -->
   <path d="M233 130V101 M245 126V101" class="badge-spacing"/>
   <path d="M233 94V108 M245 94V108 M233 101H245 M239 101V72H285" class="badge-measure"/>
-  <text x="294" y="77" class="badge-dimension">4 px</text>
+  <text x="291.25" y="82.75" class="badge-dimension">4 px</text>
   <!-- Label line box height, resolved from the typography token. -->
   <path d="M323 132H370 M323 168H370" class="badge-spacing"/>
   <path d="M361 132H377 M361 168H377 M369 132V168" class="badge-measure"/>
-  <text x="386" y="155" class="badge-dimension">12 px</text>
+  <text x="376.25" y="157.75" class="badge-dimension">12 px</text>
 </svg>

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" fill="none" role="img" aria-labelledby="button-group-blueprint-title button-group-blueprint-description">
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="650" viewBox="80 -44 1040 650" fill="none" role="img" aria-labelledby="button-group-blueprint-title button-group-blueprint-description">
   <title id="button-group-blueprint-title">Button Group spacing</title>
   <desc id="button-group-blueprint-description">Three default primary buttons, Copy, Edit, and Share, joined horizontally and drawn at three times actual size. Buttons are 34 pixels high, with 16-pixel leading icons, a 10-pixel icon-to-label gap, 12 pixels of leading padding, and 14 pixels of trailing padding. The 20-pixel text line is vertically centered, leaving 7 pixels above and below. Each later button overlaps the previous one by 1 pixel and carries a 1-pixel separator. This illustration chooses a 240-pixel overall width; actual width depends on the labels and font.</desc>
   <!-- Sources:
@@ -55,10 +55,10 @@
   <defs>
     <style>
       #button-group-blueprint text { font-family: Inter, 'Segoe UI', Arial, sans-serif; }
-      #button-group-blueprint .bg-label { fill: #a1a29c; font-size: 18px; }
+      #button-group-blueprint .bg-label { fill: #b8bab3; font: 500 25px Inter, 'Segoe UI', Arial, sans-serif; font-variant-numeric: tabular-nums; }
       #button-group-blueprint .bg-text { fill: #c7c7c2; font-size: 39px; font-weight: 500; }
-      #button-group-blueprint .bg-measure { stroke: #6889ff; stroke-width: 1.5; }
-      #button-group-blueprint .bg-spacing { stroke: #6889ff; stroke-width: 1.5; stroke-dasharray: 6 7; opacity: .55; }
+      #button-group-blueprint .bg-measure { stroke: #6889ff; stroke-width: 1.2695; }
+      #button-group-blueprint .bg-spacing { stroke: #6889ff; stroke-width: 1.2695; stroke-dasharray: 5.0781 5.9245; opacity: .55; }
 
       /* Static exports and reduced motion show the completed drawing.
          Outline: 0..400ms. Details: 250..650ms. Annotations: 800..1000ms.
@@ -147,11 +147,11 @@
     </style>
   </defs>
   <g id="button-group-blueprint">
-    <rect width="1200" height="560" fill="#060606"/>
+    <rect x="80" y="-44" width="1040" height="650" fill="#060606"/>
 
     <!-- One joined primary control. Its fill remains visible during the draw. -->
     <rect x="240" y="230" width="720" height="102" rx="24" fill="#353632"/>
-    <rect x="241.2" y="231.2" width="717.6" height="99.6" rx="22.8" stroke="#a7a8a2" stroke-width="2.4" pathLength="1" class="bg-outline"/>
+    <rect x="241.25" y="231.25" width="717.5" height="99.5" rx="22.75" stroke="#a7a8a2" stroke-width="2.5" pathLength="1" class="bg-outline"/>
     <path d="M484.5 230V332" stroke="#a7a8a2" stroke-width="3" pathLength="1" class="bg-detail" style="--bg-line-delay:250ms"/>
     <path d="M706.5 230V332" stroke="#a7a8a2" stroke-width="3" pathLength="1" class="bg-detail" style="--bg-line-delay:275ms"/>
 
@@ -207,33 +207,33 @@
 
     <!-- Representative overall width; the comments record its intrinsic arithmetic. -->
     <path d="M240 218V139 M960 218V139 M240 150H960 M240 140V160 M960 140V160" class="bg-measure"/>
-    <text x="600" y="130" text-anchor="middle" class="bg-label">240 px</text>
+    <text x="600" y="136.5" text-anchor="middle" class="bg-label">240 px</text>
 
     <!-- Fixed button height and the vertically centered text line. -->
     <path d="M972 230H1027 M972 332H1027 M1016 230V332 M1006 230H1026 M1006 332H1026" class="bg-measure"/>
-    <text x="1038" y="287" class="bg-label">34 px</text>
+    <text x="972.5" y="326.5" class="bg-label">34 px</text>
     <path d="M165 251H185 M165 311H185 M175 251V311" class="bg-measure"/>
-    <text x="153" y="287" text-anchor="end" class="bg-label">20 px</text>
+    <text x="217.5" y="326.5" text-anchor="end" class="bg-label">20 px</text>
 
     <!-- Centering space above the first text line: (34 - 20) / 2 = 7px. -->
     <path d="M398 230H418 M398 251H418 M408 230V251 M408 240.5 379 194H355" class="bg-measure"/>
-    <text x="343" y="200" text-anchor="end" class="bg-label">7 px</text>
+    <text x="352.5" y="206.5" text-anchor="end" class="bg-label">7 px</text>
 
     <!-- Exact one-pixel overlap, between the later box's start and previous end. -->
     <path d="M483 194V214 M486 194V214 M483 204H486 M484.5 204 523 181H550" class="bg-measure"/>
-    <text x="562" y="187" class="bg-label">1 px</text>
+    <text x="562.5" y="196.5" class="bg-label">1 px</text>
 
     <!-- Leading padding, icon-box size, and icon-to-label gap. -->
     <path d="M240 382V402 M276 382V402 M324 382V402 M354 382V402 M240 392H354" class="bg-measure"/>
     <path d="M258 392V404L229 432H211" class="bg-measure"/>
-    <text x="198" y="438" text-anchor="end" class="bg-label">12 px</text>
+    <text x="212.5" y="476.5" text-anchor="end" class="bg-label">12 px</text>
     <path d="M300 392V416" class="bg-measure"/>
-    <text x="300" y="440" text-anchor="middle" class="bg-label">16 px</text>
+    <text x="302.5" y="456.5" text-anchor="middle" class="bg-label">16 px</text>
     <path d="M339 392V404L369 432H389" class="bg-measure"/>
-    <text x="402" y="438" class="bg-label">10 px</text>
+    <text x="392.5" y="446.5" class="bg-label">10 px</text>
 
     <!-- Trailing padding, measured to the button's actual outer edge. -->
     <path d="M918 382V402 M960 382V402 M918 392H960 M939 392V416" class="bg-measure"/>
-    <text x="939" y="440" text-anchor="middle" class="bg-label">14 px</text>
+    <text x="942.5" y="456.5" text-anchor="middle" class="bg-label">14 px</text>
   </g>
 </svg>

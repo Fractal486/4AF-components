@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" id="dtbp" width="1600" height="860" viewBox="0 0 1600 860" fill="none" role="img" aria-labelledby="dtbp-title dtbp-description">
+<svg xmlns="http://www.w3.org/2000/svg" id="dtbp" width="1600" height="1000" viewBox="0 -54 1600 1000" fill="none" role="img" aria-labelledby="dtbp-title dtbp-description">
   <title id="dtbp-title">Data Table spacing blueprint</title>
   <desc id="dtbp-description">The active sort chevron turns into its ascending state and the hovered row action fades in. A compact data table with five projects, sortable column headings, a checkbox column, and row actions. Team is selected and hovered. The representative table is 576 pixels wide. Header and data rows are 36 pixels high; horizontal cell padding is 10 pixels, checkboxes are 16 pixels square, and body text has a 20 pixel line height. Blue dashed guides expose the actual column insets and control boxes.</desc>
   <!--
@@ -57,14 +57,14 @@
     <style>
       #dtbp text { font-family: Inter, 'Segoe UI', Arial, sans-serif; }
       #dtbp .body { fill: #92948d; font-size: 26px; }
-      #dtbp .head { fill: #92948d; font-size: 24px; font-weight: 500; letter-spacing: .24px; }
+      #dtbp .head { fill: #a7a8a2; font-size: 24px; font-weight: 500; letter-spacing: .24px; }
       #dtbp .selected { fill: #c7c7c2; }
-      #dtbp .label { fill: #6889ff; font-size: 18px; }
-      #dtbp .rule { stroke: #a7a8a2; stroke-width: 2; opacity: .6; }
+      #dtbp .label { fill: #b8bab3; font: 500 38.4615px Inter, 'Segoe UI', Arial, sans-serif; font-variant-numeric: tabular-nums; }
+      #dtbp .rule { stroke: #a7a8a2; stroke-width: 2; opacity: .75; }
       #dtbp .control { stroke: #a7a8a2; stroke-width: 3; }
       #dtbp .icon { stroke: #a7a8a2; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
-      #dtbp .measure { stroke: #6889ff; stroke-width: 1.5; }
-      #dtbp .spacing { stroke: #6889ff; stroke-width: 1.5; stroke-dasharray: 6 7; opacity: .55; }
+      #dtbp .measure { stroke: #6889ff; stroke-width: 1.9531; }
+      #dtbp .spacing { stroke: #6889ff; stroke-width: 1.9531; stroke-dasharray: 7.8125 9.1146; opacity: .55; }
       /* Without motion support, and for reduced motion, the final state is visible. */
       @keyframes dtbp-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
       @keyframes dtbp-reveal { from { opacity: 0; } }
@@ -190,7 +190,7 @@
 
   </defs>
   <g>
-    <rect width="1600" height="860" fill="#060606"/>
+    <rect x="0" y="-54" width="1600" height="1000" fill="#060606"/>
 
     <!-- Fills and text are present from the start. The selected row is also hovered. -->
     <rect x="224" y="430" width="1152" height="72" fill="#353632"/>
@@ -283,49 +283,49 @@
     <!-- Representative width, precisely the 1152-unit drawing span. -->
     <path d="M224 214V145 M1376 214V145" class="spacing"/>
     <path d="M224 127V149 M1376 127V149 M224 138H1376" class="measure"/>
-    <text x="800" y="120" text-anchor="middle" class="label">576 px</text>
+    <text x="800" y="116" text-anchor="middle" class="label">576 px</text>
 
     <!-- Header and body row heights. They are contiguous, with no gap. -->
     <path d="M224 214H176 M224 286H176" class="spacing"/>
     <path d="M165 214V286 M154 214H176 M154 286H176" class="measure"/>
-    <text x="140" y="256" text-anchor="end" class="label">36 px</text>
+    <text x="211.538" y="316" text-anchor="end" class="label">36 px</text>
     <path d="M1376 286H1424 M1376 358H1424" class="spacing"/>
     <path d="M1435 286V358 M1424 286H1446 M1424 358H1446" class="measure"/>
-    <text x="1460" y="328" class="label">36 px</text>
+    <text x="1388.462" y="285.231" class="label">36 px</text>
 
     <!-- Checkbox size, measured from the box's actual outer edges. -->
     <path d="M244 233V188 M276 233V188" class="spacing"/>
     <path d="M244 177V199 M276 177V199 M244 188H276 M260 188 231 170H184" class="measure"/>
-    <text x="170" y="176" text-anchor="end" class="label">16 px</text>
+    <text x="203.846" y="146.769" text-anchor="end" class="label">16 px</text>
 
     <!-- Header sort gap: text ends at x398 and the icon slot starts at x410. -->
     <path d="M398 235V188 M410 235V188" class="spacing"/>
     <path d="M398 177V199 M410 177V199 M398 188H410 M404 188 437 173H476" class="measure"/>
-    <text x="489" y="179" class="label">6 px</text>
+    <text x="480.769" y="208.308" class="label">6 px</text>
 
     <!-- Body line height: the full line box, rather than the visible glyph ink. -->
     <path d="M1268 445H1483 M1268 485H1483" class="spacing"/>
     <path d="M1494 445V485 M1483 445H1505 M1483 485H1505" class="measure"/>
-    <text x="1518" y="471" class="label">20 px</text>
+    <text x="1388.462" y="439.077" class="label">20 px</text>
 
     <!-- Shared row boundary: a zero-length distance is a single connected leader. -->
     <path d="M1376 502H1420L1445 528H1476" class="measure"/>
-    <text x="1490" y="534" class="label">0 px</text>
+    <text x="1419.231" y="592.923" class="label">0 px</text>
 
     <!-- Horizontal cell padding, from the chosen column edge to the text inset. -->
     <path d="M296 646V723 M316 646V723" class="spacing"/>
     <path d="M296 712H316 M296 701V723 M316 701V723 M306 723 334 751H378" class="measure"/>
-    <text x="392" y="757" class="label">10 px</text>
+    <text x="388.462" y="777.538" class="label">10 px</text>
 
     <!-- Gutter allocation is content-derived: 10px + 16px + 10px. -->
     <path d="M224 646V685 M296 646V685" class="spacing"/>
     <path d="M224 674H296 M224 663V685 M296 663V685" class="measure"/>
-    <text x="260" y="706" text-anchor="middle" class="label">36 px</text>
+    <text x="253.846" y="746.769" text-anchor="middle" class="label">36 px</text>
 
     <!-- The plain action trigger has no visible button frame; its real hit box
          remains visible as a dashed 24px square in the selected row. -->
     <path d="M1308 489V717 M1356 489V717" class="spacing"/>
     <path d="M1308 706H1356 M1308 695V717 M1356 695V717" class="measure"/>
-    <text x="1332" y="748" text-anchor="middle" class="label">24 px</text>
+    <text x="1334.615" y="777.538" text-anchor="middle" class="label">24 px</text>
   </g>
 </svg>

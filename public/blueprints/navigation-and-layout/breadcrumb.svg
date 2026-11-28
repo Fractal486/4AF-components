@@ -47,10 +47,10 @@
       .breadcrumb-bp-text, .breadcrumb-bp-label { font-family: Inter, 'Segoe UI', Arial, sans-serif; font-weight: 400; }
       .breadcrumb-bp-text { fill: #92948d; font-size: 39px; }
       .breadcrumb-bp-current { fill: #c7c7c2; }
-      .breadcrumb-bp-label { fill: #a1a29c; font-size: 18px; }
+      .breadcrumb-bp-label { fill: #b8bab3; font: 500 28.8462px Inter, 'Segoe UI', Arial, sans-serif; font-variant-numeric: tabular-nums; }
       .breadcrumb-bp-stroke { stroke: #a7a8a2; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-      .breadcrumb-bp-measure { stroke: #6889ff; stroke-width: 1.5; }
-      .breadcrumb-bp-spacing { stroke: #6889ff; stroke-width: 1.5; stroke-dasharray: 6 7; opacity: .55; }
+      .breadcrumb-bp-measure { stroke: #6889ff; stroke-width: 1.4648; }
+      .breadcrumb-bp-spacing { stroke: #6889ff; stroke-width: 1.4648; stroke-dasharray: 5.8594 6.8359; opacity: .55; }
       /* Fully visible static geometry is the default, including reduced motion. */
       @keyframes breadcrumb-bp-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
       @keyframes breadcrumb-bp-reveal { from { opacity: 0; } }
@@ -93,30 +93,31 @@
   <!-- 20px text line height, with extensions to the exact line-box edges. -->
   <path d="M270 280H309 M270 340H309" class="breadcrumb-bp-spacing"/>
   <path d="M259 280H281 M259 340H281 M270 280V340" class="breadcrumb-bp-measure"/>
-  <text x="248" y="316" text-anchor="end" class="breadcrumb-bp-label">20 px</text>
+  <text x="250.962" y="327.885" text-anchor="end" class="breadcrumb-bp-label">20 px</text>
 
   <!-- 14px separator viewport; do not mistake the chevron's ink for its box. -->
   <path d="M451.625 289V177 M493.625 289V177" class="breadcrumb-bp-spacing"/>
   <path d="M451.625 166V188 M493.625 166V188 M451.625 177H493.625" class="breadcrumb-bp-measure"/>
-  <text x="472.625" y="158" text-anchor="middle" class="breadcrumb-bp-label">14 px</text>
+  <path d="M470.192 174.423L470.192 152.5" class="breadcrumb-bp-measure"/>
+  <text x="475.962" y="131.731" text-anchor="middle" class="breadcrumb-bp-label">14 px</text>
 
   <!-- 24px ellipsis control width. -->
   <path d="M511.625 274V221 M583.625 274V221" class="breadcrumb-bp-spacing"/>
   <path d="M511.625 210V232 M583.625 210V232 M511.625 221H583.625" class="breadcrumb-bp-measure"/>
-  <text x="547.625" y="201" text-anchor="middle" class="breadcrumb-bp-label">24 px</text>
+  <text x="550.962" y="200.962" text-anchor="middle" class="breadcrumb-bp-label">24 px</text>
 
   <!-- 6px actual flex gap: the first item's right edge to the separator box. -->
   <path d="M433.625 280V250 M451.625 289V250" class="breadcrumb-bp-spacing"/>
   <path d="M433.625 239V261 M451.625 239V261 M433.625 250H451.625 M442.625 239 420 216H395" class="breadcrumb-bp-measure"/>
-  <text x="383" y="222" text-anchor="end" class="breadcrumb-bp-label">6 px</text>
+  <text x="383.654" y="235.577" text-anchor="end" class="breadcrumb-bp-label">6 px</text>
 
   <!-- 4px link padding, offset by the negative margin rather than added to the gap. -->
   <path d="M317.095 340V392 M329.095 340V392" class="breadcrumb-bp-spacing"/>
   <path d="M317.095 381V403 M329.095 381V403 M317.095 392H329.095 M323.095 403 300 426H277" class="breadcrumb-bp-measure"/>
-  <text x="265" y="432" text-anchor="end" class="breadcrumb-bp-label">4 px</text>
+  <text x="268.269" y="443.269" text-anchor="end" class="breadcrumb-bp-label">4 px</text>
 
   <!-- 40px interactive hit area, not the visible control's width or a layout gap. -->
   <path d="M487.625 370V452 M607.625 370V452" class="breadcrumb-bp-spacing"/>
   <path d="M487.625 441V463 M607.625 441V463 M487.625 452H607.625" class="breadcrumb-bp-measure"/>
-  <text x="547.625" y="481" text-anchor="middle" class="breadcrumb-bp-label">40 px</text>
+  <text x="550.962" y="500.962" text-anchor="middle" class="breadcrumb-bp-label">40 px</text>
 </svg>

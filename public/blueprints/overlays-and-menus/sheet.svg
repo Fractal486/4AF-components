@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1800" viewBox="0 0 1400 1800" fill="none" role="img" aria-labelledby="sheet-bp-title sheet-bp-description">
+<svg xmlns="http://www.w3.org/2000/svg" width="2880" height="1800" viewBox="-740 0 2880 1800" fill="none" role="img" aria-labelledby="sheet-bp-title sheet-bp-description">
   <title id="sheet-bp-title">Sheet spacing blueprint</title>
   <desc id="sheet-bp-description">The panel slides in once from the right, settling before its dimension guides appear. The default open right-side Sheet, showing the profile form, close control, and footer actions. The panel is 384 CSS pixels wide in a representative 768-pixel-high desktop viewport. Blue guides mark the 20-pixel content padding, 90-pixel header, 6-pixel title and field gaps, 34-pixel inputs, 12-pixel field spacing, 8-pixel body padding and footer action gap, and 74-pixel footer.</desc>
 
@@ -48,9 +48,9 @@
       .sheet-bp-value { fill: #c7c7c2; font-size: 26px; }
       .sheet-bp-action { font-size: 26px; font-weight: 500; }
       .sheet-bp-solid { stroke: #a7a8a2; stroke-width: 2; }
-      .sheet-bp-measure { stroke: #6889ff; stroke-width: 1.5; }
-      .sheet-bp-spacing { stroke: #6889ff; stroke-width: 1.5; stroke-dasharray: 6 7; opacity: .55; }
-      .sheet-bp-label { fill: #6889ff; font-size: 18px; }
+      .sheet-bp-measure { stroke: #6889ff; stroke-width: 3.5156; }
+      .sheet-bp-spacing { stroke: #6889ff; stroke-width: 3.5156; stroke-dasharray: 14.0625 16.4063; opacity: .55; }
+      .sheet-bp-label { fill: #b8bab3; font: 500 69.2308px Inter, 'Segoe UI', Arial, sans-serif; font-variant-numeric: tabular-nums; }
       /* Static exports and reduced-motion viewers show the complete final drawing. */
       @keyframes sheet-bp-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
       @keyframes sheet-bp-reveal { from { opacity: 0; } }
@@ -130,11 +130,11 @@
     </style>
   </defs>
 
-  <rect width="1400" height="1800" fill="#060606"/>
+  <rect width="2880" height="1800" fill="#060606" x="-740" y="0"/>
 
   <!-- Square full-height panel slides into its final right-anchored position. -->
   <g clip-path="url(#sheet-bp-viewport)"><g class="sheet-bp-enter">
-  <rect x="317" y="133" width="766" height="1534" class="sheet-bp-solid sheet-bp-draw sheet-bp-outline" pathLength="1"/>
+  <rect x="317" y="133" width="766" height="1534" fill="#111111" class="sheet-bp-solid sheet-bp-draw sheet-bp-outline" pathLength="1"/>
   <g class="sheet-bp-button-press" style="transform-origin: 935px 1594px">
     <rect x="826" y="1560" width="218" height="68" rx="16" fill="#353632"/>
   </g>
@@ -205,54 +205,64 @@
   </g></g>
 
   <!-- Current width and chosen viewport height, measured at outer border-box edges. -->
-  <path d="M316 64V88 M1084 64V88 M316 76H1084 M316 88V120 M1084 88V120" class="sheet-bp-measure"/>
-  <text x="700" y="57" text-anchor="middle" class="sheet-bp-label">384 px</text>
-  <path d="M1096 132H1308 M1096 1668H1308 M1296 132V1668 M1284 132H1308 M1284 1668H1308" class="sheet-bp-measure"/>
-  <text x="1320" y="906" class="sheet-bp-label">768 px</text>
+  <path d="M316 64V88 M1084 64V88 M316 76H449 M951 76H1084 M316 88V120 M1084 88V120" class="sheet-bp-measure"/>
+  <text x="700" y="120" text-anchor="middle" class="sheet-bp-label">384 px</text>
+  <path d="M1096 132H1962 M1096 1668H1962 M1950 132V1668 M1938 132H1962 M1938 1668H1962" class="sheet-bp-measure"/>
+  <text x="2090" y="900" text-anchor="middle" transform="rotate(-90 2090 900)" class="sheet-bp-label">768 px</text>
 
   <!-- Header height and its top padding. -->
   <path d="M196 132H220 M196 312H220 M208 132V312 M220 132H304 M220 312H304" class="sheet-bp-measure"/>
-  <text x="188" y="228" text-anchor="end" class="sheet-bp-label">90 px</text>
+  <text x="175" y="350" text-anchor="end" class="sheet-bp-label">90 px</text>
   <path d="M276 132H296 M276 172H304 M286 132V172" class="sheet-bp-measure"/>
-  <text x="268" y="158" text-anchor="end" class="sheet-bp-label">20 px</text>
+  <text x="250" y="165" text-anchor="end" class="sheet-bp-label">20 px</text>
 
   <!-- Title-to-description gap. -->
   <path d="M694 220H714 M694 232H714 M704 220V232 M714 226H750" class="sheet-bp-measure"/>
-  <text x="762" y="232" class="sheet-bp-label">6 px</text>
+  <path d="M750 226 626 282 139 452" class="sheet-bp-measure"/>
+  <text x="110" y="508" text-anchor="end" class="sheet-bp-label">6 px</text>
 
   <!-- Close top/right offsets and its 30px button box. -->
   <path d="M1104 132H1124 M1104 164H1124 M1114 132V164 M1052 164H1104" class="sheet-bp-measure"/>
-  <text x="1138" y="154" class="sheet-bp-label">16 px</text>
-  <path d="M1052 234V258 M1084 234V258 M1052 246H1084 M1068 258 1100 282H1120" class="sheet-bp-measure"/>
-  <text x="1134" y="288" class="sheet-bp-label">16 px</text>
+  <path d="M1124 148 1242 238H1430" class="sheet-bp-measure"/>
+  <text x="1460" y="293" text-anchor="start" class="sheet-bp-label">16 px</text>
+  <path d="M1052 234V258 M1084 234V258 M1052 246H1084 M1068 258 1100 270H1120" class="sheet-bp-measure"/>
+  <path d="M1120 270 1242 400H1430" class="sheet-bp-measure"/>
+  <text x="1460" y="455" text-anchor="start" class="sheet-bp-label">16 px</text>
   <path d="M992 144V158 M1052 144V158 M992 151H1052 M1022 144V112" class="sheet-bp-measure"/>
-  <text x="1008" y="112" text-anchor="end" class="sheet-bp-label">30 px</text>
+  <path d="M1022 112 1130 79H1430" class="sheet-bp-measure"/>
+  <text x="1460" y="134" text-anchor="start" class="sheet-bp-label">30 px</text>
 
   <!-- Body top padding, the label gap, input height, and field-to-field spacing. -->
   <path d="M1044 328H1126 M1126 312H1146 M1126 328H1146 M1136 312V328" class="sheet-bp-measure"/>
-  <text x="1160" y="326" class="sheet-bp-label">8 px</text>
+  <path d="M1146 320 1257 562H1430" class="sheet-bp-measure"/>
+  <text x="1460" y="617" text-anchor="start" class="sheet-bp-label">8 px</text>
   <path d="M1044 368H1126 M1044 380H1126 M1126 368H1146 M1126 380H1146 M1136 368V380" class="sheet-bp-measure"/>
-  <text x="1160" y="380" class="sheet-bp-label">6 px</text>
+  <path d="M1146 374 1257 724H1430" class="sheet-bp-measure"/>
+  <text x="1460" y="779" text-anchor="start" class="sheet-bp-label">6 px</text>
   <path d="M1126 448H1146 M1136 380V448 M1044 448H1126" class="sheet-bp-measure"/>
-  <text x="1160" y="420" class="sheet-bp-label">34 px</text>
+  <path d="M1146 414 1257 886H1430" class="sheet-bp-measure"/>
+  <text x="1460" y="941" text-anchor="start" class="sheet-bp-label">34 px</text>
   <path d="M1126 472H1146 M1136 448V472 M1044 472H1126" class="sheet-bp-measure"/>
-  <text x="1160" y="466" class="sheet-bp-label">12 px</text>
+  <path d="M1146 460 1257 1048H1430" class="sheet-bp-measure"/>
+  <text x="1460" y="1103" text-anchor="start" class="sheet-bp-label">12 px</text>
 
   <!-- Input horizontal padding: border's inner edge x=360 to text start x=384. -->
   <path d="M360 434V450 M384 434V450 M360 442H384 M372 450 330 480H272" class="sheet-bp-measure"/>
-  <text x="258" y="486" text-anchor="end" class="sheet-bp-label">12 px</text>
+  <path d="M272 480 252 595" class="sheet-bp-measure"/>
+  <text x="238" y="665" text-anchor="end" class="sheet-bp-label">12 px</text>
 
   <!-- Shared 20px content inset measured from the panel's inner left border edge. -->
   <path d="M318 738V758 M358 738V758 M318 748H358 M338 738 286 710H252" class="sheet-bp-measure"/>
-  <text x="238" y="716" text-anchor="end" class="sheet-bp-label">20 px</text>
+  <path d="M252 710V745" class="sheet-bp-measure"/>
+  <text x="240" y="840" text-anchor="end" class="sheet-bp-label">20 px</text>
 
   <!-- Footer height, top/bottom padding, and action gap. -->
   <path d="M196 1520H220 M196 1668H220 M208 1520V1668 M220 1520H304 M220 1668H304" class="sheet-bp-measure"/>
-  <text x="188" y="1600" text-anchor="end" class="sheet-bp-label">74 px</text>
+  <text x="185" y="1652" text-anchor="end" class="sheet-bp-label">74 px</text>
   <path d="M276 1520H296 M276 1560H304 M286 1520V1560" class="sheet-bp-measure"/>
-  <text x="268" y="1546" text-anchor="end" class="sheet-bp-label">20 px</text>
+  <text x="250" y="1482" text-anchor="end" class="sheet-bp-label">20 px</text>
   <path d="M1044 1628H1126 M1126 1628H1146 M1126 1668H1146 M1136 1628V1668" class="sheet-bp-measure"/>
-  <text x="1160" y="1654" class="sheet-bp-label">20 px</text>
+  <text x="1180" y="1660" text-anchor="start" class="sheet-bp-label">20 px</text>
   <path d="M810 1640V1660 M826 1640V1660 M810 1650H826 M818 1660 856 1712H880" class="sheet-bp-measure"/>
-  <text x="894" y="1718" class="sheet-bp-label">8 px</text>
+  <text x="900" y="1760" text-anchor="start" class="sheet-bp-label">8 px</text>
 </svg>

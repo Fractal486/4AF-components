@@ -40,7 +40,7 @@
       #matrix-loader-bp text { font-family: Inter, 'Segoe UI', Arial, sans-serif; }
       #matrix-loader-bp .matrix-loader-bp-dots { fill: #c7c7c2; opacity: .45; }
       #matrix-loader-bp .matrix-loader-bp-highlight { opacity: 1; }
-      #matrix-loader-bp .matrix-loader-bp-label { fill: #a1a29c; font-size: 18px; }
+      #matrix-loader-bp .matrix-loader-bp-label { fill: #b8bab3; font: 500 29.5385px Inter, 'Segoe UI', Arial, sans-serif; font-variant-numeric: tabular-nums; }
       #matrix-loader-bp .matrix-loader-bp-ruler { stroke: #6889ff; stroke-width: 1.5; }
       #matrix-loader-bp .matrix-loader-bp-guide { stroke: #6889ff; stroke-width: 1.5; stroke-dasharray: 6 7; opacity: .55; }
       @keyframes matrix-loader-bp-pulse {
@@ -103,15 +103,15 @@
   <!-- Grid width and height: 168 drawing units / 12 = 14 CSS px. -->
   <path d="M236 146V93 M404 146V93" class="matrix-loader-bp-guide"/>
   <path d="M236 89V111 M236 100H404 M404 89V111" class="matrix-loader-bp-ruler"/>
-  <text x="320" y="80" text-anchor="middle" class="matrix-loader-bp-label">14 px</text>
+  <text x="322.954" y="81.083" text-anchor="middle" class="matrix-loader-bp-label">14 px</text>
   <path d="M226 156H171 M226 324H171" class="matrix-loader-bp-guide"/>
   <path d="M169 156H191 M180 156V324 M169 324H191" class="matrix-loader-bp-ruler"/>
-  <text x="156" y="246" text-anchor="end" class="matrix-loader-bp-label">14 px</text>
+  <text x="157.538" y="258.314" text-anchor="end" class="matrix-loader-bp-label">14 px</text>
 
   <!-- First dot height and following vertical gap, with distinct leaders. -->
   <path d="M414 156H467 M414 180H467 M414 204H467" class="matrix-loader-bp-guide"/>
   <path d="M445 156H467 M456 156V180 M445 180H467" class="matrix-loader-bp-ruler"/>
-  <text x="480" y="174" class="matrix-loader-bp-label">2 px</text>
+  <text x="476.554" y="175.606" class="matrix-loader-bp-label">2 px</text>
   <path d="M456 180V204 M445 204H467 M467 192 495 224H509" class="matrix-loader-bp-ruler"/>
-  <text x="522" y="230" class="matrix-loader-bp-label">2 px</text>
+  <text x="512" y="246.498" class="matrix-loader-bp-label">2 px</text>
 </svg>

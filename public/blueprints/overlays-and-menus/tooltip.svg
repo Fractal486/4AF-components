@@ -40,9 +40,9 @@
       #tooltip-bp-root text { font-family: Inter, 'Segoe UI', Arial, sans-serif; }
       #tooltip-bp-root .tooltip-bp-copy { fill: #c7c7c2; font-size: 36px; font-weight: 500; letter-spacing: .36px; }
       #tooltip-bp-root .tooltip-bp-trigger-copy { fill: #92948d; font-size: 39px; font-weight: 500; }
-      #tooltip-bp-root .tooltip-bp-label { fill: #a1a29c; font-size: 18px; }
-      #tooltip-bp-root .tooltip-bp-measure { stroke: #6889ff; stroke-width: 1.5; }
-      #tooltip-bp-root .tooltip-bp-spacing { stroke: #6889ff; stroke-width: 1.5; stroke-dasharray: 6 7; opacity: .55; }
+      #tooltip-bp-root .tooltip-bp-label { fill: #b8bab3; font: 500 24.0385px Inter, 'Segoe UI', Arial, sans-serif; font-variant-numeric: tabular-nums; }
+      #tooltip-bp-root .tooltip-bp-measure { stroke: #6889ff; stroke-width: 1.2207; }
+      #tooltip-bp-root .tooltip-bp-spacing { stroke: #6889ff; stroke-width: 1.2207; stroke-dasharray: 4.8828 5.6966; opacity: .55; }
       #tooltip-bp-root { --tooltip-bp-detail-duration: 200ms; --tooltip-bp-annotation-delay: 800ms; }
       @keyframes tooltip-bp-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
       @keyframes tooltip-bp-reveal { from { opacity: 0; } }
@@ -90,23 +90,23 @@
 
     <!-- Horizontal padding: x=284..314 is exactly 30 units / 3 = 10px. -->
     <path d="M284 168V180 M314 168V180 M284 174H314" class="tooltip-bp-measure"/>
-    <text x="299" y="150" text-anchor="middle" class="tooltip-bp-label">10 px</text>
+    <text x="300.481" y="151.058" text-anchor="middle" class="tooltip-bp-label">10 px</text>
 
     <!-- Popup height: 72 units / 3 = 24px, including both 4px padding strips. -->
     <path d="M236 216H276 M236 288H276 M224 216H236 M224 288H236 M230 216V288" class="tooltip-bp-measure"/>
-    <text x="208" y="258" text-anchor="end" class="tooltip-bp-label">24 px</text>
+    <text x="213.942" y="266.442" text-anchor="end" class="tooltip-bp-label">24 px</text>
 
     <!-- Line box: 48 units / 3 = 16px; not the glyph ink's height. -->
     <path d="M748 228H760 M748 276H760 M754 228V276" class="tooltip-bp-measure"/>
-    <text x="778" y="258" class="tooltip-bp-label">16 px</text>
+    <text x="771.635" y="266.442" class="tooltip-bp-label">16 px</text>
 
     <!-- Top padding: 12 units / 3 = 4px. The leader meets the ruler midpoint. -->
     <path d="M818 216H830 M818 228H830 M824 216V228 M824 222 850 192H870" class="tooltip-bp-measure"/>
-    <text x="884" y="198" class="tooltip-bp-label">4 px</text>
+    <text x="877.404" y="208.75" class="tooltip-bp-label">4 px</text>
 
     <!-- Default placement gap: popup bottom to trigger top, 24 units / 3 = 8px. -->
     <path d="M626 312H690 M674 288H690 M682 288V312" class="tooltip-bp-measure"/>
-    <text x="708" y="307" class="tooltip-bp-label">8 px</text>
+    <text x="704.327" y="324.135" class="tooltip-bp-label">8 px</text>
 
   </g>
 </svg>

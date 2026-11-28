@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1380" height="600" viewBox="0 0 1380 600" fill="none" role="img" aria-labelledby="slbp-title slbp-description" class="slbp">
+<svg xmlns="http://www.w3.org/2000/svg" width="1380" height="862.5" viewBox="0 -131.25 1380 862.5" fill="none" role="img" aria-labelledby="slbp-title slbp-description" class="slbp">
   <title id="slbp-title">Slider spacing blueprint</title>
   <desc id="slbp-description">The fill, handle, and value move together from 10 to 40, easing to a stop before the measurements appear. A medium bar slider with the demo's step of 10, labeled Volume and set to 40, drawn at three times its CSS size. The chosen width is 320 pixels, with a 40 pixel rail. The handle is 2 by 16 pixels, centered 8 pixels inside the fill edge. Hover reveals ticks at 32 pixel intervals. The component's default step is 1, which hides ticks across the default 0 to 100 range.</desc>
   <!--
@@ -50,10 +50,10 @@
     </clipPath>
     <style>
       .slbp text { font-family: Inter, 'Segoe UI', Arial, sans-serif; }
-      .slbp-label { fill: #a1a29c; font-size: 18px; }
+      .slbp-label { fill: #b8bab3; font: 500 33.1731px Inter, 'Segoe UI', Arial, sans-serif; font-variant-numeric: tabular-nums; }
       .slbp-content { fill: #92948d; font-size: 36px; letter-spacing: .36px; }
-      .slbp-measure { stroke: #6889ff; stroke-width: 1.5; }
-      .slbp-spacing { stroke: #6889ff; stroke-width: 1.5; stroke-dasharray: 6 7; opacity: .55; }
+      .slbp-measure { stroke: #6889ff; stroke-width: 1.6846; }
+      .slbp-spacing { stroke: #6889ff; stroke-width: 1.6846; stroke-dasharray: 6.7383 7.8613; opacity: .55; }
       .slbp-tick { stroke: #a7a8a2; stroke-width: 3; opacity: .65; }
       .slbp {
         --slbp-outline-duration: 400ms;
@@ -89,7 +89,7 @@
       }
     </style>
   </defs>
-  <rect width="1380" height="600" fill="#060606"/>
+  <rect width="1380" height="862.5" fill="#060606" x="0" y="-131.25"/>
 
   <!-- Component surfaces and content remain visible throughout the entrance. -->
   <g clip-path="url(#slbp-rail-clip)">
@@ -158,32 +158,34 @@
        Guides reach the rounded rail's vertical sides at y=276+21=297. -->
   <path d="M210 142V297 M1170 142V297" class="slbp-spacing"/>
   <path d="M210 119V141 M1170 119V141 M210 130H1170" class="slbp-measure"/>
-  <text x="690" y="114" text-anchor="middle" class="slbp-label">320 px</text>
+  <text x="690" y="108.26" text-anchor="middle" class="slbp-label">320 px</text>
 
   <!-- Control height. -->
   <path d="M1182 276H1230 M1182 396H1230" class="slbp-spacing"/>
   <path d="M1219 276H1241 M1219 396H1241 M1230 276V396" class="slbp-measure"/>
-  <text x="1252" y="342" class="slbp-label">40 px</text>
+  <text x="1184.279" y="320.567" class="slbp-label">40 px</text>
 
   <!-- Handle height: both endpoints line up with the actual visible handle bounds. -->
   <path d="M579 312H624 M579 360H624" class="slbp-spacing"/>
   <path d="M601 312H623 M601 360H623 M612 312V360" class="slbp-measure"/>
-  <text x="630" y="342" class="slbp-label">16 px</text>
+  <path d="M613.702 336.49L622.059 277.992" class="slbp-measure"/>
+  <text x="626.971" y="254.221" class="slbp-label">16 px</text>
 
   <!-- Handle width and its center's 8px offset from the fill edge. -->
   <path d="M567 365V426 M573 365V426 M570 438V480 M594 399V480" class="slbp-spacing"/>
   <path d="M567 418V434 M573 418V434 M567 426H573 M570 434 550 462H526" class="slbp-measure"/>
-  <text x="512" y="468" text-anchor="end" class="slbp-label">2 px</text>
+  <text x="520.817" y="479.798" text-anchor="end" class="slbp-label">2 px</text>
   <path d="M570 470V490 M594 470V490 M570 480H594 M582 492 606 518H635" class="slbp-measure"/>
-  <text x="649" y="524" class="slbp-label">8 px</text>
+  <path d="M633.606 515.625L635.678 534.271" class="slbp-measure"/>
+  <text x="640.24" y="599.221" class="slbp-label">8 px</text>
 
   <!-- Neighboring tick left edges are one 10-value step apart. -->
   <path d="M786 351V454 M882 351V454" class="slbp-spacing"/>
   <path d="M786 443V465 M882 443V465 M786 454H882" class="slbp-measure"/>
-  <text x="834" y="488" text-anchor="middle" class="slbp-label">32 px</text>
+  <text x="829.327" y="519.606" text-anchor="middle" class="slbp-label">32 px</text>
 
   <!-- Tick width, measured edge to edge rather than to its stroke center. -->
   <path d="M1074 351V430 M1077 351V430" class="slbp-spacing"/>
   <path d="M1074 422V438 M1077 422V438 M1074 430H1077 M1075.5 440 1107 465H1140" class="slbp-measure"/>
-  <text x="1154" y="471" class="slbp-label">1 px</text>
+  <text x="1144.471" y="479.798" class="slbp-label">1 px</text>
 </svg>

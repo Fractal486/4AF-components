@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="820" viewBox="0 0 1200 820" fill="none" role="img" aria-labelledby="toc-lines-bp-title toc-lines-bp-desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="840" viewBox="0 0 1200 840" fill="none" role="img" aria-labelledby="toc-lines-bp-title toc-lines-bp-desc">
   <title id="toc-lines-bp-title">Table of Contents Lines spacing blueprint</title>
-  <desc id="toc-lines-bp-desc">Usage becomes active once: its rule extends from 24 to 30 pixels and its label shifts four pixels to the right. A borderless table of contents with five headings, drawn at three times actual size. Usage is active and Configuration is nested one level. The chosen width is 176 CSS pixels; the content height is 143 pixels. Contiguous 28-pixel rows contain three equal line tracks. Main rules are 24 pixels long, the active rule is 30 pixels, and secondary rules are 16 pixels. Each depth adds 12 pixels of indentation. Labels sit after a 24-pixel rule column and a 10-pixel gap; the active label moves 4 pixels.</desc>
+  <desc id="toc-lines-bp-desc">Usage becomes active once: its rule extends from 24 to 30 pixels and its label shifts four pixels to the right. A borderless table of contents with five headings, drawn at three times actual size. Usage is active. Configuration and Styling are nested one level. The chosen width is 176 CSS pixels; the content height is 143 pixels. Contiguous 28-pixel rows contain three equal line tracks. Main rules are 24 pixels long, the active rule is 30 pixels, and secondary rules are 16 pixels. Each depth adds 12 pixels of indentation. Labels sit after a 24-pixel rule column and a 10-pixel gap; the active label moves 4 pixels.</desc>
   <!--
     Sources:
       registry/ui/table-of-contents-lines/table-of-contents-lines.tsx
@@ -10,7 +10,7 @@
       inspector/entries/toc-demo.tsx
       app/globals.css; node_modules/tailwindcss/theme.css
 
-    Default labels="always". Five single-line labels, heading levels 2,2,2,3,2.
+    Default labels="always". Five single-line labels, heading levels 2,2,2,3,3.
     Usage is active; nothing is hovered. Borderless, with no active-row surface.
     Caller-chosen width: 176px, borrowed from the demo's w-44; this is not a fixed
     component width. Height is unconstrained for this compact five-heading drawing,
@@ -26,7 +26,7 @@
     Active main rule = 30px; secondary rules = w-4 = 16px.
     Base indent = .75rem = 12px; each level adds .75rem = 12px.
     Secondary rules align with the NEXT heading's indent, including both the
-    deeper rules below Usage and the shallower rules below Configuration.
+    deeper rules below Usage and Configuration.
     Horizontal column gap = gap-x-2.5 = 10px.
     Base label x = 12 + 24 + 10 = 46px; nested label x = 58px.
     Active label translation = translate-x-1 = 4px; active label x = 50px.
@@ -36,7 +36,7 @@
     Drawing scale: 3 SVG units per CSS pixel, including component type.
     Nav bounds: x=336..864, y=190..619. First row top=199.
     Row tops: 199,283,367,451,535; rule centers: 213,297,381,465,549.
-    Main rule starts: 372,372,372,408,372. Text starts: 474,474,486,510,474.
+    Main rule starts: 372,372,372,408,408. Text starts: 474,474,486,510,510.
     Rule paths are inset by 1.5 units at each rounded end so their visible bounds
     equal the ruler endpoints. Only the first row has inset/boundary guides;
     the component has no visible frame. Other repeated guides are omitted.
@@ -56,9 +56,9 @@
       #toc-lines-bp-root .toc-lines-bp-rule { stroke: #a7a8a2; stroke-width: 3; stroke-linecap: round; }
       #toc-lines-bp-root .toc-lines-bp-secondary { stroke: #92948d; opacity: .7; }
       #toc-lines-bp-root .toc-lines-bp-active-rule { stroke: #c7c7c2; }
-      #toc-lines-bp-root .toc-lines-bp-spacing { stroke: #6889ff; stroke-width: 1.5; stroke-dasharray: 6 7; opacity: .55; }
-      #toc-lines-bp-root .toc-lines-bp-measure { stroke: #6889ff; stroke-width: 1.5; }
-      #toc-lines-bp-root .toc-lines-bp-label { fill: #a1a29c; font-size: 18px; }
+      #toc-lines-bp-root .toc-lines-bp-spacing { stroke: #6889ff; stroke-width: 1.6406; stroke-dasharray: 6.5625 7.6563; opacity: .55; }
+      #toc-lines-bp-root .toc-lines-bp-measure { stroke: #6889ff; stroke-width: 1.6406; }
+      #toc-lines-bp-root .toc-lines-bp-label { fill: #b8bab3; font: 500 32.3077px Inter, 'Segoe UI', Arial, sans-serif; font-variant-numeric: tabular-nums; }
       @keyframes toc-lines-bp-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
       @keyframes toc-lines-bp-reveal { from { opacity: 0; } }
       /* Animate the clip, not the hairline, to preserve its 3-unit thickness.
@@ -87,8 +87,9 @@
       }
     </style>
   </defs>
-  <g id="toc-lines-bp-root">
-    <rect width="1200" height="820" fill="#060606"/>
+  <rect width="1200" height="840" fill="#060606"/>
+  <!-- Align the first heading with the rail blueprint at y=240.8125. -->
+  <g id="toc-lines-bp-root" transform="translate(0 27.8125)">
 
     <!-- Show the first row's boundaries and insets without repeating the grid. -->
     <g class="toc-lines-bp-spacing">
@@ -110,16 +111,16 @@
       <path d="M409.5 409H454.5" pathLength="1" class="toc-lines-bp-draw toc-lines-bp-secondary" style="--toc-lines-bp-delay:400ms"/>
       <path d="M409.5 437H454.5" pathLength="1" class="toc-lines-bp-draw toc-lines-bp-secondary" style="--toc-lines-bp-delay:425ms"/>
       <path d="M409.5 465H478.5" pathLength="1" class="toc-lines-bp-draw" style="--toc-lines-bp-delay:450ms"/>
-      <path d="M373.5 493H418.5" pathLength="1" class="toc-lines-bp-draw toc-lines-bp-secondary" style="--toc-lines-bp-delay:425ms"/>
-      <path d="M373.5 521H418.5" pathLength="1" class="toc-lines-bp-draw toc-lines-bp-secondary" style="--toc-lines-bp-delay:450ms"/>
-      <path d="M373.5 549H442.5" pathLength="1" class="toc-lines-bp-draw" style="--toc-lines-bp-delay:450ms"/>
+      <path d="M409.5 493H454.5" pathLength="1" class="toc-lines-bp-draw toc-lines-bp-secondary" style="--toc-lines-bp-delay:425ms"/>
+      <path d="M409.5 521H454.5" pathLength="1" class="toc-lines-bp-draw toc-lines-bp-secondary" style="--toc-lines-bp-delay:450ms"/>
+      <path d="M409.5 549H478.5" pathLength="1" class="toc-lines-bp-draw" style="--toc-lines-bp-delay:450ms"/>
     </g>
     <g class="toc-lines-bp-heading" dominant-baseline="central">
       <text x="474" y="213">Introduction</text>
       <text x="474" y="297">Installation</text>
       <text x="486" y="381" class="toc-lines-bp-active toc-lines-bp-activate">Usage</text>
       <text x="510" y="465">Configuration</text>
-      <text x="474" y="549">Accessibility</text>
+      <text x="510" y="549">Styling</text>
     </g>
 
     <!-- Chosen width; measurements are in CSS pixels. -->
@@ -127,33 +128,33 @@
       <path d="M336 96V118 M864 96V118 M336 107H864"/>
       <path d="M336 128V179 M864 128V179"/>
     </g>
-    <text x="600" y="90" text-anchor="middle" class="toc-lines-bp-label">176 px</text>
+    <text x="593.538" y="89.141" text-anchor="middle" class="toc-lines-bp-label">176 px</text>
 
     <!-- Idle rule length. -->
     <g class="toc-lines-bp-measure">
       <path d="M372 153V174 M444 153V174 M372 164H444"/>
       <path d="M372 184V204 M444 184V204"/>
     </g>
-    <text x="408" y="146" text-anchor="middle" class="toc-lines-bp-label">24 px</text>
+    <text x="428.769" y="166.68" text-anchor="middle" class="toc-lines-bp-label">24 px</text>
 
     <!-- One row, measured between its exact contiguous boundaries. -->
     <g class="toc-lines-bp-measure">
       <path d="M875 199H929 M875 283H929 M907 199H929 M907 283H929 M918 199V283"/>
     </g>
-    <text x="940" y="247" class="toc-lines-bp-label">28 px</text>
+    <text x="926.308" y="257.141" class="toc-lines-bp-label">28 px</text>
 
     <!-- Active primary rule length. -->
     <g class="toc-lines-bp-measure">
       <path d="M372 387V405 M462 387V405 M372 396H462"/>
       <path d="M417 396 332 420H318"/>
     </g>
-    <text x="303" y="426" text-anchor="end" class="toc-lines-bp-label">30 px</text>
+    <text x="312.462" y="425.141" text-anchor="end" class="toc-lines-bp-label">30 px</text>
 
     <!-- One indentation step, adjacent to the nested heading. -->
     <g class="toc-lines-bp-measure">
       <path d="M372 440V462 M408 440V462 M372 451H408"/>
       <path d="M390 451 332 478H318"/>
     </g>
-    <text x="303" y="484" text-anchor="end" class="toc-lines-bp-label">12 px</text>
+    <text x="306" y="502.68" text-anchor="end" class="toc-lines-bp-label">12 px</text>
   </g>
 </svg>

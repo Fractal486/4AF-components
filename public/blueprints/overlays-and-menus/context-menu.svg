@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" fill="none" role="img" aria-labelledby="cm-bp-title cm-bp-desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="-200 -100 1600 1000" fill="none" role="img" aria-labelledby="cm-bp-title cm-bp-desc">
   <title id="cm-bp-title">Context Menu spacing blueprint</title>
   <desc id="cm-bp-desc">An open context menu with five actions, with Open highlighted. At three times size, the chosen panel is 224 by 150 CSS pixels. Rows are 28 pixels high, with 4 pixels of panel padding, 10 pixels of horizontal row padding, 6 pixels of vertical padding, 14 pixel icons, and an 8 pixel icon-to-label gap. Adjacent rows have no gap.</desc>
   <!-- Sources: registry/ui/context-menu/context-menu.tsx and context-menu.variants.ts;
@@ -20,10 +20,10 @@
   <defs>
     <style>
       #cm-bp-root text { font-family: Inter, 'Segoe UI', Arial, sans-serif; }
-      #cm-bp-root .option { fill: #92948d; font-size: 36px; }
-      #cm-bp-root .label { fill: #6889ff; font-size: 18px; }
-      #cm-bp-root .measure { stroke: #6889ff; stroke-width: 1.5; }
-      #cm-bp-root .spacing { stroke: #6889ff; stroke-width: 1.5; stroke-dasharray: 6 7; opacity: .55; }
+      #cm-bp-root .option { fill: #92948d; font-size: 36px; letter-spacing: .36px; }
+      #cm-bp-root .label { fill: #b8bab3; font: 500 38.4615px Inter, 'Segoe UI', Arial, sans-serif; font-variant-numeric: tabular-nums; }
+      #cm-bp-root .measure { stroke: #6889ff; stroke-width: 1.9531; }
+      #cm-bp-root .spacing { stroke: #6889ff; stroke-width: 1.9531; stroke-dasharray: 7.8125 9.1146; opacity: .55; }
       #cm-bp-root .icon { stroke: #a7a8a2; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
       @keyframes cm-bp-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
       @keyframes cm-bp-reveal { from { opacity: 0; } }
@@ -37,7 +37,7 @@
     </style>
   </defs>
   <g id="cm-bp-root">
-    <rect width="1200" height="800" fill="#060606"/>
+    <rect x="-200" y="-100" width="1600" height="1000" fill="#060606"/>
     <rect x="265.5" y="171.5" width="669" height="447" rx="19.5" stroke="#a7a8a2" stroke-width="3" pathLength="1" class="draw outline"/>
     <rect x="279" y="185" width="642" height="84" rx="9" fill="#353632"/>
 
@@ -80,22 +80,22 @@
 
     <!-- Six measurements retain the useful dimensions and horizontal spacing. -->
     <path d="M264 96V118 M936 96V118 M264 107H936" class="measure"/>
-    <text x="600" y="90" text-anchor="middle" class="label">224 px</text>
+    <text x="600" y="85.385" text-anchor="middle" class="label">224 px</text>
     <path d="M974 185H996 M974 269H996 M985 185V269" class="measure"/>
-    <text x="1007" y="233" class="label">28 px</text>
+    <text x="1003.846" y="254.615" class="label">28 px</text>
 
     <!-- Icon slot height. -->
     <path d="M296 374H309 M296 416H309 M299 374V416 M299 395H251" class="measure"/>
-    <text x="239" y="401" text-anchor="end" class="label">14 px</text>
+    <text x="234.615" y="423.846" text-anchor="end" class="label">14 px</text>
 
     <!-- Panel inset, row padding, and icon-to-label gap. -->
     <path d="M267 620V666 M279 605V666 M309 605V666 M351 605V666 M375 605V666" class="spacing"/>
     <path d="M267 655H309 M267 647V663 M279 647V663 M309 647V663 M351 655H375 M351 647V663 M375 647V663" class="measure"/>
     <path d="M273 666 246 699H201" class="measure"/>
-    <text x="187" y="705" text-anchor="end" class="label">4 px</text>
+    <text x="188.462" y="716.154" text-anchor="end" class="label">4 px</text>
     <path d="M294 666V731H326" class="measure"/>
-    <text x="340" y="737" class="label">10 px</text>
+    <text x="326.923" y="808.462" class="label">10 px</text>
     <path d="M363 666 396 699H434" class="measure"/>
-    <text x="448" y="705" class="label">8 px</text>
+    <text x="450" y="716.154" class="label">8 px</text>
   </g>
 </svg>

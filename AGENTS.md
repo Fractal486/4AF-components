@@ -79,6 +79,13 @@ rather than reimplementing installation logic.
 
 ## Fumadocs documentation
 
+At the 208 × 130px sidebar hover-card size, measurement labels use 5px medium
+Inter (Segoe UI, Arial, sans-serif fallbacks), tabular digits, and gray `#b8bab3`.
+Place labels in the margins and connect them to their rulers where space is tight.
+Rulers and guides use `#6889ff` at 0.254px. Dashed guides use a 1.02px dash, a
+1.18px gap, and 55% opacity. Divide these lengths by the drawing's fit scale
+(`min(208 / viewBoxWidth, 130 / viewBoxHeight)`) when authoring SVGs.
+
 `content/docs/` is the public Fumadocs surface. Every installable `registry:ui` item has a
 `content/docs/<name>.mdx` page with frontmatter, an install/usage `<ComponentReference>`, an
 `## API` summary, and component-specific notes. The route renders the page as a playground: the

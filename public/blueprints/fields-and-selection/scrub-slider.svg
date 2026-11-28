@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="510" viewBox="0 0 1200 510" fill="none" role="img" aria-labelledby="ss-title ss-desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1380" height="600" viewBox="-90 -66 1380 600" fill="none" role="img" aria-labelledby="ss-title ss-desc">
   <title id="ss-title">Scrub Slider spacing blueprint</title>
   <desc id="ss-desc">Default medium card slider, showing Width at 307 pixels during a drag. Drawn at three times size: chosen width 280 pixels, fixed height 60 pixels, side insets 16 pixels, ruler height 16 pixels, bottom inset 6 pixels, ticks spaced 6 pixels, and 20 pixel step buttons.</desc>
   <!-- Sources: registry.json; registry/ui/scrub-slider/scrub-slider.tsx;
@@ -31,9 +31,9 @@
   <defs>
     <style>
       #ss-blueprint text { font-family: Inter, 'Segoe UI', Arial, sans-serif; }
-      .ss-label { fill: #6889ff; font-size: 18px; }
-      .ss-measure { stroke: #6889ff; stroke-width: 1.5; }
-      .ss-spacing { stroke: #6889ff; stroke-width: 1.5; stroke-dasharray: 6 7; opacity: .55; }
+      .ss-label { fill: #b8bab3; font: 500 33.1731px Inter, 'Segoe UI', Arial, sans-serif; font-variant-numeric: tabular-nums; }
+      .ss-measure { stroke: #6889ff; stroke-width: 1.6846; }
+      .ss-spacing { stroke: #6889ff; stroke-width: 1.6846; stroke-dasharray: 6.7383 7.8613; opacity: .55; }
       @keyframes ss-draw-line { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
       @keyframes ss-reveal { from { opacity: 0; } }
       @keyframes ss-scroll-ruler { from { transform: translateX(108px); } to { transform: translateX(0); } }
@@ -55,7 +55,7 @@
     </mask>
   </defs>
   <g id="ss-blueprint">
-  <rect width="1200" height="510" fill="#060606"/>
+  <rect x="-90" y="-66" width="1380" height="600" fill="#060606"/>
   <rect x="180" y="180" width="840" height="180" rx="42" fill="#353632" fill-opacity=".3"/>
   <rect x="181.25" y="181.25" width="837.5" height="177.5" rx="40.75" stroke="#a7a8a2" stroke-width="2.5" pathLength="1" class="ss-draw ss-outline"/>
 
@@ -131,29 +131,29 @@
   <!-- Overall dimensions, endpoints at the actual outer boundary. -->
   <path d="M180 168V101 M1020 168V101" class="ss-spacing"/>
   <path d="M180 101V123 M1020 101V123 M180 112H1020" class="ss-measure"/>
-  <text x="600" y="96" text-anchor="middle" class="ss-label">280 px</text>
+  <text x="600" y="82.067" text-anchor="middle" class="ss-label">280 px</text>
   <path d="M168 180H109 M168 360H109" class="ss-spacing"/>
   <path d="M109 180H131 M109 360H131 M120 180V360" class="ss-measure"/>
-  <text x="98" y="276" text-anchor="end" class="ss-label">60 px</text>
+  <text x="105.721" y="294.375" text-anchor="end" class="ss-label">60 px</text>
 
   <!-- Right stepper's actual 20px square. -->
   <path d="M912 202V145 M972 202V145" class="ss-spacing"/>
   <path d="M912 145V165 M972 145V165 M912 155H972" class="ss-measure"/>
-  <text x="942" y="139" text-anchor="middle" class="ss-label">20 px</text>
+  <text x="951.635" y="135.144" text-anchor="middle" class="ss-label">20 px</text>
 
   <!-- Ruler and lower inset. -->
   <path d="M984 294H1081 M984 342H1081 M1032 360H1081" class="ss-spacing"/>
   <path d="M1059 294H1081 M1059 342H1081 M1070 294V342" class="ss-measure"/>
-  <text x="1092" y="324" class="ss-label">16 px</text>
+  <text x="1081.01" y="320.913" class="ss-label">16 px</text>
   <path d="M1059 360H1081 M1070 342V360 M1081 351H1094L1106 381" class="ss-measure"/>
-  <text x="1114" y="393" class="ss-label">6 px</text>
+  <text x="1120.817" y="400.529" class="ss-label">6 px</text>
 
   <!-- Left content inset and two adjacent tick centers. -->
   <path d="M180 372V427 M228 376V427 M636 348V427 M654 348V427" class="ss-spacing"/>
   <path d="M180 407V427 M228 407V427 M180 417H228" class="ss-measure"/>
-  <text x="204" y="453" text-anchor="middle" class="ss-label">16 px</text>
+  <text x="205.24" y="480.144" text-anchor="middle" class="ss-label">16 px</text>
   <path d="M636 407V427 M654 407V427 M636 417H654 M645 427V439" class="ss-measure"/>
-  <text x="645" y="462" text-anchor="middle" class="ss-label">6 px</text>
+  <text x="643.125" y="493.413" text-anchor="middle" class="ss-label">6 px</text>
   </g>
 </svg>
 

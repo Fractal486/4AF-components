@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="720" viewBox="0 0 1440 720" fill="none" role="img" aria-labelledby="adbp-title adbp-description">
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="960" viewBox="-48 -120 1536 960" fill="none" role="img" aria-labelledby="adbp-title adbp-description">
   <title id="adbp-title">Alert Dialog spacing blueprint</title>
   <desc id="adbp-description">The dialog enters once with the same spring scale, fade, and blur as Dialog. An open destructive confirmation dialog with a warning triangle before the title Delete this project?, a one-line deletion warning, Cancel, and Delete. The illustrated dialog is 512 pixels wide and 150 pixels tall, with 24 pixels of padding inside its 1 pixel border. The warning icon is 20 pixels wide with an 8 pixel gap before the title. The title and description have a 6 pixel gap; the header and footer have a 16 pixel gap. The default-sized buttons are 34 pixels high and 8 pixels apart. Blue dashed guides show the content bounds and line boxes.</desc>
   <!--
@@ -57,11 +57,11 @@
       #adbp-root .adbp-title-text { fill: #c7c7c2; font-size: 30px; font-weight: 600; }
       #adbp-root .adbp-description-text { fill: #92948d; font-size: 26px; }
       #adbp-root .adbp-button-text { fill: #c7c7c2; font-size: 26px; font-weight: 500; }
-      #adbp-root .adbp-label { fill: #a1a29c; font-size: 18px; }
-      #adbp-root .adbp-measure { stroke: #6889ff; stroke-width: 1.5; }
-      #adbp-root .adbp-spacing { stroke: #6889ff; stroke-width: 1.5; stroke-dasharray: 6 7; opacity: .55; }
+      #adbp-root .adbp-label { fill: #b8bab3; font: 500 36.9231px Inter, 'Segoe UI', Arial, sans-serif; font-variant-numeric: tabular-nums; }
+      #adbp-root .adbp-measure { stroke: #6889ff; stroke-width: 1.875; }
+      #adbp-root .adbp-spacing { stroke: #6889ff; stroke-width: 1.875; stroke-dasharray: 7.5 8.75; opacity: .55; }
       #adbp-root .adbp-outline { stroke: #a7a8a2; stroke-width: 2; }
-      #adbp-root .adbp-detail { stroke: #a7a8a2; stroke-width: 2.5; }
+      #adbp-root .adbp-detail { stroke: #a7a8a2; stroke-width: 2; }
       #adbp-root .adbp-warning { stroke: #a7a8a2; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
       @keyframes adbp-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
       @keyframes adbp-reveal { from { opacity: 0; } }
@@ -198,15 +198,15 @@
     </style>
   </defs>
   <g id="adbp-root">
-    <rect width="1440" height="720" fill="#060606"/>
+    <rect x="-48" y="-120" width="1536" height="960" fill="#060606"/>
 
     <g class="adbp-enter">
+      <rect x="209" y="211" width="1022" height="298" rx="13" fill="#111111" pathLength="1" class="adbp-outline adbp-draw"/>
       <!-- The complete dialog enters as one surface; button presses compose inside. -->
       <g class="alert-dialog-bp-button-press" style="transform-origin: 1116.935px 426px">
-        <rect x="1051.87" y="392" width="130.13" height="68" rx="16" fill="#353632"/>
+        <rect x="1051.87" y="392" width="130.13" height="68" rx="16" fill="#59312f"/>
       </g>
 
-      <rect x="209" y="211" width="1022" height="298" rx="13" pathLength="1" class="adbp-outline adbp-draw"/>
       <g class="alert-dialog-bp-button-press" style="transform-origin: 969.9px 426px">
         <rect x="903.93" y="392" width="131.94" height="68" rx="16" pathLength="1" class="adbp-detail adbp-draw" style="--adbp-delay:400ms"/>
       </g>
@@ -239,34 +239,35 @@
 
     <!-- Current width, explicitly drawn at the chosen maximum. -->
     <path d="M208 194V136 M1232 194V136 M208 146H1232 M208 136V156 M1232 136V156" class="adbp-measure"/>
-    <text x="720" y="126" text-anchor="middle" class="adbp-label">512 px</text>
+    <text x="712.615" y="117.046" text-anchor="middle" class="adbp-label">512 px</text>
 
     <!-- Content-dependent total height, for the pictured single-line description. -->
     <path d="M192 210H124 M192 510H124 M136 210V510 M126 210H146 M126 510H146" class="adbp-measure"/>
-    <text x="112" y="366" text-anchor="end" class="adbp-label">150 px</text>
+    <text x="184.615" y="338.585" text-anchor="end" class="adbp-label">150 px</text>
 
     <!-- Top padding measures from the INSIDE of the border to the first line box. -->
     <path d="M800 212V260 M790 212H810 M790 260H810" class="adbp-measure"/>
-    <text x="824" y="242" class="adbp-label">24 px</text>
+    <path d="M804.923 238.154L829.277 213.8" class="adbp-measure"/>
+    <text x="841.846" y="190.892" class="adbp-label">24 px</text>
 
     <!-- Caller-chosen warning-icon to title gap. -->
     <path d="M298 244V256 M314 244V256 M298 250H314 M306 244 334 230H350" class="adbp-measure"/>
-    <text x="362" y="236" class="adbp-label">8 px</text>
+    <text x="354.462" y="190.892" class="adbp-label">8 px</text>
 
     <!-- Right column: title/description gap, header/footer gap, and button height. -->
     <path d="M1196 308H1286 M1196 320H1286 M1276 308V320 M1266 308H1286 M1266 320H1286" class="adbp-measure"/>
-    <text x="1300" y="320" class="adbp-label">6 px</text>
+    <text x="1299.692" y="338.585" class="adbp-label">6 px</text>
     <path d="M1196 360H1286 M1196 392H1286 M1276 360V392 M1266 360H1286 M1266 392H1286" class="adbp-measure"/>
-    <text x="1300" y="382" class="adbp-label">16 px</text>
+    <text x="1284.923" y="427.2" class="adbp-label">16 px</text>
     <path d="M1276 392V460 M1196 460H1286 M1266 460H1286" class="adbp-measure"/>
-    <text x="1300" y="432" class="adbp-label">34 px</text>
+    <text x="1270.154" y="515.815" class="adbp-label">34 px</text>
 
     <!-- Horizontal padding also excludes the 1px border. -->
     <path d="M210 526V566 M258 476V566 M210 550H258 M210 540V560 M258 540V560 M234 560 208 590H178" class="adbp-measure"/>
-    <text x="166" y="596" text-anchor="end" class="adbp-label">24 px</text>
+    <text x="162.462" y="604.431" text-anchor="end" class="adbp-label">24 px</text>
 
     <!-- The 8px gap is between the button boxes, not between their text labels. -->
     <path d="M1035.87 476V562 M1051.87 476V562 M1035.87 550H1051.87 M1035.87 540V560 M1051.87 540V560 M1043.87 562 1069.78 590H1080" class="adbp-measure"/>
-    <text x="1092" y="596" class="adbp-label">8 px</text>
+    <text x="1092.923" y="604.431" class="adbp-label">8 px</text>
   </g>
 </svg>
