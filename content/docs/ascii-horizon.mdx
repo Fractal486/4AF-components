@@ -1,0 +1,84 @@
+---
+title: ASCII Horizon
+description: An animated background where an arched horizon is written in glowing monospace characters, with inner arcs rippling out to it.
+---
+
+<ComponentReference name="ascii-horizon" />
+
+## API
+
+**Main export:** `AsciiHorizon`
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `palette` | `"ember"` | A built-in palette: `"ember"`, `"phosphor"`, `"ring"`, or `"ink"`. `color` and `background` override its parts. |
+| `color` | — | The characters' and the glow's color. The brightest characters pale toward white. Overrides the palette's color. |
+| `background` | — | The color behind the characters. Overrides the palette's background. |
+| `characters` | `ASCII_HORIZON_CHARACTERS` | Characters from the darkest cell to the brightest, 2–24 of them. The first is usually a space. Fewer than two fall back to the default. |
+| `fontSize` | `15` | Character size in CSS pixels. Each cell is `0.6em` wide and `1.05em` tall. |
+| `glow` | `1` | Strength of the soft glow behind the characters, `0`–`3`. `0` leaves bare characters. |
+| `rings` | `4` | How many inner arcs ripple out toward the horizon, `0`–`6`. |
+| `flicker` | `0.3` | How much characters reroll on their own clock, `0`–`1`. |
+| `speed` | `1` | Ripple and flicker speed multiplier. |
+| `seed` | `0` | Shifts the shimmer and the flicker. |
+| `horizon` | `0.275` | Where the horizon's top sits, as a share of the height from the top edge. |
+| `hover` | `true` | A mouse or pen pointer lights the characters around it. The light fades in and out with the pointer. |
+| `animate` | `true` | Lets the characters ripple, drift, and flicker. The glow itself stays still. Off, one still frame is drawn. |
+| `intro` | `2.4` | Seconds for the intro on first show: the arcs rise out of the horizon's center and their light comes up. `0` skips it. |
+| `children`, `className`, `style`, native props, `ref` | — | Forwarded to the root `div`. Children render above the background. |
+
+| Palette | Characters on |
+| --- | --- |
+| `ember` | `ASCII_HORIZON_COLOR` (orange) on warm near-black. |
+| `phosphor` | Terminal green on near-black. |
+| `ring` | `var(--ring)` on near-black tinted with it. |
+| `ink` | `var(--foreground)` on `var(--background)`. Follows the theme. |
+
+`ASCII_HORIZON_PALETTES` exports each palette as `{ color, hot?, background }`, where `hot`
+is the brightest characters' color. `ASCII_HORIZON_CHARACTERS` is the default set,
+`" .=+xX0S8#@"`.
+
+The root exposes `data-slot="ascii-horizon"`, `data-palette` (the palette name, or `"custom"`
+when `color` or `background` applies), `data-animate`, `data-renderer` (`"webgl"` or
+`"fallback"`), and `data-state` (`"playing"` or `"paused"`). The canvas is
+`data-slot="ascii-horizon-canvas"` and gains `data-ready` once its first frame is drawn.
+
+## Layout
+
+The root is a fixed `div` with no intrinsic height. Size it with classes such as
+`min-h-[32rem]`, `aspect-video`, or `h-full`, and lay out its children on it directly. The arcs
+are centered, with the horizon's top about a quarter down the frame; content placed in the
+lower half sits under the arch.
+
+## Characters and font
+
+Characters are drawn in the font from `--font-mono` (Tailwind's `font-mono`), at the grid's
+exact device-pixel size, and redrawn once web fonts finish loading. Set `--font-mono` on the
+root or an ancestor to change the font. Brightness picks the character: the first character
+of `characters` fills the darkest cells and the last the brightest, so order them from sparse
+to dense.
+
+## Color
+
+Colors accept any CSS color, including `var(--token)`, `color-mix()`, and relative colors.
+They are resolved to sRGB on mount and again when the document's `class`, `style`, or
+`data-theme` changes. `ember`, `phosphor`, and `ring` are dark in both themes; `ink` follows
+the page. Pick text colors for contrast against the background, not the page theme.
+
+## Rendering and motion
+
+One WebGL fragment shader draws the glow and the characters from a glyph atlas. Device pixel
+ratio is capped at 2. Without WebGL, and while a lost context is being restored, the root shows
+a CSS radial glow of the same colors. Before the first frame it shows only its background color,
+so the intro starts from blank.
+
+The loop pauses offscreen, in hidden tabs, and when `animate` is off. Under reduced motion the intro is
+skipped and one still frame is drawn. Prop changes update the running renderer without
+rebuilding it. The intro plays once per mount; change the component's React `key` to replay it.
+
+The hover light follows the pointer anywhere over the root's bounds, over children and over
+anything layered on top, and ignores touch. It eases over `duration.slow` from the motion presets, switches instantly under reduced
+motion, and redraws while the pointer moves even when `animate` is off.
+
+The canvas is `aria-hidden` and ignores pointer events. The background is decorative; give the
+root a role or label only when it carries meaning of its own.

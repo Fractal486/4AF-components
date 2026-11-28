@@ -173,7 +173,7 @@ export function useComponentDemo(name: DemoName): ComponentDemoState {
     hasLoaderSetting: LOADER_DEMOS.has(name),
     loader,
     setLoader,
-    replayable: name === "scramble-text" || name === "blur-text" || name === "halftone-horizon",
+    replayable: name === "scramble-text" || name === "blur-text" || FULL_BLEED_DEMOS.has(name),
     fullBleed: FULL_BLEED_DEMOS.has(name),
     replayKey,
     replay: () => setReplayKey((current) => current + 1),
@@ -181,7 +181,7 @@ export function useComponentDemo(name: DemoName): ComponentDemoState {
 }
 
 /** Backgrounds fill the whole canvas rather than sitting centred in it. */
-const FULL_BLEED_DEMOS = new Set<DemoName>(["halftone-horizon"]);
+const FULL_BLEED_DEMOS = new Set<DemoName>(["ascii-horizon", "halftone-horizon", "pixel-horizon"]);
 
 function isPhoneWidth() {
   return typeof window !== "undefined" && window.matchMedia?.("(max-width: 767px)").matches === true;
@@ -190,8 +190,8 @@ function isPhoneWidth() {
 /**
  * The demo itself, centred in whatever box the caller gives it. Changing a setting remounts
  * the demo, so every state is seen from its entrance. Progress values and Breadcrumb's
- * collapse setting update in place so their transitions remain visible. Halftone Horizon
- * updates every setting in place; its intro replays only from the Replay button.
+ * collapse setting update in place so their transitions remain visible. Backgrounds update
+ * every setting in place; their intros replay only from the Replay button.
  */
 export function DemoCanvas({ demo }: { demo: ComponentDemoState }) {
   const canvasRef = useRef<HTMLDivElement>(null);
@@ -221,7 +221,7 @@ export function DemoCanvas({ demo }: { demo: ComponentDemoState }) {
   const demoWidth = demo.fullBleed ? "max-w-full" : DEMO_WIDTHS[entry.slug as ComponentDemoName];
   const remountSettings = entry.slug === "progress" || entry.slug === "progress-circle" ? { ...values, value: undefined }
     : entry.slug === "breadcrumb" ? { ...values, collapse: undefined, siblings: undefined }
-    : entry.slug === "halftone-horizon" ? {}
+    : demo.fullBleed ? {}
     : values;
   const settingsKey = JSON.stringify([
     remountSettings,
@@ -327,6 +327,8 @@ const demos: Record<DemoName, () => Promise<AnyEntry>> = {
   empty: async () => (await import("@/inspector/entries/empty")).emptyEntry,
   field: async () => (await import("@/inspector/entries/field")).fieldEntry,
   "halftone-horizon": async () => (await import("@/inspector/entries/halftone-horizon")).halftoneHorizonEntry,
+  "ascii-horizon": async () => (await import("@/inspector/entries/ascii-horizon")).asciiHorizonEntry,
+  "pixel-horizon": async () => (await import("@/inspector/entries/pixel-horizon")).pixelHorizonEntry,
   "hover-card": async () => (await import("@/inspector/entries/hover-card")).hoverCardEntry,
   input: async () => (await import("@/inspector/entries/input")).inputEntry,
   kbd: async () => (await import("@/inspector/entries/kbd")).kbdEntry,

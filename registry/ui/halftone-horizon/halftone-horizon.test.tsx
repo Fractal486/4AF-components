@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { createRef } from "react";
-import { HALFTONE_HORIZON_PALETTES, HalftoneHorizon } from "./halftone-horizon";
+import { HalftoneHorizon } from "./halftone-horizon";
 
 // jsdom has no WebGL (or 2D) canvas, so every render here takes the CSS gradient fallback.
 beforeEach(() => {
@@ -14,6 +14,8 @@ afterEach(() => {
 function root() {
   return document.querySelector<HTMLElement>("[data-slot=halftone-horizon]")!;
 }
+
+const RAMP = ["oklch(0.1 0.02 30)", "oklch(0.5 0.15 35)", "oklch(0.9 0.05 60)"];
 
 describe("HalftoneHorizon", () => {
   it("renders children over a decorative canvas and forwards props and refs", () => {
@@ -56,18 +58,18 @@ describe("HalftoneHorizon", () => {
   });
 
   it("draws the fallback gradient from the dark edge toward the light", () => {
-    const { rerender } = render(<HalftoneHorizon palette="night" />);
+    const { rerender } = render(<HalftoneHorizon colors={RAMP} />);
     const gradient = () => root().style.backgroundImage;
 
     // `to bottom` is the default direction, which CSS serialization omits.
     expect(gradient()).toMatch(/^linear-gradient\((to bottom, )?oklch\(/);
-    expect(gradient().match(/oklch\(/g)).toHaveLength(HALFTONE_HORIZON_PALETTES.night.length);
+    expect(gradient().match(/oklch\(/g)).toHaveLength(RAMP.length);
 
-    rerender(<HalftoneHorizon palette="night" direction="right" />);
+    rerender(<HalftoneHorizon colors={RAMP} direction="right" />);
     expect(gradient()).toContain("linear-gradient(to left,");
-    rerender(<HalftoneHorizon palette="night" direction="bottom" />);
+    rerender(<HalftoneHorizon colors={RAMP} direction="bottom" />);
     expect(gradient()).toContain("linear-gradient(to top,");
-    rerender(<HalftoneHorizon palette="night" direction="left" />);
+    rerender(<HalftoneHorizon colors={RAMP} direction="left" />);
     expect(gradient()).toContain("linear-gradient(to right,");
   });
 

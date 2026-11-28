@@ -26,7 +26,6 @@ description: An animated background where an arched horizon is printed in halfto
 | `speed` | `1` | Drift speed multiplier. |
 | `seed` | `0` | Shifts the drift and the grain pattern. |
 | `hover` | `true` | Dots under a mouse or pen pointer grow and square off, most at the pointer. Small dots change most; large dots near the glow barely change. The effect fades in and out with the pointer. |
-| `ripple` | `true` | A press sends a ring outward from its point that grows and squares off the dots it passes, fading over 1.1 s. Up to four overlap. |
 | `animate` | `true` | Lets the bands drift. Off, one still frame is drawn. |
 | `intro` | `2.4` | Seconds for the dark to sweep in on first show. `0` skips it. |
 | `introFrom` | `0` | Where the intro starts: `0` is a blank sky, `1` is at rest, and up to `2` starts further in and draws back. |
@@ -35,7 +34,7 @@ description: An animated background where an arched horizon is printed in halfto
 | Palette | Ramp |
 | --- | --- |
 | `ember` | `HALFTONE_HORIZON_COLOR` (orange) in shades: near-black ink to a near-white glow. |
-| `night` | Five stops, dark at both edges: near-black, an ember glow mid-frame, and back to near-black. |
+| `night` | Ember's ramp up to its orange glow, then back to near-black at the light edge instead of white. |
 | `ring` | `var(--ring)` in shades. |
 | `ink` | `var(--background)`, `var(--muted)`, `var(--muted-foreground)`, `var(--foreground)`. Follows the theme. |
 
@@ -81,9 +80,7 @@ mount; change the component's React `key` to replay it.
 
 The hover effect follows `pointermove` on the root, so it works over children too, and
 ignores touch. It eases over `duration.slow` from the motion presets and switches instantly
-under reduced motion. Ripples follow `pointerdown` on the root for any primary press, touch
-included, and are off under reduced motion. Both redraw only while the pointer moves or an
-effect fades, even when `animate` is off.
+under reduced motion. With `animate` off, pointer movement and the hover fade still redraw the dots.
 
 The canvas is `aria-hidden` and ignores pointer events. The background is decorative; give the
 root a role or label only when it carries meaning of its own.

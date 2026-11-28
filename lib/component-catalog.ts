@@ -2,7 +2,7 @@ import registry from "../registry.json";
 
 export const COMPONENT_FAMILIES = [
   { name: "Alert", slugs: ["alert"] },
-  { name: "Backgrounds", slugs: ["halftone-horizon"] },
+  { name: "Backgrounds", slugs: ["ascii-horizon", "halftone-horizon", "pixel-horizon"] },
   { name: "Badge", slugs: ["badge"] },
   { name: "Breadcrumb", slugs: ["breadcrumb"] },
   {
@@ -144,7 +144,7 @@ export const COMPONENT_CATEGORIES = [
   },
   {
     name: "Backgrounds",
-    slugs: ["halftone-horizon"],
+    slugs: ["ascii-horizon", "halftone-horizon", "pixel-horizon"],
   },
 ] as const;
 
@@ -153,8 +153,9 @@ const COMPONENT_MAIN_APIS: Record<string, string> = {
   "action-toggle": "ActionToggle",
   alert: "Alert, AlertTitle, AlertDescription, AlertClose",
   "alert-dialog": "AlertDialog, AlertDialogAction, AlertDialogMedia, AlertDialogFooterItem, and shared composition parts",
+  "ascii-horizon": "AsciiHorizon, ASCII_HORIZON_PALETTES, ASCII_HORIZON_COLOR, ASCII_HORIZON_CHARACTERS",
   "ascii-loader": "AsciiLoader",
-  "matrix-loader": "MatrixLoader",
+  "matrix-loader": "MatrixLoader, MATRIX_LOADER_PALETTES, matrixLoaderGrids, matrixLoaderGeometry",
   "classic-loader": "ClassicLoader",
   "number-animation": "NumberAnimation",
   badge: "Badge, BadgeClose, BadgeDot, BadgeCount, BadgeIconsProvider",
@@ -177,6 +178,7 @@ const COMPONENT_MAIN_APIS: Record<string, string> = {
   kbd: "Kbd, KbdGroup",
   menubar: "Menubar, MenubarMenu, MenubarTrigger, MenubarContent, and item/checkbox/radio/action/submenu/select rows",
   morph: "Morph",
+  "pixel-horizon": "PixelHorizon, PIXEL_HORIZON_PALETTES, PIXEL_HORIZON_COLOR",
   popover: "Popover, createPopoverHandle, and composable popup parts",
   progress: "Progress, ProgressCircle, ProgressLabel, ProgressValue",
   radio: "RadioGroup, Radio",

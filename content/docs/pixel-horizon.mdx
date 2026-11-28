@@ -1,0 +1,75 @@
+---
+title: Pixel Horizon
+description: An animated background where an arched horizon is built from square tiles, a glowing band bright at its rim that sinks through the ramp into the dark.
+---
+
+<ComponentReference name="pixel-horizon" />
+
+## API
+
+**Main export:** `PixelHorizon`
+
+| Prop | Default | Description |
+| --- | --- | --- |
+| `palette` | `"indigo"` | A built-in palette: `"indigo"`, `"ember"`, `"ring"`, or `"ink"`. `color` and `colors` override it. |
+| `color` | — | One color. The ramp runs from near-black through it to a pale rim. Overrides `palette`. |
+| `colors` | — | 2–6 CSS colors from the background to the rim. Overrides `color` and `palette`; fewer than two stops are ignored. |
+| `cellSize` | `14` | Tile size in CSS pixels, gap included. |
+| `gap` | `1` | The gap between tiles, in CSS pixels. The gap shows the tile's color darkened. |
+| `radius` | `1` | The arch's radius. `1` spans a landscape frame's width. |
+| `thickness` | `1` | How wide the glowing band is. |
+| `horizon` | `0.27` | Where the arch's top sits, as a share of the height from the top edge. |
+| `shimmer` | `0.5` | How much each tile twinkles on its own, `0`–`1`. |
+| `speed` | `1` | Drift and twinkle speed multiplier. |
+| `seed` | `0` | Shifts the drift and the twinkle. |
+| `hover` | `true` | A mouse or pen pointer lights the tiles around it. The light fades in and out with the pointer. |
+| `animate` | `true` | Lets the band drift and the tiles twinkle. Off, one still frame is drawn. |
+| `intro` | `2.4` | Seconds for the intro on first show: the arch rises from low in the frame as it brightens. `0` skips it. |
+| `children`, `className`, `style`, native props, `ref` | — | Forwarded to the root `div`. Children render above the background. |
+
+| Palette | Ramp |
+| --- | --- |
+| `indigo` | Near-black through night navy and saturated indigo to a lavender rim. |
+| `ember` | Halftone Horizon's orange in shades. |
+| `ring` | `var(--ring)` in shades. |
+| `ink` | `var(--background)`, `var(--muted)`, `var(--muted-foreground)`, `var(--foreground)`. Follows the theme. |
+
+`PIXEL_HORIZON_PALETTES` exports each palette's value: a string is passed through the
+single-color shading, an array is used as stops. `PIXEL_HORIZON_COLOR` is indigo's main color.
+
+The root exposes `data-slot="pixel-horizon"`, `data-palette` (the palette name, or `"custom"`
+when `color` or `colors` applies), `data-animate`, `data-renderer` (`"webgl"` or
+`"fallback"`), and `data-state` (`"playing"` or `"paused"`). The canvas is
+`data-slot="pixel-horizon-canvas"` and gains `data-ready` once its first frame is drawn.
+
+## Layout
+
+The root is a fixed `div` with no intrinsic height. Size it with classes such as
+`min-h-[32rem]`, `aspect-video`, or `h-full`, and lay out its children on it directly. The
+tile grid is centered, so partial tiles split evenly between opposite edges. Content placed in
+the lower half sits inside the arch, on its darkest part.
+
+## Color
+
+The first stop is the background; the last is the rim. Inside the arch the band sinks back
+through the stops toward the first, and outside the rim it falls off quickly. Colors accept any
+CSS color, including `var(--token)`, `color-mix()`, and relative colors, and are resolved to
+sRGB on mount and again when the document's `class`, `style`, or `data-theme` changes.
+
+## Rendering and motion
+
+One WebGL fragment shader draws the tiles. Device pixel ratio is capped at 2. Without WebGL,
+and while a lost context is being restored, the root shows a CSS radial gradient of the same
+colors. Before the first frame it shows only its background color, so the intro starts from
+blank.
+
+The loop pauses offscreen, in hidden tabs, and when `animate` is off. Under reduced motion the intro is
+skipped and one still frame is drawn. Prop changes update the running renderer without
+rebuilding it. The intro plays once per mount; change the component's React `key` to replay it.
+
+The hover light follows the pointer anywhere over the root's bounds, over children and over
+anything layered on top, and ignores touch. It eases over `duration.slow` from the motion presets, switches instantly under reduced
+motion, and redraws while the pointer moves even when `animate` is off.
+
+The canvas is `aria-hidden` and ignores pointer events. The background is decorative; give the
+root a role or label only when it carries meaning of its own.

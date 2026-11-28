@@ -84,6 +84,8 @@ import {
       'import { MatrixLoader } from "@/components/ui/matrix-loader";',
       "",
       '<MatrixLoader loading={isLoading} variant="helix" grid={5} shape="dot" label="Loading" />',
+      "",
+      '<MatrixLoader variant="beacon" grid={8} size="lg" palette="red" gaps={false} />',
     ].join("\n"),
   },
   "classic-loader": {
@@ -205,7 +207,7 @@ import { Button } from "@/components/ui/button";
   "copy-button": {
     usage: `import { CopyButton } from "@/components/ui/copy-button";
 
-// After a failure, moving the pointer away resumes the timer unless keyboard-focused.
+// Set greenOnSuccess={false} for a circled check in the button's own color.
 <CopyButton value="Text to copy" size="md">Copy</CopyButton>`,
   },
   "delete-button": {
@@ -291,6 +293,15 @@ import { Button } from "@/components/ui/button";
   </EmptyHeader>
 </Empty>`,
   },
+  "ascii-horizon": {
+    usage: `import { AsciiHorizon } from "@/components/ui/ascii-horizon";
+
+<AsciiHorizon className="flex min-h-[32rem] flex-col items-center justify-end p-12">
+  <h1 className="text-4xl font-medium text-white">Launch week</h1>
+</AsciiHorizon>
+
+<AsciiHorizon palette="phosphor" characters=" .01" fontSize={11} rings={2} className="h-64 rounded-2xl" />`,
+  },
   "halftone-horizon": {
     usage: `import { HalftoneHorizon } from "@/components/ui/halftone-horizon";
 
@@ -299,6 +310,15 @@ import { Button } from "@/components/ui/button";
 </HalftoneHorizon>
 
 <HalftoneHorizon palette="night" direction="bottom" curve={0.6} spacing={9} className="h-64 rounded-2xl" />`,
+  },
+  "pixel-horizon": {
+    usage: `import { PixelHorizon } from "@/components/ui/pixel-horizon";
+
+<PixelHorizon className="flex min-h-[32rem] flex-col items-center justify-end p-12">
+  <h1 className="text-4xl font-medium text-white">Launch week</h1>
+</PixelHorizon>
+
+<PixelHorizon color="var(--ring)" cellSize={10} gap={1} thickness={1.4} className="h-64 rounded-2xl" />`,
   },
   "hover-card": {
     usage: `import {

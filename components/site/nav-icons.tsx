@@ -496,8 +496,8 @@ const ICONS: Record<string, ReactNode> = {
   ),
   // Backgrounds
   // The component itself: halftone dots growing and crowding as they near an arched glow, on an
-  // even staggered grid (2.5 apart, each row offset by half), each row arched like the glow's
-  // edge. The glow fades in through stacked
+  // even staggered grid (1.75 apart, each row offset by half), each row arched like the glow's
+  // edge and fading toward the top. The glow fades in through stacked
   // bands (a gradient would need an id per icon), in a thin frame.
   "halftone-horizon": (
     <>
@@ -505,18 +505,86 @@ const ICONS: Record<string, ReactNode> = {
       <path d="M1.5 10.5Q8 7 14.5 10.5v2a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2Z" {...GLOW} />
       <path d="M1.5 12Q8 8.5 14.5 12v.5a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2Z" {...GLOW} />
       <rect x="1.5" y="1.5" width="13" height="13" rx="2" strokeWidth={0.75} />
-      <circle cx="5.5" cy="3" r="0.375" {...SOLID} />
-      <circle cx="8" cy="2.75" r="0.375" {...SOLID} />
-      <circle cx="10.5" cy="3" r="0.375" {...SOLID} />
-      <circle cx="4.25" cy="5.125" r="0.5" {...SOLID} />
-      <circle cx="6.75" cy="4.625" r="0.5" {...SOLID} />
-      <circle cx="9.25" cy="4.625" r="0.5" {...SOLID} />
-      <circle cx="11.75" cy="5.125" r="0.5" {...SOLID} />
-      <circle cx="3" cy="7.25" r="0.7" {...SOLID} />
-      <circle cx="5.5" cy="6.5" r="0.7" {...SOLID} />
-      <circle cx="8" cy="6.25" r="0.7" {...SOLID} />
-      <circle cx="10.5" cy="6.5" r="0.7" {...SOLID} />
-      <circle cx="13" cy="7.25" r="0.7" {...SOLID} />
+      <circle cx="2.75" cy="4.49" r="0.27" fill="currentColor" fillOpacity={0.3} stroke="none" />
+      <circle cx="4.5" cy="3.5" r="0.27" fill="currentColor" fillOpacity={0.3} stroke="none" />
+      <circle cx="6.25" cy="2.9" r="0.27" fill="currentColor" fillOpacity={0.3} stroke="none" />
+      <circle cx="8" cy="2.7" r="0.27" fill="currentColor" fillOpacity={0.3} stroke="none" />
+      <circle cx="9.75" cy="2.9" r="0.27" fill="currentColor" fillOpacity={0.3} stroke="none" />
+      <circle cx="11.5" cy="3.5" r="0.27" fill="currentColor" fillOpacity={0.3} stroke="none" />
+      <circle cx="13.25" cy="4.49" r="0.27" fill="currentColor" fillOpacity={0.3} stroke="none" />
+      <circle cx="3.625" cy="5.19" r="0.37" fill="currentColor" fillOpacity={0.5} stroke="none" />
+      <circle cx="5.375" cy="4.4" r="0.37" fill="currentColor" fillOpacity={0.5} stroke="none" />
+      <circle cx="7.125" cy="4" r="0.37" fill="currentColor" fillOpacity={0.5} stroke="none" />
+      <circle cx="8.875" cy="4" r="0.37" fill="currentColor" fillOpacity={0.5} stroke="none" />
+      <circle cx="10.625" cy="4.4" r="0.37" fill="currentColor" fillOpacity={0.5} stroke="none" />
+      <circle cx="12.375" cy="5.19" r="0.37" fill="currentColor" fillOpacity={0.5} stroke="none" />
+      <circle cx="2.75" cy="7" r="0.48" fill="currentColor" fillOpacity={0.75} stroke="none" />
+      <circle cx="4.5" cy="6" r="0.48" fill="currentColor" fillOpacity={0.75} stroke="none" />
+      <circle cx="6.25" cy="5.4" r="0.48" fill="currentColor" fillOpacity={0.75} stroke="none" />
+      <circle cx="8" cy="5.2" r="0.48" fill="currentColor" fillOpacity={0.75} stroke="none" />
+      <circle cx="9.75" cy="5.4" r="0.48" fill="currentColor" fillOpacity={0.75} stroke="none" />
+      <circle cx="11.5" cy="6" r="0.48" fill="currentColor" fillOpacity={0.75} stroke="none" />
+      <circle cx="13.25" cy="7" r="0.48" fill="currentColor" fillOpacity={0.75} stroke="none" />
+      <circle cx="3.625" cy="7.69" r="0.6" {...SOLID} />
+      <circle cx="5.375" cy="6.9" r="0.6" {...SOLID} />
+      <circle cx="7.125" cy="6.5" r="0.6" {...SOLID} />
+      <circle cx="8.875" cy="6.5" r="0.6" {...SOLID} />
+      <circle cx="10.625" cy="6.9" r="0.6" {...SOLID} />
+      <circle cx="12.375" cy="7.69" r="0.6" {...SOLID} />
+    </>
+  ),
+  // The component's two arcs, each thick and solid at its top and thinning and fading toward
+  // its ends: drawn as three strokes of one curve over shrinking spans, each wider and stronger
+  // (a gradient would need an id per icon). The inner arc is shorter, thinner, and fades sooner,
+  // and neither reaches the frame's sides.
+  "ascii-horizon": (
+    <>
+      <rect x="1.5" y="1.5" width="13" height="13" rx="2" strokeWidth={0.75} />
+      <path d="M3.11 10.96A5.4 6 0 0 1 12.89 10.96" strokeWidth={0.6} strokeOpacity={0.35} />
+      <path d="M4.39 9.04A5.4 6 0 0 1 11.61 9.04" strokeWidth={1.1} strokeOpacity={0.65} />
+      <path d="M6.15 7.86A5.4 6 0 0 1 9.85 7.86" strokeWidth={1.6} />
+      <path d="M5.21 11.44A3.4 3.6 0 0 1 10.79 11.44" strokeWidth={0.5} strokeOpacity={0.3} />
+      <path d="M6.2 10.45A3.4 3.6 0 0 1 9.8 10.45" strokeWidth={0.9} strokeOpacity={0.55} />
+      <path d="M7.18 10.01A3.4 3.6 0 0 1 8.82 10.01" strokeWidth={1.3} strokeOpacity={0.85} />
+    </>
+  ),
+  // The component's arch in small, dense tiles: a solid rim, and rows inside it that fade in two
+  // steps toward the dark, on an even grid. Slightly wider than round, as the arch reads.
+  "pixel-horizon": (
+    <>
+      <rect x="1.5" y="1.5" width="13" height="13" rx="2" strokeWidth={0.75} />
+      <rect x="5.55" y="5.55" width="1.0" height="1.0" rx="0.2" {...SOLID} />
+      <rect x="6.85" y="5.55" width="1.0" height="1.0" rx="0.2" {...SOLID} />
+      <rect x="8.15" y="5.55" width="1.0" height="1.0" rx="0.2" {...SOLID} />
+      <rect x="9.45" y="5.55" width="1.0" height="1.0" rx="0.2" {...SOLID} />
+      <rect x="2.95" y="6.85" width="1.0" height="1.0" rx="0.2" {...SOLID} />
+      <rect x="4.25" y="6.85" width="1.0" height="1.0" rx="0.2" {...SOLID} />
+      <rect x="5.55" y="6.85" width="1.0" height="1.0" rx="0.2" fill="currentColor" fillOpacity={0.55} stroke="none" />
+      <rect x="6.85" y="6.85" width="1.0" height="1.0" rx="0.2" fill="currentColor" fillOpacity={0.55} stroke="none" />
+      <rect x="8.15" y="6.85" width="1.0" height="1.0" rx="0.2" fill="currentColor" fillOpacity={0.55} stroke="none" />
+      <rect x="9.45" y="6.85" width="1.0" height="1.0" rx="0.2" fill="currentColor" fillOpacity={0.55} stroke="none" />
+      <rect x="10.75" y="6.85" width="1.0" height="1.0" rx="0.2" {...SOLID} />
+      <rect x="12.05" y="6.85" width="1.0" height="1.0" rx="0.2" {...SOLID} />
+      <rect x="1.65" y="8.15" width="1.0" height="1.0" rx="0.2" {...SOLID} />
+      <rect x="2.95" y="8.15" width="1.0" height="1.0" rx="0.2" fill="currentColor" fillOpacity={0.55} stroke="none" />
+      <rect x="4.25" y="8.15" width="1.0" height="1.0" rx="0.2" fill="currentColor" fillOpacity={0.25} stroke="none" />
+      <rect x="5.55" y="8.15" width="1.0" height="1.0" rx="0.2" fill="currentColor" fillOpacity={0.25} stroke="none" />
+      <rect x="6.85" y="8.15" width="1.0" height="1.0" rx="0.2" fill="currentColor" fillOpacity={0.25} stroke="none" />
+      <rect x="8.15" y="8.15" width="1.0" height="1.0" rx="0.2" fill="currentColor" fillOpacity={0.25} stroke="none" />
+      <rect x="9.45" y="8.15" width="1.0" height="1.0" rx="0.2" fill="currentColor" fillOpacity={0.25} stroke="none" />
+      <rect x="10.75" y="8.15" width="1.0" height="1.0" rx="0.2" fill="currentColor" fillOpacity={0.25} stroke="none" />
+      <rect x="12.05" y="8.15" width="1.0" height="1.0" rx="0.2" fill="currentColor" fillOpacity={0.55} stroke="none" />
+      <rect x="13.35" y="8.15" width="1.0" height="1.0" rx="0.2" {...SOLID} />
+      <rect x="1.65" y="9.45" width="1.0" height="1.0" rx="0.2" fill="currentColor" fillOpacity={0.55} stroke="none" />
+      <rect x="2.95" y="9.45" width="1.0" height="1.0" rx="0.2" fill="currentColor" fillOpacity={0.25} stroke="none" />
+      <rect x="12.05" y="9.45" width="1.0" height="1.0" rx="0.2" fill="currentColor" fillOpacity={0.25} stroke="none" />
+      <rect x="13.35" y="9.45" width="1.0" height="1.0" rx="0.2" fill="currentColor" fillOpacity={0.55} stroke="none" />
+      <rect x="1.65" y="10.75" width="1.0" height="1.0" rx="0.2" fill="currentColor" fillOpacity={0.25} stroke="none" />
+      <rect x="13.35" y="10.75" width="1.0" height="1.0" rx="0.2" fill="currentColor" fillOpacity={0.25} stroke="none" />
+      <rect x="1.65" y="12.05" width="1.0" height="1.0" rx="0.2" fill="currentColor" fillOpacity={0.25} stroke="none" />
+      <rect x="13.35" y="12.05" width="1.0" height="1.0" rx="0.2" fill="currentColor" fillOpacity={0.25} stroke="none" />
+      <rect x="1.65" y="13.35" width="1.0" height="1.0" rx="0.2" fill="currentColor" fillOpacity={0.25} stroke="none" />
+      <rect x="13.35" y="13.35" width="1.0" height="1.0" rx="0.2" fill="currentColor" fillOpacity={0.25} stroke="none" />
     </>
   ),
   "alert-dialog": (

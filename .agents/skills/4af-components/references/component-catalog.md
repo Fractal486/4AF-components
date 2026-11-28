@@ -17,7 +17,7 @@ notes, and install/usage examples. The links below open the same owning document
 
 ## Installable catalog
 
-The catalog contains 56 installable UI items.
+The catalog contains 58 installable UI items.
 
 Swap props apply only to the named parts, not automatically to every export in an install.
 `render` uses Base UI composition; `asChild` uses the local Slot helper. "None" means the
@@ -67,7 +67,7 @@ component keeps its own element. Content slots and render callbacks for data are
 | [`scramble-text`](https://4af.selfsimilar.dev/docs/scramble-text.md) | A brief random-character text reveal. Native span props and refs reach the root. | None; fixed span. |
 | [`blur-text`](https://4af.selfsimilar.dev/docs/blur-text.md) | Text that blurs and rises in, letter by letter or word by word. | None. |
 | [`ascii-loader`](https://4af.selfsimilar.dev/docs/ascii-loader.md) | A compact text spinner. Native span props and refs reach the root. | None; fixed span. |
-| [`matrix-loader`](https://4af.selfsimilar.dev/docs/matrix-loader.md) | A 4×4 or 5×5 grid of animated squares or dots, with ten patterns. | None. |
+| [`matrix-loader`](https://4af.selfsimilar.dev/docs/matrix-loader.md) | A 3×3 to 8×8 grid of animated squares or dots in a box of fixed size, laid out on whole device pixels, with ten patterns, five color palettes (ink, or red, ring, yellow, and purple heat maps), and an optional no-gaps layout. | None. |
 | [`classic-loader`](https://4af.selfsimilar.dev/docs/classic-loader.md) | The default radial spinner, installed automatically with loading components. | `asChild`. |
 
 ### Navigation and layout
@@ -111,7 +111,9 @@ for row summaries and accepts `pageCount: -1` while the page count is unknown.
 
 | Install name and docs | Choose it for | Swap prop |
 | --- | --- | --- |
+| [`ascii-horizon`](https://4af.selfsimilar.dev/docs/ascii-horizon.md) | An animated hero or card background: an arched horizon written in glowing monospace characters, inner arcs rippling out to it. Built-in palettes (`ember`, `phosphor`, `ring`, `ink`) or a `color` and `background`, any character set, pointer light, and a CSS glow fallback. Uses the `--font-mono` font. | None; fixed `div`. |
 | [`halftone-horizon`](https://4af.selfsimilar.dev/docs/halftone-horizon.md) | An animated hero or card background: an arched halftone horizon whose dots fuse into a paper-grained glow. Built-in palettes (`ember`, `night`, `ring`, `ink`), or one color or a 2–6 stop ramp (theme tokens follow theme switches), four directions, an intro sweep, and a CSS gradient fallback. | None; fixed `div`. |
+| [`pixel-horizon`](https://4af.selfsimilar.dev/docs/pixel-horizon.md) | An animated hero or card background: an arched glowing band built from square tiles that twinkle. Built-in palettes (`indigo`, `ember`, `ring`, `ink`), or one color or a 2–6 stop ramp, adjustable tile size, gap, radius, thickness, and horizon, pointer light, and a CSS gradient fallback. | None; fixed `div`. |
 
 ## Bundled composition choices
 

@@ -24,12 +24,11 @@ export type HalftoneHorizonPalette = "ember" | "night" | "ring" | "ink";
 export const HALFTONE_HORIZON_PALETTES: Record<HalftoneHorizonPalette, string | readonly string[]> = {
   // Near-black ink through orange to a near-white glow.
   ember: HALFTONE_HORIZON_COLOR,
-  // Dark at both edges: the ember glow peaks mid-frame and sinks back to near-black.
+  // Ember's ramp up to its glow, stop for stop, then sinking back to near-black where ember
+  // lightens to white.
   night: [
-    "oklch(0.070 0.012 25)",
-    "oklch(0.180 0.065 30)",
-    "oklch(0.460 0.150 37)",
-    "oklch(0.190 0.070 32)",
+    ...shadesOf(HALFTONE_HORIZON_COLOR).slice(0, 4),
+    "oklch(0.300 0.100 33)",
     "oklch(0.080 0.014 28)",
   ],
   // The theme's focus blue, in shades of itself.
@@ -69,8 +68,6 @@ export interface HalftoneHorizonProps extends ComponentProps<"div"> {
   seed?: number;
   /** Dots under the pointer grow and square off, small dots growing most. Mouse and pen only. */
   hover?: boolean;
-  /** A press sends a ring outward that grows and squares off the dots it passes. */
-  ripple?: boolean;
   /** Let the bands drift. Off, or under reduced motion, one still frame is drawn. */
   animate?: boolean;
   /** Seconds for the dark to come in on first show. 0 skips the intro. */
@@ -93,8 +90,6 @@ interface Settings {
   seed: number;
   /** Pointer x and y in canvas pixels (WebGL's bottom-left origin), and its 0–1 strength. */
   hover: [number, number, number];
-  /** Up to MAX_RIPPLES rings: x and y and radius in canvas pixels, then 0–1 strength. */
-  ripples: Float32Array;
 }
 
 const DIRECTIONS: Record<HalftoneHorizonDirection, number> = { top: 0, right: 1, bottom: 2, left: 3 };
@@ -112,14 +107,6 @@ const MAX_DPR = 2;
  */
 const HOVER_RADIUS = 110;
 const HOVER_GROWTH = 0.18;
-/**
- * Click ripples: how many can overlap, how fast the ring travels and how wide its band is (in
- * CSS pixels), and how long it lasts before it has faded out, in seconds.
- */
-const MAX_RIPPLES = 4;
-const RIPPLE_SPEED = 650;
-const RIPPLE_WIDTH = 34;
-const RIPPLE_LIFE = 1.1;
 /** How far the intro pushes the bands: enough to clear the frame at either extreme. */
 const INTRO_SHIFT = 1.3;
 
@@ -157,14 +144,19 @@ uniform float uDpr;
 uniform float uIntro;
 uniform float uDir;
 uniform vec4 uHover;
-uniform vec4 uRipples[${MAX_RIPPLES}];
 uniform vec3 uColors[${MAX_COLORS}];
 uniform float uCount;
 
+// A lattice hash in exact arithmetic. Each corner is hashed by the cells on both sides of it,
+// one from floor(p) and the other from i + 1.0. A fractional hash amplifies the GPU's rounding
+// (a fused multiply-add in one path and not the other), so the two disagree and the field
+// breaks along that lattice line; the drift sweeps the breaks across the frame as moving
+// seams. This permutation polynomial keeps every value an integer below 2^24, which a float
+// holds exactly, so both sides always agree.
+float permute(float x) { return mod((34.0 * x + 1.0) * x, 289.0); }
 float hash(vec2 p) {
-  p = fract(p * vec2(123.34, 456.21));
-  p += dot(p, p + 45.32);
-  return fract(p.x * p.y);
+  p = mod(floor(p + 0.5), 289.0);
+  return permute(permute(p.x) + p.y) / 289.0;
 }
 
 float noise(vec2 p) {
@@ -178,9 +170,8 @@ float noise(vec2 p) {
   );
 }
 
-// The drift's noise blends with a quintic: a cubic leaves the tone's slope kinked along
-// every lattice line, and as the drift sweeps the lattice through the smooth glow those
-// kinks read as faint moving stripes (mirrored in pairs, since the drift reads y squared).
+// The drift's noise blends with a quintic, so the tone's slope stays smooth across lattice
+// lines in the broad glow, where a cubic's kinks could show.
 float smoothNoise(vec2 p) {
   vec2 i = floor(p);
   vec2 f = fract(p);
@@ -225,9 +216,9 @@ float level(vec2 p) {
   float t = uTime + uSeed * 7.31;
   vec2 drift = vec2(uSeed * 3.17, uSeed * 1.93);
   // The drift is mirror-symmetric across the frame (it reads only y squared), so the bands
-  // breathe evenly about the center instead of tilting to one side.
+  // shift evenly about the center instead of tilting to one side. It is noise alone: a sine
+  // term moved every band together, and the horizon bobbed up and down as a whole.
   float y2 = f.y * f.y;
-  v += 0.03 * sin(t * 0.5) * cos(y2 * 1.6) + 0.012 * sin(t * 0.31 + y2 * 3.0 + 1.7);
   v += 0.05 * (smoothNoise(vec2(y2 * 2.0 + t * 0.06, f.x * 1.3 - t * 0.04) + drift) - 0.5);
   v += uIntro;
   return v;
@@ -259,20 +250,9 @@ void main() {
   // Dots grow from minDot past touching; the shrinking gaps read as soft holes, and once
   // the radius clears the cell's corners (plus the soft edge) the ink is solid.
   float radius = mix(uMinDot * 0.5, 0.84, pow(grow, 2.0)) * uDotSize * S;
-  // The hover lens and click ripples work on whole dots about their center, so each keeps its
-  // shape rather than bulging. They grow them and square them off (the corner radius shrinks from the full
-  // radius, a circle, toward zero, a square of the same half-width). Both fade out as the
-  // dots grow toward the glow: the small dots in the dark change most, and the large dots,
-  // already close to fusing, barely change, so they never square off into a solid fill.
+  // Grow and square off whole dots under the pointer, strongest on small dots.
   vec2 fromPointer = (center - uHover.xy) / uHover.w;
-  float lens = uHover.z * exp(-dot(fromPointer, fromPointer));
-  // Each ripple is a Gaussian band around its ring.
-  for (int i = 0; i < ${MAX_RIPPLES}; i++) {
-    vec4 ring = uRipples[i];
-    float offRing = (length(center - ring.xy) - ring.z) / (float(${RIPPLE_WIDTH}) * uDpr);
-    lens += ring.w * exp(-offRing * offRing);
-  }
-  lens = min(lens, 1.0) * (1.0 - grow);
+  float lens = uHover.z * exp(-dot(fromPointer, fromPointer)) * (1.0 - grow);
   radius += ${HOVER_GROWTH} * uDotSize * S * lens;
   float corner = radius * (1.0 - lens);
   vec2 box = abs(p - center) - (radius - corner);
@@ -354,7 +334,6 @@ function createRenderer(canvas: HTMLCanvasElement): Renderer | null {
     intro: u("uIntro"),
     dir: u("uDir"),
     hover: u("uHover"),
-    ripples: u("uRipples"),
     colors: u("uColors"),
     count: u("uCount"),
   };
@@ -385,7 +364,6 @@ function createRenderer(canvas: HTMLCanvasElement): Renderer | null {
       gl.uniform1f(uniforms.intro, intro);
       gl.uniform1f(uniforms.dir, settings.direction);
       gl.uniform4f(uniforms.hover, settings.hover[0], settings.hover[1], settings.hover[2], HOVER_RADIUS * dpr);
-      gl.uniform4fv(uniforms.ripples, settings.ripples);
       gl.uniform3fv(uniforms.colors, colors);
       gl.uniform1f(uniforms.count, settings.colors.length);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -442,7 +420,6 @@ export function HalftoneHorizon({
   grain = 0.04,
   seed = 0,
   hover = true,
-  ripple = true,
   animate = true,
   intro = 2.4,
   introFrom = 0,
@@ -467,13 +444,13 @@ export function HalftoneHorizon({
   const stopsKey = stops.join("|");
 
   // The loop reads the latest props from here, so prop changes never rebuild the renderer.
-  const optionsRef = useRef({ stops, direction, curve, reach, softness, spacing, dotSize, minDot, dots, speed, grain, seed, hover, ripple, animate, intro, introFrom });
+  const optionsRef = useRef({ stops, direction, curve, reach, softness, spacing, dotSize, minDot, dots, speed, grain, seed, hover, animate, intro, introFrom });
   const controlRef = useRef<{ update(): void; recolor(): void } | null>(null);
 
   useEffect(() => {
-    optionsRef.current = { stops, direction, curve, reach, softness, spacing, dotSize, minDot, dots, speed, grain, seed, hover, ripple, animate, intro, introFrom };
+    optionsRef.current = { stops, direction, curve, reach, softness, spacing, dotSize, minDot, dots, speed, grain, seed, hover, animate, intro, introFrom };
     controlRef.current?.update();
-  }, [stops, direction, curve, reach, softness, spacing, dotSize, minDot, dots, speed, grain, seed, hover, ripple, animate, intro, introFrom]);
+  }, [stops, direction, curve, reach, softness, spacing, dotSize, minDot, dots, speed, grain, seed, hover, animate, intro, introFrom]);
 
   useEffect(() => {
     controlRef.current?.recolor();
@@ -506,21 +483,6 @@ export function HalftoneHorizon({
     let hoverLevel = 0;
     const hoverTarget = () => (pointerInside && optionsRef.current.hover ? 1 : 0);
 
-    // Each press starts a ring at its point. Ages advance with the frame clock, so a hidden
-    // tab holds them where they were.
-    let ripples: { x: number; y: number; age: number }[] = [];
-    const rippleData = new Float32Array(MAX_RIPPLES * 4);
-    const rippleUniforms = () => {
-      rippleData.fill(0);
-      const width = canvas.getBoundingClientRect().width;
-      const scale = width > 0 ? canvas.width / width : 1;
-      ripples.forEach((ring, index) => {
-        const progress = ring.age / RIPPLE_LIFE;
-        rippleData.set([ring.x, ring.y, ring.age * RIPPLE_SPEED * scale, (1 - progress) ** 2], index * 4);
-      });
-      return rippleData;
-    };
-
     // The intro runs once, on real seconds, from `introFrom` to rest. A still frame skips it.
     const introLength = finite(optionsRef.current.intro, 2.4, 0, 30);
     const introStart = finite(optionsRef.current.introFrom, 0, 0, 2);
@@ -551,14 +513,12 @@ export function HalftoneHorizon({
         grain: finite(o.grain, 0.04, 0, 0.5),
         seed: finite(o.seed, 0, -1e4, 1e4),
         hover: [pointerX, pointerY, hoverLevel],
-        ripples: rippleUniforms(),
       };
     };
 
     const playing = () =>
       renderer !== null && (optionsRef.current.animate || !introDone) && !reduced && visible && pageVisible;
     const easingHover = () => renderer !== null && visible && pageVisible && hoverLevel !== hoverTarget();
-    const rippling = () => renderer !== null && visible && pageVisible && ripples.length > 0;
 
     const paint = () => {
       if (!renderer || resolved.length < 2) return;
@@ -575,12 +535,11 @@ export function HalftoneHorizon({
         const target = hoverTarget();
         hoverLevel = reduced ? target : hoverLevel + (target - hoverLevel) * (1 - Math.exp((-3 * seconds) / duration.slow));
         if (Math.abs(target - hoverLevel) < 0.002) hoverLevel = target;
-        ripples = ripples.filter((ring) => (ring.age += seconds) < RIPPLE_LIFE);
       }
       last = now;
       paint();
       root.dataset.state = playing() ? "playing" : "paused";
-      if (playing() || easingHover() || rippling()) frame = requestAnimationFrame(tick);
+      if (playing() || easingHover()) frame = requestAnimationFrame(tick);
     };
 
     const update = () => {
@@ -629,20 +588,12 @@ export function HalftoneHorizon({
       pointerInside = true;
       update();
     };
-    // Ripples answer any primary press, touch included. Reduced motion skips them.
-    const onPointerDown = (event: PointerEvent) => {
-      if (!event.isPrimary || event.button !== 0 || !optionsRef.current.ripple || reduced) return;
-      const [x, y] = toCanvas(event);
-      ripples = [...ripples, { x, y, age: 0 }].slice(-MAX_RIPPLES);
-      update();
-    };
     const onPointerLeave = () => {
       pointerInside = false;
       update();
     };
     root.addEventListener("pointermove", onPointerMove);
     root.addEventListener("pointerleave", onPointerLeave);
-    root.addEventListener("pointerdown", onPointerDown);
     canvas.addEventListener("webglcontextlost", onContextLost);
     canvas.addEventListener("webglcontextrestored", onContextRestored);
 
@@ -685,7 +636,6 @@ export function HalftoneHorizon({
       unsubscribeMotion();
       root.removeEventListener("pointermove", onPointerMove);
       root.removeEventListener("pointerleave", onPointerLeave);
-      root.removeEventListener("pointerdown", onPointerDown);
       canvas.removeEventListener("webglcontextlost", onContextLost);
       canvas.removeEventListener("webglcontextrestored", onContextRestored);
       renderer?.dispose();

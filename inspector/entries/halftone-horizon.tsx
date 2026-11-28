@@ -39,7 +39,6 @@ export const halftoneHorizonEntry = defineEntry({
     speed: num(1, { min: 0, max: 4, step: 0.25, label: "Speed" }),
     seed: num(0, { min: 0, max: 20, step: 1, label: "Seed" }),
     hover: bool(true, "Hover"),
-    ripple: bool(true, "Ripple on click"),
     animate: bool(true, "Animate"),
     introFrom: num(0, { min: 0, max: 2, step: 0.25, label: "Intro from" }),
   },
