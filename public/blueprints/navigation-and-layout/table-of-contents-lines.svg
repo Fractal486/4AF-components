@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="840" viewBox="0 0 1200 840" fill="none" role="img" aria-labelledby="toc-lines-bp-title toc-lines-bp-desc">
   <title id="toc-lines-bp-title">Table of Contents Lines spacing blueprint</title>
-  <desc id="toc-lines-bp-desc">Usage becomes active once: its rule extends from 24 to 30 pixels and its label shifts four pixels to the right. A borderless table of contents with five headings, drawn at three times actual size. Usage is active. Configuration and Styling are nested one level. The chosen width is 176 CSS pixels; the content height is 143 pixels. Contiguous 28-pixel rows contain three equal line tracks. Main rules are 24 pixels long, the active rule is 30 pixels, and secondary rules are 16 pixels. Each depth adds 12 pixels of indentation. Labels sit after a 24-pixel rule column and a 10-pixel gap; the active label moves 4 pixels.</desc>
+  <desc id="toc-lines-bp-desc">The rules slide in one at a time from top to bottom, accelerating as they go. Usage becomes active once: its rule extends from 24 to 30 pixels and its label shifts four pixels to the right. A borderless table of contents with five headings, drawn at three times actual size. Usage is active. Configuration and Styling are nested one level. The chosen width is 176 CSS pixels; the content height is 143 pixels. Contiguous 28-pixel rows contain three equal line tracks. Main rules are 24 pixels long, the active rule is 30 pixels, and secondary rules are 16 pixels. Each depth adds 12 pixels of indentation. Labels sit after a 24-pixel rule column and a 10-pixel gap; the active label moves 4 pixels.</desc>
   <!--
     Sources:
       registry/ui/table-of-contents-lines/table-of-contents-lines.tsx
@@ -42,10 +42,9 @@
     the component has no visible frame. Other repeated guides are omitted.
     Background: app dark background token oklch(.120 0 0), encoded as #060606.
 
-    Animation: no outer border exists, so the first main rule is the initial
-    structural stroke (0..400ms). Other rules draw for 200ms at 250..450ms delays,
-    finishing by 650ms. All annotations reveal together at 800..1000ms.
-    Text remains visible. Reduced motion and static rendering show the final state.
+    Animation: the 13 rules enter in order from 0 to 650ms. Each slide starts
+    when the previous one ends and takes less time to cover the same distance.
+    Annotations appear from 800 to 1000ms. Text remains visible. Reduced motion and static rendering show the final state.
   -->
   <defs>
     <clipPath id="toc-lines-bp-growth"><rect x="372" y="379" width="90" height="4" class="toc-lines-bp-growth"/></clipPath>
@@ -59,26 +58,26 @@
       #toc-lines-bp-root .toc-lines-bp-spacing { stroke: #6889ff; stroke-width: 1.6406; stroke-dasharray: 6.5625 7.6563; opacity: .55; }
       #toc-lines-bp-root .toc-lines-bp-measure { stroke: #6889ff; stroke-width: 1.6406; }
       #toc-lines-bp-root .toc-lines-bp-label { fill: #b8bab3; font: 500 32.3077px Inter, 'Segoe UI', Arial, sans-serif; font-variant-numeric: tabular-nums; }
-      @keyframes toc-lines-bp-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+      @keyframes toc-lines-bp-slide {
+        from { opacity: 0; transform: translateX(-36px); }
+      }
       @keyframes toc-lines-bp-reveal { from { opacity: 0; } }
       /* Animate the clip, not the hairline, to preserve its 3-unit thickness.
          Idle visible width 24px*3=72; active 30px*3=90; mask scale .8 -> 1.
          Usage label starts at x474, finishes at x486 (4 CSS px shift).
-         Primary stroke draws 100..300ms, activation 350..650ms. */
+         Usage slides in at 442..484ms, then activates at 484..650ms. */
       #toc-lines-bp-root .toc-lines-bp-activate { transform-origin: 372px 381px; }
       .toc-lines-bp-growth { transform-origin: 372px 381px; }
       @keyframes toc-lines-bp-growth { from { transform: scaleX(.8); } to { transform: scaleX(1); } }
       @keyframes toc-lines-bp-shift { from { transform: translateX(-12px); fill: #92948d; } to { transform: translateX(0); fill: #c7c7c2; } }
       @keyframes toc-lines-bp-brighten { from { stroke: #a7a8a2; } to { stroke: #c7c7c2; } }
       @media (prefers-reduced-motion: no-preference) {
-        .toc-lines-bp-growth { animation: toc-lines-bp-growth 300ms ease-out 350ms both; }
-        #toc-lines-bp-root .toc-lines-bp-activate { animation: toc-lines-bp-shift 300ms ease-out 350ms both; }
-        #toc-lines-bp-root .toc-lines-bp-brighten { animation: toc-lines-bp-brighten 300ms ease-out 350ms both; }
-        #toc-lines-bp-root .toc-lines-bp-draw {
-          stroke-dasharray: 1;
-          animation: toc-lines-bp-draw 200ms ease-out var(--toc-lines-bp-delay, 0ms) both;
+        .toc-lines-bp-growth { animation: toc-lines-bp-growth 166ms ease-out 484ms both; }
+        #toc-lines-bp-root .toc-lines-bp-activate { animation: toc-lines-bp-shift 166ms ease-out 484ms both; }
+        #toc-lines-bp-root .toc-lines-bp-brighten { animation: toc-lines-bp-brighten 166ms ease-out 484ms both; }
+        .toc-lines-bp-slide {
+          animation: toc-lines-bp-slide var(--slide-duration) ease-out var(--slide-start) both;
         }
-        #toc-lines-bp-root .toc-lines-bp-outline { animation-duration: 400ms; }
         #toc-lines-bp-root .toc-lines-bp-spacing,
         #toc-lines-bp-root .toc-lines-bp-measure,
         #toc-lines-bp-root .toc-lines-bp-label {
@@ -99,21 +98,23 @@
 
     <!-- Primary and secondary rules: only the last heading omits its secondary pair. -->
     <g class="toc-lines-bp-rule">
-      <path d="M373.5 213H442.5" pathLength="1" class="toc-lines-bp-draw toc-lines-bp-outline"/>
-      <path d="M373.5 241H418.5" pathLength="1" class="toc-lines-bp-draw toc-lines-bp-secondary" style="--toc-lines-bp-delay:250ms"/>
-      <path d="M373.5 269H418.5" pathLength="1" class="toc-lines-bp-draw toc-lines-bp-secondary" style="--toc-lines-bp-delay:275ms"/>
-      <path d="M373.5 297H442.5" pathLength="1" class="toc-lines-bp-draw" style="--toc-lines-bp-delay:300ms"/>
-      <path d="M373.5 325H418.5" pathLength="1" class="toc-lines-bp-draw toc-lines-bp-secondary" style="--toc-lines-bp-delay:325ms"/>
-      <path d="M373.5 353H418.5" pathLength="1" class="toc-lines-bp-draw toc-lines-bp-secondary" style="--toc-lines-bp-delay:350ms"/>
-      <g clip-path="url(#toc-lines-bp-growth)"><g class="toc-lines-bp-brighten" stroke="#c7c7c2">
-      <path d="M373.5 381H460.5" pathLength="1" class="toc-lines-bp-draw" style="--toc-lines-bp-delay:100ms"/>
-      </g></g>
-      <path d="M409.5 409H454.5" pathLength="1" class="toc-lines-bp-draw toc-lines-bp-secondary" style="--toc-lines-bp-delay:400ms"/>
-      <path d="M409.5 437H454.5" pathLength="1" class="toc-lines-bp-draw toc-lines-bp-secondary" style="--toc-lines-bp-delay:425ms"/>
-      <path d="M409.5 465H478.5" pathLength="1" class="toc-lines-bp-draw" style="--toc-lines-bp-delay:450ms"/>
-      <path d="M409.5 493H454.5" pathLength="1" class="toc-lines-bp-draw toc-lines-bp-secondary" style="--toc-lines-bp-delay:425ms"/>
-      <path d="M409.5 521H454.5" pathLength="1" class="toc-lines-bp-draw toc-lines-bp-secondary" style="--toc-lines-bp-delay:450ms"/>
-      <path d="M409.5 549H478.5" pathLength="1" class="toc-lines-bp-draw" style="--toc-lines-bp-delay:450ms"/>
+      <path d="M373.5 213H442.5" class="toc-lines-bp-slide" style="--slide-start:0ms; --slide-duration:110ms"/>
+      <path d="M373.5 241H418.5" class="toc-lines-bp-slide toc-lines-bp-secondary" style="--slide-start:110ms; --slide-duration:90ms"/>
+      <path d="M373.5 269H418.5" class="toc-lines-bp-slide toc-lines-bp-secondary" style="--slide-start:200ms; --slide-duration:75ms"/>
+      <path d="M373.5 297H442.5" class="toc-lines-bp-slide" style="--slide-start:275ms; --slide-duration:64ms"/>
+      <path d="M373.5 325H418.5" class="toc-lines-bp-slide toc-lines-bp-secondary" style="--slide-start:339ms; --slide-duration:55ms"/>
+      <path d="M373.5 353H418.5" class="toc-lines-bp-slide toc-lines-bp-secondary" style="--slide-start:394ms; --slide-duration:48ms"/>
+      <g class="toc-lines-bp-slide" style="--slide-start:442ms; --slide-duration:42ms">
+        <g clip-path="url(#toc-lines-bp-growth)">
+          <path d="M373.5 381H460.5" class="toc-lines-bp-brighten" stroke="#c7c7c2"/>
+        </g>
+      </g>
+      <path d="M409.5 409H454.5" class="toc-lines-bp-slide toc-lines-bp-secondary" style="--slide-start:484ms; --slide-duration:37ms"/>
+      <path d="M409.5 437H454.5" class="toc-lines-bp-slide toc-lines-bp-secondary" style="--slide-start:521ms; --slide-duration:33ms"/>
+      <path d="M409.5 465H478.5" class="toc-lines-bp-slide" style="--slide-start:554ms; --slide-duration:29ms"/>
+      <path d="M409.5 493H454.5" class="toc-lines-bp-slide toc-lines-bp-secondary" style="--slide-start:583ms; --slide-duration:25ms"/>
+      <path d="M409.5 521H454.5" class="toc-lines-bp-slide toc-lines-bp-secondary" style="--slide-start:608ms; --slide-duration:22ms"/>
+      <path d="M409.5 549H478.5" class="toc-lines-bp-slide" style="--slide-start:630ms; --slide-duration:20ms"/>
     </g>
     <g class="toc-lines-bp-heading" dominant-baseline="central">
       <text x="474" y="213">Introduction</text>

@@ -311,6 +311,9 @@ function NavLink({
   return item.blueprint ? (
     <BaseTooltip.Trigger
       handle={blueprints}
+      // The card finds the row under a still pointer by this, while the rail scrolls.
+      id={`blueprint-${item.href.replaceAll("/", "-")}`}
+      data-blueprint-trigger=""
       payload={item.blueprint}
       delay={0}
       closeDelay={0}

@@ -1,7 +1,7 @@
 "use client";
 
 import { Tooltip as BaseTooltip } from "@base-ui/react/tooltip";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useBlueprintPreviewsEnabled } from "@/lib/blueprint-preview-preference";
 import { cn } from "@/registry/lib/cn";
 
@@ -129,6 +129,50 @@ function BlueprintPlayer({ url, play }: { url: string; play: number }) {
 }
 
 /**
+ * Opens the card for the row that scrolls under a still pointer. Browsers send no hover events
+ * while a scroll is in progress, so without this a card closed over a section label stays shut
+ * across every row that passes under the pointer until the scroll ends.
+ */
+function useScrollHover(enabled: boolean) {
+  useEffect(() => {
+    if (!enabled) return;
+    let pointer: { x: number; y: number } | undefined;
+    let frame: number | undefined;
+    const onPointer = (event: PointerEvent) => {
+      pointer = event.pointerType === "mouse" ? { x: event.clientX, y: event.clientY } : undefined;
+    };
+    const check = () => {
+      frame = undefined;
+      if (!pointer) return;
+      const trigger = document
+        .elementFromPoint(pointer.x, pointer.y)
+        ?.closest<HTMLElement>("[data-blueprint-trigger]");
+      if (!trigger || trigger.hasAttribute("data-popup-open")) return;
+      // The hover a mouse would have sent, at the pointer: Base UI opens the card as for any
+      // hover and keeps it on the cursor, which opening through the handle wouldn't.
+      const init = { bubbles: true, cancelable: true, clientX: pointer.x, clientY: pointer.y, view: window };
+      trigger.dispatchEvent(new PointerEvent("pointerover", { ...init, pointerType: "mouse" }));
+      trigger.dispatchEvent(new PointerEvent("pointerenter", { ...init, bubbles: false, pointerType: "mouse" }));
+      trigger.dispatchEvent(new MouseEvent("mouseover", init));
+      trigger.dispatchEvent(new MouseEvent("mouseenter", { ...init, bubbles: false }));
+      trigger.dispatchEvent(new PointerEvent("pointermove", { ...init, pointerType: "mouse" }));
+      trigger.dispatchEvent(new MouseEvent("mousemove", init));
+    };
+    const onScroll = () => {
+      frame ??= requestAnimationFrame(check);
+    };
+    document.addEventListener("pointermove", onPointer, { passive: true });
+    // Scroll events don't bubble; capturing at the document hears the rail's own.
+    document.addEventListener("scroll", onScroll, { capture: true, passive: true });
+    return () => {
+      document.removeEventListener("pointermove", onPointer);
+      document.removeEventListener("scroll", onScroll, { capture: true });
+      if (frame !== undefined) cancelAnimationFrame(frame);
+    };
+  }, [enabled]);
+}
+
+/**
  * The hovered component's blueprint, beside the cursor. It opens without delay, follows the
  * pointer while it is over a label, and closes as soon as the pointer is anywhere else. The
  * drawing restarts on every label, and on every return to the same one.
@@ -142,9 +186,18 @@ export function BlueprintCard({
   urls: readonly string[];
 }) {
   const [plays, setPlays] = useState(0);
+  // Closing, the card is pinned where it is on screen, so a scroll that moves the pointer off
+  // a label fades it out in place instead of carrying it along while it fades.
+  const positionerRef = useRef<HTMLDivElement>(null);
+  // The label the card is showing, until it has finished closing. Scrolling the rail under a
+  // still pointer reports the card open again on the same label; the drawing carries on
+  // rather than restarting, since the card never left. Only a new label, or a return after
+  // the card has gone, plays it again.
+  const showing = useRef<Element | undefined>(undefined);
   // Switched in the search palette; disabled, the triggers stay plain links.
   const enabled = useBlueprintPreviewsEnabled();
   usePreloadedBlueprints(urls, enabled);
+  useScrollHover(enabled);
 
   return (
     <BaseTooltip.Root
@@ -152,8 +205,25 @@ export function BlueprintCard({
       disabled={!enabled}
       trackCursorAxis="both"
       disableHoverablePopup
-      onOpenChange={(open) => {
-        if (open) setPlays((count) => count + 1);
+      onOpenChange={(next, { trigger }) => {
+        const positioner = positionerRef.current;
+        if (positioner) {
+          if (next) {
+            delete positioner.dataset.pinned;
+          } else {
+            const rect = positioner.getBoundingClientRect();
+            positioner.style.setProperty("--pinned-x", `${rect.left}px`);
+            positioner.style.setProperty("--pinned-y", `${rect.top}px`);
+            positioner.dataset.pinned = "";
+          }
+        }
+        if (next) {
+          if (!trigger || trigger !== showing.current) setPlays((count) => count + 1);
+          showing.current = trigger;
+        }
+      }}
+      onOpenChangeComplete={(next) => {
+        if (!next) showing.current = undefined;
       }}
     >
       {({ payload }) => (
@@ -162,7 +232,8 @@ export function BlueprintCard({
             side="right"
             sideOffset={20}
             collisionPadding={16}
-            className="pointer-events-none z-50"
+            ref={positionerRef}
+            className="pointer-events-none z-50 data-pinned:fixed! data-pinned:top-(--pinned-y)! data-pinned:left-(--pinned-x)! data-pinned:transform-none!"
           >
             <BaseTooltip.Popup
               className={cn(
