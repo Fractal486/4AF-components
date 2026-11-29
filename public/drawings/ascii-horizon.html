@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASCII Horizon · Dimensional Drawing</title>
+<style>
+/* Standalone drawing sheet. */
+:root{--paper:#ececec;--sheet:#ffffff;--ink:#111;--ink2:#444;--ink3:#7a7a7a;--fill:#f3f3f3;--fill2:#e6e6e6;--f:'Arimo','Helvetica Neue',Helvetica,Arial,sans-serif;color-scheme:light}
+body{background:var(--paper);color:var(--ink);font-family:var(--f)}
+.wrap{max-width:1760px;margin:0 auto;padding-block:24px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.scroll{overflow-x:auto;background:var(--sheet);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+svg{display:block;width:100%;min-width:1100px;height:auto}
+.tb{background:var(--sheet);border:1.5px solid var(--ink);display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;margin-bottom:24px}
+.tb>div{border-right:1px solid #d0d0d0;border-bottom:1px solid #d0d0d0;padding:10px 12px;min-width:0}
+.tb .big{grid-row:span 2;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.tb h1{font-size:clamp(26px,4vw,40px);line-height:1;margin:0;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.lbl{text-transform:uppercase;letter-spacing:.08em;font-size:12px;color:var(--ink3);font-weight:600}
+.tb .v{font-size:13px;margin-top:2px;font-variant-numeric:tabular-nums}
+.tb .notes{grid-column:1/-1;border-right:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:6px 24px;font-size:13px;color:var(--ink2)}
+.tb .notes ol{margin:4px 0 0;padding-left:18px}
+.tb .figs{grid-column:1/-1;border-right:0;border-bottom:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px 18px}
+.tb .figs .v{font-size:17px}
+@media (max-width:640px){.tb{grid-template-columns:1fr 1fr}.tb .big{grid-column:1/-1;grid-row:auto}}
+.sheetwrap{margin-bottom:28px}
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--ink2);padding:10px 2px 0}
+.foot b{font-weight:600;color:var(--ink)}
+.glyph{font:400 14px monospace;fill:var(--ink2);fill-opacity:.45}
+.specimen{font:400 20px monospace;fill:var(--ink)}
+/* drawing */
+.u{font-family:var(--f);text-transform:uppercase;letter-spacing:.07em}
+.border{fill:none;stroke:var(--ink);stroke-width:1.2}
+.obj{fill:var(--sheet);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
+.well{fill:var(--fill);stroke:var(--ink);stroke-width:1}
+.slot{fill:none;stroke:var(--ink2);stroke-width:.8;stroke-dasharray:4 3}
+.hug{fill:var(--fill2);stroke:var(--ink);stroke-width:1}
+.thin{fill:none;stroke:var(--ink);stroke-width:.8}
+.ph{fill:none;stroke:var(--ink3);stroke-width:.8;stroke-dasharray:14 3 3 3}
+.cl{fill:none;stroke:var(--ink3);stroke-width:.7;stroke-dasharray:16 3 2 3}
+.cut{stroke:var(--ink);stroke-width:2}
+.dl{stroke:var(--ink);stroke-width:.7;fill:none}
+.ext{stroke:var(--ink);stroke-width:.55;fill:none}
+.arrow{fill:var(--ink)}
+.hl{stroke:var(--ink2);stroke-width:.7}
+.hs{stroke:var(--ink);stroke-width:.8}
+.env{fill:none;stroke:var(--ink);stroke-width:.8;stroke-dasharray:10 3 2 3}
+.dt{font:400 11px var(--f);fill:var(--ink);paint-order:stroke;stroke:var(--sheet);stroke-width:4px;stroke-linejoin:round}
+.dts{font:400 9.5px var(--f);fill:var(--ink2);letter-spacing:.06em;text-transform:uppercase;paint-order:stroke;stroke:var(--sheet);stroke-width:3px}
+.sl{font:400 9px var(--f);fill:var(--ink2);letter-spacing:.08em;text-transform:uppercase}
+.nt{font:400 11.5px var(--f);fill:var(--ink);letter-spacing:.06em;text-transform:uppercase}
+.nth{font:700 13px var(--f);fill:var(--ink);letter-spacing:.06em}
+.vt{font:400 12px var(--f);fill:var(--ink);letter-spacing:.1em;text-transform:uppercase}
+.vtb{font:400 20px var(--f);fill:var(--ink);letter-spacing:.06em}
+.nb{fill:var(--sheet);stroke:var(--ink);stroke-width:.9}
+.nbt{font:400 9.5px var(--f);fill:var(--ink)}
+.lead{stroke:var(--ink);stroke-width:.7;fill:none}
+.dot{fill:var(--ink)}
+.th{font:400 10.5px var(--f);fill:var(--ink);letter-spacing:.05em;text-transform:uppercase}
+.tc{font:400 10.5px var(--f);fill:var(--ink)}
+.tbk{font:400 7px var(--f);fill:var(--ink2);letter-spacing:.04em;text-transform:uppercase}
+.tbt{font:700 15px var(--f);fill:var(--ink)}
+.tbv{font:400 17px var(--f);fill:var(--ink);letter-spacing:.06em}
+
+/* title block restyled to match the drawing sheet: thin black rules, plain caps lettering */
+.tb{border:1.2px solid var(--ink);border-radius:16px;overflow:hidden}
+.tb>div{border-right:.8px solid var(--ink);border-bottom:.8px solid var(--ink);padding:10px 14px}
+.tb>div:nth-child(4),.tb>div:nth-child(7){border-right:0}
+.tb .lbl{font-size:9.5px;font-weight:400;letter-spacing:.06em;color:var(--ink2)}
+.tb h1{font-weight:400;letter-spacing:.1em;font-size:clamp(28px,4vw,44px);margin-top:4px}
+.tb .v{font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink)}
+.tb .big .v{font-size:11px;color:var(--ink2);line-height:1.6}
+.tb .notes{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink);line-height:1.9}
+.tb .notes ol{padding-left:20px}
+.tb .nh{font-weight:700;font-size:13px;letter-spacing:.06em}
+.tb .nh span{font-weight:400;font-size:11.5px;margin-left:6px}
+.tb .figs>div{border-left:.8px solid var(--ink);padding-left:14px}
+.tb .figs>div:first-child{border-left:0;padding-left:0}
+.tb .figs .v{font-size:18px;letter-spacing:.06em;text-transform:none;margin-top:4px}
+.foot{font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+.foot b{font-weight:700}
+</style>
+
+<style>body{margin:0}</style>
+</head>
+<body>
+<div class="wrap">
+<header class="tb"><div class="big"><div><div class="lbl">UI component · dimensional drawing</div><h1>ASCII Horizon</h1></div><div class="v">Arc construction, character sampling and canvas registration</div></div>
+<div><div class="lbl">Dwg no.</div><div class="v">UI-AH-001</div></div>
+<div><div class="lbl">Rev</div><div class="v">A</div></div>
+<div><div class="lbl">Sheets</div><div class="v">1 of 1</div></div>
+<div><div class="lbl">Units</div><div class="v">CSS px unless noted</div></div>
+<div><div class="lbl">Scale</div><div class="v">Schematic</div></div>
+<div><div class="lbl">Source</div><div class="v">ascii-horizon.tsx · variants.ts</div></div>
+<div class="notes"><div><span class="nh">NOTES <span>(UNLESS OTHERWISE SPECIFIED)</span></span><ol><li>Read dimensions from the tables. Do not scale the views.</li><li>Arc dimensions use frame units. Raster dimensions use device pixels.</li></ol></div>
+<div><ol start="3"><li>Glyphs show a schematic sample of the default character set.</li><li>FILL follows the host. The dashed plane represents optional children.</li><li>[TBD] dimensions are set by the caller.</li></ol></div></div>
+<div class="figs"><div><div class="lbl">W × H · host</div><div class="v">[TBD]</div></div>
+<div><div class="lbl">H1 · crown inset</div><div class="v">0.275 × h</div></div>
+<div><div class="lbl">R1 · outer arc</div><div class="v">0.382 × u</div></div>
+<div><div class="lbl">R2 · inner arc</div><div class="v">0.29 × u</div></div>
+<div><div class="lbl">S1 · center drop</div><div class="v">0.031 × u</div></div>
+<div><div class="lbl">F · character size</div><div class="v">15 px</div></div></div></header><div class="scroll"><svg id="sheet" viewBox="0 0 1700 1060" role="img" aria-labelledby="drawing-title"></svg></div>
+<div class="foot"><span>2026-11-29 | UI component reference</span><span><b>ASCII Horizon, architecture</b> | 1</span></div></div>
+<script>
+(function(){
+const NS='http://www.w3.org/2000/svg';let sv,A,HAT,uid=0;
+function mk(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)if(a[k]!=null)e.setAttribute(k,a[k]);(p||sv).appendChild(e);return e}
+function tx(x,y,s,c,a,p){const t=mk('text',Object.assign({x:x,y:y,class:c||'dt'},a||{}),p);t.textContent=s;return t}
+function begin(id){sv=document.getElementById(id);sv.innerHTML='';const n=uid++;const d=mk('defs',{});const m=mk('marker',{id:'ar'+n,viewBox:'0 0 10 10',refX:10,refY:5,markerWidth:7,markerHeight:7,orient:'auto-start-reverse',markerUnits:'userSpaceOnUse'},d);mk('path',{d:'M0,1.7 L10,5 L0,8.3 z',class:'arrow'},m);
+ const pt=mk('pattern',{id:'hat'+n,width:5,height:5,patternUnits:'userSpaceOnUse',patternTransform:'rotate(45)'},d);mk('line',{x1:0,y1:0,x2:0,y2:5,class:'hl'},pt);A='url(#ar'+n+')';HAT='url(#hat'+n+')';rr(20,20,1660,1020,16,'border')}
+
+/* ---- kit ---- */
+function dimH(x1,x2,y,e1,e2,l,o){o=o||{};[[x1,e1],[x2,e2]].forEach(([x,e])=>{if(e==null)return;const s=Math.sign(y-e)||1;mk('line',{x1:x,y1:e+s*3,x2:x,y2:y+s*5,class:'ext'})});
+ if(x2-x1>=28)mk('line',{x1:x1,y1:y,x2:x2,y2:y,class:'dl','marker-start':A,'marker-end':A});else{mk('line',{x1:x1-13,y1:y,x2:x1,y2:y,class:'dl','marker-end':A});mk('line',{x1:x2+13,y1:y,x2:x2,y2:y,class:'dl','marker-end':A});mk('line',{x1:x1,y1:y,x2:x2,y2:y,class:'dl'})}
+ tx((x1+x2)/2+(o.dx||0),(o.below?y+13:y-4)+(o.dy||0),l,o.c||'dt',{'text-anchor':'middle'})}
+function dimV(y1,y2,x,e1,e2,l,o){o=o||{};[[y1,e1],[y2,e2]].forEach(([y,e])=>{if(e==null)return;const s=Math.sign(x-e)||1;mk('line',{x1:e+s*3,y1:y,x2:x+s*5,y2:y,class:'ext'})});
+ if(y2-y1>=28)mk('line',{x1:x,y1:y1,x2:x,y2:y2,class:'dl','marker-start':A,'marker-end':A});else{mk('line',{x1:x,y1:y1-13,x2:x,y2:y1,class:'dl','marker-end':A});mk('line',{x1:x,y1:y2+13,x2:x,y2:y2,class:'dl','marker-end':A});mk('line',{x1:x,y1:y1,x2:x,y2:y2,class:'dl'})}
+ const c=(y1+y2)/2;if(o.side){const r=o.side==='r';tx(r?x+6:x-6,c+4,l,o.c||'dt',{'text-anchor':r?'start':'end'})}else tx(x-5,c,l,o.c||'dt',{'text-anchor':'middle',transform:'rotate(-90 '+(x-5)+' '+c+')'})}
+function callout(px,py,ex,ey,l,dir,c){const s=dir||(ex>=px?1:-1);mk('circle',{cx:px,cy:py,r:1.8,class:'dot'});mk('polyline',{points:px+','+py+' '+ex+','+ey+' '+(ex+s*10)+','+ey,class:'lead'});tx(ex+s*14,ey+4,l,c||'dt',{'text-anchor':s>0?'start':'end'})}
+function rad(cx,cy,r,c,l,L){const sx=c.includes('l')?-1:1,sy=c.includes('t')?-1:1;const ox=cx-sx*r,oy=cy-sy*r;const px=ox+sx*r*Math.SQRT1_2,py=oy+sy*r*Math.SQRT1_2;callout(px,py,px+sx*L,py+sy*L,l,sx)}
+function nb(x,y,n){mk('rect',{x:x-6,y:y-6,width:12,height:12,class:'nb'});tx(x,y+3.5,String(n),'nbt',{'text-anchor':'middle'})}
+function rr(x,y,w,h,r,c){return mk('rect',{x:x,y:y,width:w,height:h,rx:r,class:c})}
+function slotLabel(x,y,w,h,l,al){tx(al==='l'?x+6:x+w/2,y+h/2+3.2,l,'sl',{'text-anchor':al==='l'?'start':'middle'})}
+function title(x,y,t,s){tx(x,y,t,'vt',{'text-anchor':'middle'});if(s)tx(x,y+14,s,'dts',{'text-anchor':'middle'})}
+function notes(list,extra){const NX=50,NY=58;tx(NX,NY,'NOTES:','nth');tx(NX+62,NY,'(UNLESS OTHERWISE SPECIFIED)','nt');
+ list.forEach(([n,t],i)=>{const y=NY+30+i*24;if(n){nb(NX+6,y-4,n);tx(NX+22,y,t,'nt')}else tx(NX,y,t,'nt')})}
+function table(x,y,ttl,rows){const ws=[42,113,225],rh=23;tx(x,y-8,ttl,'vt');
+ const all=[['Code','Variable','Value']].concat(rows);all.forEach((r,i)=>{let cx2=x;r.forEach((c,j)=>{mk('rect',{x:cx2,y:y+i*rh,width:ws[j],height:rh,class:'thin'});tx(cx2+(j?ws[j]/2:6),y+i*rh+15,c,i?'tc':'th',{'text-anchor':j?'middle':'start'});cx2+=ws[j]})});return y+all.length*rh+36}
+function detailRef(cx,cy,r,lbl,lx,ly){mk('circle',{cx:cx,cy:cy,r:r,class:'ph'});const a=Math.atan2(ly-cy,lx-cx);mk('line',{x1:cx+r*Math.cos(a),y1:cy+r*Math.sin(a),x2:lx,y2:ly,class:'lead'});tx(lx+(lx<cx?-4:4),ly+4,lbl,'dts',{'text-anchor':lx<cx?'end':'start'})}
+
+begin('sheet');
+mk('title',{id:'drawing-title'}).textContent='ASCII Horizon — arc construction, character sampling and layer registration';
+const mid={'text-anchor':'middle'};
+function rule(x1,y1,x2,y2,c='thin'){return mk('line',{x1,y1,x2,y2,class:c})}
+function heading(x,y,s,sub){tx(x,y,s,'vt');tx(x,y+19,sub,'tc')}
+
+notes([[1,'The outer crown fixes the horizon height.'],[2,'Each cell samples light at its center.'],[3,'The atlas runs from sparse to dense.'],[4,'Children sit above the clipped canvas.']]);
+
+heading(50,230,'Layer registration','Exploded view · common bounds');
+const plane=(y,cls)=>mk('path',{d:'M148 '+y+' l254 34 -69 54 -254 -34 Z',class:cls});
+
+plane(419,'well');plane(352,'obj');plane(285,'slot');
+
+rule(148,285,148,419,'cl');rule(333,373,333,507,'cl');
+tx(237,330,'CONTENT SLOT','dt',mid);nb(312,338,4);
+tx(237,399,'WEBGL CANVAS · FILL','dt',mid);
+tx(237,466,'ROOT · BACKGROUND','dt',mid);
+tx(50,543,'The host supplies the size and clips the field.','tc');
+tx(50,561,'A radial CSS glow appears when WebGL is unavailable.','tc');
+
+const x=490,y=145,w=710,h=335,cx=x+w/2;
+const unit=1.15*Math.min(h,.9*w),outer=.382*unit,inner=.29*unit;
+const crown=y+.275*h,cy=crown+outer,drop=.031*unit;
+function arcBranch(r,center,side,cls){
+  return mk('path',{d:'M'+cx+' '+(center-r)+' A'+r+' '+r+' 0 0 '+(side>0?1:0)+' '+(cx+side*r)+' '+center,class:cls});
+}
+
+for(const side of [-1,1])arcBranch(outer,cy,side,'thin');
+
+for(const side of [-1,1])arcBranch(inner,cy+drop,side,'thin');
+
+// Snap a schematic exposure of the two cores to the default character grid.
+const chars=' .=+xX0S8#@';
+function arcSignal(dx,dy,r,width){
+  const distance=Math.hypot(dx,dy);
+  const top=Math.max(0,-dy/Math.max(1,distance));
+  return Math.exp(-Math.abs(distance-r)/width)*top**1.4;
+}
+for(let row=0;row<Math.floor(h/16);row++){
+  const group=mk('g',{});
+  for(let col=0;col<Math.floor(w/9);col++){
+    const gx=x+Math.floor(w%9/2)+9*(col+.5);
+    const gy=y+h-Math.floor(h%16/2)-16*(row+.5);
+    let light=arcSignal(gx-cx,gy-cy,outer,11)+arcSignal(gx-cx,gy-cy-drop,inner,10);
+    for(let i=1;i<=4;i++){
+      const phase=i/5;
+      light+=.18*arcSignal(gx-cx,gy-cy-drop*(1-phase),inner+(outer-inner)*phase,3.5);
+    }
+    const index=Math.min(chars.length-1,Math.round(light*(chars.length-1)));
+    if(index)tx(gx,gy+4,chars[index],'glyph',mid,group);
+  }
+}
+
+rr(x,y,w,h,0,'border');
+rule(cx,y-10,cx,y+h+11,'cl');
+heading(x,61,'Field plan','Front elevation · default arc placement after the intro');
+dimH(x,x+w,115,y,y,'W');dimV(y,y+h,466,x,x,'H');
+dimV(y,crown,645,662,cx,'H1',{side:'l'});nb(665,crown-10,1);
+
+callout(cx+outer*.707,cy-outer*.707,1062,252,'R1');
+callout(cx+inner*.707,cy+drop-inner*.707,1059,324,'R2');
+rule(cx-11,cy,cx+11,cy,'thin');rule(cx-11,cy+drop,cx+11,cy+drop,'thin');
+detailRef(cx-51,crown+18,21,'Detail A',724,206);
+title(cx,524,'Outer and inner cores','Centerlines show the underlying arcs. Glyphs indicate sampled light.');
+
+
+let ty=table(1250,82,'Frame construction · CSS pixels',[
+ ['W','host width','[TBD] · caller'],['H','host height','[TBD] · caller'],
+ ['U','frame unit','1.15 × min(H, 0.9 × W)'],['H1','crown inset','horizon × H = 0.275 × H by default'],
+ ['R1','outer radius','0.382 × U'],['R2','inner radius','0.29 × U'],['S1','center drop','0.031 × U']]);
+
+ty=table(1250,ty,'Character grid · device pixels unless noted',[
+ ['P','pixel ratio','min(device pixel ratio, 2)'],['F','font size','15 CSS px · range 4–64'],
+ ['C1','cell width','max(2, round(0.6 × F × P))'],['C2','cell height','max(2, round(1.05 × F × P))'],
+ ['N','atlas slots','11 by default · range 2–24'],['W1','atlas width','N × C1 = 99 at defaults, P = 1']]);
+
+ty=table(1250,ty,'Field response',[
+ ['K','ripple count','4 by default · range 0–6'],['T','intro duration','2.4 s by default'],
+ ['R3','pointer falloff','120 CSS px · Gaussian scale']]);
+heading(1250,ty+5,'Registration','The grid splits the leftover pixels between opposite edges.');
+tx(1250,ty+55,'At P = 1 and F = 15, each cell occupies 9 × 16 device pixels.','tc');
+tx(1250,ty+77,'The atlas uses the resolved monospace font at F × P.','tc');
+
+rule(50,595,1200,595);
+heading(50,635,'Detail A   /   character cell','Enlarged raster · center sample and glyph placement');
+const gx=65,gy=715,cw=52,ch=cw*16/9;
+for(let i=0;i<5;i++)for(let j=0;j<2;j++)rr(gx+i*cw,gy+j*ch,cw,ch,0,i===2&&j===0?'well':'thin');
+dimH(gx+2*cw,gx+3*cw,693,gy,gy,'C1');
+dimV(gy,gy+ch,345,gx+5*cw,gx+5*cw,'C2',{side:'r'});
+const sx=gx+2.5*cw,sy=gy+ch/2;
+rule(sx-12,sy,sx+12,sy,'cl');rule(sx,sy-12,sx,sy+12,'cl');
+callout(sx,sy,102,782,'Sample',1);nb(301,876,2);
+tx(65,937,'Cell center selects a brightness level.','tc');
+tx(65,958,'Atlas glyphs are centered at 0.50 × C1, 0.54 × C2 from the top left.','tc');
+
+heading(437,635,'Glyph atlas','Single texture strip · default set in brightness order');
+const ax=440,ay=741,aw=30,ah=aw*16/9;
+dimH(ax,ax+chars.length*aw,710,ay,ay,'W1');
+Array.from(chars).forEach((glyph,i)=>{
+ rr(ax+i*aw,ay,aw,ah,0,'thin');
+ tx(ax+(i+.5)*aw,ay+ah*.54+5,glyph,'specimen',mid);
+});
+nb(754,816,3);
+tx(ax,839,'BLANK','sl');tx(ax+330,839,'DENSE','sl',{'text-anchor':'end'});
+tx(ax,884,'i = round(level × (N − 1))','dt');
+tx(ax,919,'Each retained cell reads its glyph from slot i.','tc');
+tx(ax,941,'The glow beneath it is sampled at every pixel.','tc');
+
+heading(832,635,'Arc section','Vertical axis · centers and crown separation');
+const zx=954,zy=881,zr=146,zi=zr*inner/outer,zd=zr*drop/outer;
+for(const [r,c] of [[zr,zy],[zi,zy+zd]]){
+ mk('path',{d:'M'+(zx-r*.72)+' '+(c-r*.694)+' A'+r+' '+r+' 0 0 1 '+(zx+r*.72)+' '+(c-r*.694),class:'thin'});
+ rule(zx-9,c,zx+9,c);
+}
+rule(zx,708,zx,920,'cl');
+dimV(zy-zr,zy,1105,zx,zx,'R1',{side:'r'});
+dimV(zy+zd-zi,zy+zd,1168,zx,zx,'R2',{side:'r'});
+callout(zx,zy+zd/2,906,919,'S1',-1);
+tx(832,960,'Crown separation = R1 − R2 + S1 = 0.123 × U.','tc');
+
+})();
+</script></body></html>

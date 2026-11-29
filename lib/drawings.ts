@@ -17,9 +17,6 @@ export interface ComponentDrawing {
 
 export type FilmCrop = [x: number, y: number, width: number, height: number];
 
-/** Written by scripts/measure-films.mjs after a film is rendered. */
-let filmCrops: Record<string, FilmCrop> | undefined;
-
 export function componentDrawing(slug: string): ComponentDrawing | undefined {
   const root = process.cwd();
   const svgPath = path.join(root, "content/drawings", `${slug}.svg`);
@@ -35,10 +32,10 @@ export function componentDrawing(slug: string): ComponentDrawing | undefined {
   };
 }
 
-function readFilmCrops(root: string) {
+/** A new measurement can arrive while the docs preview is running. */
+function readFilmCrops(root: string): Record<string, FilmCrop> {
   const manifest = path.join(root, "content/drawings/films.json");
-  filmCrops ??= existsSync(manifest) ? (JSON.parse(readFileSync(manifest, "utf8")) as Record<string, FilmCrop>) : {};
-  return filmCrops;
+  return existsSync(manifest) ? JSON.parse(readFileSync(manifest, "utf8")) : {};
 }
 
 function contentHash(file: string) {

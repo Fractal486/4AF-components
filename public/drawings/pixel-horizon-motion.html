@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pixel Horizon · Motion drawing</title>
+<style>
+:root{color-scheme:light;font:13px Helvetica,Arial,sans-serif;color:#111;background:#fff}
+*{box-sizing:border-box}
+body{margin:0;display:grid;grid-template-rows:minmax(0,1fr) auto;height:100dvh}
+#screen{position:relative;overflow:hidden}
+#stage{position:absolute;width:1920px;height:1080px;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--fit,1));background:#fff;overflow:hidden}
+.dw-cam{position:absolute;left:0;top:0;width:1700px;height:1060px;transform-origin:0 0}
+#stage svg{display:block;width:100%;height:100%}
+nav{display:flex;align-items:center;gap:16px;padding:10px 16px;border-top:1px solid #bbb;background:#fff}
+button{padding:6px 12px;background:white;border:1px solid #888;border-radius:5px;color:inherit;font:inherit;cursor:pointer}
+input{flex:1;min-width:30px;accent-color:#222}
+output{font-variant-numeric:tabular-nums}
+video{width:100%;height:100%;object-fit:contain}
+</style></head>
+<body><main id="screen" aria-label="Pixel Horizon motion drawing"><div id="stage"><div class="dw-cam"></div></div></main>
+<nav aria-label="Film playback"><button id="play">Play</button><input id="seek" aria-label="Film time" type="range" min="0" max="11" step="0.01" value="0"><output id="time">0.0 / 11 s</output></nav>
+<script>
+const duration=11;
+const screenEl=document.getElementById('screen'), stage=document.getElementById('stage'), cam=stage.firstElementChild;
+const play=document.getElementById('play'), seek=document.getElementById('seek'), time=document.getElementById('time');
+const clamp=n=>Math.min(1,Math.max(0,n));
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const ease=t=>t<.5?4*t*t*t:1-((-2*t+2)**3)/2;
+const out=t=>1-(1-t)**3;
+const camera=[
+  [0,841,245,6.2],[1.65,844,252,5.85],[3.6,844,306,2.03],[4.15,844,307,2.01],
+  [6.15,263,426,2.52],[6.95,242,426,2.49],[8.95,850,530,1.015],[11,850,530,1.001]
+];
+new ResizeObserver(()=>stage.style.setProperty('--fit',Math.min(screenEl.clientWidth/1920,screenEl.clientHeight/1080))).observe(screenEl);
+
+function animateSheet(svg){
+  const ns='http://www.w3.org/2000/svg';
+  const byId=id=>svg.querySelector('#'+id);
+  const elements=[];
+  // Solid strokes draw by length. Dashed constructions and lettering retain their printed marks.
+  function register(node,start,span,length){
+    const parts=node.children.length?Array.from(node.querySelectorAll('line,polyline,path,circle,rect,text')):[node];
+    parts.forEach((el,i)=>{
+      const a=start+span*i/Math.max(1,parts.length-1);
+      const draw=el.tagName!=='text' && ['border','obj','well','hug','thin','ext','dl','lead','nb'].includes(el.getAttribute('class'));
+      if(draw)el.setAttribute('pathLength',1);
+      elements.push({el,a,length,draw,last:-1});
+    });
+  }
+  const field=byId('field'), dim=byId('plan-dimensions');
+  const guide=document.createElementNS(ns,'g');
+  svg.insertBefore(guide,field);
+  function guideShape(tag,attrs){
+    const node=document.createElementNS(ns,tag);
+    Object.entries(attrs).forEach(([k,v])=>node.setAttribute(k,v));guide.append(node);return node;
+  }
+  // The opening cells occupy their exact positions on the plan's centered lattice.
+  for(let col=0;col<9;col++){
+    for(let row=0;row<3;row++){
+      const cell=guideShape('rect',{x:788.5+col*14,y:231.5+row*14,width:13,height:13,rx:1.5,class:'thin'});
+      register(cell,.04+Math.abs(col-4)*.088+row*.14,0,.49);
+    }
+  }
+  const w=678,h=346,x=505,y=156,cx=x+w/2,apex=y+.27*h,r=.68*w;
+  const sideY=apex+r-Math.sqrt(r*r-(w/2)**2);
+  for(const [end,sweep] of [[x,0],[x+w,1]]){
+    const arc=guideShape('path',{d:'M'+cx+' '+apex+' A'+r+' '+r+' 0 0 '+sweep+' '+end+' '+sideY,class:'thin'});
+    register(arc,.8,0,1.25);
+  }
+  const wipe=document.createElementNS(ns,'clipPath');
+  wipe.id='motion-wipe';const reveal=document.createElementNS(ns,'ellipse');wipe.append(reveal);svg.querySelector('defs').append(wipe);
+  reveal.setAttribute('cx',cx);reveal.setAttribute('cy',apex);field.setAttribute('clip-path','url(#motion-wipe)');
+  register(byId('plan-frame'),1.5,0,1);
+  register(byId('plan-title'),2.75,.16,.45);register(dim,2.5,.78,.52);
+  register(byId('layer-labels'),5.8,.82,.52);
+  register(svg.querySelector('.border'),7.4,0,1.0);
+  register(byId('reading'),7.8,.65,.45);register(byId('cell-detail'),7.55,.94,.6);
+  register(byId('section-curve'),7.8,.87,.6);register(byId('schedule'),8.03,1.05,.48);
+  const layers=['root-plane','canvas-plane','content-plane'].map(id=>{
+    const node=byId(id);
+    const matrix=node.transform.baseVal.consolidate().matrix;
+    return {node,target:[matrix.a,matrix.b,matrix.c,matrix.d,matrix.e,matrix.f]};
+  });
+  const flat=[1,0,0,1,x,y];
+  return function render(t){
+    let i=0;while(i<camera.length-2 && t>camera[i+1][0])i++;
+    const [a,ax,ay,az]=camera[i],[b,bx,by,bz]=camera[i+1],p=ease(seg(t,a,b));
+    const z=Math.exp(lerp(Math.log(az),Math.log(bz),p));
+    cam.style.transform='translate('+(960-lerp(ax,bx,p)*z)+'px,'+(540-lerp(ay,by,p)*z)+'px) scale('+z+')';
+    for(const item of elements){
+      const v=Math.round(seg(t,item.a,item.a+item.length)*400)/400;
+      if(v===item.last)continue;
+      item.last=v;
+      const style=item.el.style;
+      style.opacity=item.draw?Math.min(1,v*6):out(v);
+      if(item.draw){
+        style.strokeDasharray=v===1?'':'1 2';
+        style.strokeDashoffset=v===1?'':1-ease(v);
+        style.fillOpacity=out(seg(v,.55,1));
+      }
+    }
+    const revealProgress=ease(seg(t,1.35,3.25));
+    reveal.setAttribute('rx',500*revealProgress);reveal.setAttribute('ry',390*revealProgress);
+    guide.style.opacity=1-ease(seg(t,1.8,3));
+    const planAlpha=1-.88*ease(seg(t,4.15,5.05))+.88*ease(seg(t,7.25,8.9));
+    [field,dim,byId('plan-title'),byId('plan-frame')].forEach(node=>node.style.opacity=planAlpha);
+    layers.forEach(({node,target},n)=>{
+      const start=3.98+n*.14,v=ease(seg(t,start,start+1.93));
+      node.setAttribute('transform','matrix('+flat.map((k,j)=>lerp(k,target[j],v)).join(' ')+')');
+      node.style.opacity=out(seg(t,start,start+.68));
+      node.style.fillOpacity=out(seg(t,start+.5,start+1.26));
+    });
+  };
+}
+async function init(){
+  // Import the finished sheet so the film and printable drawing always use the same geometry.
+  const frame=document.createElement('iframe');frame.hidden=true;frame.src='pixel-horizon.html';
+  const loaded=new Promise(resolve=>frame.onload=resolve);document.body.append(frame);await loaded;
+  const doc=frame.contentDocument,svg=document.importNode(doc.getElementById('sheet'),true);
+  const css=Array.from(doc.querySelectorAll('style')).map(el=>el.textContent).join('\n');
+  const ink=document.createElement('style');
+  ink.textContent=Array.from(css.matchAll(/(?:^|\n)(:root|\.[a-z][\w-]*)\s*\{([^{}]*)\}/g),m=>
+    (m[1]===':root'?'#stage':'#stage '+m[1])+'{'+m[2]+'}').join('\n');
+  document.head.append(ink);cam.append(svg);frame.remove();
+  const render=animateSheet(svg);
+  window.R=render;
+  let t=matchMedia('(prefers-reduced-motion: reduce)').matches?duration:0;
+  let playing=false,started=0;
+  function show(){render(t);seek.value=t;time.textContent=t.toFixed(1)+' / 11 s';play.textContent=playing?'Pause':t===duration?'Replay':'Play'}
+  function tick(now){if(!playing)return;t=Math.min(duration,(now-started)/1000);playing=t<duration;show();if(playing)requestAnimationFrame(tick)}
+  play.onclick=()=>{playing=!playing;if(playing){if(t>=duration)t=0;started=performance.now()-t*1000;requestAnimationFrame(tick)}show()};
+  seek.oninput=()=>{playing=false;t=Number(seek.value);show()};
+  show();window.__READY__=true;
+}
+if(location.protocol==='file:'){
+  const video=document.createElement('video');video.controls=true;video.src='pixel-horizon-motion.mp4';
+  screenEl.replaceChildren(video);document.querySelector('nav').hidden=true;
+}else init();
+</script></body></html>
