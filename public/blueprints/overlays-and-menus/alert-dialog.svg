@@ -204,7 +204,7 @@
       <rect x="209" y="211" width="1022" height="298" rx="13" fill="#111111" pathLength="1" class="adbp-outline adbp-draw"/>
       <!-- The complete dialog enters as one surface; button presses compose inside. -->
       <g class="alert-dialog-bp-button-press" style="transform-origin: 1116.935px 426px">
-        <rect x="1051.87" y="392" width="130.13" height="68" rx="16" fill="#59312f"/>
+        <rect x="1051.87" y="392" width="130.13" height="68" rx="16" fill="#353632"/>
       </g>
 
       <g class="alert-dialog-bp-button-press" style="transform-origin: 969.9px 426px">

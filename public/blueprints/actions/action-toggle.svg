@@ -49,7 +49,7 @@
     Illustration inks simplify the surface; the spinner conveys pending work.
 
     Animation: outline 0-400ms; annotations 800-1000ms. Spinner fills stay visible.
-      Spinner fades slow smoothly from 0-900ms, settling with the top bar bright.
+      Spinner fades slow smoothly from 0-650ms, settling with the top bar bright.
       Static / reduced-motion rendering is fully visible with a stationary spinner.
   -->
   <defs>
@@ -67,7 +67,7 @@
         from { opacity: 0; }
       }
       /* Same phase as feedback-and-status/classic-loader.svg: q(u)=9*(2u-u*u),
-         u=t/900. Opacity-only trail; speed reaches zero with the top bar bright.
+         u=t/650. Opacity-only trail; speed reaches zero with the top bar bright.
          Static SVG opacities match the end pose, including reduced motion. */
       @keyframes action-toggle-bp-spinner-loader-partial {
         from { opacity: var(--action-toggle-bp-spinner-loader-initial); }
@@ -255,7 +255,7 @@
         .action-toggle-bp .at-new { animation: at-morph-in 300ms linear 250ms both; }
         .action-toggle-bp-button-press { animation: action-toggle-bp-button-press 500ms linear 150ms both; }
         .action-toggle-bp-spinner > rect {
-          animation: var(--action-toggle-bp-spinner-loader-animation, action-toggle-bp-spinner-loader-partial) 900ms cubic-bezier(.333333333, .666666667, .666666667, 1) backwards;
+          animation: var(--action-toggle-bp-spinner-loader-animation, action-toggle-bp-spinner-loader-partial) 650ms cubic-bezier(.333333333, .666666667, .666666667, 1) backwards;
         }
         .action-toggle-bp-draw {
           stroke-dasharray: 1;

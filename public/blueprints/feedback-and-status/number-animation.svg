@@ -37,14 +37,14 @@
        the units strip rolls through 6, 7, 8, 9, 0, carrying the tens 9 to 0
        and revealing the new hundreds 1 during the last cell of travel.
        Each row is 151.2 drawing units apart. Start at +604.8 and end at 0.
-       Hold a sharp, fully visible 96 for the first 120ms. Then one uninterrupted
+       Hold a sharp, fully visible 96 for the first 130ms. Then one uninterrupted
        520ms roll uses the source easing across all four cells, finishing at
-       640ms with no intermediate holds or easing restarts. It ends before
+       650ms with no intermediate holds or easing restarts. It ends before
        annotations appear. Source blur depth for delta=4 at this scale:
        min(1,4/4) * 36 * .09 * 3 = 9.72 drawing units, peaking at 15% and
        clearing by 62%. Opacity dips to .6 with the blur, then returns to 1.
        The resting soft-edge mask uses the source's default opacity stops.
-       Carry begins at 75% of travel: 122.2105ms into the roll, 242.2105ms overall.
+       Carry begins at 75% of travel: 122.2105ms into the roll, 252.2105ms overall.
        The remaining Bezier segment is normalized to (.106773,.696726,.319766,1)
        over 397.7895ms, keeping the tens carry synchronized with the units.
        The number recenters as the hundreds digit fades into place.
@@ -109,18 +109,18 @@
       }
       @media (prefers-reduced-motion: no-preference) {
         #number-animation-bp .na-strip {
-          animation: number-animation-bp-roll 520ms cubic-bezier(.32,.72,0,1) 120ms both,
-                     number-animation-bp-soften 520ms linear 120ms both;
+          animation: number-animation-bp-roll 520ms cubic-bezier(.32,.72,0,1) 130ms both,
+                     number-animation-bp-soften 520ms linear 130ms both;
         }
         #number-animation-bp .na-carry {
-          animation: number-animation-bp-carry 397.7895ms cubic-bezier(.106773,.696726,.319766,1) 242.2105ms both,
-                     number-animation-bp-carry-soften 397.7895ms linear 242.2105ms both;
+          animation: number-animation-bp-carry 397.7895ms cubic-bezier(.106773,.696726,.319766,1) 252.2105ms both,
+                     number-animation-bp-carry-soften 397.7895ms linear 252.2105ms both;
         }
         #number-animation-bp .na-hundreds {
-          animation: number-animation-bp-enter 397.7895ms ease-out 242.2105ms both;
+          animation: number-animation-bp-enter 397.7895ms ease-out 252.2105ms both;
         }
         #number-animation-bp .na-number {
-          animation: number-animation-bp-center 397.7895ms cubic-bezier(.106773,.696726,.319766,1) 242.2105ms both;
+          animation: number-animation-bp-center 397.7895ms cubic-bezier(.106773,.696726,.319766,1) 252.2105ms both;
         }
         #number-animation-bp .na-guide,
         #number-animation-bp .na-ruler,

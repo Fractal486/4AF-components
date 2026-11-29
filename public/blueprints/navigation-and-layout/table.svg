@@ -35,7 +35,7 @@
     Table bounds: x=224..1376, y=178..610. Caption line box: y=626..658.
     First body line box: y=265..305 (20px); first body border: y=320..322 (1px).
 
-    Animation: first separator 0..400ms; other separators 250..525ms;
+    Animation: first separator 0..400ms; other separators 300..650ms;
     all blue annotations 800..1000ms. Text remains visible. No repetition.
     Reduced motion and static renderers show the completed drawing immediately.
   -->
@@ -72,10 +72,10 @@
 
     <!-- Actual 1px cell separators. No final bottom border, frame, or vertical rules. -->
     <path d="M224 249H1376" pathLength="1" class="table-bp-solid table-bp-first"/>
-    <path d="M224 321H1376" pathLength="1" class="table-bp-solid" style="--table-bp-delay:250ms"/>
-    <path d="M224 393H1376" pathLength="1" class="table-bp-solid" style="--table-bp-delay:275ms"/>
-    <path d="M224 465H1376" pathLength="1" class="table-bp-solid" style="--table-bp-delay:300ms"/>
-    <path d="M224 537H1376" pathLength="1" class="table-bp-solid" style="--table-bp-delay:325ms"/>
+    <path d="M224 321H1376" pathLength="1" class="table-bp-solid" style="--table-bp-delay:300ms"/>
+    <path d="M224 393H1376" pathLength="1" class="table-bp-solid" style="--table-bp-delay:350ms"/>
+    <path d="M224 465H1376" pathLength="1" class="table-bp-solid" style="--table-bp-delay:400ms"/>
+    <path d="M224 537H1376" pathLength="1" class="table-bp-solid" style="--table-bp-delay:450ms"/>
 
     <!-- Measurement overlays stay above surfaces and below the text. -->
     <rect x="224" y="178" width="1152" height="432" class="table-bp-guide"/>

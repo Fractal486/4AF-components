@@ -47,7 +47,7 @@
         @keyframes textarea-bp-reveal { from { opacity: 0; } }
         #textarea-bp .textarea-bp-draw {
           stroke-dasharray: 1;
-          animation: textarea-bp-draw 200ms ease-out var(--textarea-bp-delay, 0ms) both;
+          animation: textarea-bp-draw 225ms ease-out var(--textarea-bp-delay, 0ms) both;
         }
         #textarea-bp .textarea-bp-outline { animation-duration: 400ms; }
         #textarea-bp .textarea-bp-measure,

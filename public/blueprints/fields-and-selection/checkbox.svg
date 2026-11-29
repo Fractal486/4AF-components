@@ -28,7 +28,7 @@
        The outline's 3-unit stroke sits inside the exact 32-unit border box.
        Native sequence from checkbox.tsx: .95 press on spring.press; the checked
        fill takes duration-base=200ms, then the tick draws for 200ms after 80ms.
-       Press 100..600ms, fill 350..550ms, tick 430..630ms; static state stays checked.
+       Press 150..650ms, fill 370..570ms, tick 450..650ms; static state stays checked.
        Dark background oklch(0.120 0 0) resolves to #060606.
   -->
   <defs>
@@ -99,8 +99,8 @@
         100% { transform: scale(1.000000); }
       }
       @media (prefers-reduced-motion: no-preference) {
-        #cbbp .cbbp-press { animation: cbbp-press 500ms linear 100ms both; }
-        #cbbp .cbbp-fill { animation: cbbp-fill 200ms cubic-bezier(.16,1,.3,1) 350ms both; }
+        #cbbp .cbbp-press { animation: cbbp-press 500ms linear 150ms both; }
+        #cbbp .cbbp-fill { animation: cbbp-fill 200ms cubic-bezier(.16,1,.3,1) 370ms both; }
         #cbbp .cbbp-draw {
           stroke-dasharray: 1;
           animation: cbbp-draw-line var(--cbbp-detail-duration) ease-out var(--cbbp-line-delay, 0ms) both;
@@ -118,7 +118,7 @@
   <!-- The parent becomes mixed when the first child is checked. -->
   <rect x="142" y="110" width="32" height="32" rx="8" fill="#353632" class="cbbp-fill"/>
   <rect x="143.5" y="111.5" width="29" height="29" rx="6.5" stroke="#a7a8a2" stroke-width="3" pathLength="1" class="cbbp-draw cbbp-outline"/>
-  <path d="M152.69 126h10.62" stroke="#c7c7c2" stroke-width="2.65" stroke-linecap="round" pathLength="1" class="cbbp-draw cbbp-check" style="--cbbp-line-delay:430ms"/>
+  <path d="M152.69 126h10.62" stroke="#c7c7c2" stroke-width="2.65" stroke-linecap="round" pathLength="1" class="cbbp-draw cbbp-check" style="--cbbp-line-delay:450ms"/>
   <text x="190" y="135.5" class="cbbp-content">Select all</text>
 
   <g class="cbbp-press">
@@ -137,7 +137,7 @@
   <text x="238" y="263.5" class="cbbp-content cbbp-unchecked">Replies</text>
   <g class="cbbp-press">
   <svg x="196.9" y="180.9" width="18.2" height="18.2" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-    <path d="M4.5 12.75l6 6 9-13.5" stroke="#c7c7c2" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" pathLength="1" class="cbbp-draw cbbp-check" style="--cbbp-line-delay:430ms"/>
+    <path d="M4.5 12.75l6 6 9-13.5" stroke="#c7c7c2" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" pathLength="1" class="cbbp-draw cbbp-check" style="--cbbp-line-delay:450ms"/>
   </svg>
   </g>
 

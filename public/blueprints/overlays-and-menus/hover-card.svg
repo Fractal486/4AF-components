@@ -31,7 +31,7 @@
     Placement gap: (290 - 272) / 3 = 6px, between layout boxes.
     Panel outline occupies its real 1px border; the avatar perimeter is illustration
       ink inset into its filled box and does not add a CSS border to the avatar.
-    Animation: panel stroke 0..400ms; avatar 250..450ms; underline 400..600ms;
+    Animation: panel stroke 0..400ms; avatar 250..450ms; underline 450..650ms;
       annotations 800..1000ms. Native popup enter runs 250..400ms, matching
       hover-card.tsx's bottom-side starting pose: opacity 0, scale .95,
       blur 4px, translateY -8px; at 3x these become blur 12 and translateY -24.
@@ -77,7 +77,7 @@
     <rect x="-588" y="-306" width="2496" height="1560" fill="#060606"/>
 
     <!-- The link stays fixed while the popup enters from its anchor edge. -->
-    <path d="M540 266H780" stroke="#a7a8a2" stroke-width="2.5" opacity=".7" pathLength="1" class="hover-card-bp-draw" style="--hover-card-bp-line-delay:400ms"/>
+    <path d="M540 266H780" stroke="#a7a8a2" stroke-width="2.5" opacity=".7" pathLength="1" class="hover-card-bp-draw" style="--hover-card-bp-line-delay:450ms"/>
     <text x="660" y="254" text-anchor="middle" class="hover-card-bp-trigger">@alexmorgan</text>
 
     <g class="hover-card-bp-enter">

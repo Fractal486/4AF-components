@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" id="matrix-loader-bp" width="1024" height="768" viewBox="-192 -144 1024 768" fill="none" role="img" aria-labelledby="matrix-loader-bp-title matrix-loader-bp-desc">
   <title id="matrix-loader-bp-title">Matrix Loader spacing</title>
-  <desc id="matrix-loader-bp-desc">The default small Matrix Loader in its scan pattern, enlarged twelve times. Four rows and four columns of 2 pixel square dots, separated by 2 pixel gaps, make a 14 by 14 pixel grid. In this blueprint, the four columns pulse from left to right, then settle with the first column highlighted. Measurement guides appear during the final pulse. Reduced motion makes the blueprint static immediately. The live loader continues looping at its configured duration under reduced motion; its default cycle is 1.2 seconds.</desc>
+  <desc id="matrix-loader-bp-desc">The default small Matrix Loader in its scan pattern, enlarged twelve times. Four rows and four columns of 2 pixel square dots, separated by 2 pixel gaps, make a 14 by 14 pixel grid. In this blueprint, the four columns pulse from left to right, then settle with the first column highlighted. Measurement guides appear after the final pulse. Reduced motion makes the blueprint static immediately. The live loader continues looping at its configured duration under reduced motion; its default cycle is 1.2 seconds.</desc>
   <!-- Sources: registry/ui/matrix-loader/matrix-loader.tsx;
        registry/ui/matrix-loader/matrix-loader.variants.ts;
        inspector/entries/matrix-loader.tsx; content/docs/matrix-loader.mdx;
@@ -17,18 +17,18 @@
        and y=156,204,252,300. Guides show actual first-row and first-column edges.
        Dark background oklch(0.120 0 0) resolves to #060606.
 
-       Scan delay = (index % 4)/10 * 1200ms: columns start at 0,120,240,360ms.
+       The desktop scan staggers columns by one tenth of its 1200ms cycle.
        Source opacity: .45 at 0%, 1 at 15%, .45 at 45% and 100%;
        easing cubic-bezier(.65,0,.35,1) between keyframes.
        Only the active first 45% of each cycle is needed for this one-pass drawing:
-       .45 to 1 in 180ms, then back to .45 in 360ms, total 540ms.
-       Remapping the peak to 100/3 percent retains the original timing and easing.
-       Last column settles at 360+540=900ms; the dormant tail is omitted.
+       .45 to 1, then back to .45. The blueprint fits the scan into 650ms.
+       Remapping the peak to 100/3 percent retains the original proportions and easing.
+       Last column settles at 260+390=650ms; the dormant tail is omitted.
        At the user's request, the final illustration highlights the first column.
-       Its initial pulse retains the source timing, then it returns to full opacity
-       over 720..900ms as the scan settles. PNG/reduced-motion uses this same pose.
-       Its 900ms animation starts immediately: peak at 20%, dim at 60%,
-       and final rise from 80% to 100%, completing at 900ms overall.
+       Its initial pulse retains the same pulse shape, then it returns to full opacity
+       over 520..650ms as the scan settles. PNG/reduced-motion uses this same pose.
+       Its 650ms animation starts immediately: peak at 20%, dim at 60%,
+       and final rise from 80% to 100%, completing at 650ms overall.
        Dots are visible at rest through every delay, using both fill mode.
        Blue guides, rulers, and labels fade together at 800..1000ms.
        No outlines are invented around the filled squares; no strokes need tracing.
@@ -54,11 +54,11 @@
       @keyframes matrix-loader-bp-annotate { from { opacity: 0; } }
       @media (prefers-reduced-motion: no-preference) {
         #matrix-loader-bp .matrix-loader-bp-dots {
-          animation: matrix-loader-bp-pulse 540ms cubic-bezier(.65, 0, .35, 1) var(--matrix-loader-bp-delay, 0ms) both;
+          animation: matrix-loader-bp-pulse 390ms cubic-bezier(.65, 0, .35, 1) var(--matrix-loader-bp-delay, 0ms) both;
         }
         #matrix-loader-bp .matrix-loader-bp-highlight {
           animation-name: matrix-loader-bp-highlight-pulse;
-          animation-duration: 900ms;
+          animation-duration: 650ms;
         }
         #matrix-loader-bp .matrix-loader-bp-ruler,
         #matrix-loader-bp .matrix-loader-bp-guide,
@@ -77,19 +77,19 @@
     <rect x="236" y="252" width="24" height="24"/>
     <rect x="236" y="300" width="24" height="24"/>
   </g>
-  <g class="matrix-loader-bp-dots" style="--matrix-loader-bp-delay:120ms">
+  <g class="matrix-loader-bp-dots" style="--matrix-loader-bp-delay:86.667ms">
     <rect x="284" y="156" width="24" height="24"/>
     <rect x="284" y="204" width="24" height="24"/>
     <rect x="284" y="252" width="24" height="24"/>
     <rect x="284" y="300" width="24" height="24"/>
   </g>
-  <g class="matrix-loader-bp-dots" style="--matrix-loader-bp-delay:240ms">
+  <g class="matrix-loader-bp-dots" style="--matrix-loader-bp-delay:173.333ms">
     <rect x="332" y="156" width="24" height="24"/>
     <rect x="332" y="204" width="24" height="24"/>
     <rect x="332" y="252" width="24" height="24"/>
     <rect x="332" y="300" width="24" height="24"/>
   </g>
-  <g class="matrix-loader-bp-dots" style="--matrix-loader-bp-delay:360ms">
+  <g class="matrix-loader-bp-dots" style="--matrix-loader-bp-delay:260ms">
     <rect x="380" y="156" width="24" height="24"/>
     <rect x="380" y="204" width="24" height="24"/>
     <rect x="380" y="252" width="24" height="24"/>

@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 -40 1280 800" role="img" aria-labelledby="ash-title ash-desc">
+  <title id="ash-title">ASCII Horizon spacing</title>
+  <desc id="ash-desc">A 336 by 168 pixel card shows the desktop ASCII Horizon in miniature. One blue line marks a 15px source glyph at the bright crown of the arch.</desc>
+  <!-- The card uses Halftone Horizon's 336 × 168 frame at 3 SVG units per CSS pixel.
+       Inside it, the desktop sample from registry/ui/ascii-horizon/ascii-horizon.tsx
+       uses a 1280 × 640 surface, 15px font, 9px advance and 16px rows.
+       The artwork is enlarged by 15% around the card center. -->
+  <defs>
+    <clipPath id="ash-canvas"><rect width="336" height="168"/></clipPath>
+    <radialGradient id="ash-outer" gradientUnits="userSpaceOnUse" cx="168" cy="120.00" r="97.80">
+      <stop offset="0.5501" stop-color="#a7a8a2" stop-opacity="0"/>
+      <stop offset="0.6933" stop-color="#a7a8a2" stop-opacity=".17"/>
+      <stop offset="0.7546" stop-color="#c7c7c2" stop-opacity=".73"/>
+      <stop offset="0.8057" stop-color="#a7a8a2" stop-opacity=".20"/>
+      <stop offset="1" stop-color="#92948d" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ash-inner" gradientUnits="userSpaceOnUse" cx="168" cy="125.99" r="80.03">
+      <stop offset="0.4502" stop-color="#a7a8a2" stop-opacity="0"/>
+      <stop offset="0.6251" stop-color="#a7a8a2" stop-opacity=".17"/>
+      <stop offset="0.7001" stop-color="#c7c7c2" stop-opacity=".55"/>
+      <stop offset="0.7626" stop-color="#a7a8a2" stop-opacity=".20"/>
+      <stop offset="1" stop-color="#92948d" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ash-crown" gradientUnits="userSpaceOnUse" cx="168" cy="61" r="78" gradientTransform="translate(0 21.35) scale(1 .65)">
+      <stop stop-color="white"/>
+      <stop offset=".32" stop-color="white" stop-opacity=".94"/>
+      <stop offset=".68" stop-color="white" stop-opacity=".4"/>
+      <stop offset=".92" stop-color="white" stop-opacity=".07"/>
+      <stop offset="1" stop-color="white" stop-opacity=".025"/>
+    </radialGradient>
+    <mask id="ash-crown-mask" maskUnits="userSpaceOnUse" x="86" y="26" width="164" height="82">
+      <rect x="86" y="26" width="164" height="82" fill="url(#ash-crown)"/>
+    </mask>
+    <radialGradient id="ash-bloom" gradientUnits="userSpaceOnUse" cx="168" cy="59" r="45" gradientTransform="translate(0 33.04) scale(1 .44)">
+      <stop stop-color="#c7c7c2" stop-opacity=".24"/>
+      <stop offset=".55" stop-color="#a7a8a2" stop-opacity=".11"/>
+      <stop offset="1" stop-color="#92948d" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ash-falloff" gradientUnits="userSpaceOnUse" x1="0" y1="44" x2="0" y2="116">
+      <stop stop-color="white"/><stop offset=".48" stop-color="white" stop-opacity=".8"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="ash-upper-arcs" maskUnits="userSpaceOnUse" x="0" y="0" width="336" height="168">
+      <rect width="336" height="168" fill="url(#ash-falloff)"/>
+    </mask>
+    <style>
+      .ash-outline { fill: none; stroke: #a7a8a2; stroke-width: 2; }
+      .ash-ruler { fill: none; stroke: #6889ff; stroke-width: 1.5625; }
+      .ash-guide { stroke-dasharray: 6.25 7.2917; opacity: .55; }
+      .ash-label { fill: #b8bab3; font: 500 30.7692px Inter, 'Segoe UI', Arial, sans-serif; font-variant-numeric: tabular-nums; }
+      @media (prefers-reduced-motion: no-preference) {
+        @keyframes ash-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+        @keyframes ash-reveal { from { opacity: 0; } }
+        .ash-outline { stroke-dasharray: 1; animation: ash-draw 400ms ease-out both; }
+        @keyframes ash-rise { from { opacity: 0; transform: scale(.55); } to { opacity: 1; transform: scale(1); } }
+        .ash-light { transform-origin: 168px 120.00px; animation: ash-rise 650ms cubic-bezier(.2,.65,.6,1) both; }
+        .ash-type { animation: ash-reveal 300ms ease-out 350ms both; }
+        .ash-annotations { animation: ash-reveal 200ms ease-out 800ms both; }
+      }
+    </style>
+  </defs>
+  <rect y="-40" width="1280" height="800" fill="#030303"/>
+  <g transform="translate(136 108) scale(3)" clip-path="url(#ash-canvas)">
+    <rect width="336" height="168" fill="#0b0b0a"/>
+    <g transform="translate(-25.2 -12.6) scale(1.15)">
+      <g mask="url(#ash-crown-mask)">
+        <g class="ash-light">
+          <g mask="url(#ash-upper-arcs)">
+            <rect width="336" height="168" fill="url(#ash-bloom)"/>
+            <rect width="336" height="168" fill="url(#ash-outer)"/>
+            <rect width="336" height="168" fill="url(#ash-inner)"/>
+          </g>
+        </g>
+        <svg width="336" height="168" viewBox="0 0 1280 640" aria-hidden="true">
+          <g class="ash-type" font-family="Consolas, monospace" font-size="15" text-anchor="middle" dominant-baseline="central">
+            <text y="120"><tspan x="653.5" fill="#65665f">.</tspan></text>
+            <text y="136"><tspan x="599.5" fill="#65665f">.</tspan><tspan x="653.5" fill="#73766e">=</tspan></text>
+            <text y="152"><tspan x="608.5" fill="#8a8c83">+</tspan><tspan x="626.5" fill="#9a9c93">x</tspan><tspan x="635.5" fill="#9a9c93">x</tspan><tspan x="653.5" fill="#8a8c83">+</tspan><tspan x="671.5" fill="#8a8c83">+</tspan><tspan x="689.5" fill="#8a8c83">+</tspan><tspan x="725.5" fill="#65665f">.</tspan></text>
+            <text y="168"><tspan x="545.5" fill="#73766e">=</tspan><tspan x="554.5" fill="#9a9c93">x</tspan><tspan x="563.5" fill="#9a9c93">x</tspan><tspan x="572.5" fill="#aaaca3">X</tspan><tspan x="581.5" fill="#aaaca3">X</tspan><tspan x="590.5" fill="#b9bbb2">0</tspan><tspan x="599.5" fill="#c8cac0">S</tspan><tspan x="608.5" fill="#c8cac0">S</tspan><tspan x="617.5" fill="#c8cac0">S</tspan><tspan x="626.5" fill="#d4d5cd">8</tspan><tspan x="635.5" fill="#c8cac0">S</tspan><tspan x="644.5" fill="#d4d5cd">8</tspan><tspan x="653.5" fill="#d4d5cd">8</tspan><tspan x="662.5" fill="#c8cac0">S</tspan><tspan x="671.5" fill="#c8cac0">S</tspan><tspan x="680.5" fill="#c8cac0">S</tspan><tspan x="689.5" fill="#b9bbb2">0</tspan><tspan x="698.5" fill="#b9bbb2">0</tspan><tspan x="707.5" fill="#aaaca3">X</tspan><tspan x="716.5" fill="#9a9c93">x</tspan><tspan x="725.5" fill="#8a8c83">+</tspan></text>
+            <text y="184"><tspan x="500.5" fill="#73766e">=</tspan><tspan x="527.5" fill="#9a9c93">x</tspan><tspan x="545.5" fill="#b9bbb2">0</tspan><tspan x="554.5" fill="#c8cac0">S</tspan><tspan x="563.5" fill="#d4d5cd">8</tspan><tspan x="572.5" fill="#d4d5cd">8</tspan><tspan x="581.5" fill="#d4d5cd">8</tspan><tspan x="590.5" fill="#d4d5cd">8</tspan><tspan x="599.5" fill="#d4d5cd">8</tspan><tspan x="608.5" fill="#c8cac0">S</tspan><tspan x="617.5" fill="#c8cac0">S</tspan><tspan x="626.5" fill="#c8cac0">S</tspan><tspan x="635.5" fill="#c8cac0">S</tspan><tspan x="644.5" fill="#d4d5cd">8</tspan><tspan x="653.5" fill="#d4d5cd">8</tspan><tspan x="662.5" fill="#d4d5cd">8</tspan><tspan x="671.5" fill="#d4d5cd">8</tspan><tspan x="680.5" fill="#d4d5cd">8</tspan><tspan x="689.5" fill="#d4d5cd">8</tspan><tspan x="698.5" fill="#d4d5cd">8</tspan><tspan x="707.5" fill="#d4d5cd">8</tspan><tspan x="716.5" fill="#d4d5cd">8</tspan><tspan x="725.5" fill="#d4d5cd">8</tspan><tspan x="734.5" fill="#c8cac0">S</tspan><tspan x="752.5" fill="#9a9c93">x</tspan><tspan x="761.5" fill="#8a8c83">+</tspan></text>
+            <text y="200"><tspan x="491.5" fill="#8a8c83">+</tspan><tspan x="500.5" fill="#9a9c93">x</tspan><tspan x="509.5" fill="#b9bbb2">0</tspan><tspan x="518.5" fill="#c8cac0">S</tspan><tspan x="527.5" fill="#c8cac0">S</tspan><tspan x="536.5" fill="#c8cac0">S</tspan><tspan x="545.5" fill="#b9bbb2">0</tspan><tspan x="554.5" fill="#b9bbb2">0</tspan><tspan x="563.5" fill="#b9bbb2">0</tspan><tspan x="581.5" fill="#b9bbb2">0</tspan><tspan x="590.5" fill="#b9bbb2">0</tspan><tspan x="599.5" fill="#b9bbb2">0</tspan><tspan x="608.5" fill="#b9bbb2">0</tspan><tspan x="617.5" fill="#b9bbb2">0</tspan><tspan x="626.5" fill="#b9bbb2">0</tspan><tspan x="635.5" fill="#b9bbb2">0</tspan><tspan x="644.5" fill="#aaaca3">X</tspan><tspan x="653.5" fill="#b9bbb2">0</tspan><tspan x="662.5" fill="#b9bbb2">0</tspan><tspan x="671.5" fill="#b9bbb2">0</tspan><tspan x="680.5" fill="#c8cac0">S</tspan><tspan x="689.5" fill="#b9bbb2">0</tspan><tspan x="698.5" fill="#c8cac0">S</tspan><tspan x="707.5" fill="#c8cac0">S</tspan><tspan x="716.5" fill="#c8cac0">S</tspan><tspan x="725.5" fill="#c8cac0">S</tspan><tspan x="734.5" fill="#c8cac0">S</tspan><tspan x="743.5" fill="#d4d5cd">8</tspan><tspan x="752.5" fill="#d4d5cd">8</tspan><tspan x="761.5" fill="#d4d5cd">8</tspan><tspan x="770.5" fill="#c8cac0">S</tspan><tspan x="788.5" fill="#8a8c83">+</tspan><tspan x="806.5" fill="#65665f">.</tspan></text>
+            <text y="216"><tspan x="446.5" fill="#65665f">.</tspan><tspan x="473.5" fill="#9a9c93">x</tspan><tspan x="482.5" fill="#b9bbb2">0</tspan><tspan x="491.5" fill="#c8cac0">S</tspan><tspan x="500.5" fill="#c8cac0">S</tspan><tspan x="509.5" fill="#b9bbb2">0</tspan><tspan x="527.5" fill="#9a9c93">x</tspan><tspan x="536.5" fill="#aaaca3">X</tspan><tspan x="554.5" fill="#9a9c93">x</tspan><tspan x="563.5" fill="#9a9c93">x</tspan><tspan x="572.5" fill="#8a8c83">+</tspan><tspan x="590.5" fill="#9a9c93">x</tspan><tspan x="608.5" fill="#9a9c93">x</tspan><tspan x="617.5" fill="#9a9c93">x</tspan><tspan x="626.5" fill="#9a9c93">x</tspan><tspan x="644.5" fill="#9a9c93">x</tspan><tspan x="653.5" fill="#9a9c93">x</tspan><tspan x="671.5" fill="#9a9c93">x</tspan><tspan x="680.5" fill="#9a9c93">x</tspan><tspan x="689.5" fill="#9a9c93">x</tspan><tspan x="707.5" fill="#9a9c93">x</tspan><tspan x="716.5" fill="#aaaca3">X</tspan><tspan x="725.5" fill="#aaaca3">X</tspan><tspan x="734.5" fill="#b9bbb2">0</tspan><tspan x="743.5" fill="#b9bbb2">0</tspan><tspan x="752.5" fill="#b9bbb2">0</tspan><tspan x="761.5" fill="#aaaca3">X</tspan><tspan x="770.5" fill="#c8cac0">S</tspan><tspan x="779.5" fill="#c8cac0">S</tspan><tspan x="788.5" fill="#d4d5cd">8</tspan><tspan x="797.5" fill="#b9bbb2">0</tspan><tspan x="806.5" fill="#9a9c93">x</tspan></text>
+            <text y="232"><tspan x="446.5" fill="#73766e">=</tspan><tspan x="464.5" fill="#c8cac0">S</tspan><tspan x="473.5" fill="#d4d5cd">8</tspan><tspan x="482.5" fill="#b9bbb2">0</tspan><tspan x="500.5" fill="#9a9c93">x</tspan><tspan x="509.5" fill="#9a9c93">x</tspan><tspan x="518.5" fill="#9a9c93">x</tspan><tspan x="563.5" fill="#9a9c93">x</tspan><tspan x="590.5" fill="#9a9c93">x</tspan><tspan x="617.5" fill="#9a9c93">x</tspan><tspan x="626.5" fill="#9a9c93">x</tspan><tspan x="635.5" fill="#9a9c93">x</tspan><tspan x="653.5" fill="#9a9c93">x</tspan><tspan x="662.5" fill="#8a8c83">+</tspan><tspan x="680.5" fill="#aaaca3">X</tspan><tspan x="698.5" fill="#aaaca3">X</tspan><tspan x="707.5" fill="#aaaca3">X</tspan><tspan x="716.5" fill="#aaaca3">X</tspan><tspan x="725.5" fill="#9a9c93">x</tspan><tspan x="734.5" fill="#9a9c93">x</tspan><tspan x="743.5" fill="#8a8c83">+</tspan><tspan x="770.5" fill="#aaaca3">X</tspan><tspan x="779.5" fill="#aaaca3">X</tspan><tspan x="788.5" fill="#aaaca3">X</tspan><tspan x="797.5" fill="#b9bbb2">0</tspan><tspan x="806.5" fill="#d4d5cd">8</tspan><tspan x="815.5" fill="#b9bbb2">0</tspan><tspan x="833.5" fill="#73766e">=</tspan><tspan x="842.5" fill="#65665f">.</tspan></text>
+            <text y="248"><tspan x="419.5" fill="#65665f">.</tspan><tspan x="428.5" fill="#73766e">=</tspan><tspan x="455.5" fill="#b9bbb2">0</tspan><tspan x="464.5" fill="#9a9c93">x</tspan><tspan x="473.5" fill="#8a8c83">+</tspan><tspan x="491.5" fill="#9a9c93">x</tspan><tspan x="518.5" fill="#8a8c83">+</tspan><tspan x="536.5" fill="#8a8c83">+</tspan><tspan x="545.5" fill="#8a8c83">+</tspan><tspan x="563.5" fill="#8a8c83">+</tspan><tspan x="581.5" fill="#aaaca3">X</tspan><tspan x="590.5" fill="#9a9c93">x</tspan><tspan x="608.5" fill="#aaaca3">X</tspan><tspan x="617.5" fill="#aaaca3">X</tspan><tspan x="635.5" fill="#aaaca3">X</tspan><tspan x="653.5" fill="#b9bbb2">0</tspan><tspan x="662.5" fill="#aaaca3">X</tspan><tspan x="680.5" fill="#aaaca3">X</tspan><tspan x="689.5" fill="#b9bbb2">0</tspan><tspan x="698.5" fill="#aaaca3">X</tspan><tspan x="707.5" fill="#9a9c93">x</tspan><tspan x="716.5" fill="#9a9c93">x</tspan><tspan x="725.5" fill="#9a9c93">x</tspan><tspan x="734.5" fill="#9a9c93">x</tspan><tspan x="752.5" fill="#9a9c93">x</tspan><tspan x="770.5" fill="#73766e">=</tspan><tspan x="779.5" fill="#8a8c83">+</tspan><tspan x="797.5" fill="#9a9c93">x</tspan><tspan x="815.5" fill="#9a9c93">x</tspan><tspan x="824.5" fill="#c8cac0">S</tspan><tspan x="833.5" fill="#aaaca3">X</tspan></text>
+            <text y="264"><tspan x="428.5" fill="#9a9c93">x</tspan><tspan x="437.5" fill="#b9bbb2">0</tspan><tspan x="455.5" fill="#8a8c83">+</tspan><tspan x="464.5" fill="#8a8c83">+</tspan><tspan x="473.5" fill="#8a8c83">+</tspan><tspan x="500.5" fill="#8a8c83">+</tspan><tspan x="509.5" fill="#8a8c83">+</tspan><tspan x="518.5" fill="#73766e">=</tspan><tspan x="545.5" fill="#9a9c93">x</tspan><tspan x="572.5" fill="#9a9c93">x</tspan><tspan x="581.5" fill="#aaaca3">X</tspan><tspan x="590.5" fill="#aaaca3">X</tspan><tspan x="599.5" fill="#aaaca3">X</tspan><tspan x="608.5" fill="#b9bbb2">0</tspan><tspan x="617.5" fill="#b9bbb2">0</tspan><tspan x="626.5" fill="#c8cac0">S</tspan><tspan x="635.5" fill="#c8cac0">S</tspan><tspan x="644.5" fill="#c8cac0">S</tspan><tspan x="653.5" fill="#c8cac0">S</tspan><tspan x="662.5" fill="#b9bbb2">0</tspan><tspan x="671.5" fill="#c8cac0">S</tspan><tspan x="680.5" fill="#b9bbb2">0</tspan><tspan x="689.5" fill="#c8cac0">S</tspan><tspan x="698.5" fill="#b9bbb2">0</tspan><tspan x="707.5" fill="#aaaca3">X</tspan><tspan x="716.5" fill="#aaaca3">X</tspan><tspan x="725.5" fill="#aaaca3">X</tspan><tspan x="734.5" fill="#aaaca3">X</tspan><tspan x="743.5" fill="#9a9c93">x</tspan><tspan x="752.5" fill="#8a8c83">+</tspan><tspan x="806.5" fill="#8a8c83">+</tspan><tspan x="824.5" fill="#8a8c83">+</tspan><tspan x="842.5" fill="#b9bbb2">0</tspan><tspan x="851.5" fill="#9a9c93">x</tspan></text>
+            <text y="280"><tspan x="437.5" fill="#73766e">=</tspan><tspan x="509.5" fill="#8a8c83">+</tspan><tspan x="554.5" fill="#b9bbb2">0</tspan><tspan x="563.5" fill="#b9bbb2">0</tspan><tspan x="572.5" fill="#b9bbb2">0</tspan><tspan x="581.5" fill="#b9bbb2">0</tspan><tspan x="590.5" fill="#b9bbb2">0</tspan><tspan x="599.5" fill="#aaaca3">X</tspan><tspan x="617.5" fill="#aaaca3">X</tspan><tspan x="626.5" fill="#9a9c93">x</tspan><tspan x="644.5" fill="#aaaca3">X</tspan><tspan x="671.5" fill="#aaaca3">X</tspan><tspan x="680.5" fill="#c8cac0">S</tspan><tspan x="689.5" fill="#c8cac0">S</tspan><tspan x="698.5" fill="#d4d5cd">8</tspan><tspan x="707.5" fill="#d4d5cd">8</tspan><tspan x="716.5" fill="#d4d5cd">8</tspan><tspan x="725.5" fill="#b9bbb2">0</tspan><tspan x="734.5" fill="#aaaca3">X</tspan><tspan x="743.5" fill="#9a9c93">x</tspan><tspan x="761.5" fill="#9a9c93">x</tspan><tspan x="833.5" fill="#73766e">=</tspan><tspan x="842.5" fill="#73766e">=</tspan><tspan x="851.5" fill="#9a9c93">x</tspan><tspan x="860.5" fill="#aaaca3">X</tspan></text>
+            <text y="296"><tspan x="401.5" fill="#73766e">=</tspan><tspan x="410.5" fill="#9a9c93">x</tspan><tspan x="464.5" fill="#73766e">=</tspan><tspan x="518.5" fill="#9a9c93">x</tspan><tspan x="527.5" fill="#b9bbb2">0</tspan><tspan x="536.5" fill="#b9bbb2">0</tspan><tspan x="545.5" fill="#aaaca3">X</tspan><tspan x="563.5" fill="#8a8c83">+</tspan><tspan x="581.5" fill="#73766e">=</tspan><tspan x="653.5" fill="#8a8c83">+</tspan><tspan x="680.5" fill="#8a8c83">+</tspan><tspan x="698.5" fill="#9a9c93">x</tspan><tspan x="725.5" fill="#9a9c93">x</tspan><tspan x="734.5" fill="#b9bbb2">0</tspan><tspan x="743.5" fill="#b9bbb2">0</tspan><tspan x="752.5" fill="#aaaca3">X</tspan><tspan x="770.5" fill="#73766e">=</tspan><tspan x="797.5" fill="#65665f">.</tspan><tspan x="869.5" fill="#9a9c93">x</tspan></text>
+            <text y="312"><tspan x="383.5" fill="#65665f">.</tspan><tspan x="401.5" fill="#9a9c93">x</tspan><tspan x="446.5" fill="#65665f">.</tspan><tspan x="500.5" fill="#8a8c83">+</tspan><tspan x="509.5" fill="#aaaca3">X</tspan><tspan x="518.5" fill="#8a8c83">+</tspan><tspan x="536.5" fill="#73766e">=</tspan><tspan x="554.5" fill="#73766e">=</tspan><tspan x="581.5" fill="#65665f">.</tspan><tspan x="653.5" fill="#65665f">.</tspan><tspan x="698.5" fill="#73766e">=</tspan><tspan x="734.5" fill="#73766e">=</tspan><tspan x="752.5" fill="#8a8c83">+</tspan><tspan x="761.5" fill="#9a9c93">x</tspan><tspan x="770.5" fill="#aaaca3">X</tspan><tspan x="824.5" fill="#65665f">.</tspan><tspan x="878.5" fill="#9a9c93">x</tspan><tspan x="887.5" fill="#73766e">=</tspan></text>
+            <text y="328"><tspan x="383.5" fill="#65665f">.</tspan><tspan x="392.5" fill="#8a8c83">+</tspan><tspan x="428.5" fill="#65665f">.</tspan><tspan x="455.5" fill="#65665f">.</tspan><tspan x="500.5" fill="#73766e">=</tspan><tspan x="545.5" fill="#65665f">.</tspan><tspan x="572.5" fill="#65665f">.</tspan><tspan x="599.5" fill="#65665f">.</tspan><tspan x="644.5" fill="#65665f">.</tspan><tspan x="716.5" fill="#65665f">.</tspan><tspan x="761.5" fill="#65665f">.</tspan><tspan x="770.5" fill="#73766e">=</tspan><tspan x="779.5" fill="#8a8c83">+</tspan><tspan x="788.5" fill="#9a9c93">x</tspan><tspan x="824.5" fill="#65665f">.</tspan><tspan x="887.5" fill="#73766e">=</tspan></text>
+            <text y="344"><tspan x="473.5" fill="#8a8c83">+</tspan></text>
+            <text y="360"><tspan x="806.5" fill="#65665f">.</tspan></text>
+            <text y="376"><tspan x="374.5" fill="#65665f">.</tspan></text>
+          </g>
+        </svg>
+      </g>
+    </g>
+  </g>
+  <rect x="136" y="108" width="1008" height="504" pathLength="1" class="ash-outline"/>
+  <g class="ash-annotations">
+    <path class="ash-ruler ash-guide" d="M136 619V658 M1144 619V658 M1151 108H1185 M1151 612H1185"/>
+    <path class="ash-ruler" d="M136 658H1144 M136 651v14 M1144 651v14 M1185 108V612 M1178 108h14 M1178 612h14"/>
+    <text x="640" y="711.385" text-anchor="middle" class="ash-label">336 px</text>
+    <text x="1175.385" y="83.692" text-anchor="middle" class="ash-label">168 px</text>
+    <path class="ash-ruler" d="M678.5 218 845 20h71"/>
+    <text x="930" y="32" class="ash-label">15 px</text>
+  </g>
+</svg>

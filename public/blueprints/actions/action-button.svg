@@ -53,10 +53,10 @@
        Spinner reuses the dropdown menu drawing's twelve 24 x 8 rounded bars,
        at x=73, y=46 in a 100-unit viewBox, rotated in 30-degree increments
        about (50,50). Scale .48 gives the 48-unit (16 CSS px) icon slot.
-       Its opacity trail advances clockwise and slows smoothly to rest over 900ms.
+       Its opacity trail advances clockwise and slows smoothly to rest over 650ms.
        Base: dark background token = oklch(0.120 0 0), approximately #060606.
 
-       Animation: outline 0..400ms, spinner 0..900ms, all annotations 800..1000ms.
+       Animation: outline 0..400ms, spinner 0..650ms, all annotations 800..1000ms.
        Text, component fill, and spinner bars remain visible. No loops. Reduced motion
        and static renderers receive the finished drawing without animation.
   -->
@@ -76,7 +76,7 @@
         from { opacity: 0; }
       }
       /* Same phase as feedback-and-status/classic-loader.svg: q(u)=9*(2u-u*u),
-         u=t/900. Opacity-only trail; speed reaches zero with the top bar bright.
+         u=t/650. Opacity-only trail; speed reaches zero with the top bar bright.
          Static SVG opacities match the end pose, including reduced motion. */
       @keyframes ab-spinner-loader-partial {
         from { opacity: var(--ab-spinner-loader-initial); }
@@ -265,7 +265,7 @@
         #action-button-blueprint .ab-new { animation: ab-morph-in 300ms linear 250ms both; }
         .action-button-bp-button-press { animation: action-button-bp-button-press 500ms linear 150ms both; }
         #action-button-blueprint .ab-spinner > rect {
-          animation: var(--ab-spinner-loader-animation, ab-spinner-loader-partial) 900ms cubic-bezier(.333333333, .666666667, .666666667, 1) backwards;
+          animation: var(--ab-spinner-loader-animation, ab-spinner-loader-partial) 650ms cubic-bezier(.333333333, .666666667, .666666667, 1) backwards;
         }
         #action-button-blueprint .ab-outline {
           stroke-dasharray: 1;

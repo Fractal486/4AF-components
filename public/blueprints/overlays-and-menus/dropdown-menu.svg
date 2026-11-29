@@ -31,7 +31,7 @@
       Checkbox mark: 70% of the 11px inner box = 7.7px, using the source path.
       Loading action: the 14px slot contains ClassicLoader's 100-unit viewBox at .42x.
       Its twelve 24 x 8 bars sit at 30-degree steps about (50,50). The opacity trail
-      advances clockwise and slows smoothly to rest over 900ms, matching
+      advances clockwise and slows smoothly to rest over 650ms, matching
       public/blueprints/feedback-and-status/classic-loader.svg.
       Shortcut: 11px type, 12px line box, 2px vertical padding = 16px high.
       Separator: 4px margin + 1px border + 4px margin = 9px total.
@@ -63,12 +63,12 @@
       #af-ddm-blueprint .af-ddm-spacing { stroke: #6889ff; stroke-width: 1.9531; stroke-dasharray: 7.8125 9.1146; opacity: .55; }
       #af-ddm-blueprint .af-ddm-icon { stroke: #a7a8a2; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
       /* Static final state is the default, including reduced-motion and PNG exports.
-         Outlines: 0-400ms. Details: 250-625ms. Spinner: 0-900ms. Annotations: 800-1000ms, once.
+         Outlines: 0-400ms. Details: 250-625ms. Spinner: 0-650ms. Annotations: 800-1000ms, once.
          All menu contents enter together; final fills and indicators remain visible. */
       @keyframes af-ddm-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
       @keyframes af-ddm-reveal { from { opacity: 0; } }
       /* Same phase as feedback-and-status/classic-loader.svg: q(u)=9*(2u-u*u),
-         u=t/900. Opacity-only trail; speed reaches zero with the top bar bright.
+         u=t/650. Opacity-only trail; speed reaches zero with the top bar bright.
          Static SVG opacities match the end pose, including reduced motion. */
       @keyframes af-ddm-spinner-loader-partial {
         from { opacity: var(--af-ddm-spinner-loader-initial); }
@@ -192,7 +192,7 @@
         #af-ddm-blueprint .af-ddm-enter { animation: af-ddm-enter 200ms cubic-bezier(.16,1,.3,1) 250ms both; }
         .dropdown-menu-bp-button-press { animation: dropdown-menu-bp-button-press 500ms linear 150ms both; }
         #af-ddm-blueprint .af-ddm-spinner > rect {
-          animation: var(--af-ddm-spinner-loader-animation, af-ddm-spinner-loader-partial) 900ms cubic-bezier(.333333333, .666666667, .666666667, 1) backwards;
+          animation: var(--af-ddm-spinner-loader-animation, af-ddm-spinner-loader-partial) 650ms cubic-bezier(.333333333, .666666667, .666666667, 1) backwards;
         }
         #af-ddm-blueprint .af-ddm-draw {
           stroke-dasharray: 1;

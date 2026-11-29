@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="-50 0 900 360" fill="none" role="img" aria-labelledby="text-shimmer-title text-shimmer-desc">
   <title id="text-shimmer-title">Text Shimmer spacing</title>
-  <desc id="text-shimmer-desc">The default demo label, Syncing changes…, drawn at three times actual size. Its line box is approximately 26 CSS pixels high, with zero padding. A highlight sweeps once during the 900 millisecond blueprint animation, then leaves a static label. Reduced motion keeps the label static throughout.</desc>
+  <desc id="text-shimmer-desc">The default demo label, Syncing changes…, drawn at three times actual size. Its line box is approximately 26 CSS pixels high, with zero padding. A highlight sweeps across the label in 650 milliseconds. Reduced motion keeps the label static throughout.</desc>
   <!-- Sources: registry/ui/text-shimmer/text-shimmer.tsx;
        inspector/entries/text-shimmer.tsx; app/globals.css;
        lib/component-catalog.ts (Feedback and status).
@@ -15,7 +15,7 @@
        Dark background: oklch(0.120 0 0), approximately #060606.
        No solid frame, icons, or dividers exist, so the first animation phase
        intentionally has no strokes to draw. Text remains visible; annotations
-       reveal from 800 to 1000ms. The shimmer sweeps once over 900ms alongside the annotation reveal, then stays outside the glyph clip.
+       reveal from 800 to 1000ms. The shimmer sweeps once over 650ms before the annotations appear, then stays outside the glyph clip.
        All guides measure the line box, not the glyph ink bounds. -->
   <defs>
     <clipPath id="text-shimmer-glyphs">
@@ -41,7 +41,7 @@
       @keyframes text-shimmer-blueprint-reveal { from { opacity: 0; } }
       @media (prefers-reduced-motion: no-preference) {
         .text-shimmer-highlight {
-          animation: text-shimmer-blueprint-sweep 900ms linear both;
+          animation: text-shimmer-blueprint-sweep 650ms linear both;
         }
         .text-shimmer-label, .text-shimmer-ruler, .text-shimmer-guide {
           animation: text-shimmer-blueprint-reveal 200ms ease-out 800ms both;

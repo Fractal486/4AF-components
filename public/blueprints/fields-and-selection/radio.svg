@@ -55,12 +55,12 @@
       @keyframes radio-bp-text-in { from { fill: #92948d; } to { fill: #c7c7c2; } }
       @keyframes radio-bp-text-out { from { fill: #c7c7c2; } to { fill: #92948d; } }
       @media (prefers-reduced-motion: no-preference) {
-        .radio-bp-dot-in { animation: radio-bp-dot-in 250ms ease-out 350ms both; }
-        .radio-bp-dot-out { animation: radio-bp-dot-out 200ms ease-out 350ms both; }
-        .radio-bp-well-in { animation: radio-bp-well-in 250ms ease-out 350ms both; }
-        .radio-bp-well-out { animation: radio-bp-well-out 250ms ease-out 350ms both; }
-        .radio-bp-text-in { animation: radio-bp-text-in 250ms ease-out 350ms both; }
-        .radio-bp-text-out { animation: radio-bp-text-out 250ms ease-out 350ms both; }
+        .radio-bp-dot-in { animation: radio-bp-dot-in 250ms ease-out 400ms both; }
+        .radio-bp-dot-out { animation: radio-bp-dot-out 200ms ease-out 400ms both; }
+        .radio-bp-well-in { animation: radio-bp-well-in 250ms ease-out 400ms both; }
+        .radio-bp-well-out { animation: radio-bp-well-out 250ms ease-out 400ms both; }
+        .radio-bp-text-in { animation: radio-bp-text-in 250ms ease-out 400ms both; }
+        .radio-bp-text-out { animation: radio-bp-text-out 250ms ease-out 400ms both; }
         .radio-bp-draw {
           stroke-dasharray: 1;
           animation: radio-bp-draw-line 200ms ease-out var(--radio-bp-line-delay, 0ms) both;

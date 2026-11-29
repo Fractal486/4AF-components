@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" id="scramble-text-bp" width="900" height="360" viewBox="0 0 900 360" fill="none" role="img" aria-labelledby="scramble-text-bp-title scramble-text-bp-desc">
   <title id="scramble-text-bp-title">Scramble Text spacing</title>
-  <desc id="scramble-text-bp-desc">Deploying changes… The default Scramble Text demo, drawn at three times CSS size. Its inherited line height is approximately 26 pixels, with zero padding. Symbols change every 32 milliseconds as the text resolves from left to right, preserving the space. The one-shot scramble finishes after 576 milliseconds; the measurement guides then appear. Reduced motion shows the completed label immediately.</desc>
+  <desc id="scramble-text-bp-desc">Deploying changes… The default Scramble Text demo, drawn at three times CSS size. Its inherited line height is approximately 26 pixels, with zero padding. Symbols change about every 36 milliseconds as the text resolves from left to right, preserving the space. The one-shot scramble finishes after 650 milliseconds; the measurement guides then appear. Reduced motion shows the completed label immediately.</desc>
   <!-- Sources: registry/ui/scramble-text/scramble-text.tsx;
        inspector/entries/scramble-text.tsx; content/docs/scramble-text.mdx;
        app/globals.css; lib/component-catalog.ts (Feedback and status).
@@ -27,12 +27,12 @@
        is the app's dark oklch(0.120 0 0).
 
        Signature animation: 18 graphemes including the space, reveal step
-       max(1,ceil(18/48)) = 1; one additional grapheme resolves every 32ms.
+       max(1,ceil(18/48)) = 1; one additional grapheme resolves per frame.
        The space at index 9 is preserved in every frame and consumes a reveal step.
        Frame 0 reproduces the source's stable hash; later frames are a pre-drawn
        sample of the source punctuation alphabet. CSS switches complete text
        frames without fading or sliding, so the unresolved suffix keeps scrambling.
-       Frames 0..17 each occupy exactly 32ms; the final label appears at 576ms.
+       The 18 frames divide the 650ms reveal evenly.
        No solid outlines, icons, or dividers exist to draw in the first phase.
        All blue guides, rulers, and labels fade in together from 800 to 1000ms.
        CSS-only, once, no scripts or loop. Each transient frame has no fill mode:
@@ -64,10 +64,10 @@
         #scramble-text-bp .scramble-text-bp-frames { display: inline; }
         #scramble-text-bp .scramble-text-bp-frames text {
           opacity: 0;
-          animation: scramble-text-bp-frame 32ms steps(1, end) var(--scramble-text-bp-delay, 0ms);
+          animation: scramble-text-bp-frame 36.111111ms steps(1, end) var(--scramble-text-bp-delay, 0ms);
         }
         #scramble-text-bp .scramble-text-bp-final {
-          animation: scramble-text-bp-resolve 576ms steps(1, end) both;
+          animation: scramble-text-bp-resolve 650ms steps(1, end) both;
         }
         #scramble-text-bp .scramble-text-bp-ruler,
         #scramble-text-bp .scramble-text-bp-guide,
@@ -86,23 +86,23 @@
   <g class="scramble-text-bp-content" aria-hidden="true">
   <g class="scramble-text-bp-frames">
     <text x="207.364" y="191.359" style="--scramble-text-bp-delay:0ms">=,^%+?+:{ |-.(%^&gt;.</text>
-    <text x="207.364" y="191.359" style="--scramble-text-bp-delay:32ms">D^#+((&gt;&gt;&amp; $)?($=&gt;^</text>
-    <text x="207.364" y="191.359" style="--scramble-text-bp-delay:64ms">De$`&lt;-$!] %.}_}][.</text>
-    <text x="207.364" y="191.359" style="--scramble-text-bp-delay:96ms">Dep`!&amp;}+? |&amp;`?~+[^</text>
-    <text x="207.364" y="191.359" style="--scramble-text-bp-delay:128ms">Depl:.]{) %#`((.-#</text>
-    <text x="207.364" y="191.359" style="--scramble-text-bp-delay:160ms">Deplo[{|? ,-_]+?$?</text>
-    <text x="207.364" y="191.359" style="--scramble-text-bp-delay:192ms">Deploy^$&lt; &lt;+)`*&lt;*`</text>
-    <text x="207.364" y="191.359" style="--scramble-text-bp-delay:224ms">Deployi-, %!&lt;[.{-^</text>
-    <text x="207.364" y="191.359" style="--scramble-text-bp-delay:256ms">Deployin# [)%[)+._</text>
-    <text x="207.364" y="191.359" style="--scramble-text-bp-delay:288ms">Deploying {-&lt;*~_([</text>
-    <text x="207.364" y="191.359" style="--scramble-text-bp-delay:320ms">Deploying .&amp;&amp;@+&amp;&lt;%</text>
-    <text x="207.364" y="191.359" style="--scramble-text-bp-delay:352ms">Deploying c():&gt;;@?</text>
-    <text x="207.364" y="191.359" style="--scramble-text-bp-delay:384ms">Deploying ch.@$?`!</text>
-    <text x="207.364" y="191.359" style="--scramble-text-bp-delay:416ms">Deploying cha-=`[]</text>
-    <text x="207.364" y="191.359" style="--scramble-text-bp-delay:448ms">Deploying chan!&gt;~.</text>
-    <text x="207.364" y="191.359" style="--scramble-text-bp-delay:480ms">Deploying chang({!</text>
-    <text x="207.364" y="191.359" style="--scramble-text-bp-delay:512ms">Deploying change#^</text>
-    <text x="207.364" y="191.359" style="--scramble-text-bp-delay:544ms">Deploying changes;</text>
+    <text x="207.364" y="191.359" style="--scramble-text-bp-delay:36.111111ms">D^#+((&gt;&gt;&amp; $)?($=&gt;^</text>
+    <text x="207.364" y="191.359" style="--scramble-text-bp-delay:72.222222ms">De$`&lt;-$!] %.}_}][.</text>
+    <text x="207.364" y="191.359" style="--scramble-text-bp-delay:108.333333ms">Dep`!&amp;}+? |&amp;`?~+[^</text>
+    <text x="207.364" y="191.359" style="--scramble-text-bp-delay:144.444444ms">Depl:.]{) %#`((.-#</text>
+    <text x="207.364" y="191.359" style="--scramble-text-bp-delay:180.555556ms">Deplo[{|? ,-_]+?$?</text>
+    <text x="207.364" y="191.359" style="--scramble-text-bp-delay:216.666667ms">Deploy^$&lt; &lt;+)`*&lt;*`</text>
+    <text x="207.364" y="191.359" style="--scramble-text-bp-delay:252.777778ms">Deployi-, %!&lt;[.{-^</text>
+    <text x="207.364" y="191.359" style="--scramble-text-bp-delay:288.888889ms">Deployin# [)%[)+._</text>
+    <text x="207.364" y="191.359" style="--scramble-text-bp-delay:325ms">Deploying {-&lt;*~_([</text>
+    <text x="207.364" y="191.359" style="--scramble-text-bp-delay:361.111111ms">Deploying .&amp;&amp;@+&amp;&lt;%</text>
+    <text x="207.364" y="191.359" style="--scramble-text-bp-delay:397.222222ms">Deploying c():&gt;;@?</text>
+    <text x="207.364" y="191.359" style="--scramble-text-bp-delay:433.333333ms">Deploying ch.@$?`!</text>
+    <text x="207.364" y="191.359" style="--scramble-text-bp-delay:469.444444ms">Deploying cha-=`[]</text>
+    <text x="207.364" y="191.359" style="--scramble-text-bp-delay:505.555556ms">Deploying chan!&gt;~.</text>
+    <text x="207.364" y="191.359" style="--scramble-text-bp-delay:541.666667ms">Deploying chang({!</text>
+    <text x="207.364" y="191.359" style="--scramble-text-bp-delay:577.777778ms">Deploying change#^</text>
+    <text x="207.364" y="191.359" style="--scramble-text-bp-delay:613.888889ms">Deploying changes;</text>
   </g>
   <text x="207.364" y="191.359" class="scramble-text-bp-final">Deploying changes…</text>
   </g>

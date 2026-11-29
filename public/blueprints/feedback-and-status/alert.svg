@@ -25,7 +25,7 @@
       @keyframes alert-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
       @keyframes alert-reveal { from { opacity: 0; } }
       @media (prefers-reduced-motion: no-preference) {
-        .alert-draw { stroke-dasharray: 1; animation: alert-draw 200ms ease-out var(--delay, 0ms) both; }
+        .alert-draw { stroke-dasharray: 1; animation: alert-draw 225ms ease-out var(--delay, 0ms) both; }
         .alert-outline { animation-duration: 400ms; }
         .alert-measure, .alert-guide, .alert-label { animation: alert-reveal 200ms ease-out 800ms both; }
       }

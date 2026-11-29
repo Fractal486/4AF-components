@@ -34,7 +34,7 @@
     Segoe UI baselines at line-box center + (2210 - 514) / 2048 * 26 / 2:
     165.77 and 255.77. Illustration uses the approved sans-serif stack.
 
-    The single structural divider draws from 0 to 400ms. There are no smaller
+    The single structural divider draws from 0 to 650ms. There are no smaller
     component strokes. All annotations fade together from 800 to 1000ms.
     Reduced-motion and static renderers show the complete drawing immediately.
   -->
@@ -51,7 +51,7 @@
       @media (prefers-reduced-motion: no-preference) {
         .separator-bp-divider {
           stroke-dasharray: 1;
-          animation: separator-bp-draw 400ms ease-out both;
+          animation: separator-bp-draw 650ms ease-out both;
         }
         .separator-bp-measure, .separator-bp-spacing, .separator-bp-label {
           animation: separator-bp-reveal 200ms ease-out 800ms both;

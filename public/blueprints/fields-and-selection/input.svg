@@ -46,7 +46,7 @@
       #input-blueprint .input-spacing { stroke: #6889ff; stroke-width: 1.6113; stroke-dasharray: 6.4453 7.5195; opacity: .55; }
 
       /* Fully visible by default, including static exports and reduced motion.
-         Outline: 0..400ms. Icon circle: 400..600ms; handle: 425..625ms.
+         Outline: 0..400ms. Icon circle: 400..625ms; handle: 425..650ms.
          All annotations: 800..1000ms. One iteration. */
       @keyframes input-blueprint-draw {
         from { stroke-dashoffset: 1; }
@@ -62,7 +62,7 @@
         }
         #input-blueprint .input-detail {
           stroke-dasharray: 1;
-          animation: input-blueprint-draw 200ms ease-out var(--input-line-delay, 400ms) both;
+          animation: input-blueprint-draw 225ms ease-out var(--input-line-delay, 400ms) both;
         }
         #input-blueprint .input-measure,
         #input-blueprint .input-spacing,

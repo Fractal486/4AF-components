@@ -26,7 +26,7 @@
       @media (prefers-reduced-motion: no-preference) {
         .sbl-frame { stroke-dasharray: 1; animation: sbl-draw 400ms ease-out both; }
         .sbl-nav-width, .sbl-shift, .sbl-rows, .sbl-card, .sbl-panel, .sbl-active {
-          animation-duration: 300ms;
+          animation-duration: 400ms;
           animation-timing-function: cubic-bezier(.25,1,.5,1);
           animation-delay: 250ms;
           animation-fill-mode: both;
@@ -37,7 +37,7 @@
         .sbl-card { animation-name: sbl-card-width; }
         .sbl-panel { animation-name: sbl-panel-width; }
         .sbl-active { animation-name: sbl-active-width; }
-        .sbl-nav-label { animation: sbl-reveal 250ms ease-out 250ms both; }
+        .sbl-nav-label { animation: sbl-reveal 350ms ease-out 250ms both; }
         .sbl-annotations { animation: sbl-reveal 200ms ease-out 800ms both; }
       }
     </style>

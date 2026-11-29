@@ -65,7 +65,7 @@
   <text x="345" y="402" class="sap-bp-option">Team</text>
   <text x="345" y="492" class="sap-bp-option">Activity</text>
   <text x="345" y="582" class="sap-bp-option">Settings</text>
-  <path d="m798 300 8 8 16-17" stroke="#c7c7c2" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" pathLength="1" class="sap-bp-draw" style="--line-delay:400ms"/>
+  <path d="m798 300 8 8 16-17" stroke="#c7c7c2" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" pathLength="1" class="sap-bp-draw" style="--line-delay:450ms"/>
 
   </g>
 
