@@ -307,6 +307,15 @@ function PlaygroundFrame({
             className={cn(
               "top-0 z-10 flex h-12 shrink-0 items-center justify-between gap-2 bg-background/75 px-3 backdrop-blur-md max-lg:hidden",
               view === "docs" && "lg:absolute lg:inset-x-0",
+              // A background demo runs up under the bar instead, so the controls sit on its own
+              // backdrop rather than on a band of page color.
+              // The tabs' track (the gap between its outline and the selected tab) takes a
+              // translucent tint, and the buttons' hover and open fills tint the backdrop
+              // instead of covering it with opaque muted.
+              view === "preview" && demo.fullBleed &&
+                // The tabs' track takes the page background solid, as the tabs show on the other
+                // playground pages, where the bar sits on the page.
+                "bg-transparent backdrop-blur-none lg:absolute lg:inset-x-0 [&_[data-slot=tabs-list]]:bg-background [&_:is(button,a):not([role=tab]):hover]:bg-foreground/10 [&_:is(button,a):not([role=tab])[aria-expanded=true]]:bg-foreground/10",
             )}
           >
             <div ref={tabsRowRef} className="flex items-center gap-2.5">
