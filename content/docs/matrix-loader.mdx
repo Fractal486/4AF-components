@@ -16,7 +16,7 @@ description: A compact loader of 3×3 to 8×8 squares or dots in a box of fixed 
 | `shape` | `"square"` | `"square"` cells or round `"dot"`s. |
 | `gaps` | `true` | Space between the dots. `false` lets them touch: each dot takes an even, whole-device-pixel share of the box, so every grid fits every size. |
 | `size` | `"sm"` | The loader's overall size, whatever the grid: `"sm"` is 14px, `"md"` 18px, and `"lg"` 25px. At 4×4 these give 2px dots with 2px gaps, 3px with 2px, and 4px with 3px. |
-| `palette` | `"ink"` | The dots' color: `"ink"` (the theme's foreground), or `"red"`, `"ring"` (the default theme's focus blue), `"yellow"`, or `"purple"`. Every palette dims resting dots, even scan's and hash's, and brings only lit dots up to full. A colored palette is a heat map besides: a dot's brightness picks its color, from a dark tint at rest through the saturated color to white only at its peak, with a soft glow. |
+| `palette` | `"ink"` | The dots' color: `"ink"` (the theme's foreground), or `"ember"` (red), `"ring"` (the default theme's focus blue), `"sodium"` (amber), or `"nebula"` (violet). Every palette dims resting dots, even scan's and hash's, and brings only lit dots up to full. A colored palette is a heat map besides: a dot's brightness picks its color, from a dark tint at rest through the saturated color to white only at its peak, with a soft glow. |
 | `duration` | pattern's cycle | Seconds per cycle; delays scale with it. Non-positive or non-finite values fall back to the pattern's cycle. |
 | `loading` | `true` | Whether to show the spinner. `false` renders nothing, including no accessible status or reserved space. Visibility changes immediately. |
 | `label` | — | An accessible status name; omit it for a decorative loader. |

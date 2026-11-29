@@ -31,7 +31,7 @@ export type MatrixLoaderVariant =
 export type MatrixLoaderSize = NonNullable<MatrixLoaderVariants["size"]>;
 export type MatrixLoaderShape = NonNullable<MatrixLoaderVariants["shape"]>;
 export type MatrixLoaderGrid = 3 | 4 | 5 | 6 | 7 | 8;
-export type MatrixLoaderPalette = "ink" | "red" | "ring" | "yellow" | "purple";
+export type MatrixLoaderPalette = "ink" | "ember" | "ring" | "sodium" | "nebula";
 
 type Rgb = readonly [number, number, number];
 
@@ -66,7 +66,7 @@ const RAMP_LEVELS = [0, 0.1, 0.5, 0.75, 0.9, 1] as const;
  */
 export const MATRIX_LOADER_PALETTES: Record<MatrixLoaderPalette, MatrixLoaderTones> = {
   ink: { color: "var(--foreground)" },
-  red: {
+  ember: {
     color: "oklch(0.62 0.21 33)",
     ramp: [[0, 0, 0], [0.2, 0.06, 0.04], [0.3, 0.08, 0.05], [0.85, 0.25, 0.12], [0.98, 0.58, 0.4], [1, 0.96, 0.93]],
   },
@@ -74,11 +74,11 @@ export const MATRIX_LOADER_PALETTES: Record<MatrixLoaderPalette, MatrixLoaderTon
     color: "oklch(0.62 0.19 255)",
     ramp: [[0, 0, 0], [0.04, 0.08, 0.2], [0.06, 0.12, 0.32], [0.25, 0.52, 0.95], [0.62, 0.83, 1], [0.95, 0.98, 1]],
   },
-  yellow: {
+  sodium: {
     color: "oklch(0.8 0.16 75)",
     ramp: [[0, 0, 0], [0.2, 0.12, 0.03], [0.3, 0.18, 0.04], [0.93, 0.64, 0.15], [0.99, 0.85, 0.48], [1, 0.98, 0.92]],
   },
-  purple: {
+  nebula: {
     color: "oklch(0.62 0.18 292)",
     ramp: [[0, 0, 0], [0.12, 0.07, 0.22], [0.18, 0.11, 0.32], [0.55, 0.42, 0.93], [0.8, 0.72, 1], [0.97, 0.95, 1]],
   },

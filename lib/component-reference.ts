@@ -85,7 +85,7 @@ import {
       "",
       '<MatrixLoader loading={isLoading} variant="helix" grid={5} shape="dot" label="Loading" />',
       "",
-      '<MatrixLoader variant="beacon" grid={8} size="lg" palette="red" gaps={false} />',
+      '<MatrixLoader variant="beacon" grid={8} size="lg" palette="ember" gaps={false} />',
     ].join("\n"),
   },
   "classic-loader": {

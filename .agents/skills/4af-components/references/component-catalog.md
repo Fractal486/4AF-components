@@ -67,7 +67,7 @@ component keeps its own element. Content slots and render callbacks for data are
 | [`scramble-text`](https://4af.selfsimilar.dev/docs/scramble-text.md) | A brief random-character text reveal. Native span props and refs reach the root. | None; fixed span. |
 | [`blur-text`](https://4af.selfsimilar.dev/docs/blur-text.md) | Text that blurs and rises in, letter by letter or word by word. | None. |
 | [`ascii-loader`](https://4af.selfsimilar.dev/docs/ascii-loader.md) | A compact text spinner. Native span props and refs reach the root. | None; fixed span. |
-| [`matrix-loader`](https://4af.selfsimilar.dev/docs/matrix-loader.md) | A 3×3 to 8×8 grid of animated squares or dots in a box of fixed size, laid out on whole device pixels, with ten patterns, five color palettes (ink, or red, ring, yellow, and purple heat maps), and an optional no-gaps layout. | None. |
+| [`matrix-loader`](https://4af.selfsimilar.dev/docs/matrix-loader.md) | A 3×3 to 8×8 grid of animated squares or dots in a box of fixed size, laid out on whole device pixels, with ten patterns, five color palettes (ink, or ember, ring, sodium, and nebula heat maps), and an optional no-gaps layout. | None. |
 | [`classic-loader`](https://4af.selfsimilar.dev/docs/classic-loader.md) | The default radial spinner, installed automatically with loading components. | `asChild`. |
 
 ### Navigation and layout

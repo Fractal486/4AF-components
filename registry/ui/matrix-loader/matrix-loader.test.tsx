@@ -117,8 +117,8 @@ describe("MatrixLoader", () => {
     expect(root()).toHaveAttribute("data-palette", "ink");
     expect(root().getAttribute("style") ?? "").toContain("--matrix-active: var(--foreground)");
 
-    rerender(<MatrixLoader palette="red" />);
-    expect(root()).toHaveAttribute("data-palette", "red");
+    rerender(<MatrixLoader palette="ember" />);
+    expect(root()).toHaveAttribute("data-palette", "ember");
     // A colored palette draws white dots through its ramp filter.
     expect(root().getAttribute("style") ?? "").toContain("--matrix-active: white");
     expect(root().getAttribute("style") ?? "").toMatch(/filter: url\("?#matrix-ramp-[a-zA-Z0-9-]+"?\)/);

@@ -22,7 +22,7 @@ const PATTERNS = [
 ] as const;
 
 const GRIDS = ["3×3", "4×4", "5×5", "6×6", "7×7", "8×8"] as const;
-const PALETTES = ["ink", "red", "ring", "yellow", "purple"] as const satisfies readonly MatrixLoaderPalette[];
+const PALETTES = ["ink", "ember", "ring", "sodium", "nebula"] as const satisfies readonly MatrixLoaderPalette[];
 
 export const matrixLoaderEntry = defineEntry({
   slug: "matrix-loader",
