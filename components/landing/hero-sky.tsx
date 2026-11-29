@@ -4,22 +4,13 @@ import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "re
 import { asciiHorizonEntry, CHARACTER_SETS } from "@/inspector/entries/ascii-horizon";
 import { pixelHorizonEntry } from "@/inspector/entries/pixel-horizon";
 import { initialValues, type ControlValues } from "@/inspector/schema";
-import {
-  ASCII_CHARACTER_ICONS,
-  ASCII_PALETTE_ICONS,
-  FAINT,
-  FILLED,
-  Icon,
-  PIXEL_PALETTE_ICONS,
-  SOLID,
-} from "@/inspector/setting-icons";
+import { ASCII_CHARACTER_ICONS, ASCII_PALETTE_ICONS, PIXEL_PALETTE_ICONS } from "@/inspector/setting-icons";
 import { NavIcon } from "@/components/site/nav-icons";
 import { cn } from "@/registry/lib/cn";
 import { prefersReducedMotion } from "@/registry/lib/reduced-motion";
 import { AsciiHorizon } from "@/registry/ui/ascii-horizon/ascii-horizon";
 import {
   ContextMenu,
-  ContextMenuCheckboxItem,
   ContextMenuContent,
   ContextMenuLabel,
   ContextMenuRadioGroup,
@@ -68,25 +59,11 @@ const SKY_ICONS = {
   ascii: <NavIcon href="/docs/ascii-horizon" />,
 } as const;
 
-/** Hover: a pointer with the light it gathers. Animate: a play mark trailing motion lines. */
-const HOVER_ICON = (
-  <Icon>
-    <circle cx="6.5" cy="6.5" r="4.5" {...FILLED} strokeOpacity={0.4} />
-    <path d="M7 7l6.5 2.5-2.75 1.25L9.5 13.5Z" {...SOLID} />
-  </Icon>
-);
-const ANIMATE_ICON = (
-  <Icon>
-    <path d="M7 4.25v7.5L13 8Z" {...FILLED} />
-    <path d="M2 5.5h2.5M1.5 8h3M2 10.5h2.5" {...FAINT} />
-  </Icon>
-);
-
 const title = (option: string) => option.charAt(0).toUpperCase() + option.slice(1);
 
 /**
  * The landing hero's sky, with a context menu on open space to change it: the background, its
- * palette, ASCII Horizon's characters, and hover and animation. Both skies stay mounted; the
+ * palette and ASCII Horizon's characters. Both skies stay mounted; the
  * one out of view is paused and hidden. Switching crossfades through a blur.
  */
 export function HeroSky({ className, children }: { className?: string; children: ReactNode }) {
@@ -235,21 +212,6 @@ export function HeroSky({ className, children }: { className?: string; children:
               </ContextMenuSub>
             </>
           )}
-          <ContextMenuSeparator />
-          <ContextMenuCheckboxItem
-            icon={HOVER_ICON}
-            checked={values.hover}
-            onCheckedChange={(checked) => set("hover", checked)}
-          >
-            Hover
-          </ContextMenuCheckboxItem>
-          <ContextMenuCheckboxItem
-            icon={ANIMATE_ICON}
-            checked={values.animate}
-            onCheckedChange={(checked) => set("animate", checked)}
-          >
-            Animate
-          </ContextMenuCheckboxItem>
         </ContextMenuContent>
       </ContextMenu>
       <div ref={setPortal} className="dark contents" />
