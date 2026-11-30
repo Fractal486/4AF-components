@@ -9,7 +9,7 @@
    Closing doesn't reverse that: everything fades and blurs where it stands, all at once,
    and only once hidden steps back to the left, ready for the next opening. Rows keep their
    own hover colour transition, undelayed. */
-[data-rail-overlay] :is([data-rail-enter], [data-rail-row], [data-rail-end]) {
+[data-rail-overlay] :is([data-rail-enter], [data-rail-row], [data-rail-heading-ticks], [data-rail-end]) {
   opacity: 0;
   filter: blur(4px);
   translate: -10px 0;
@@ -20,7 +20,7 @@
     color var(--duration-slow) var(--ease-out);
 }
 
-[data-rail-overlay][data-open] :is([data-rail-enter], [data-rail-row], [data-rail-end]) {
+[data-rail-overlay][data-open] :is([data-rail-enter], [data-rail-row], [data-rail-heading-ticks], [data-rail-end]) {
   opacity: 1;
   filter: blur(0);
   translate: 0 0;
@@ -29,6 +29,11 @@
     filter var(--duration-slower) var(--ease-out) var(--enter-delay, 0ms),
     translate var(--duration-slower) var(--ease-out) var(--enter-delay, 0ms),
     color var(--duration-slow) var(--ease-out);
+}
+
+/* A drawer can restore focus to its trigger after Ctrl+B closes it. */
+[data-sidebar-shortcut] button[aria-keyshortcuts~="Control+B"]:focus-visible {
+  box-shadow: none;
 }
 
 /* The hero behind the open rail blurs and dims, easing off toward the page. */
@@ -45,4 +50,28 @@
    hard dark band; the floating rail goes without them. */
 [data-rail-overlay] [data-rail-edge] {
   display: none;
+}
+
+/* The label and the scrolling body share one grid cell. Fade only the body
+   between 25px and 52px from the scrollport's top, below the label's ink. */
+[data-rail-section-body] {
+  --rail-fade-end: 52px;
+  mask-image: linear-gradient(to bottom, transparent calc(50% - 27px), black 50%);
+  mask-size: 100% 200%;
+  mask-repeat: no-repeat;
+  mask-position: 0 calc(100% + max(0px, var(--rail-viewport-top, -100vh) + var(--rail-fade-end)));
+}
+
+@supports (animation-range: exit-crossing) and (animation-timeline: view(block)) {
+  [data-rail-section-body] {
+    animation: rail-section-fade linear both;
+    /* Keep tracking until the section's bottom clears the pinned label. */
+    animation-timeline: view(block 0px);
+    animation-range: exit-crossing calc(-1 * var(--rail-fade-end)) exit-crossing 100%;
+  }
+
+  @keyframes rail-section-fade {
+    from { mask-position: 0 100%; }
+    to { mask-position: 0 var(--rail-fade-end); }
+  }
 }

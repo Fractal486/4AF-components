@@ -41,7 +41,7 @@ export function DrawerNav({
     // area's overflow attributes. Masked to the same gradient as the colour, so rows soften
     // progressively as they reach the edge.
     <div className="group/drawer-nav relative flex min-h-0 flex-1 flex-col">
-      <ScrollArea fade={false} className="min-h-0 flex-1" viewportRef={viewportRef}>
+      <ScrollArea fade={false} className="min-h-0 flex-1" viewportClassName="scroll-pt-8" viewportRef={viewportRef}>
         <nav aria-label="Site" className={className}>
           {nav.map((group, index) => (
             // The unlabelled lead group is the overview: a Home row above the first section.
@@ -51,7 +51,7 @@ export function DrawerNav({
               className={cn("flex flex-col p-2", !group.label && "pb-0")}
             >
               {group.label ? (
-                <h2 className="flex h-8 shrink-0 items-center px-2 text-xs font-medium text-foreground/70">
+                <h2 className="sticky top-0 z-10 flex h-8 shrink-0 items-center bg-surface-raised px-2 text-xs font-medium text-foreground/70">
                   {group.label}
                 </h2>
               ) : null}

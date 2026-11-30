@@ -117,6 +117,11 @@ const tracksOf = (row: Element) =>
  */
 const HEADING_FADE = [0.25, 0.5, 0.75];
 
+// A heading and its scrolling ticks share their section's ruler values and entrance delay.
+function rulerStyle(row: HTMLElement) {
+  return row.hasAttribute("data-rail-heading") && row.parentElement ? row.parentElement.style : row.style;
+}
+
 /**
  * Writes the lens onto the rows as custom properties: `--lens-r{n}` is how far the rule
  * on the row's nth track reaches (0–1), `--lens-c{n}` how much accent it takes. Distance
@@ -143,6 +148,7 @@ function focusLens(nav: HTMLElement, hovered: Element | null) {
   rows.forEach((row, index) => {
     const lit = row === hovered;
     const isHeading = row.hasAttribute("data-rail-heading");
+    const style = rulerStyle(row);
     const inSection = (candidate: Element | undefined) =>
       section !== undefined && candidate?.closest("[data-rail-group]") === section;
     for (let tick = 0; tick < tracksOf(row); tick++) {
@@ -155,19 +161,19 @@ function focusLens(nav: HTMLElement, hovered: Element | null) {
       const reach =
         tick === 0 && row === current ? 1 : (LENS_REACH[distance] ?? 0);
       const marked = tick === 0 && !isHeading && (lit || row === current);
-      row.style.setProperty(`--lens-r${tick}`, String(reach));
+      style.setProperty(`--lens-r${tick}`, String(reach));
       // The accent fades evenly, tick by tick, and more gently than the length, so the far
       // ticks, which barely lengthen, still read as part of the lens.
       const tint = Math.max(0, 1 - distance / LENS_REACH.length);
-      row.style.setProperty(`--lens-c${tick}`, String(marked ? 1 : tint));
+      style.setProperty(`--lens-c${tick}`, String(marked ? 1 : tint));
     }
     row.toggleAttribute("data-lit", lit);
   });
 
   // Fade the ticks around each heading's label: the space track above it and the previous
   // row's two minors, then the three minors below it.
-  const fade = (row: HTMLElement | undefined, tick: number, opacity: number) =>
-    row?.style.setProperty(`--lens-o${tick}`, String(opacity));
+  const fade = (row: HTMLElement, tick: number, opacity: number) =>
+    rulerStyle(row).setProperty(`--lens-o${tick}`, String(opacity));
   for (const row of rows) for (let tick = 0; tick < tracksOf(row); tick++) fade(row, tick, 1);
   rows.forEach((row, index) => {
     if (!row.hasAttribute("data-rail-heading")) return;
@@ -222,20 +228,27 @@ function Rule({ tick, rest, color }: { tick: number; rest: number; color: string
 }
 
 /**
- * A row's rules and its label, which sits on the first of the three tracks.
- *
- * A group heading passes no `rule`: it draws no rule of its own and its label stands in the
- * rule column, flush with the start of the ruler, while its minor ticks keep the ruler
- * running beneath it. Headings are told apart by where they sit, not by length or
- * brightness, which belong to the lens and the current page.
+ * An item label sits on its first track. A heading leaves its label track empty because
+ * its sticky trigger is a sibling of the scrolling ruler.
  */
-function RailRow({ rule, children }: { rule?: number; children: ReactNode }) {
+function RailRow({ rule, children }: { rule?: number; children?: ReactNode }) {
   const heading = rule === undefined;
   const tracks = heading ? HEADING_TRACKS : 3;
   const grid = { gridTemplateRows: `repeat(${tracks}, minmax(0, 1fr))` };
   const minor = (tick: number) => (
     <Rule key={tick} tick={tick} rest={RULE_PX.minor} color="var(--color-border)" />
   );
+  if (heading) {
+    return (
+      <span aria-hidden data-rail-heading-ticks="" className="pointer-events-none grid items-center" style={{ ...grid, height: tracks * TRACK_PX }}>
+        {minor(0)}
+        <span />
+        {minor(2)}
+        {minor(3)}
+        {minor(4)}
+      </span>
+    );
+  }
 
   return (
     <span
@@ -247,36 +260,17 @@ function RailRow({ rule, children }: { rule?: number; children: ReactNode }) {
         className="pointer-events-none absolute inset-y-0 start-0 grid items-center"
         style={grid}
       >
-        {heading ? (
-          <>
-            {minor(0)}
-            <span />
-            {minor(2)}
-            {minor(3)}
-            {minor(4)}
-          </>
-        ) : (
-          <>
-            <Rule tick={0} rest={rule} color="var(--color-border-strong)" />
-            {minor(1)}
-            {minor(2)}
-          </>
-        )}
+        <Rule tick={0} rest={rule} color="var(--color-border-strong)" />
+        {minor(1)}
+        {minor(2)}
       </span>
       <span
-        className={cn(
-          "min-w-0 truncate transition-[translate] ease-out",
-          heading ? "row-start-2" : "row-start-1",
-        )}
-        style={
-          rule === undefined
-            ? undefined
-            : {
-                paddingInlineStart: rule + LABEL_GAP_PX,
-                translate: `calc(var(--lens-r0, 0) * ${REACH_PX}px) 0`,
-                transitionDuration: lensDuration(0),
-              }
-        }
+        className="row-start-1 min-w-0 truncate transition-[translate] ease-out"
+        style={{
+          paddingInlineStart: rule + LABEL_GAP_PX,
+          translate: `calc(var(--lens-r0, 0) * ${REACH_PX}px) 0`,
+          transitionDuration: lensDuration(0),
+        }}
       >
         {children}
       </span>
@@ -435,10 +429,18 @@ function RailNav({
     const viewport = viewportRef.current;
     if (!list || !viewport) return;
 
+    const fadeFallback = CSS.supports("animation-range: exit-crossing") && CSS.supports("animation-timeline: view(block)")
+      ? []
+      : list.querySelectorAll<HTMLElement>("[data-rail-section-body]");
     const updateEdges = () => {
       const limit = Math.max(0, list.scrollHeight - list.clientHeight);
-      viewport.toggleAttribute("data-overflow-top", list.scrollTop > 1);
       viewport.toggleAttribute("data-overflow-bottom", list.scrollTop < limit - 1);
+      if (fadeFallback.length) {
+        const top = list.getBoundingClientRect().top;
+        for (const body of fadeFallback) {
+          body.style.setProperty("--rail-viewport-top", `${top - body.getBoundingClientRect().top}px`);
+        }
+      }
     };
     const resize = new ResizeObserver(updateEdges);
     resize.observe(list);
@@ -496,8 +498,7 @@ function RailNav({
           if (!nav.contains(event.relatedTarget) && !nav.matches(":hover")) aimLens(null);
         }}
       >
-        {/* `pt-1`: each label overhangs its row's first track slightly. */}
-        <div ref={contentRef} className="flex flex-col pt-1">
+        <div ref={contentRef} className="flex flex-col">
         {nav.map((group) =>
           group.label ? (
             <Collapsible
@@ -505,6 +506,7 @@ function RailNav({
               defaultOpen
               data-group={group.label}
               data-rail-group=""
+              className="grid"
               onOpenChange={(open) => {
                 if (!open) keepAnchored(group.label!);
                 // The rows the lens spans change; re-measure once the panel has updated.
@@ -517,9 +519,8 @@ function RailNav({
                 chevron={false}
                 data-rail-row=""
                 data-rail-heading=""
-                className="m-0 block cursor-default rounded-xs p-0 text-2xs leading-none font-normal text-subtle-foreground focus-visible:ring-offset-0 data-[panel-open]:text-subtle-foreground transition-[color] duration-(--duration-slow) ease-out data-lit:text-foreground data-lit:data-[panel-open]:text-foreground [&_svg]:size-3"
+                className="sticky top-0 z-10 col-start-1 row-start-1 m-0 flex h-7 self-start cursor-default rounded-xs p-0 text-2xs leading-none font-normal text-subtle-foreground focus-visible:ring-offset-0 data-[panel-open]:text-subtle-foreground transition-[color] duration-(--duration-slow) ease-out data-lit:text-foreground data-lit:data-[panel-open]:text-foreground [&_svg]:size-3"
               >
-                <RailRow>
                 <span className="flex items-center gap-1">
                   {group.label}
                   <ChevronDown
@@ -527,29 +528,29 @@ function RailNav({
                     className="-rotate-90 [transition:rotate_var(--duration-base)_var(--ease-out),opacity_var(--duration-slow)_var(--ease-out)] group-data-[panel-open]/collapsible-trigger:rotate-0 group-data-[panel-open]/collapsible-trigger:opacity-0 group-data-[lit]/collapsible-trigger:opacity-50 group-data-[panel-open]/collapsible-trigger:group-data-[lit]/collapsible-trigger:opacity-50"
                   />
                 </span>
-                </RailRow>
               </CollapsibleTrigger>
-              <CollapsibleContent
-                panelClassName="duration-(--duration-slower)"
-                className="flex flex-col pt-0 text-sm duration-(--duration-slower)"
-              >
-                {group.items.map((item) => (
-                  <NavLink key={item.href} item={item} pathname={pathname} blueprints={blueprints} />
-                ))}
-              </CollapsibleContent>
-              {/* One closing tick after the last section, so the ruler ends on a fade of
-                  three like the break before a heading. Outside the panel, so it stays
-                  under the heading when the section collapses. */}
-              {group === nav.at(-1) && (
-                <span
-                  aria-hidden
-                  data-rail-end=""
-                  className="pointer-events-none grid items-center"
-                  style={{ height: TRACK_PX }}
+              <div data-rail-section-body="" className="col-start-1 row-start-1 min-w-0">
+                <RailRow />
+                <CollapsibleContent
+                  panelClassName="duration-(--duration-slower)"
+                  className="flex flex-col pt-0 text-sm duration-(--duration-slower)"
                 >
-                  <Rule tick={0} rest={RULE_PX.minor} color="var(--color-border)" />
-                </span>
-              )}
+                  {group.items.map((item) => (
+                    <NavLink key={item.href} item={item} pathname={pathname} blueprints={blueprints} />
+                  ))}
+                </CollapsibleContent>
+                {/* Keep the ruler's closing tick visible when the final section collapses. */}
+                {group === nav.at(-1) && (
+                  <span
+                    aria-hidden
+                    data-rail-end=""
+                    className="pointer-events-none grid items-center"
+                    style={{ height: TRACK_PX }}
+                  >
+                    <Rule tick={0} rest={RULE_PX.minor} color="var(--color-border)" />
+                  </span>
+                )}
+              </div>
             </Collapsible>
           ) : // The unlabelled lead group is only the overview, which the brand above
               // already links to; alone above the first heading it read as a stray rule.
@@ -560,11 +561,6 @@ function RailNav({
       <BlueprintCard handle={blueprints} urls={blueprintUrls} />
       {/* Overlay the content without taking pointer input. The blur is masked to the same
           gradient as the colour, so rows soften progressively as they reach the edge. */}
-      <div
-        aria-hidden="true"
-        data-rail-edge=""
-        className={cn("pointer-events-none absolute inset-x-0 top-0 h-24 bg-linear-to-b to-transparent backdrop-blur-[2.5px] [mask-image:linear-gradient(to_bottom,black,transparent)] opacity-0 transition-[opacity] duration-(--duration-fast) from-background group-data-[overflow-top]/rail-nav:opacity-100")}
-      />
       <div
         aria-hidden="true"
         data-rail-edge=""
@@ -651,21 +647,25 @@ function OverlayRail({ nav }: { nav: NavGroup[] }) {
   const buttonRef = useRef<HTMLButtonElement>(null);
 
   // Number the parts top-down for the entrance's stagger, as they sit on screen when it opens:
-  // every visible row steps in after the one above it, and rows below the fold share the last
-  // visible row's turn, so the stagger never waits on rows nobody can see yet.
+  // every visible row steps in after the one above it. Rows scrolled out of the list, above
+  // or below, take no turn of their own, so the stagger starts at the top of the visible rows
+  // and never waits on rows nobody can see.
   // The gaps shrink as the rows go down, so the entrance quickens: 18ms after the first row,
   // each gap 3% shorter than the one before.
   const numberParts = () => {
     // Reduced motion collapses the durations; the delays go too, so everything arrives at once.
     const still = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches === true;
-    let last = 0;
+    let next = 0;
     railRef.current
       ?.querySelectorAll<HTMLElement>("[data-rail-enter], [data-rail-row], [data-rail-end]")
-      .forEach((part, index) => {
-        if (part.getBoundingClientRect().top < window.innerHeight) last = index;
-        const turn = Math.min(index, last + 1);
+      .forEach((part) => {
+        const rect = part.getBoundingClientRect();
+        const list = part.closest("nav")?.getBoundingClientRect();
+        const shown = rect.bottom > (list?.top ?? 0) && rect.top < Math.min(list?.bottom ?? Infinity, window.innerHeight);
+        const turn = next;
+        if (shown) next++;
         const delay = still ? 0 : (ENTER_GAP * (1 - ENTER_QUICKEN ** turn)) / (1 - ENTER_QUICKEN);
-        part.style.setProperty("--enter-delay", `${delay.toFixed(1)}ms`);
+        rulerStyle(part).setProperty("--enter-delay", `${delay.toFixed(1)}ms`);
       });
   };
 
@@ -718,6 +718,7 @@ function OverlayRail({ nav }: { nav: NavGroup[] }) {
           pressScale={false}
           aria-expanded={open}
           aria-controls={panelId}
+          aria-keyshortcuts="Control+B"
           aria-label={open ? "Close navigation" : "Open navigation"}
           onClick={() => {
             if (!open) numberParts();
@@ -787,6 +788,7 @@ export function SiteRail({
                 variant="ghost"
                 size="icon-sm"
                 aria-label="Open navigation"
+                aria-keyshortcuts="Control+B"
                 // A popup trigger has no press scale, so it needs no standing layer; on one,
                 // Chrome draws the icon a fraction of a pixel below the bar's centre.
                 className="text-muted-foreground will-change-auto hover:text-foreground [&_svg]:size-4"
