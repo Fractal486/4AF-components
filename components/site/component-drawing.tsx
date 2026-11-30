@@ -46,7 +46,7 @@ export function ComponentDrawing({ title, svg, sheetUrl, filmUrl, filmBorder }: 
       >
         <span className="relative block aspect-[1660/1020]" style={{ width: `${PREVIEW_BORDER * 100}%` }}>
           {filmUrl && !reduceMotion ? (
-            <Film src={filmUrl} border={filmBorder ?? DEFAULT_FILM_BORDER} />
+            <Film key={filmUrl} src={filmUrl} border={filmBorder ?? DEFAULT_FILM_BORDER} />
           ) : (
             <span className="absolute top-1/2 left-1/2 block -translate-1/2" style={{ width: `${100 / SHEET_BORDER}%` }}>
               <Sheet svg={svg} />
@@ -78,7 +78,7 @@ export function ComponentDrawing({ title, svg, sheetUrl, filmUrl, filmBorder }: 
         >
           <DialogTitle className="sr-only">{title} · dimensional drawing</DialogTitle>
           {/* A second copy on the page: its marker and pattern ids get their own prefix. */}
-          <Sheet svg={svg.replace(/(id="|url\(#)/g, "$1dialog-")} />
+          <Sheet svg={svg.replace(/(\sid="|\s(?:xlink:)?href="#|url\(#)/g, "$1dialog-")} />
           <SheetLink href={sheetUrl} />
         </BaseDialog.Popup>
       </DialogPortal>
@@ -155,23 +155,23 @@ function Film({ src, border: [x, y, width, height] }: { src: string; border: Fil
     const video = ref.current;
     if (!video) return;
     const observer = new IntersectionObserver(([entry]) => {
-      if (!entry?.isIntersecting) return;
+      if (!entry?.isIntersecting || !video.isConnected || prefersReducedMotion()) return;
       observer.disconnect();
+      video.src = src;
       void video.play().catch(() => {});
     }, { threshold: 0.5 });
     observer.observe(video.closest("button") ?? video);
     return () => observer.disconnect();
-  }, []);
+  }, [src]);
 
   // Scale and position the complete video so its measured closing border fills the parent.
   return (
     <video
       ref={ref}
-      src={src}
       aria-hidden
       muted
       playsInline
-      preload="auto"
+      preload="none"
       className="absolute block max-w-none object-fill mix-blend-multiply dark:mix-blend-screen dark:invert"
       style={{
         left: `${(-x / width) * 100}%`,

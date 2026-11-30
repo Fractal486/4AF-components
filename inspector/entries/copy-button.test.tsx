@@ -18,6 +18,7 @@ describe("CopyButton inspector", () => {
         withLabel: true,
         greenOnSuccess: true,
         lazy: false,
+        labelEffect: "characters",
       }),
     );
 
@@ -35,6 +36,7 @@ describe("CopyButton inspector", () => {
         withLabel: false,
         greenOnSuccess: true,
         lazy: false,
+        labelEffect: "characters",
       }),
     );
 
