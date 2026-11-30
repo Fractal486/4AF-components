@@ -30,8 +30,19 @@ const SKIES = { pixel: "Pixel Horizon", ascii: "ASCII Horizon" } as const;
 type PixelValues = ControlValues<typeof pixelHorizonEntry.controls>;
 type AsciiValues = ControlValues<typeof asciiHorizonEntry.controls>;
 
-/** The demos' settings, starting from the hero's own look: both skies sit low, under the copy. */
-const PIXEL_START: PixelValues = { ...initialValues(pixelHorizonEntry.controls), horizon: 0.6, radius: 1.2, thickness: 0.85 };
+/**
+ * The demos' settings, starting from the hero's own look: both skies sit low, under the copy.
+ * The arch's tiles are finer than the demo's, and twinkle more and faster.
+ */
+const PIXEL_START: PixelValues = {
+  ...initialValues(pixelHorizonEntry.controls),
+  horizon: 0.6,
+  radius: 1.2,
+  thickness: 0.85,
+  cellSize: 10,
+  shimmer: 0.75,
+  speed: 1.5,
+};
 const ASCII_START: AsciiValues = { ...initialValues(asciiHorizonEntry.controls), horizon: 0.6 };
 
 /**

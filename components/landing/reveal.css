@@ -18,6 +18,11 @@
   animation: landing-reveal 600ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) backwards;
 }
 
+/* The title's letters blur in slower than BlurText's default, so the run reads as a sweep. */
+.landing-title .animate-blur-text-in {
+  animation-duration: calc(var(--duration-slower) * 1.5);
+}
+
 .landing-reveal,
 .landing-title .animate-blur-text-in {
   animation-play-state: paused;

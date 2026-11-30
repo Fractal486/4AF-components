@@ -17,8 +17,11 @@ export const metadata: Metadata = {
   alternates: pageAlternates("/"),
 };
 
-/** Milliseconds between the title's letters (and logos), about BlurText's own 300ms spread. */
-const TITLE_STAGGER = 8;
+/**
+ * Milliseconds between the title's letters (and logos). With each letter's slower blur
+ * (reveal.css), the title settles at about 1.8s, a little before the sky's 2.4s intro.
+ */
+const TITLE_STAGGER = 30;
 
 export default function IndexPage() {
   return (
@@ -46,7 +49,7 @@ export default function IndexPage() {
             </h1>
             {/* Natural widths, a notch smaller on phones so the row fits. The outline button is
                 glass, so the sky shows through it. */}
-            <div className="landing-reveal flex flex-wrap items-center justify-center gap-x-3 gap-y-2 [--reveal-delay:250ms]">
+            <div className="landing-reveal flex flex-wrap items-center justify-center gap-x-3 gap-y-2 [--reveal-delay:900ms]">
               <Button asChild size="lg" className="px-3 text-xs min-[360px]:px-4 min-[360px]:text-sm sm:px-5 sm:text-base">
                 <Link href="/docs/reference/components">Browse components</Link>
               </Button>
@@ -64,7 +67,7 @@ export default function IndexPage() {
             </div>
             {/* The agents' entry point and the skill, as copyable lines. The URL is page text, so an
                 agent given only the site's address finds it too. */}
-            <div className="landing-reveal mt-9 flex flex-col items-center gap-3 [--reveal-delay:350ms]">
+            <div className="landing-reveal mt-9 flex flex-col items-center gap-3 [--reveal-delay:1050ms]">
               <div className="flex flex-col items-center">
                 <p className="text-xs text-muted-foreground">For agents</p>
                 <CopyLine value={LLMS_TXT_URL} className="text-primary" />
@@ -74,7 +77,7 @@ export default function IndexPage() {
                 <CopyLine value={SKILL_INSTALL_COMMAND} className="text-center text-primary" />
               </div>
             </div>
-            <p className="landing-reveal mt-7 text-sm text-subtle-foreground [--reveal-delay:450ms]">
+            <p className="landing-reveal mt-7 text-sm text-subtle-foreground [--reveal-delay:1200ms]">
               By{" "}
               <InlineLink href="https://selfsimilar.dev">
                 {/* Decorative: the label names the link. Served at 4x its 20px size. */}
