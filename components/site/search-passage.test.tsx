@@ -1,6 +1,6 @@
 import { fireEvent, render, waitFor } from "@testing-library/react";
 import { vi } from "vitest";
-import { selectSearchPassage, snippetDestination, SearchPassage } from "./search-passage";
+import { selectSearchPassage, SearchPassage } from "./search-passage";
 
 it("highlights the searched words in the selected passage across inline markup", async () => {
   const scroll = vi.fn();
@@ -10,12 +10,10 @@ it("highlights the searched words in the selected passage across inline markup",
   const boxes = vi.spyOn(Element.prototype, "getClientRects").mockReturnValue(rects);
   Element.prototype.scrollIntoView = scroll;
   try {
-    const item = { id: "example", url: "/docs/example", type: "text" as const,
+    const result = { id: "example", url: "/docs/example#docs", type: "text" as const,
       content: "Use the copy button here.",
       hastContent: { type: "root" as const, children: [{ type: "text" as const, value: "Use the copy button here." }] },
     };
-    const result = snippetDestination(item);
-    expect(result.url).toBe("/docs/example#docs");
     selectSearchPassage(result, "copy button");
     history.replaceState(null, "", result.url);
     render(<article>
@@ -45,6 +43,32 @@ it("highlights the searched words in the selected passage across inline markup",
   } finally {
     history.replaceState(null, "", "/");
     Element.prototype.scrollIntoView = previousScroll;
+    boxes.mockRestore();
+  }
+});
+
+it("highlights a description in the preview header while the docs are hidden", async () => {
+  const header = render(
+    <div data-view="preview">
+      <header><p>An arched horizon.</p></header>
+      <div hidden><SearchPassage path="/docs/pixel-horizon" /></div>
+    </div>,
+  ).getByRole("banner");
+  const rect = new DOMRect(0, 0, 320, 60);
+  const boxes = vi.spyOn(header, "getClientRects").mockReturnValue(Object.assign([rect], { item: () => rect }));
+  const scroll = Element.prototype.scrollIntoView;
+  Element.prototype.scrollIntoView = vi.fn();
+  try {
+    history.replaceState(null, "", "/docs/pixel-horizon");
+    selectSearchPassage({
+      type: "text", id: "description", url: location.pathname, content: "An arched horizon.",
+      hastContent: { type: "root", children: [{ type: "text", value: "An arched horizon." }] },
+    }, "arched");
+    await waitFor(() => expect(header.querySelector("mark")).toHaveTextContent("arched"));
+    expect(location.hash).toBe("");
+  } finally {
+    history.replaceState(null, "", "/");
+    Element.prototype.scrollIntoView = scroll;
     boxes.mockRestore();
   }
 });

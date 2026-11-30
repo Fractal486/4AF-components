@@ -511,8 +511,7 @@
 
   /* From `lg` the playground fits the viewport and never scrolls the window (its docs scroll
      inside the frame), so the reserved gutter would only widen the frame's right margin past
-     its top and bottom ones. The landing hero is exactly one screen there too; reserving the
-     gutter would leave an empty strip down the page's right edge, beside the sky. */
+     its top and bottom ones. Let the landing sky reach the edge whenever its content fits. */
   @media (width >= 64rem) {
     html:has([data-view]),
     html:has([data-hero]) {

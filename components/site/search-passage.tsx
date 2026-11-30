@@ -15,10 +15,6 @@ function plainText(node: SnippetNode): string {
   return node.children.map(plainText).join("");
 }
 
-export function snippetDestination(item: SearchResultRecord): SearchResultRecord {
-  return item.type === "text" && !item.url.includes("#") ? { ...item, url: item.url + "#docs" } : item;
-}
-
 function locate(root: Element, passage: string, query: string) {
   const compact = (value: string) => value.replace(/\s+/g, "").toLowerCase();
   const snippet = compact(passage);
@@ -147,15 +143,20 @@ export function SearchPassage({ path }: { path: string }) {
         // The route, dialog exit and playground docs tab commit separately. Re-read
         // the live article each time, including after a streamed route swaps its DOM.
         if (pending !== selection || performance.now() >= selection.expires) return;
-        const root = marker.current?.parentElement;
+        const body = marker.current?.parentElement;
+        // Anchorless playground hits are header descriptions; reading pages use their whole article.
+        const root = selection.hash
+          ? body
+          : body?.closest("[data-view]")?.querySelector("header") ?? body?.closest("article") ?? body;
         if (location.hash === selection.hash && root?.getClientRects().length && !document.querySelector('[role="dialog"][data-state]')) {
           const ranges = locate(root, selection.passage, selection.query);
           if (ranges?.length) {
             marked = markMatches(root, ranges);
-            pending = undefined;
             marked.first?.scrollIntoView({ block: "center", behavior: "instant" });
-            return;
           }
+          // The destination has rendered. A fuzzy search hit may have no literal match.
+          pending = undefined;
+          return;
         }
         frame = requestAnimationFrame(paint);
       };

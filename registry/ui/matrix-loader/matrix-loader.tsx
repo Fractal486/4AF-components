@@ -179,9 +179,16 @@ function fitGrid(size: MatrixLoaderSize, requested: number, dpr: number, gaps: b
 
 /** The display's pixel ratio, kept current as the window moves between screens or zooms. */
 function subscribeDpr(change: () => void) {
-  const media = window.matchMedia(`(resolution: ${window.devicePixelRatio}dppx)`);
-  media.addEventListener("change", change);
-  return () => media.removeEventListener("change", change);
+  const currentResolution = () => window.matchMedia(`(resolution: ${window.devicePixelRatio}dppx)`);
+  let media = currentResolution();
+  const onChange = () => {
+    media.removeEventListener("change", onChange);
+    media = currentResolution();
+    media.addEventListener("change", onChange);
+    change();
+  };
+  media.addEventListener("change", onChange);
+  return () => media.removeEventListener("change", onChange);
 }
 
 

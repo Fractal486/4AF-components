@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { PAGE_FRAME_COLUMNS, PAGE_FRAME_CONTENT } from "./page-frame-layout";
 import { cn } from "@/registry/lib/cn";
 import { MobileToc } from "@/components/site/mobile-toc";
 import { TableOfContents, type TocItem } from "@/registry/ui/table-of-contents/table-of-contents";
@@ -30,9 +31,9 @@ export function PageFrame({
   return (
     // Column gap only: a row gap would open space between the content and the footer. Without
     // a rail there is one column, or the footer would take the rail's place beside the content.
-    <div className={cn(toc.length > 0 && "xl:grid xl:grid-cols-[minmax(0,1fr)_11rem] xl:gap-x-12")}>
+    <div className={cn(toc.length > 0 && PAGE_FRAME_COLUMNS)}>
       {mobileToc && toc.length > 0 ? <MobileToc items={toc} /> : null}
-      <div className="min-w-0 px-5 pt-9 pb-16 sm:px-10 sm:pt-18 sm:pb-28 lg:px-0">{children}</div>
+      <div className={PAGE_FRAME_CONTENT}>{children}</div>
       {toc.length > 0 ? (
         <div className={cn("sticky top-0 max-h-dvh pt-18 pb-8 max-xl:hidden", footer != null && "xl:row-span-2")}>
           <p className="mb-3 font-mono text-2xs tracking-[0.04em] text-subtle-foreground">

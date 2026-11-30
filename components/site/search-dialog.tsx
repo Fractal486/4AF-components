@@ -2,7 +2,7 @@
 
 import { Fragment, useEffect, useMemo, useState } from "react";
 import { NavIcon } from "./nav-icons";
-import { selectSearchPassage, snippetDestination } from "./search-passage";
+import { selectSearchPassage } from "./search-passage";
 import { ClassicLoader } from "@/registry/ui/classic-loader/classic-loader";
 import { registryComponents } from "@/lib/component-catalog";
 import { ScrollArea } from "@/registry/ui/scroll-area/scroll-area";
@@ -117,10 +117,7 @@ export default function SiteSearchDialog(props: SharedProps) {
       [components[0]?.id, "Components"],
       [allActions[0]?.id, "Actions"],
     ].filter((entry): entry is [string, string] => entry[0] !== undefined));
-    const data = search.data;
-    const results = data?.items.map((item) => item.type === "table"
-      ? { ...item, rows: item.rows.map(snippetDestination) }
-      : snippetDestination(item)) ?? [];
+    const results = search.data?.items ?? [];
     return { sections, all: [...components, ...allActions, ...results] };
   }, [search.search, search.data, resolvedTheme, setTheme, router, previewsEnabled]);
   // With rows on screen the header carries the loader; an empty panel carries it centred.

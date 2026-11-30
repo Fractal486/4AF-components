@@ -24,7 +24,7 @@ export default function HeroPreviewPage() {
         <h1 className="text-xl font-medium tracking-tight">Hero preview</h1>
         <p className="mt-2 text-sm text-muted-foreground">A small collection, with the command palette at the center.</p>
       </div>
-      {/* The home page's window outlined on the whole field, the rest dimmed. */}
+      {/* The component catalog's crop outlined on the whole field, the rest dimmed. */}
       <HeroFrameOverlay>
         <HeroComponentPreview />
       </HeroFrameOverlay>

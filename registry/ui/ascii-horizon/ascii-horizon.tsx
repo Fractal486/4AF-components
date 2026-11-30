@@ -164,7 +164,7 @@ Light light(vec2 f) {
   l.glow *= uIntro * reveal;
   l.white *= uIntro * uIntro * reveal;
   // Characters follow the light, denser where it is brighter; the faintest light has none.
-  l.ink = 1.0 - exp(-l.glow * uGlow * 0.6);
+  l.ink = 1.0 - exp(-l.glow * 0.6);
 
   // Ripples of characters that rise from the inner arc into the horizon and fade there.
   for (int i = 0; i < ${MAX_RINGS}; i++) {
@@ -227,8 +227,8 @@ void main() {
   vec3 white = mix(uColors[1], vec3(1.0), 0.25);
   color = mix(color, white, clamp(here.white * uGlow, 0.0, 1.0) * 0.4);
   // Right on the tops of the arcs the characters pale further than the light, toward white.
-  vec3 ink = lightColor(atCell.glow * uGlow * 1.8 + 0.1);
-  ink = mix(ink, mix(uColors[1], vec3(1.0), 0.5), smoothstep(0.55, 1.0, atCell.white * uGlow) * 0.6);
+  vec3 ink = lightColor(atCell.glow * 1.8 + 0.1);
+  ink = mix(ink, mix(uColors[1], vec3(1.0), 0.5), smoothstep(0.55, 1.0, atCell.white) * 0.6);
   // Characters out in the glow are dimmer than those on the lines.
   float strength = mix(0.3, 0.75, atCell.core);
   color = mix(color, ink, glyph * smoothstep(0.1, 0.35, level) * strength);

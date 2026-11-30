@@ -285,7 +285,7 @@ export function useShaderBackground(options: ShaderBackgroundOptions): ShaderBac
     };
 
     const redraw = () => {
-      if (reduced || (!optionsRef.current.animate && introElapsed === 0)) introDone = true;
+      if (reduced || !optionsRef.current.animate) introDone = true;
       root.dataset.state = playing() ? "playing" : "paused";
       if (frame || !renderer) return;
       last = 0;
@@ -340,11 +340,12 @@ export function useShaderBackground(options: ShaderBackgroundOptions): ShaderBac
       pointerX = (event.clientX - rect.left) * scale;
       pointerY = canvas.height - (event.clientY - rect.top) * scale;
       pointerInside = inside;
-      redraw();
+      if (optionsRef.current.hover) redraw();
     };
     const onPointerLeave = () => {
+      if (!pointerInside) return;
       pointerInside = false;
-      redraw();
+      if (optionsRef.current.hover) redraw();
     };
     document.addEventListener("pointermove", onPointerMove, { passive: true });
     document.documentElement.addEventListener("pointerleave", onPointerLeave);

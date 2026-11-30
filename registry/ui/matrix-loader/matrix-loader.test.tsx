@@ -111,6 +111,31 @@ describe("MatrixLoader", () => {
     expect(matrixLoaderGeometry("sm", 8, 1)).toBeNull();
   });
 
+  it("re-snaps the grid after consecutive display-density changes", () => {
+    const queries = new Map<string, EventTarget>();
+    const media = vi.spyOn(window, "matchMedia").mockImplementation((query) => {
+      const target = new EventTarget();
+      queries.set(query, target);
+      return target as MediaQueryList;
+    });
+    try {
+      vi.stubGlobal("devicePixelRatio", 1);
+      const { container, unmount } = render(<MatrixLoader size="lg" grid={8} />);
+      const root = container.firstElementChild as HTMLElement;
+      let previous = 1;
+      for (const dpr of [1.25, 1.5]) {
+        vi.stubGlobal("devicePixelRatio", dpr);
+        act(() => queries.get(`(resolution: ${previous}dppx)`)!.dispatchEvent(new Event("change")));
+        expect(root.style.getPropertyValue("--matrix-dot")).toBe(`${matrixLoaderGeometry("lg", 8, dpr)!.dot}px`);
+        previous = dpr;
+      }
+      unmount();
+    } finally {
+      media.mockRestore();
+      vi.unstubAllGlobals();
+    }
+  });
+
   it("colors the dots from a palette, ink by default", () => {
     const { container, rerender } = render(<MatrixLoader />);
     const root = () => container.firstElementChild as HTMLElement;
