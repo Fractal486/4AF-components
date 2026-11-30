@@ -55,7 +55,7 @@ export interface PixelHorizonProps extends ComponentProps<"div"> {
   speed?: number;
   /** Shifts the drift and the twinkle. */
   seed?: number;
-  /** The pointer lights the tiles around it. Mouse and pen only. */
+  /** The pointer lights a ragged-edged patch of tiles around it. Mouse and pen only. */
   hover?: boolean;
   /** Let the band drift and the tiles twinkle. Off, or under reduced motion, one still frame is drawn. */
   animate?: boolean;
@@ -65,7 +65,7 @@ export interface PixelHorizonProps extends ComponentProps<"div"> {
 
 const MAX_COLORS = 6;
 /** How far the pointer's light reaches, in CSS pixels. */
-const HOVER_RADIUS = 130;
+const HOVER_RADIUS = 85;
 
 // The background is near-black with a trace of the hue, as dark as the indigo palette's,
 // whatever the color's own lightness. The other shades keep most of their chroma as they
@@ -133,8 +133,14 @@ void main() {
   vec2 center = (cell + 0.5) * S + origin;
 
   float v = tone(center);
+  // The pointer's light is a round patch with a ragged edge: each tile's own jitter scales its
+  // distance, which barely shifts the bright middle but scatters the tiles at the rim. A
+  // gentle, slowly drifting swell keeps the outline from reading as a perfect circle.
   vec2 fromPointer = (center - uPointer.xy) / uPointer.w;
-  v += uPointer.z * 0.3 * exp(-dot(fromPointer, fromPointer));
+  float angle = atan(fromPointer.y, fromPointer.x);
+  float swell = 0.92 + 0.16 * noise(vec2(cos(angle), sin(angle)) * 1.1 + vec2(uTime * 0.3 + uSeed * 5.0, 3.1));
+  float fray = 0.65 + 0.7 * hash(cell * 1.7 + uSeed * 23.0);
+  v += uPointer.z * 0.3 * exp(-dot(fromPointer, fromPointer) * fray / (swell * swell));
   // Each tile twinkles on its own rate and phase, only where the band is lit.
   float rate = 0.8 + 1.6 * hash(cell + uSeed * 17.0);
   float phase = hash(cell.yx + 41.0) * 6.2832;
