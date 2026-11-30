@@ -101,8 +101,9 @@ const float INNER_DROP = 0.031;
 // Frame units: 1 is the frame's height (or a little over its width, when it is tall), with the
 // origin at the horizon's center, placed so its top sits the horizon share of the way down.
 vec2 toFrame(vec2 p) {
-  // The whole composition at 1.15 of the frame's height, so the arcs fill more of it.
-  float unit = min(uRes.y, uRes.x * 0.9) * 1.15;
+  // The whole composition at 1.15 of the frame's height, so the arcs fill more of it. A narrow
+  // frame (a phone) caps it by the width, loosely enough that the arch still spans most of it.
+  float unit = min(uRes.y, uRes.x * 1.1) * 1.15;
   float cy = uRes.y * (1.0 - uHorizon) - R * unit;
   return vec2(p.x - 0.5 * uRes.x, p.y - cy) / unit;
 }
