@@ -47,8 +47,10 @@
 }
 
 /* The label and the scrolling body share one grid cell. Fade only the body
-   between 28px and 52px from the scrollport's top: from the pinned label's bottom edge. */
-[data-rail-section-body] {
+   between 28px and 52px from the scrollport's top: from the pinned label's bottom edge.
+   Only once the list has scrolled (`data-rail-scrolled`): at the top, the first label's own
+   ticks sit in that band and must stay crisp. */
+[data-rail-scrolled] [data-rail-section-body] {
   --rail-fade-end: 52px;
   mask-image: linear-gradient(to bottom, transparent calc(50% - 24px), black 50%);
   mask-size: 100% 200%;
@@ -57,7 +59,7 @@
 }
 
 @supports (animation-range: exit-crossing) and (animation-timeline: view(block)) {
-  [data-rail-section-body] {
+  [data-rail-scrolled] [data-rail-section-body] {
     animation: rail-section-fade linear both;
     /* Keep tracking until the section's bottom clears the pinned label. */
     animation-timeline: view(block 0px);
@@ -80,7 +82,7 @@
     animation-range: entry-crossing 0% entry-crossing 100%;
   }
 
-  [data-rail-section-body] :is([data-rail-row], [data-rail-heading-ticks], [data-rail-end]) {
+  [data-rail-scrolled] [data-rail-section-body] :is([data-rail-row], [data-rail-heading-ticks], [data-rail-end]) {
     animation: rail-row-blur linear none, rail-row-enter linear none;
     animation-timeline: view(block 28px 0px), view(block 0px 0px);
     animation-range: exit-crossing -24px exit-crossing 100%, entry-crossing 0% entry-crossing 100%;

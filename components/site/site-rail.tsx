@@ -48,23 +48,30 @@ function Brand({ onNavigate, iconOnly = false }: { onNavigate?: () => void; icon
   );
 }
 
-/** `onOpen` runs first, so the drawer can close before the search dialog takes focus. */
-function SearchField({ onOpen }: { onOpen?: () => void }) {
+/**
+ * `onOpen` runs first, so the drawer can close before the search dialog takes focus. `compact`
+ * is the same outlined button without the placeholder, sized to its icon and shortcut.
+ */
+function SearchField({ onOpen, compact = false }: { onOpen?: () => void; compact?: boolean }) {
   const { setOpenSearch, hotKey } = useSearchContext();
   return (
     <Button
       type="button"
       variant="outline-ghost"
       size="sm"
+      aria-label={compact ? "Search" : undefined}
       onClick={() => {
         onOpen?.();
         setOpenSearch(true);
       }}
-      className="h-7 w-full cursor-default justify-start px-2.5 text-subtle-foreground hover:text-muted-foreground"
+      className={cn(
+        "h-7 cursor-default px-2.5 text-subtle-foreground hover:text-muted-foreground",
+        compact ? "w-fit gap-2" : "w-full justify-start",
+      )}
     >
       <Search className="size-3.5" aria-hidden />
-      Search
-      <Kbd className="ms-auto">
+      {compact ? null : "Search"}
+      <Kbd className={compact ? undefined : "ms-auto"}>
         {hotKey.map((key, index) => <span key={index}>{key.display}</span>)}
       </Kbd>
     </Button>
@@ -419,6 +426,8 @@ function RailNav({
       ? []
       : list.querySelectorAll<HTMLElement>("[data-rail-section-body]");
     const updateEdges = () => {
+      // The pinned labels soften the rows beneath them only once the list has moved.
+      list.toggleAttribute("data-rail-scrolled", list.scrollTop > 0);
       if (fadeFallback.length) {
         const top = list.getBoundingClientRect().top;
         for (const body of fadeFallback) {
@@ -706,8 +715,8 @@ function OverlayRail({ nav }: { nav: NavGroup[] }) {
         >
           <MenuIcon open={open} />
         </Button>
-        <div data-rail-enter="" inert={!open} className="me-auto w-56">
-          <SearchField onOpen={() => setOpen(false)} />
+        <div data-rail-enter="" inert={!open} className="me-auto">
+          <SearchField compact onOpen={() => setOpen(false)} />
         </div>
         <Brand onNavigate={() => setOpen(false)} />
       </div>

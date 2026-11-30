@@ -1,0 +1,136 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1040 650" fill="none" role="img" aria-labelledby="lb-bp-title lb-bp-desc">
+  <title id="lb-bp-title">Lightbox gallery spacing</title>
+  <desc id="lb-bp-desc">A cabin between mountain ridges is the second of four photos. The thumbnail rests, then opens to show the full valley. Previous and next arrows travel to opposite sides of the photo and the second dot stays lit below it.</desc>
+  <!-- Four-photo gallery from inspector/entries/lightbox.tsx, caption off, index 1.
+       The second slide uses the original valley placeholder (2000 x 1126). The first slide
+       sets the 4:3 thumbnail shape. Lightbox crops the valley on the page and opens it in full.
+       Geometry: registry/ui/lightbox/lightbox.popup.tsx, fittedWidth/matchThumbnail/matchDocks;
+       lightbox.variants.ts, registry/ui/button/button.variants.ts, and app/globals.css.
+       One drawing unit per CSS px. Chosen viewport (174,133)..(866,517) is 692 x 384.
+       Each side reserves 16 + 34 + 16 = 66. The bottom reserves a 20px dot row + 16px inset.
+       Fitted width = min(2000, 692 - 132, (384 - 32 - 36) * 2000 / 1126) = 560.
+       Height = 560 * 1126 / 2000 = 315.28. Photo center = (520, 325 - 36/2) = (520,307).
+       Sidebar fit = .2. Stroke = .254/.2, dashes = 1.016/.2 and 1.185/.2, labels = 5/.2. -->
+  <defs>
+    <clipPath id="lb-bp-photo"><rect class="lb-bp-edge" width="560" height="315.28" rx="7"/></clipPath>
+    <style><![CDATA[
+      .lb-bp-guide { stroke: #6889ff; stroke-width: 1.27; stroke-dasharray: 5.08 5.925; opacity: .55; }
+      .lb-bp-rule { stroke: #6889ff; stroke-width: 1.27; }
+      .lb-bp-label { fill: #b8bab3; font: 500 25px Inter, 'Segoe UI', Arial, sans-serif; font-variant-numeric: tabular-nums; }
+      @property --lb-bp-crop { syntax: "<length>"; inherits: false; initial-value: 0px; }
+      @media (prefers-reduced-motion: no-preference) {
+        /* 320 x 240 thumbnail held at (520,325). Cover scale = 240/315.28,
+           crop per side = (560 - 320/scale)/2. The crop releases with the zoom,
+           as in the component; the initial corner radius and hairline compensate for scale. */
+        @keyframes lb-bp-open {
+          from { transform: translateY(18px) scale(.7612281147); }
+          to { transform: translateY(0) scale(1); }
+        }
+        /* The clip and its outline follow the same visible rectangle. Clipping the
+           outer half of the stroke leaves the thumbnail's 1px hairline inside it. */
+        @keyframes lb-bp-edge {
+          from { --lb-bp-crop: 69.813333px; rx: 9.195667px; stroke-width: 2.627333px; }
+          to { --lb-bp-crop: -692px; rx: 7px; stroke-width: 2px; }
+        }
+        /* Page arrows at (383,325) and (657,325) have 30px diameter and 8px insets.
+           Open arrows at (207,307) and (833,307) have 34px diameter and 16px insets.
+           Page dots y = 445 - 8 - 3 = 434. Open dots y = 517 - 16 - 10 = 491. */
+        @keyframes lb-bp-previous {
+          from { transform: translate(176px,18px) scale(.8823529412); }
+          to { transform: translate(0,0) scale(1); }
+        }
+        @keyframes lb-bp-next {
+          from { transform: translate(-176px,18px) scale(.8823529412); }
+          to { transform: translate(0,0) scale(1); }
+        }
+        @keyframes lb-bp-dots { from { transform: translateY(-57px); } to { transform: translateY(0); } }
+        @keyframes lb-bp-reveal { from { opacity: 0; } }
+        .lb-bp-frame, .lb-bp-edge, .lb-bp-previous, .lb-bp-next, .lb-bp-dots {
+          animation-duration: 450ms;
+          animation-delay: 200ms;
+          animation-timing-function: cubic-bezier(.16, 1, .3, 1);
+          animation-fill-mode: both;
+        }
+        .lb-bp-frame { transform-origin: 280px 157.64px; animation-name: lb-bp-open; }
+        .lb-bp-edge {
+          --lb-bp-inset: max(0px, var(--lb-bp-crop));
+          x: var(--lb-bp-inset);
+          width: calc(560px - var(--lb-bp-inset) - var(--lb-bp-inset));
+          animation-name: lb-bp-edge;
+        }
+        .lb-bp-previous { transform-origin: 207px 307px; animation-name: lb-bp-previous; }
+        .lb-bp-next { transform-origin: 833px 307px; animation-name: lb-bp-next; }
+        .lb-bp-dots { animation-name: lb-bp-dots; }
+        .lb-bp-annotations { animation: lb-bp-reveal 200ms ease-out 800ms both; }
+      }
+    ]]></style>
+  </defs>
+  <rect width="1040" height="650" fill="#060606"/>
+
+  <g transform="translate(240 149.36)">
+    <g class="lb-bp-frame">
+      <g clip-path="url(#lb-bp-photo)">
+        <!-- Original 1000 x 563 cabin-and-valley artwork, scaled uniformly. -->
+        <g transform="scale(.56)">
+          <rect width="1000" height="563" fill="#0c0d0c"/>
+          <path fill="#191a18" d="M0 176 73 153 126 116 163 123 206 103 244 117 273 109 335 153 360 159 406 198 441 212 474 235 517 248 580 222 619 197 660 189 720 151 794 140 882 112 1000 67V422H0Z"/>
+          <g stroke-linecap="round" stroke-linejoin="round">
+            <path stroke="#42443e" stroke-width="1.7" d="M73 153 126 116 163 123 206 103 244 117 273 109 335 153 360 159 406 198 441 212 474 235 517 248"/>
+            <path fill="#282925" d="M0 91 61 125 103 139 142 175 164 180 215 214 252 224 288 255 341 275 393 311 454 337 499 352 460 391H0Z"/>
+            <path stroke="#63655c" stroke-width="2" d="M0 91 61 125 103 139 142 175 164 180 215 214 252 224 288 255 341 275 393 311 454 337 499 352"/>
+            <path stroke="#44463f" stroke-width="1.5" d="m103 139 41 59 32 19 25 36 39 22m12-51 26 37 34 21"/>
+            <path fill="#20211e" d="M1000 97 947 115 913 109 876 132 841 143 817 172 765 187 729 222 691 242 664 267 614 288 571 318 489 351 411 373 1000 395Z"/>
+            <path stroke="#595b53" stroke-width="2" d="m1000 97-53 18-34-6-37 23-35 11-24 29-52 15-36 35-38 20-27 25-50 21-43 30-82 33-78 22"/>
+            <path stroke="#3d3f39" stroke-width="1.5" d="m913 109-34 45-9 24-37 26-11 20m-57-37-22 35-39 24-24 22"/>
+          </g>
+          <path fill="#2d2e29" d="M0 372Q141 340 297 354T560 352Q697 330 818 340T1000 332V563H0Z"/>
+          <path fill="#191a18" d="M0 470Q173 421 361 426T697 414Q859 383 1000 389V563H0Z"/>
+          <path fill="#40423a" d="M468 365C609 365 661 371 600 385S502 406 600 416C719 428 810 447 712 478 645 500 620 527 681 563H597C552 521 593 495 671 471 748 448 718 436 585 420 476 406 507 395 584 382 641 372 579 369 468 365Z"/>
+          <path fill="#353632" stroke="#92948d" stroke-width="1.7" stroke-linejoin="round" d="M363 359v18l22 4 35-5v-18l-37-8Z"/>
+          <path fill="#171815" stroke="#a7a8a2" stroke-width="1.8" stroke-linejoin="round" d="m357 360 15-15 35-3 19 15-41 5-13-12-10 11Z"/>
+          <path stroke="#92948d" stroke-width="1.4" d="M385 362v18"/>
+          <path fill="#171815" d="m391 366 7-1v13l-7 1Zm13-1 8-1v6l-8 1Z"/>
+        </g>
+        <rect class="lb-bp-edge" width="560" height="315.28" rx="7" stroke="#a7a8a2" stroke-width="2"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- Controls travel independently from their thumbnail positions, as in matchDocks. -->
+  <g class="lb-bp-previous">
+    <circle cx="207" cy="307" r="16.5" fill="#151613" stroke="#a7a8a2"/>
+    <path d="m209 303-4 4 4 4" stroke="#c7c7c2" stroke-width="1.3333" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g class="lb-bp-next">
+    <circle cx="833" cy="307" r="16.5" fill="#151613" stroke="#a7a8a2"/>
+    <path d="m831 303 4 4-4 4" stroke="#c7c7c2" stroke-width="1.3333" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g class="lb-bp-dots" fill="#c7c7c2">
+    <circle cx="502" cy="491" r="3" opacity=".5"/>
+    <circle cx="514" cy="491" r="3.75"/>
+    <g opacity=".5"><circle cx="526" cy="491" r="3"/><circle cx="538" cy="491" r="3"/></g>
+  </g>
+
+  <g class="lb-bp-annotations">
+    <!-- Viewport corners and the top and bottom of the 20px dot row. -->
+    <path class="lb-bp-guide" d="M174 174v-41h42 M824 133h42v41 M174 476v41h42 M824 517h42v-41 M866 282v66 M488 481h64 M488 501h64"/>
+    <!-- Fitted photo width and the room reserved for a side control. -->
+    <path class="lb-bp-guide" d="M240 142v-35 M800 142v-35 M174 326v28 M240 328v26"/>
+    <path class="lb-bp-rule" d="M240 97v14 M800 97v14 M240 104h560"/>
+    <text class="lb-bp-label" x="520" y="90" text-anchor="middle">560 px</text>
+    <path class="lb-bp-rule" d="M174 349v12 M240 349v12 M174 355h66 M207 355l-22 28h-20"/>
+    <text class="lb-bp-label" x="155" y="391" text-anchor="end">66 px</text>
+    <!-- Button diameter and its outer inset. -->
+    <path class="lb-bp-guide" d="M816 301v-23 M850 301v-23 M850 313v19"/>
+    <path class="lb-bp-rule" d="M816 269v12 M850 269v12 M816 275h34 M833 275l28-29h14"/>
+    <text class="lb-bp-label" x="884" y="253">34 px</text>
+    <path class="lb-bp-rule" d="M850 327v12 M866 327v12 M850 333h16 M858 333l23 24h9"/>
+    <text class="lb-bp-label" x="899" y="365">16 px</text>
+    <!-- Gap between the two trailing dots, and height reserved for navigation. -->
+    <path class="lb-bp-guide" d="M529 497v10 M535 497v10 M619 481h54 M619 517h54"/>
+    <path class="lb-bp-rule" d="M529 506v10 M535 506v10 M529 511h6 M532 511l-39 37h-12"/>
+    <text class="lb-bp-label" x="472" y="556" text-anchor="end">6 px</text>
+    <path class="lb-bp-rule" d="M668 481h12 M668 517h12 M674 481v36 M674 499l38 40h14"/>
+    <text class="lb-bp-label" x="735" y="546">36 px</text>
+  </g>
+</svg>

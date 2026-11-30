@@ -59,7 +59,7 @@
       }
     </style>
   </defs>
-  <rect y="-40" width="1280" height="800" fill="#030303"/>
+  <rect y="-40" width="1280" height="800" fill="#060606"/>
   <g transform="translate(136 108) scale(3)" clip-path="url(#ash-canvas)">
     <rect width="336" height="168" fill="#0b0b0a"/>
     <g transform="translate(-25.2 -12.6) scale(1.15)">

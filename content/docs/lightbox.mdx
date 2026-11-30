@@ -82,8 +82,8 @@ The popup carries `data-zoomed` and `data-dragging` while the photo is zoomed or
   nothing changes shape as it lands.
 - Focus that a key moves as a side effect, such as Escape returning focus to the photo or the
   arrow keys stepping between photos, shows no focus ring until Tab.
-- A caption sits over the photo's lower edge on a dark scrim. It appears once the photo has
-  settled, hides while the photo is zoomed in, and is gone as soon as it closes.
+- A caption sits over the photo's lower edge on a dark scrim. It fades in as the photo zooms
+  out of the page and fades out as it zooms back, and hides while the photo is zoomed in.
 - With `width` and `height` omitted, the size is read from the image once it loads. Give
   both to reserve the photo's space before then.
 - Under reduced motion the photo fades in and out without zooming or blurring.

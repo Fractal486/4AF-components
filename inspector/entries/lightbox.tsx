@@ -6,11 +6,11 @@ import { PHOTO_ORIENTATION_ICONS } from "../setting-icons";
 // its height. Sizes are the files' own, in CSS pixels.
 const SINGLE = {
   landscape: {
-    src: "/images/lightbox/valley.webp",
-    width: 2000,
-    height: 1126,
-    alt: "A lone cabin on a green valley floor between dark, mist-capped mountains",
-    caption: "A cabin in the valley, the mountains lost in low cloud.",
+    src: "/images/lightbox/amphitheatre.webp",
+    width: 1586,
+    height: 992,
+    alt: "An aerial view of a sculptural concrete terrace cut into a grassy hillside beside a vineyard, opening onto a small amphitheatre",
+    caption: "A terrace and amphitheatre folded into a hillside above the vines.",
   },
   portrait: {
     src: "/images/lightbox/iceberg.webp",

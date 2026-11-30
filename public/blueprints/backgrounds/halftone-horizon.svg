@@ -76,7 +76,7 @@
       <rect y="122" width="336" height="46" fill="white"/>
     </mask>
   </defs>
-  <rect width="1280" height="800" fill="#030303" x="0" y="-40"/>
+  <rect width="1280" height="800" fill="#060606" x="0" y="-40"/>
   <g transform="translate(136 108) scale(3)">
     <rect width="336" height="168" fill="#151613"/>
     <g mask="url(#hh-screen)">

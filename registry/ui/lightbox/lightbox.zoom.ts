@@ -41,10 +41,13 @@ function clampAxis(offset: number, scale: number, length: number, viewport: numb
  * the popup's `transform`, which carries the opening zoom. With `onSwipe`, a horizontal touch
  * drag on the unzoomed photo calls it with 1 (next) or -1 (previous).
  */
-export function useLightboxZoom(photoWidth: number | undefined, onSwipe?: (step: 1 | -1) => void) {
+export function useLightboxZoom<Target extends HTMLElement = HTMLImageElement>(
+  photoWidth: number | undefined,
+  onSwipe?: (step: 1 | -1) => void,
+) {
   const [zoom, setZoom] = useState<LightboxZoom>(REST);
   const [dragging, setDragging] = useState(false);
-  const imageRef = useRef<HTMLImageElement>(null);
+  const imageRef = useRef<Target>(null);
   const press = useRef<{ id: number; x: number; y: number; from: LightboxZoom; moved: boolean; swipe: boolean } | null>(null);
   // A press that turned into a drag doesn't also count as a click.
   const suppressClick = useRef(false);

@@ -1,12 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type MouseEvent } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import { InlineLink } from "@/components/inline-link";
 import type { ComponentDrawing as Drawing, FilmBorder } from "@/lib/drawings";
 import { cn } from "@/registry/lib/cn";
 import { prefersReducedMotion, subscribeReducedMotion } from "@/registry/lib/reduced-motion";
 import { Dialog, DialogBackdrop, DialogPortal, DialogTitle, DialogTrigger } from "@/registry/ui/dialog/dialog";
+import { lightboxZoomVariants } from "@/registry/ui/lightbox/lightbox.variants";
+import { useLightboxZoom } from "@/registry/ui/lightbox/lightbox.zoom";
 
 interface ComponentDrawingProps extends Drawing {
   title: string;
@@ -22,12 +24,14 @@ export function ComponentDrawing({ title, svg, sheetUrl, filmUrl, filmBorder }: 
   // This also swaps the film for its sheet when reduced motion changes while open.
   const reduceMotion = useSyncExternalStore(subscribeReducedMotion, prefersReducedMotion, () => false);
   const [from, setFrom] = useState<CSSProperties>();
+  const triggerRef = useRef<HTMLButtonElement>(null);
 
-  // Measured on the click, before the popup renders: its starting style places it over the
-  // image on the page, so the transition enlarges it from there. The popup's width is the
-  // same formula as its `--w` class.
-  const measure = (event: MouseEvent<HTMLButtonElement>) => {
-    const image = event.currentTarget.getBoundingClientRect();
+  // Measured on opening, before the popup renders, and again as it closes: its starting and
+  // ending styles place it over the image on the page, so it enlarges from there and shrinks
+  // back into it. The popup's width is the same formula as its `--w` class.
+  const measure = () => {
+    if (!triggerRef.current) return;
+    const image = triggerRef.current.getBoundingClientRect();
     const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
     const width = Math.min(window.innerWidth - 2 * rem, 110 * rem, ((window.innerHeight - 2 * rem) * 1700) / 1060);
     setFrom({
@@ -38,11 +42,11 @@ export function ComponentDrawing({ title, svg, sheetUrl, filmUrl, filmBorder }: 
   };
 
   return (
-    <Dialog>
+    <Dialog onOpenChange={measure}>
       <DialogTrigger
-        onClick={measure}
+        ref={triggerRef}
         aria-label={`Open the ${title} drawing`}
-        className="not-prose isolate mb-10 grid aspect-[1700/1060] w-full cursor-pointer place-items-center overflow-hidden rounded-[3px] bg-background outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="not-prose isolate mb-10 grid aspect-[1700/1060] w-full cursor-zoom-in place-items-center overflow-hidden rounded-[3px] bg-background outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         <span className="relative block aspect-[1660/1020]" style={{ width: `${PREVIEW_BORDER * 100}%` }}>
           {filmUrl && !reduceMotion ? (
@@ -55,10 +59,12 @@ export function ComponentDrawing({ title, svg, sheetUrl, filmUrl, filmBorder }: 
         </span>
       </DialogTrigger>
       <DialogPortal>
-        <DialogBackdrop />
+        {/* Pressing around the drawing closes it, so it shows the zoom-out cursor. */}
+        <DialogBackdrop className="cursor-zoom-out" />
         <BaseDialog.Popup
           style={from}
           className={cn(
+            "group/drawing",
             // 1700×1060 sheet, as large as the viewport allows. The corner is concentric with
             // the sheet's drawn border: its radius 16 plus its inset 20, in sheet units.
             // Centred by margins, so translate is free for the entrance.
@@ -68,21 +74,51 @@ export function ComponentDrawing({ title, svg, sheetUrl, filmUrl, filmBorder }: 
             // The image on the page enlarges into the dialog on the panel curve, whose movement
             // stays visible (the expo ease-out spends it in two frames). It starts dimmed as
             // the backdrop dims the film beneath it (black at 50%), and brightens as it grows.
-            // The exit fades and blurs in place.
+            // Closing shrinks it back into the image, as the Lightbox does, at full brightness:
+            // the image it lands on is undimmed by then.
             "translate-0 scale-100 opacity-100 blur-none brightness-100 transition-[opacity,scale,translate,filter]",
             "duration-(--duration-slower) ease-(--ease-panel)",
             "data-starting-style:translate-x-(--from-x) data-starting-style:translate-y-(--from-y) data-starting-style:scale-(--from-scale) data-starting-style:brightness-50",
-            "data-ending-style:opacity-0 data-ending-style:blur-[8px] data-ending-style:duration-(--duration-base) data-ending-style:ease-out",
-            "motion-reduce:transition-[opacity] motion-reduce:data-starting-style:translate-0 motion-reduce:data-starting-style:scale-100 motion-reduce:data-starting-style:brightness-100 motion-reduce:data-starting-style:opacity-0 motion-reduce:data-ending-style:blur-none",
+            "data-ending-style:translate-x-(--from-x) data-ending-style:translate-y-(--from-y) data-ending-style:scale-(--from-scale)",
+            "motion-reduce:transition-[opacity] motion-reduce:data-starting-style:translate-0 motion-reduce:data-starting-style:scale-100 motion-reduce:data-starting-style:brightness-100 motion-reduce:data-starting-style:opacity-0",
+            "motion-reduce:data-ending-style:translate-0 motion-reduce:data-ending-style:scale-100 motion-reduce:data-ending-style:brightness-100 motion-reduce:data-ending-style:opacity-0",
           )}
         >
           <DialogTitle className="sr-only">{title} · dimensional drawing</DialogTitle>
           {/* A second copy on the page: its marker and pattern ids get their own prefix. */}
-          <Sheet svg={svg.replace(/(\sid="|\s(?:xlink:)?href="#|url\(#)/g, "$1dialog-")} />
+          <ZoomableSheet svg={svg.replace(/(\sid="|\s(?:xlink:)?href="#|url\(#)/g, "$1dialog-")} />
           <SheetLink href={sheetUrl} />
         </BaseDialog.Popup>
       </DialogPortal>
     </Dialog>
+  );
+}
+
+/**
+ * The full-screen drawing zooms and pans as a Lightbox photo does, with its hook: a press zooms
+ * in at the pointer, a drag pans, and a press without a drag zooms back out; Enter or Space
+ * zooms at the centre and the arrow keys pan. The popup clips it to the sheet. Closing eases
+ * any zoom back as the sheet shrinks into the page.
+ */
+function ZoomableSheet({ svg }: { svg: string }) {
+  const { zoom, zoomed, dragging, imageRef, handlers } = useLightboxZoom<HTMLSpanElement>(1700);
+  return (
+    <button
+      type="button"
+      data-zoomed={zoomed ? "" : undefined}
+      data-dragging={dragging ? "" : undefined}
+      aria-label={zoomed ? "Zoom out" : "Zoom in"}
+      className={cn(lightboxZoomVariants(), "w-full rounded-none")}
+      {...handlers}
+    >
+      <span
+        ref={imageRef}
+        className="block transition-[translate,scale] duration-(--duration-slower) ease-out group-data-dragging/lightbox-zoom:transition-none group-data-ending-style/drawing:[translate:0_0]! group-data-ending-style/drawing:[scale:1]!"
+        style={{ translate: `${zoom.x}px ${zoom.y}px`, scale: String(zoom.scale) }}
+      >
+        <Sheet svg={svg} />
+      </span>
+    </button>
   );
 }
 
@@ -140,7 +176,7 @@ function SheetLink({ href }: { href: string }) {
       aria-label="Open sheet"
       target="_blank"
       rel="noopener noreferrer"
-      className="absolute right-[3%] bottom-[max(1px,calc(var(--w)*20/1700-0.5lh))] bg-background px-1 text-xs leading-none whitespace-nowrap text-muted-foreground no-underline hover:underline data-compact:[&>span]:hidden"
+      className="absolute right-[3%] bottom-[max(1px,calc(var(--w)*20/1700-0.5lh))] bg-background px-1 text-xs leading-none whitespace-nowrap text-muted-foreground no-underline hover:text-foreground hover:underline hover:decoration-foreground data-compact:[&>span]:hidden"
     >
       <span>Open sheet </span>↗
     </InlineLink>

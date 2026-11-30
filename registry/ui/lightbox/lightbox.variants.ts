@@ -143,11 +143,11 @@ export const lightboxFrameVariants = cva([
   "motion-reduce:group-data-ending-style/lightbox-popup:opacity-0 motion-reduce:group-data-ending-style/lightbox-popup:blur-none",
 ]);
 
+// The caption and its scrim fade in over the opening zoom and out over the closing one, on the
+// zoom's own timing, so they arrive and leave with the photo rather than after or before it.
 export const lightboxChromeVariants = cva([
-  "opacity-100 transition-[opacity] duration-(--duration-base) ease-out delay-(--duration-slower)",
-  // Important, so a disabled arrow's own dimming can't keep it showing through the zoom.
-  "group-data-starting-style/lightbox-popup:opacity-0!",
-  "group-data-ending-style/lightbox-popup:opacity-0! group-data-ending-style/lightbox-popup:delay-0 group-data-ending-style/lightbox-popup:duration-(--duration-fast)",
+  "opacity-100 transition-[opacity] duration-(--duration-slower) ease-out",
+  "group-data-starting-style/lightbox-popup:opacity-0! group-data-ending-style/lightbox-popup:opacity-0!",
 ]);
 
 // Over the photo's lower edge on a scrim, so it reads on any photo; presses pass through to
@@ -155,7 +155,7 @@ export const lightboxChromeVariants = cva([
 export const lightboxCaptionVariants = cva([
   "pointer-events-none absolute inset-x-0 bottom-0 rounded-b-[inherit] bg-linear-to-t from-black/70 to-transparent",
   "px-4 pt-10 pb-3 text-sm text-pretty text-white",
-  "group-data-zoomed/lightbox-popup:opacity-0 group-data-zoomed/lightbox-popup:delay-0",
+  "group-data-zoomed/lightbox-popup:opacity-0",
 ]);
 
 // Where the full-screen arrows and dots sit: fixed against the viewport, whatever the photo's
