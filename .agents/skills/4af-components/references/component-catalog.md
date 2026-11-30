@@ -17,7 +17,7 @@ notes, and install/usage examples. The links below open the same owning document
 
 ## Installable catalog
 
-The catalog contains 58 installable UI items.
+The catalog contains 59 installable UI items.
 
 Swap props apply only to the named parts, not automatically to every export in an install.
 `render` uses Base UI composition; `asChild` uses the local Slot helper. "None" means the
@@ -103,6 +103,7 @@ for row summaries and accepts `pageCount: -1` while the page count is unknown.
 | [`popover`](https://4af.selfsimilar.dev/docs/popover.md) | An anchored panel with smooth content resizing, automatic Scroll Area overflow, shared trigger handles and payloads, portal options, and state-based classes. Portal, Positioner, and Popup can be composed separately. | `render` on Trigger, Close, Portal, Positioner, Popup/Content, Title, and Description. |
 | [`selection-toolbar`](https://4af.selfsimilar.dev/docs/selection-toolbar.md) | Actions on selected text, with the captured text and range passed to handlers. | `asChild` on SelectionToolbar and Button; `render` on Toggle, ActionToggle, ToggleGroup, and Separator. |
 | [`hover-card`](https://4af.selfsimilar.dev/docs/hover-card.md) | A hover/focus preview with smooth sizing, stable placement, shared trigger handles and payloads, loading placeholders, Scroll Area overflow, portal options, and state-based classes. | `render` on Trigger, Portal, Positioner, Popup, and Content. |
+| [`lightbox`](https://4af.selfsimilar.dev/docs/lightbox.md) | A photo (or several shown as one) that opens full screen when pressed: zooms out of its place and fits the viewport; full screen, a press zooms in further and a drag pans. Optional `caption`; `photos` shows several as one frame that scrolls between them on the page and full screen, staying in step. Closes on Escape or a press outside, shrinking back into its thumbnail. Size read from the image when omitted; controlled or uncontrolled. | `render` on the photo's button (Base UI Dialog Trigger); other parts are fixed. |
 | [`dropdown-menu`](https://4af.selfsimilar.dev/docs/dropdown-menu.md) | Action menus, checkable rows, submenus, or nested searchable selection panels. Shared payload handles, wrapping labels, state classes, and configurable portal/positioner parts. | `render` on Base UI-backed popup, trigger, group, item, separator, and select-panel parts; `asChild` on Shortcut. CheckboxItem and SelectItem fix their elements. |
 | [`context-menu`](https://4af.selfsimilar.dev/docs/context-menu.md) | Right-click and long-press actions on an area or row, anchored at the pointer, with touch hold feedback and a disabled mode that keeps the browser menu. Every Dropdown Menu row and popup part is available as a `ContextMenu*` part; installs Dropdown Menu. | `render` on Trigger, Positioner, Content, and the matching Dropdown Menu parts; `asChild` on Shortcut. |
 | [`menubar`](https://4af.selfsimilar.dev/docs/menubar.md) | A desktop-style bar of menus with pointer and arrow-key sweeping, a sliding open-menu highlight, outline or plain bars, two sizes, and vertical layout. Every Dropdown Menu row is available as a `Menubar*` part; installs Dropdown Menu. | `render` on Menubar, Trigger, Content, and the matching Dropdown Menu parts; `asChild` on Shortcut. |

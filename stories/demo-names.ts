@@ -37,6 +37,7 @@ export const DEMO_NAMES = [
   "halftone-horizon",
   "pixel-horizon",
   "hover-card",
+  "lightbox",
   "input",
   "kbd",
   "menubar",

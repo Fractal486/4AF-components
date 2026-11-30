@@ -530,6 +530,15 @@ const ICONS: Record<string, ReactNode> = {
       <path d="M5 13.5h6" />
     </>
   ),
+  // A photo, and the corners of the screen it opens to.
+  lightbox: (
+    <>
+      <rect x="4" y="4.5" width="8" height="7" rx="1.5" {...FILLED} />
+      <circle cx="6.5" cy="7" r="1" {...SOLID} />
+      <path d="m4.5 10.75 2.5-2 1.75 1.25L11.5 8" />
+      <path d="M1.5 4.5v-2a1 1 0 0 1 1-1h2M11.5 1.5h2a1 1 0 0 1 1 1v2M14.5 11.5v2a1 1 0 0 1-1 1h-2M4.5 14.5h-2a1 1 0 0 1-1-1v-2" {...FAINT} />
+    </>
+  ),
   "dropdown-menu": (
     <>
       <rect x="1.5" y="1.5" width="7" height="3.5" rx="1.5" />

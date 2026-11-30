@@ -330,6 +330,7 @@ const demos: Record<DemoName, () => Promise<AnyEntry>> = {
   "ascii-horizon": async () => (await import("@/inspector/entries/ascii-horizon")).asciiHorizonEntry,
   "pixel-horizon": async () => (await import("@/inspector/entries/pixel-horizon")).pixelHorizonEntry,
   "hover-card": async () => (await import("@/inspector/entries/hover-card")).hoverCardEntry,
+  lightbox: async () => (await import("@/inspector/entries/lightbox")).lightboxEntry,
   input: async () => (await import("@/inspector/entries/input")).inputEntry,
   kbd: async () => (await import("@/inspector/entries/kbd")).kbdEntry,
   menubar: async () => (await import("@/inspector/entries/menubar")).menubarEntry,
