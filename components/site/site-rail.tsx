@@ -10,7 +10,7 @@ import { ThemeSwitch } from "fumadocs-ui/layouts/shared/slots/theme-switch";
 import type { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import { Tooltip as BaseTooltip } from "@base-ui/react/tooltip";
 import type { NavGroup, NavItem } from "@/lib/site-nav";
-import { Kbd, KbdGroup } from "@/registry/ui/kbd/kbd";
+import { Kbd } from "@/registry/ui/kbd/kbd";
 import { cn } from "@/registry/lib/cn";
 import { Button } from "@/registry/ui/button/button";
 import {
@@ -49,38 +49,24 @@ function Brand({ onNavigate, iconOnly = false }: { onNavigate?: () => void; icon
 }
 
 /** `onOpen` runs first, so the drawer can close before the search dialog takes focus. */
-function SearchField({ onOpen, compact = false }: { onOpen?: () => void; compact?: boolean }) {
+function SearchField({ onOpen }: { onOpen?: () => void }) {
   const { setOpenSearch, hotKey } = useSearchContext();
   return (
     <Button
       type="button"
-      variant={compact ? "plain" : "outline-ghost"}
+      variant="outline-ghost"
       size="sm"
-      aria-label={compact ? "Search" : undefined}
       onClick={() => {
         onOpen?.();
         setOpenSearch(true);
       }}
-      className={compact
-        ? "w-fit px-1 text-muted-foreground hover:text-foreground"
-        : "h-7 w-full cursor-default justify-start px-2.5 text-subtle-foreground hover:text-muted-foreground"}
+      className="h-7 w-full cursor-default justify-start px-2.5 text-subtle-foreground hover:text-muted-foreground"
     >
-      {compact ? (
-        <KbdGroup size="md">
-          <Kbd className="self-stretch"><Search aria-hidden /></Kbd>
-          <Kbd>
-            {hotKey.map((key, index) => <span key={index}>{key.display}</span>)}
-          </Kbd>
-        </KbdGroup>
-      ) : (
-        <>
-          <Search className="size-3.5" aria-hidden />
-          Search
-          <Kbd className="ms-auto">
-            {hotKey.map((key, index) => <span key={index}>{key.display}</span>)}
-          </Kbd>
-        </>
-      )}
+      <Search className="size-3.5" aria-hidden />
+      Search
+      <Kbd className="ms-auto">
+        {hotKey.map((key, index) => <span key={index}>{key.display}</span>)}
+      </Kbd>
     </Button>
   );
 }
@@ -433,8 +419,6 @@ function RailNav({
       ? []
       : list.querySelectorAll<HTMLElement>("[data-rail-section-body]");
     const updateEdges = () => {
-      const limit = Math.max(0, list.scrollHeight - list.clientHeight);
-      viewport.toggleAttribute("data-overflow-bottom", list.scrollTop < limit - 1);
       if (fadeFallback.length) {
         const top = list.getBoundingClientRect().top;
         for (const body of fadeFallback) {
@@ -559,13 +543,6 @@ function RailNav({
         </div>
       </nav>
       <BlueprintCard handle={blueprints} urls={blueprintUrls} />
-      {/* Overlay the content without taking pointer input. The blur is masked to the same
-          gradient as the colour, so rows soften progressively as they reach the edge. */}
-      <div
-        aria-hidden="true"
-        data-rail-edge=""
-        className={cn("pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-linear-to-t to-transparent backdrop-blur-[2.5px] [mask-image:linear-gradient(to_top,black,transparent)] opacity-0 transition-[opacity] duration-(--duration-fast) from-background group-data-[overflow-bottom]/rail-nav:opacity-100")}
-      />
     </div>
   );
 }
@@ -729,8 +706,8 @@ function OverlayRail({ nav }: { nav: NavGroup[] }) {
         >
           <MenuIcon open={open} />
         </Button>
-        <div data-rail-enter="" inert={!open} className="me-auto">
-          <SearchField compact onOpen={() => setOpen(false)} />
+        <div data-rail-enter="" inert={!open} className="me-auto w-56">
+          <SearchField onOpen={() => setOpen(false)} />
         </div>
         <Brand onNavigate={() => setOpen(false)} />
       </div>
@@ -780,7 +757,9 @@ export function SiteRail({
       </aside>
       )}
 
-      <div className="flex h-14 items-center gap-2 px-3 lg:hidden">
+      {/* Over the landing hero the bar has no surface of its own: the sky runs up behind it,
+          so it takes the hero's dark tokens. */}
+      <div className={cn("flex h-14 items-center gap-2 px-3 lg:hidden", overlay && "dark text-foreground")}>
         <Sheet actionsRef={menuActions}>
           <SheetTrigger
             render={
@@ -791,7 +770,7 @@ export function SiteRail({
                 aria-keyshortcuts="Control+B"
                 // A popup trigger has no press scale, so it needs no standing layer; on one,
                 // Chrome draws the icon a fraction of a pixel below the bar's centre.
-                className="text-muted-foreground will-change-auto hover:text-foreground [&_svg]:size-4"
+                className={"text-muted-foreground will-change-auto hover:text-foreground [&_svg]:size-4"}
               >
                 <SidebarIcon />
               </Button>
@@ -802,7 +781,10 @@ export function SiteRail({
             {/* The desktop rail's header, so the drawer reads as the same sidebar. */}
             <div className="flex flex-col gap-5 px-5 pt-5 pb-5">
               <Brand onNavigate={() => menuActions.current?.close()} />
-              <SearchField compact={overlay} onOpen={() => menuActions.current?.close()} />
+              {/* Out to the rows' edges, which sit 8px wider than the header's padding. */}
+              <div className="-mx-2">
+                <SearchField onOpen={() => menuActions.current?.close()} />
+              </div>
             </div>
             <DrawerNav
               nav={nav}
@@ -821,7 +803,7 @@ export function SiteRail({
         </Button>
         <ThemeToggle />
         <span aria-hidden className="text-border">|</span>
-        <Brand iconOnly={!overlay} />
+        <Brand iconOnly />
       </div>
     </>
   );

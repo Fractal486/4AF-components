@@ -39,7 +39,7 @@ export function DrawerNav({
   return (
     // The rail's edges: a blurred fade at each end that has more beyond it, from the scroll
     // area's overflow attributes. Masked to the same gradient as the colour, so rows soften
-    // progressively as they reach the edge.
+    // progressively as they reach the edge. Each is one row tall; the top one starts under the pinned label (h-8).
     <div className="group/drawer-nav relative flex min-h-0 flex-1 flex-col">
       <ScrollArea fade={false} className="min-h-0 flex-1" viewportClassName="scroll-pt-8" viewportRef={viewportRef}>
         <nav aria-label="Site" className={className}>
@@ -80,11 +80,11 @@ export function DrawerNav({
       </ScrollArea>
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-linear-to-b from-surface-raised to-transparent opacity-0 backdrop-blur-[2px] transition-[opacity] duration-(--duration-fast) [mask-image:linear-gradient(to_bottom,black,transparent)] group-has-[[data-overflow-y-start]]/drawer-nav:opacity-100"
+        className="pointer-events-none absolute inset-x-0 top-8 h-8 bg-linear-to-b from-surface-raised to-transparent opacity-0 backdrop-blur-[2px] transition-[opacity] duration-(--duration-fast) [mask-image:linear-gradient(to_bottom,black,transparent)] group-has-[[data-overflow-y-start]]/drawer-nav:opacity-100"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-surface-raised to-transparent opacity-0 backdrop-blur-[2px] transition-[opacity] duration-(--duration-fast) [mask-image:linear-gradient(to_top,black,transparent)] group-has-[[data-overflow-y-end]]/drawer-nav:opacity-100"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-linear-to-t from-surface-raised to-transparent opacity-0 backdrop-blur-[2px] transition-[opacity] duration-(--duration-fast) [mask-image:linear-gradient(to_top,black,transparent)] group-has-[[data-overflow-y-end]]/drawer-nav:opacity-100"
       />
     </div>
   );

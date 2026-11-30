@@ -46,17 +46,11 @@
   opacity: 1;
 }
 
-/* The rail's scroll-edge fades paint the page background, which over the hero reads as a
-   hard dark band; the floating rail goes without them. */
-[data-rail-overlay] [data-rail-edge] {
-  display: none;
-}
-
 /* The label and the scrolling body share one grid cell. Fade only the body
-   between 25px and 52px from the scrollport's top, below the label's ink. */
+   between 28px and 52px from the scrollport's top: from the pinned label's bottom edge. */
 [data-rail-section-body] {
   --rail-fade-end: 52px;
-  mask-image: linear-gradient(to bottom, transparent calc(50% - 27px), black 50%);
+  mask-image: linear-gradient(to bottom, transparent calc(50% - 24px), black 50%);
   mask-size: 100% 200%;
   mask-repeat: no-repeat;
   mask-position: 0 calc(100% + max(0px, var(--rail-viewport-top, -100vh) + var(--rail-fade-end)));
@@ -73,5 +67,32 @@
   @keyframes rail-section-fade {
     from { mask-position: 0 100%; }
     to { mask-position: 0 var(--rail-fade-end); }
+  }
+
+  /* Each row blurs as it slides under the pinned label, over the same band the fade covers:
+     from its top reaching 52px until its bottom passes the label's edge at 28px. At the
+     bottom edge, rows blur and fade in as they enter. Outside those bands the animations
+     have no effect, so the overlay's entrance keeps its own blur and fade. */
+  [data-rail-group] :is([data-rail-row], [data-rail-heading-ticks], [data-rail-end]) {
+    animation: rail-row-enter linear none;
+    /* Explicit insets: the default follows the list's scroll padding (scroll-py-40). */
+    animation-timeline: view(block 0px 0px);
+    animation-range: entry-crossing 0% entry-crossing 100%;
+  }
+
+  [data-rail-section-body] :is([data-rail-row], [data-rail-heading-ticks], [data-rail-end]) {
+    animation: rail-row-blur linear none, rail-row-enter linear none;
+    animation-timeline: view(block 28px 0px), view(block 0px 0px);
+    animation-range: exit-crossing -24px exit-crossing 100%, entry-crossing 0% entry-crossing 100%;
+  }
+
+  @keyframes rail-row-blur {
+    from { filter: blur(0); }
+    to { filter: blur(3px); }
+  }
+
+  @keyframes rail-row-enter {
+    from { opacity: 0; filter: blur(3px); }
+    to { opacity: 1; filter: blur(0); }
   }
 }
