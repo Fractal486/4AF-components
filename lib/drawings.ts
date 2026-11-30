@@ -12,10 +12,10 @@ export interface ComponentDrawing {
   sheetUrl: string;
   filmUrl?: string;
   /** Where the sheet sits in the film's last frame: x, y, width, height in film pixels. */
-  filmCrop?: FilmCrop;
+  filmBorder?: FilmBorder;
 }
 
-export type FilmCrop = [x: number, y: number, width: number, height: number];
+export type FilmBorder = [x: number, y: number, width: number, height: number];
 
 export function componentDrawing(slug: string): ComponentDrawing | undefined {
   const root = process.cwd();
@@ -28,12 +28,12 @@ export function componentDrawing(slug: string): ComponentDrawing | undefined {
     sheetUrl: `/drawings/${slug}.html`,
     // A re-rendered film keeps its file name; the content hash makes browsers fetch it anew.
     filmUrl: existsSync(filmPath) ? `/drawings/${film}?v=${contentHash(filmPath)}` : undefined,
-    filmCrop: existsSync(filmPath) ? readFilmCrops(root)[slug] : undefined,
+    filmBorder: existsSync(filmPath) ? readFilmBorders(root)[slug] : undefined,
   };
 }
 
 /** A new measurement can arrive while the docs preview is running. */
-function readFilmCrops(root: string): Record<string, FilmCrop> {
+function readFilmBorders(root: string): Record<string, FilmBorder> {
   const manifest = path.join(root, "content/drawings/films.json");
   return existsSync(manifest) ? JSON.parse(readFileSync(manifest, "utf8")) : {};
 }

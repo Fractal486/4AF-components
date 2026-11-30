@@ -16,7 +16,7 @@
 h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-transform:uppercase;margin:8px 0 0}
 .v{margin-top:6px;font-size:12px;line-height:1.5;letter-spacing:.05em;text-transform:uppercase}.scope{font-size:10.5px;line-height:1.6;max-width:460px}
 .tb .notes{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:22px;border-right:0;font-size:10.5px;line-height:1.9;text-transform:uppercase;letter-spacing:.035em}
-.notes strong{font-size:12px;letter-spacing:.06em}.notes strong span{font-size:10px;font-weight:400}.notes ol{padding-left:18px;margin:5px 0 0}
+.notes strong{font-size:12px;letter-spacing:.06em}.notes strong span{font-size:10.5px;font-weight:400}.notes ol{padding-left:18px;margin:5px 0 0}
 .tb .figs{grid-column:1/-1;display:grid;grid-template-columns:repeat(7,1fr);padding:14px 16px;border:0}
 .figs>div{padding-left:16px;border-left:.8px solid var(--ink)}.figs>div:first-child{padding-left:0;border-left:0}.figs .v{font-size:18px;text-transform:none;letter-spacing:0;white-space:nowrap}
 .scroll{overflow-x:auto;background:var(--sheet);border-radius:16px}svg{display:block;width:100%;min-width:1100px;height:auto}
@@ -41,7 +41,7 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
 .dt{font:400 11px var(--f);fill:var(--ink);paint-order:stroke;stroke:var(--sheet);stroke-width:4px;stroke-linejoin:round}
 .dts{font:400 9.5px var(--f);fill:var(--ink2);letter-spacing:.06em;text-transform:uppercase;paint-order:stroke;stroke:var(--sheet);stroke-width:3px}
 .sl{font:400 9px var(--f);fill:var(--ink2);letter-spacing:.08em;text-transform:uppercase}
-.nt{font:400 11.5px var(--f);fill:var(--ink);letter-spacing:.06em;text-transform:uppercase}
+.nt{font:400 10.5px var(--f);fill:var(--ink);letter-spacing:.06em;text-transform:uppercase}
 .nth{font:700 13px var(--f);fill:var(--ink);letter-spacing:.06em}
 .vt{font:400 12px var(--f);fill:var(--ink);letter-spacing:.1em;text-transform:uppercase}
 .vtb{font:400 20px var(--f);fill:var(--ink);letter-spacing:.06em}
@@ -49,14 +49,14 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
 .nbt{font:400 9.5px var(--f);fill:var(--ink)}
 .lead{stroke:var(--ink);stroke-width:.7;fill:none}
 .dot{fill:var(--ink)}
-.th{font:400 10.5px var(--f);fill:var(--ink);letter-spacing:.05em;text-transform:uppercase}
-.tc{font:400 10.5px var(--f);fill:var(--ink)}
+.th{font:600 9.5px var(--f);fill:var(--ink);letter-spacing:.05em;text-transform:uppercase}
+.tc{font:400 10px var(--f);fill:var(--ink);text-transform:none}
 .tbk{font:400 7px var(--f);fill:var(--ink2);letter-spacing:.04em;text-transform:uppercase}
 .tbt{font:700 15px var(--f);fill:var(--ink)}
 .tbv{font:400 17px var(--f);fill:var(--ink);letter-spacing:.06em}
 
 
-.tc{font-size:10px}.nt{font-size:10.5px;letter-spacing:.035em}.source{font:400 10px var(--f);fill:var(--ink2)}
+.nt{font-size:10.5px;letter-spacing:.035em}.source{font:400 10px var(--f);fill:var(--ink2)}
 .accent-free{fill:#555;stroke:var(--ink);stroke-width:1}.faint{fill:#fafafa;stroke:#aaa;stroke-width:.55}
 .rule{stroke:#ccc;stroke-width:.55}.white-label{font:400 9px var(--f);fill:#fff;letter-spacing:.08em}
 @media(max-width:760px){.wrap{padding:12px}.tb{grid-template-columns:1fr 1fr}.tb .big{grid-column:1/-1;grid-row:auto}.tb .notes{grid-template-columns:1fr;gap:0}.tb .figs{grid-template-columns:repeat(2,1fr);gap:16px}.figs>div:nth-child(odd){border-left:0;padding-left:0}h1{font-size:32px}.foot{flex-wrap:wrap}}
@@ -72,7 +72,7 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
  <div><div class="lbl">Units</div><div class="v">CSS px · root 16 px</div></div>
  <div><div class="lbl">Scale</div><div class="v">As noted · do not scale</div></div>
  <div><div class="lbl">Source</div><div class="v">Local component source<br>+ measured browser layout</div></div>
- <div class="notes"><div><strong>Notes: <span>(unless otherwise specified)</span></strong><ol><li>Use variable tables; screen and printed sizes are not authoritative.</li><li>Dimensions use border-box geometry. Slots replace all real content.</li><li>HUG widths are schematic; FLEX takes remaining space; FILL spans its parent.</li></ol></div><div><strong aria-hidden="true">&nbsp;</strong><ol start="4"><li>Baseline: light theme, root 16 px, default spacing and settled motion.</li><li>Nominal dimensions round browser subpixels. Formulas describe the source.</li><li>[TBD] means unspecified. Grayscale distinguishes structure, not color tokens.</li></ol></div></div>
+ <div class="notes"><div><strong>Notes: <span>(unless otherwise specified)</span></strong><ol><li>Use variable tables; screen and printed sizes are not authoritative.</li><li>Dimensions use border-box geometry. Slots replace all real content.</li><li>HUG widths are schematic; FLEX takes remaining space; FILL spans its parent.</li></ol></div><div><strong aria-hidden="true">&nbsp;</strong><ol start="4"><li>Baseline: light theme, root 16 px, default spacing and settled motion.</li><li>Nominal dimensions round browser subpixels. Formulas describe the source.</li><li>Grayscale distinguishes structural layers.</li></ol></div></div>
  <div class="figs"><div><div class="lbl">W · trail</div><div class="v">caller / hug</div></div><div><div class="lbl">H1 · line</div><div class="v">16 / 20</div></div><div><div class="lbl">S1 · list gap</div><div class="v">4 / 6</div></div><div><div class="lbl">Z1 · ellipsis</div><div class="v">20 / 24</div></div><div><div class="lbl">T1 · hit target</div><div class="v">40</div></div><div><div class="lbl">R1 · link</div><div class="v">4</div></div><div><div class="lbl">S2 · inner gap</div><div class="v">4</div></div></div>
 </header>
 <div class="scroll"><svg id="sheet" viewBox="0 0 1700 1060" role="img" aria-labelledby="drawing-title drawing-desc"></svg></div>
@@ -101,16 +101,19 @@ function slotLabel(x,y,w,h,l,al){tx(al==='l'?x+6:x+w/2,y+h/2+3.2,l,'sl',{'text-a
 function title(x,y,t,s){tx(x,y,t,'vt',{'text-anchor':'middle'});if(s)tx(x,y+14,s,'dts',{'text-anchor':'middle'})}
 function notes(list,extra){const NX=50,NY=58;tx(NX,NY,'NOTES:','nth');tx(NX+62,NY,'(UNLESS OTHERWISE SPECIFIED)','nt');
  list.forEach(([n,t],i)=>{const y=NY+30+i*24;if(n){nb(NX+6,y-4,n);tx(NX+22,y,t,'nt')}else tx(NX,y,t,'nt')})}
-function table(x,y,ttl,rows){const ws=[40,88,96],rh=17;tx(x,y-8,ttl,'vt');
- const all=[['Code','Variable','Value']].concat(rows);all.forEach((r,i)=>{let cx2=x;r.forEach((c,j)=>{mk('rect',{x:cx2,y:y+i*rh,width:ws[j],height:rh,class:'thin'});tx(cx2+(j?ws[j]/2:6),y+i*rh+12,c,i?'tc':'th',{'text-anchor':j?'middle':'start'});cx2+=ws[j]})});return y+all.length*rh+36}
+function table(x,y,ttl,rows){const ws=[40,88,96],rh=16;tx(x,y-8,ttl,'vt');
+ const all=[['Code','Variable','Value']].concat(rows);all.forEach((r,i)=>{let cx2=x;r.forEach((c,j)=>{mk('rect',{x:cx2,y:y+i*rh,width:ws[j],height:rh,class:'thin'});tx(cx2+(j?ws[j]/2:6),y+i*rh+11.5,c,i?'tc':'th',{'text-anchor':j?'middle':'start'});cx2+=ws[j]})});return y+all.length*rh+36}
 function detailRef(cx,cy,r,lbl,lx,ly){mk('circle',{cx:cx,cy:cy,r:r,class:'ph'});const a=Math.atan2(ly-cy,lx-cx);mk('line',{x1:cx+r*Math.cos(a),y1:cy+r*Math.sin(a),x2:lx,y2:ly,class:'lead'});tx(lx+(lx<cx?-4:4),ly+4,lbl,'dts',{'text-anchor':lx<cx?'end':'start'})}
 
 // Slightly wider tables accommodate the source formulas without abbreviating them.
-table=function(x,y,ttl,rows){const ws=[43,125,212],rh=15.5;tx(x,y-9,ttl,'vt');const all=[['Code','Variable','Value / formula']].concat(rows);all.forEach((r,i)=>{let xx=x;r.forEach((c,j)=>{mk('rect',{x:xx,y:y+i*rh,width:ws[j],height:rh,class:'thin'});tx(xx+6,y+i*rh+11.5,c,i?'tc':'th');xx+=ws[j]})});return y+all.length*rh+29};
+table=function(x,y,ttl,rows){const ws=[43,125,212],rh=16;tx(x,y-9,ttl,'vt');const all=[['Code','Variable','Value / formula']].concat(rows);all.forEach((r,i)=>{let xx=x;r.forEach((c,j)=>{mk('rect',{x:xx,y:y+i*rh,width:ws[j],height:rh,class:'thin'});tx(xx+6,y+i*rh+11.5,c,i?'tc':'th');xx+=ws[j]})});return y+all.length*rh+29};
 function line(x1,y1,x2,y2,c='thin',p){return mk('line',{x1,y1,x2,y2,class:c},p)}
 function cross(x,y,w,h,p){mk('rect',{x,y,width:w,height:h,class:'thin'},p);line(x,y,x+w,y+h,'thin',p);line(x+w,y,x,y+h,'thin',p)}
 // Lucide glyphs on the 24-unit grid, drawn at size s.
+const separatorPaths={slash:'M15 4 9 20',chevron:'m9 18 6-6-6-6',line:'M12 5v14'};
 function gly(name,x,y,s,p){const g=mk('g',{transform:'translate('+x+','+y+') scale('+(s/24)+')'},p);const st='fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round';
+ if(name in separatorPaths)mk('path',{d:separatorPaths[name],class:'thin',style:st},g);
+ if(name==='dot')mk('circle',{cx:12,cy:12,r:2,class:'dot',stroke:'none'},g);
  if(name==='dots')for(const cx of [5,12,19])mk('circle',{cx,cy:12,r:1,class:'thin',style:st},g);
  if(name==='updown')for(const d of ['m7 15 5 5 5-5','m7 9 5-5 5 5'])mk('path',{d,class:'thin',style:st},g);
  if(name==='check')mk('path',{d:'M20 6 9 17l-5-5',class:'thin',style:st},g);return g}
@@ -132,14 +135,13 @@ tx(50,58,'NOTES:','nth');tx(112,58,'(UNLESS OTHERWISE SPECIFIED)','nt');
 ].forEach((ls,i)=>{const y=88+i*34;nb(56,y-4,i+1);lines(72,y,ls,'nt',13)});
 // @beat plan
 const PX=540,PY=175;
-function chevron(x,y,s){mk('path',{d:`M${x+s*.38},${y+s*.25} L${x+s*.63},${y+s*.5} L${x+s*.38},${y+s*.75}`,class:'thin'})}
 function ellipsis(x,y,z,i){rr(x,y,z,z,6*(z/24),'hug');gly('dots',x+(z-i)/2,y+(z-i)/2,i)}
 function trail(x,y,k=1,closed=true){
  const h=20*k,sz=14*k,gap=6*k;
  rr(x,y,125*k,h,0,'slot');slotLabel(x,y,125*k,h,'LINK SLOT · HUG');
- chevron(x+131*k,y+3*k,sz);
- if(closed){ellipsis(x+151*k,y-2*k,24*k,16*k);chevron(x+181*k,y+3*k,sz);rr(x+201*k,y,109*k,h,0,'slot');slotLabel(x+201*k,y,109*k,h,'CURRENT · HUG')}
- else {rr(x+151*k,y,85*k,h,0,'slot');slotLabel(x+151*k,y,85*k,h,'LINK · HUG');rr(x+240*k,y,20*k,h,4*k,'hug');gly('dots',x+243*k,y+3*k,14*k);chevron(x+266*k,y+3*k,sz);rr(x+286*k,y,105*k,h,0,'slot');slotLabel(x+286*k,y,105*k,h,'CURRENT · HUG')}
+ gly('chevron',x+131*k,y+3*k,sz);
+ if(closed){ellipsis(x+151*k,y-2*k,24*k,16*k);gly('chevron',x+181*k,y+3*k,sz);rr(x+201*k,y,109*k,h,0,'slot');slotLabel(x+201*k,y,109*k,h,'CURRENT · HUG')}
+ else {rr(x+151*k,y,85*k,h,0,'slot');slotLabel(x+151*k,y,85*k,h,'LINK · HUG');rr(x+240*k,y,20*k,h,4*k,'hug');gly('updown',x+243*k,y+3*k,14*k);gly('chevron',x+266*k,y+3*k,sz);rr(x+286*k,y,105*k,h,0,'slot');slotLabel(x+286*k,y,105*k,h,'CURRENT · HUG')}
 }
 title(850,58,'PLAN · COLLAPSED TRAIL','FIXED GEOMETRY 2:1 · MD · HUG WIDTHS PROPORTIONAL');
 trail(PX,PY,2,true);line(PX-20,PY+20,PX+640,PY+20,'cl');
@@ -180,8 +182,8 @@ lines(65,925,['NO SCRIM, CONTAINER FILL OR ELEVATION IN THE TRAIL.', 'OPTIONAL M
 // @beat modes
 title(751,725,'EXPANSION / WRAPPING','FIXED GEOMETRY 1:1 · WIDTHS SCHEMATIC');
 trail(530,766,1,false);nb(505,778,5);
-rr(530,812,390,104,0,'ph');rr(542,826,130,20,0,'slot');slotLabel(542,826,130,20,'LINK SLOT · HUG');chevron(678,829,14);rr(698,826,170,20,0,'slot');slotLabel(698,826,170,20,'LINK SLOT · HUG');
-chevron(542,855,14);rr(562,852,170,20,0,'slot');slotLabel(562,852,170,20,'CURRENT · WRAPS');
+rr(530,812,390,104,0,'ph');rr(542,826,130,20,0,'slot');slotLabel(542,826,130,20,'LINK SLOT · HUG');gly('chevron',678,829,14);rr(698,826,170,20,0,'slot');slotLabel(698,826,170,20,'LINK SLOT · HUG');
+gly('chevron',542,855,14);rr(562,852,170,20,0,'slot');slotLabel(562,852,170,20,'CURRENT · WRAPS');
 dimV(846,852,889,868,732,'S1',{side:'r'});nb(505,862,3);
 lines(530,948,['FLEX-WRAP + WRAP-ANYWHERE; NO FIXED BREAKPOINT.', 'DURING EXPANSION: NOWRAP + CLIP, THEN RESTORE.', 'W = AVAILABLE CALLER SPACE; WRAPPED HEIGHT = HUG.']);
 // @beat menu
@@ -192,29 +194,33 @@ dimV(779.4,784.5,1200,1021.4,1171,'S5',{side:'r'});dimH(1001,1171,895,864.4,864.
 lines(980,928,['MENU: CHILD ITEMS BECOME ROWS.', 'SEPARATORS + SIBLING MENUS OMITTED.', 'CURRENT SIBLING GETS A TRAILING MARK.', 'BOTTOM / START; MAY FLIP OR SHIFT.']);nb(1192,834,6);
 // @beat separators
 title(245,980,'SEPARATOR FAMILY','24-UNIT GLYPH GRID · SVG BOX = I1');
-for(let i=0;i<4;i++){const x=80+i*103,y=1008;rr(x,y,24,24,0,'slot');if(i===0)mk('path',{d:`M${x+15},${y+4} L${x+9},${y+20}`,class:'thin'});if(i===1)chevron(x,y,24);if(i===2)line(x+12,y+5,x+12,y+19);if(i===3)mk('circle',{cx:x+12,cy:y+12,r:2,class:'dot'});tx(x+34,y+15,['SLASH','CHEVRON','LINE','DOT'][i],'sl')}
+['slash','chevron','line','dot'].forEach((kind,i)=>{
+  const x=80+i*103,y=1008;
+  rr(x,y,24,24,0,'slot');gly(kind,x,y,24);
+  tx(x+34,y+15,kind.toUpperCase(),'sl');
+});
 // @beat tables
 let yy=70;const xx=1260;
 yy=table(xx,yy,'SPACING / SIZE · SM / MD',[
- ['S1','list gap','4 / 6 (both axes)'],['S2','item / icon gap','4'],['S3','link pad-inline','4; margin-inline: −4'],['S4','margin magnitude','2; block margin: −S4'],['H1','nominal line','16 / 20'],['Z1','ellipsis box','20 / 24'],['Z2','siblings button','16 / 20'],['I1','separator / siblings','12 / 14'],['I2','link / page / dots','14 / 16'],['T1','interactive hit','40; sibling width = Z2'],['W','trail width','caller / HUG; [TBD] cap'],['F1','focus ring','2; no offset'],['R1','link / siblings','4'],['R2','ellipsis','6']]);
+ ['S1','list gap','4 / 6 (both axes)'],['S2','item / icon gap','4'],['S3','link pad-inline','4; margin-inline: −4'],['S4','margin magnitude','2; block margin: −S4'],['H1','nominal line','16 / 20'],['Z1','ellipsis box','20 / 24'],['Z2','siblings button','16 / 20'],['I1','separator / siblings','12 / 14'],['I2','link / page / dots','14 / 16'],['T1','Ellipsis / sibling hit','40 × 40 / Z2 × 40'],['W','trail width','Content-sized; caller caps width'],['F1','focus ring','2; no offset'],['R1','link / siblings','4'],['R2','ellipsis','6']]);
 yy=table(xx,yy,'MENU · SHARED DEPENDENCY',[
  ['S5','anchor offset','6'],['V1','collision padding','8'],['B','menu border','1'],['S6','menu inset','4'],['S7','row pad-x / pad-y','10 / 6'],['S8','row slot gap','8'],['H2','single-line row','16 + 2·6 = 28 nominal'],['HM','menu height','2·B + 2·S6 + N·H2'],['WM','panel width','HUG; 200–320 if room'],['MW','available width','viewport / collision bounded'],['MH','panel max-height','available height'],['N','visible menu rows','caller-controlled'],['R3','panel radius','7'],['R4','row radius','3; source value'],['R5','concentric ref.','R3 − B − S6 = 2']]);
 yy=table(xx,yy,'MOTION / CONSTRAINTS',[
- ['D1','hover / focus','150ms; duration-fast'],['D2','expand / collapse','300ms; duration-slow'],['D3','menu enter / exit','300 / 200ms'],['RM','reduced motion','expand: immediate; CSS: 1ms'],['T2','link min hit policy','[TBD]; no extra hit area'],['V2','trail viewport gap','[TBD]; caller layout'],['BP','wrap breakpoint','none; content + W'],['SH','trail shadow','none'],['E','menu easing','ease-panel / ease-out']]);
+ ['D1','hover / focus','150 ms; duration-fast'],['D2','expand / collapse','300 ms; duration-slow'],['D3','menu enter / exit','300 / 200 ms'],['RM','reduced motion','expand: immediate; CSS: 1 ms'],['T2','Link hit area','Drawn link width × height'],['V2','trail viewport gap','Caller-defined'],['BP','wrap breakpoint','none; content + W'],['SH','trail shadow','none'],['E','menu easing','ease-panel / ease-out']]);
 
 // @beat corner
-title(1450,808,'NESTED CORNER · MENU','SCALE 5:1 · SOURCE + CONCENTRIC REFERENCE');
-mk('path',{d:'M1320,837 V897 A35,35 0 0 0 1355,932 H1420',class:'thin'});
-mk('path',{d:'M1325,837 V897 A30,30 0 0 0 1355,927 H1420',class:'thin'});
-mk('path',{d:'M1345,850 V892 A15,15 0 0 0 1360,907 H1420',class:'thin'});
-mk('path',{d:'M1345,880 V897 A10,10 0 0 0 1355,907 H1390',class:'env'});
-line(1345,897,1370,897,'cl');line(1355,882,1355,915,'cl');
-dimH(1320,1325,846,null,null,'B',{dx:-15,dy:-10});dimH(1325,1345,846,null,null,'S6',{dx:14,dy:-10});
-callout(1325,920,1280,927,'R3',-1);callout(1348,901,1440,881,'R4',1);
+title(1450,808,'NESTED CORNER · MENU','SCALE 4:1 · SOURCE + CONCENTRIC REFERENCE');
+mk('path',{d:'M1320,837 V897 A28,28 0 0 0 1348,925 H1420',class:'thin'});
+mk('path',{d:'M1324,837 V897 A24,24 0 0 0 1348,921 H1420',class:'thin'});
+mk('path',{d:'M1340,850 V893 A12,12 0 0 0 1352,905 H1420',class:'thin'});
+mk('path',{d:'M1340,880 V897 A8,8 0 0 0 1348,905 H1390',class:'env'});
+line(1338,897,1363,897,'cl');line(1348,882,1348,915,'cl');
+dimH(1320,1324,846,null,null,'B',{dx:-15,dy:-10});dimH(1324,1340,846,null,null,'S6',{dx:14,dy:-10});
+callout(1328.2,916.8,1280,927,'R3',-1);callout(1343.5,901.5,1440,881,'R4',1);
 lines(1480,913,['R5 DASH-DOT:', 'R3 − B − S6 = 2'],'dt',17);
 
 lines(1260,963,['MENU ROW R4 IS NOT CONCENTRIC WITH R3.', 'R5 IS REFERENCE ONLY, NOT IMPLEMENTED.']);
-tx(530,1007,'SOURCE AUDIT','vt');lines(530,1024,['breadcrumb.tsx + variants · dropdown-menu modules · globals.css', 'Inspector + usage reference reviewed; browser default md measured.'],'source',13);
+tx(530,999,'SOURCE AUDIT','vt');lines(530,1016,['breadcrumb.tsx + variants · dropdown-menu modules · globals.css', 'Inspector + usage reference reviewed; browser default md measured.'],'source',13);
 window.drawingAudit={component:'breadcrumb',line:[16,20],gap:[4,6],ellipsis:[20,24],target:40,tableBottom:yy-29,sourceDate:'2026-11-14'};
 
 })();

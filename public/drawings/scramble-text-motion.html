@@ -31,7 +31,7 @@
 .dw-svg .env { fill:none; stroke:var(--main); stroke-width:.8; stroke-dasharray:10 3 2 3 }
 .dw-svg .nb { fill:var(--ground); stroke:var(--main); stroke-width:.9 }
 
-.dw-svg .source{font-size:10px;fill:var(--second);text-transform:none} .dw-svg .dt{text-transform:none} .dw-svg .nt{font-size:10.5px;letter-spacing:.035em} .dw-svg .tc{font-size:10px}
+.dw-svg .source{font-size:10px;fill:var(--second);text-transform:none} .dw-svg .dt{text-transform:none} .dw-svg .nt{font-size:10.5px;letter-spacing:.035em}
 </style>
 </head>
 <body>
@@ -75,9 +75,9 @@ kit.scene('drawing', {
       '.dw-svg .dt{font-size:11px;fill:var(--main);paint-order:stroke;stroke:var(--ground);stroke-width:4px;stroke-linejoin:round}' +
       '.dw-svg .dts{font-size:9.5px;fill:color-mix(in srgb,var(--second) 75%,var(--ground));letter-spacing:.06em;paint-order:stroke;stroke:var(--ground);stroke-width:3px}' +
       '.dw-svg .sl{font-size:9px;fill:color-mix(in srgb,var(--second) 75%,var(--ground));letter-spacing:.08em}' +
-      '.dw-svg .nt{font-size:11.5px;fill:var(--main);letter-spacing:.06em}.dw-svg .nth{font-size:13px;font-weight:700;fill:var(--main);letter-spacing:.06em}' +
+      '.dw-svg .nt{font-size:10.5px;fill:var(--main);letter-spacing:.035em}.dw-svg .nth{font-size:13px;font-weight:700;fill:var(--main);letter-spacing:.06em}' +
       '.dw-svg .vt{font-size:12px;fill:var(--main);letter-spacing:.1em}.dw-svg .nbt{font-size:9.5px;fill:var(--main)}' +
-      '.dw-svg .th{font-size:10.5px;fill:var(--main);letter-spacing:.05em}.dw-svg .tc{font-size:10.5px;fill:var(--main);text-transform:none}');
+      '.dw-svg .th{font-size:9.5px;fill:var(--main);letter-spacing:.05em;font-weight:600;text-transform:uppercase}.dw-svg .tc{font-size:10px;fill:var(--main);text-transform:none}');
     const root = kit.h('<div class="ground"><div class="dw-cam"></div></div>');
     kit.stage.append(root);
     const camEl = root.querySelector('.dw-cam');
@@ -111,7 +111,7 @@ kit.scene('drawing', {
     function title(x, y, t, s) { tx(x, y, t, 'vt', { 'text-anchor': 'middle' }); if (s) tx(x, y + 14, s, 'dts', { 'text-anchor': 'middle' }); }
     function xbox(x, y, w, h, p) { mk('rect', { x: x, y: y, width: w, height: h, class: 'thin' }, p); mk('path', { d: 'M' + x + ',' + y + ' l' + w + ',' + h + ' M' + (x + w) + ',' + y + ' l' + (-w) + ',' + h, class: 'thin' }, p); }
     function detailRef(cx, cy, r, lbl, lx, ly) { mk('circle', { cx: cx, cy: cy, r: r, class: 'ph' }); const a = Math.atan2(ly - cy, lx - cx); mk('line', { x1: cx + r * Math.cos(a), y1: cy + r * Math.sin(a), x2: lx, y2: ly, class: 'lead' }); tx(lx + (lx < cx ? -4 : 4), ly + 4, lbl, 'dts', { 'text-anchor': lx < cx ? 'end' : 'start' }); }
-    function table(x, y, ttl, rows) { const ws = [40, 88, 96], rh = 17; tx(x, y - 8, ttl, 'vt'); [['Code', 'Variable', 'Value']].concat(rows).forEach((r, i) => { let c2 = x; r.forEach((c, j) => { mk('rect', { x: c2, y: y + i * rh, width: ws[j], height: rh, class: 'thin' }); tx(c2 + (j ? ws[j] / 2 : 6), y + i * rh + 12, c, i ? 'tc' : 'th', { 'text-anchor': j ? 'middle' : 'start' }); c2 += ws[j]; }); }); return y + (rows.length + 1) * rh + 36; }
+    function table(x, y, ttl, rows) { const ws = [40, 88, 96], rh = 16; tx(x, y - 8, ttl, 'vt'); [['Code', 'Variable', 'Value']].concat(rows).forEach((r, i) => { let c2 = x; r.forEach((c, j) => { mk('rect', { x: c2, y: y + i * rh, width: ws[j], height: rh, class: 'thin' }); tx(c2 + (j ? ws[j] / 2 : 6), y + i * rh + 11.5, c, i ? 'tc' : 'th', { 'text-anchor': j ? 'middle' : 'start' }); c2 += ws[j]; }); }); return y + (rows.length + 1) * rh + 36; }
     function notes(list) { tx(50, 58, 'Notes:', 'nth'); tx(112, 58, '(unless otherwise specified)', 'nt'); list.forEach(([n, t], i) => { const y = 88 + i * 24; nb(56, y - 4, n); tx(72, y, t, 'nt'); }); }
 
 const IS_MOTION=true;
@@ -135,7 +135,7 @@ const ns=[
  ['FINAL TEXT HAS A SEPARATE LIVE REGION.', 'ABSOLUTE SR-ONLY BOX ADDS NO FLOW WIDTH.'],
  ['REVEAL RESTARTS WHEN TEXT / INTERVAL CHANGE.', 'EACH EFFECT CLEANS UP ITS INTERVAL.'],
  ['TYPE, WRAPPING AND WIDTH POLICY INHERIT.', 'NO SURFACE, BORDER, RADIUS OR SHADOW.']];
-ns.forEach((ls,i)=>{nb(56,84+i*36,i+1);lines(74,88+i*36,ls,'nt',14)});
+ns.forEach((ls,i)=>{const n=[1, 2, 3, 4, 5, 0][i];if(n)nb(56,84+i*36,n);lines(n?74:50,88+i*36,ls,'nt',14)});
 
 // Plan: no numeric typography or content widths. Slot lengths are schematic.
 at(3.8,.02,.4);title(862,58,'PLAN · ONE INLINE STRING','PROPORTIONAL SCHEMATIC · NO FIXED CHARACTER CELLS');
@@ -153,7 +153,7 @@ at(3.5,.025,.4);detailRef(1152,285,27,'DETAIL A',1080,418);
 lines(565,397,['ROOT: SPAN · INLINE-BLOCK · NATIVE PROPS / REF', 'VISUAL CHILD: SPAN · ARIA-HIDDEN = TRUE · ONE TEXT NODE'],'dts',18);
 
 // Exploded semantic planes. AX is a sibling, not a literal positioned overlay.
-at(7.0,.02,.4);title(259,379,'EXPLODED · TWO OUTPUT PATHS','SCHEMATIC PLANES · SEPARATION DOES NOT IMPLY Z-INDEX');
+at(7.0,.02,.4);nb(428,579,4);title(259,379,'EXPLODED · TWO OUTPUT PATHS','SCHEMATIC PLANES · SEPARATION DOES NOT IMPLY Z-INDEX');
 const iso=[.47,.085,-.17,.235,300,740], flat=[605/460,0,0,110/90,565,210];
 const layerDefs=[['ROOT · NORMAL FLOW',0],['VISUAL · CURRENT STRING',78],['ACCESSIBLE · FINAL STRING',156]];
 function layer(g,z){
@@ -187,22 +187,22 @@ line(565,524,565,784,'cl');dimV(541,585,540,565,565,'H1');
 lines(565,799,['NO HIDDEN FULL-SIZE MEASURER; NO MIN-WIDTH RESERVE.', 'W(t) CAN CHANGE AS SYMBOL ADVANCES CHANGE. WRAPPING IS CALLER-DEFINED.'],'dts',18);
 
 // Timer lattice and prefix progression.
-at(8.6,.005,.4);title(885,868,'DETAIL B · REVEAL CLOCK','N COUNTS SEGMENTS, INCLUDING WHITESPACE');
+at(8.6,.005,.4);nb(1185,902,5);title(885,868,'REVEAL CLOCK','N COUNTS SEGMENTS, INCLUDING WHITESPACE');
 line(579,921,1161,921,'dl');
 for(let i=0;i<6;i++){const x=589+i*110;line(x,910,x,932,'thin');tx(x,949,['0','I','2·I','…','(K−1)·I','K·I'][i],'dt',{'text-anchor':'middle'});}
 rr(579,889,160,19,0,'slot');slotLabel(579,889,160,19,'PREFIX GROWS BY Q');
 rr(1010,889,151,19,0,'hug');slotLabel(1010,889,151,19,'Rk = N · STOP');
-lines(565,982,['Rk = min(N, k·Q)     Q = max(1, ceil(N / M))', 'K = ceil(N / Q) ≤ M     T = K·I ≤ 48·32 = 1536ms (DEFAULT)'],'dt',21);
+lines(565,982,['Rk = min(N, k·Q)     Q = max(1, ceil(N / M))', 'K = ceil(N / Q) ≤ M     T = K·I ≤ 48·32 = 1536 ms (DEFAULT)'],'dt',21);
 
 // Sources and specimen audit: no content-dependent width number promoted to API.
 at(8.6,.004,.4);tx(50,894,'SOURCE + BROWSER AUDIT','vt');
-lines(50,916,['scramble-text.tsx + reduced-motion.ts; globals.css;', 'Tailwind sr-only; inspector demo and landing preview.', 'Survey: two live call sites + five test instances.', 'After fonts / hydration: demo F = 18px, LH ≈ 26px;', 'weight 500; tracking −0.18px; one-line H1 = 25.984px.', 'Measured AX box = 1 × 1px; position absolute.', 'Specimen type is inherited, not a component constant.'],'source',15);
+lines(50,916,['scramble-text.tsx + reduced-motion.ts; globals.css;', 'Tailwind sr-only; inspector demo and landing preview.', 'Survey: two live call sites + five test instances.', 'After fonts / hydration: demo F = 18px, LH ≈ 26px;', 'weight 500; tracking −0.18px; one-line H1 ≈ 25.98px.', 'Measured AX box = 1 × 1px; position absolute.', 'Specimen type is inherited, not a component constant.'],'source',15);
 
 at(8.35,.001,.4);let yy=70;const xx=1256;
 yy=table(xx,yy,'LAYOUT / TYPOGRAPHY',[
- ['W(t)','flow width','HUG · current string / available width'],['H1','root height','Line boxes · inherited LH / wrapping'],['F','font-size','Inherited · [TBD] per caller'],['LH','line-height','Inherited · [TBD] per caller'],['LS','letter spacing','Inherited · [TBD] per caller'],['S1','internal padding','0; caller may override'],['B / R','border / radius','0 / 0 · no component chrome'],['WR','width reservation','None built in; caller policy [TBD]'],['WS','white-space','Inherited · [TBD] per caller']]);
+ ['W(t)','flow width','HUG · current string / available width'],['H1','root height','Line boxes · inherited LH / wrapping'],['F','font-size','Inherited'],['LH','line-height','Inherited'],['LS','letter spacing','Inherited'],['S1','internal padding','0; caller may override'],['B / R','border / radius','0 / 0 · no component chrome'],['WR','width reservation','No built-in reservation'],['WS','white-space','Inherited']]);
 at(8.45,.001,.4);yy=table(xx,yy,'REVEAL / TIMING',[
- ['N','segment count','Graphemes; code-point fallback'],['M','maximum steps','48'],['Q','segments per tick','max(1, ceil(N / M))'],['Rk','revealed prefix','min(N, k·Q)'],['I','intervalMs','32ms default; caller override'],['K','tick count','ceil(N / Q) ≤ 48'],['T','nominal duration','K·I; scheduling may delay ticks'],['C','symbol pool','28 punctuation characters'],['RM','reduced motion','Final text at effect start'],['OFF','disabled reveal','N = 0 or I ≤ 0 → final text']]);
+ ['N','segment count','Graphemes; code-point fallback'],['M','maximum steps','48'],['Q','segments per tick','max(1, ceil(N / M))'],['Rk','revealed prefix','min(N, k·Q)'],['I','intervalMs','32 ms default; caller override'],['K','tick count','ceil(N / Q) ≤ 48'],['T','nominal duration','K·I; scheduling may delay ticks'],['C','symbol pool','28 punctuation characters'],['RM','reduced motion','Final text at effect start'],['OFF','disabled reveal','N = 0 or I ≤ 0 → final text']]);
 at(8.55,.001,.4);yy=table(xx,yy,'ACCESSIBILITY / SEMANTICS',[
  ['AX','sr-only box','1 × 1px; absolute; clipped'],['S2','sr-only margin','−1px; padding = 0'],['CP','sr-only clip','inset(50%); overflow hidden'],['AL','live-region mode','polite; aria-atomic = true'],['VH','visual exposure','aria-hidden = true'],['ROOT','outer element','span; inline-block'],['SWAP','element replacement','Fixed span; no asChild / render']]);
 at(8.7,.002,.4);tx(xx,yy,'STATE / RESTART RULES','vt');

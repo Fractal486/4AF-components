@@ -31,7 +31,7 @@
 .dw-svg .env { fill:none; stroke:var(--main); stroke-width:.8; stroke-dasharray:10 3 2 3 }
 .dw-svg .nb { fill:var(--ground); stroke:var(--main); stroke-width:.9 }
 
-.dw-svg .nt{font-size:10.5px;letter-spacing:.035em}.dw-svg .tc{font-size:10px}.dw-svg .vt{font-family:Helvetica,Arial,sans-serif}</style>
+.dw-svg .nt{font-size:10.5px;letter-spacing:.035em}.dw-svg .vt{font-family:Helvetica,Arial,sans-serif}</style>
 </head>
 <body>
 <div id="stage"></div>
@@ -69,9 +69,9 @@ kit.scene('radio', {
     kit.css('.dw-svg .dt{font-size:11px;fill:var(--main);paint-order:stroke;stroke:var(--ground);stroke-width:4px;stroke-linejoin:round}' +
       '.dw-svg .dts{font-size:9.5px;fill:color-mix(in srgb,var(--second) 75%,var(--ground));letter-spacing:.06em;paint-order:stroke;stroke:var(--ground);stroke-width:3px}' +
       '.dw-svg .sl{font-size:9px;fill:color-mix(in srgb,var(--second) 75%,var(--ground));letter-spacing:.08em}' +
-      '.dw-svg .nt{font-size:11.5px;fill:var(--main);letter-spacing:.06em}.dw-svg .nth{font-size:13px;font-weight:700;fill:var(--main);letter-spacing:.06em}' +
+      '.dw-svg .nt{font-size:10.5px;fill:var(--main);letter-spacing:.035em}.dw-svg .nth{font-size:13px;font-weight:700;fill:var(--main);letter-spacing:.06em}' +
       '.dw-svg .vt{font-size:12px;fill:var(--main);letter-spacing:.1em}.dw-svg .nbt{font-size:9.5px;fill:var(--main)}' +
-      '.dw-svg .th{font-size:10.5px;fill:var(--main);letter-spacing:.05em}.dw-svg .tc{font-size:10.5px;fill:var(--main);text-transform:none}');
+      '.dw-svg .th{font-size:9.5px;fill:var(--main);letter-spacing:.05em;font-weight:600;text-transform:uppercase}.dw-svg .tc{font-size:10px;fill:var(--main);text-transform:none}');
     const root = kit.h('<div class="ground"><div class="dw-cam"></div></div>');
     kit.stage.append(root);
     const camEl = root.querySelector('.dw-cam');
@@ -105,7 +105,7 @@ kit.scene('radio', {
     function title(x, y, t, s) { tx(x, y, t, 'vt', { 'text-anchor': 'middle' }); if (s) tx(x, y + 14, s, 'dts', { 'text-anchor': 'middle' }); }
     function xbox(x, y, w, h, p) { mk('rect', { x: x, y: y, width: w, height: h, class: 'thin' }, p); mk('path', { d: 'M' + x + ',' + y + ' l' + w + ',' + h + ' M' + (x + w) + ',' + y + ' l' + (-w) + ',' + h, class: 'thin' }, p); }
     function detailRef(cx, cy, r, lbl, lx, ly) { mk('circle', { cx: cx, cy: cy, r: r, class: 'ph' }); const a = Math.atan2(ly - cy, lx - cx); mk('line', { x1: cx + r * Math.cos(a), y1: cy + r * Math.sin(a), x2: lx, y2: ly, class: 'lead' }); tx(lx + (lx < cx ? -4 : 4), ly + 4, lbl, 'dts', { 'text-anchor': lx < cx ? 'end' : 'start' }); }
-    function table(x, y, ttl, rows) { const ws = [40, 88, 96], rh = 17; tx(x, y - 8, ttl, 'vt'); [['Code', 'Variable', 'Value']].concat(rows).forEach((r, i) => { let c2 = x; r.forEach((c, j) => { mk('rect', { x: c2, y: y + i * rh, width: ws[j], height: rh, class: 'thin' }); tx(c2 + (j ? ws[j] / 2 : 6), y + i * rh + 12, c, i ? 'tc' : 'th', { 'text-anchor': j ? 'middle' : 'start' }); c2 += ws[j]; }); }); return y + (rows.length + 1) * rh + 36; }
+    function table(x, y, ttl, rows) { const ws = [40, 88, 96], rh = 16; tx(x, y - 8, ttl, 'vt'); [['Code', 'Variable', 'Value']].concat(rows).forEach((r, i) => { let c2 = x; r.forEach((c, j) => { mk('rect', { x: c2, y: y + i * rh, width: ws[j], height: rh, class: 'thin' }); tx(c2 + (j ? ws[j] / 2 : 6), y + i * rh + 11.5, c, i ? 'tc' : 'th', { 'text-anchor': j ? 'middle' : 'start' }); c2 += ws[j]; }); }); return y + (rows.length + 1) * rh + 36; }
     function notes(list) { tx(50, 58, 'Notes:', 'nth'); tx(112, 58, '(unless otherwise specified)', 'nt'); list.forEach(([n, t], i) => { const y = 88 + i * 24; if(n)nb(56, y - 4, n); tx(n?72:50, y, t, 'nt'); }); }
 
 function line(x1,y1,x2,y2,c='thin',p){return mk('line',{x1,y1,x2,y2,class:c},p)}
@@ -123,20 +123,20 @@ at(.55,0,.7);circle(X(10),Y(10),85,'thin');
 at(1,.03,.65);ring(X(10),Y(10),85,40,'obj');
 at(1.6,.015,.55);line(X(-3),Y(10),X(23),Y(10),'cl');line(X(10),Y(-3),X(10),Y(23),'cl');dimH(X(0),X(20),Y(-5),Y(0),Y(0),'Z1');
 at(2.3,.015,.5);dimH(X(1.5),X(18.5),Y(24),Y(20),Y(20),'Z2');dimH(X(6),X(14),Y(28),Y(10),Y(10),'Z3');dimV(Y(0),Y(1.5),X(-4),X(10),X(10),'B',{side:'l'});
-at(2.8,.018,.5);callout(X(15.5),Y(4.5),X(24),Y(0),'B1 · ANNULAR FILL',1);callout(X(10),Y(10),X(24),Y(14),'OPEN CENTER',1);callout(X(6.5),Y(2),X(-8),Y(0),'R2',-1);callout(X(4),Y(2),X(-8),Y(-4),'R1',-1);nb(1035,360,1);detailRef(X(1.5),Y(10),28,'DETAIL A',X(-7),Y(23));title(860,480,'Plan · checked control','Scale 10:1 · md · source nominal geometry');
+at(2.8,.018,.5);callout(X(15.5),Y(4.5),X(24),Y(0),'B1 · ANNULAR FILL',1);callout(X(10),Y(10),X(24),Y(14),'OPEN CENTER',1);callout(X(6.5),Y(2),X(-8),Y(0),'R2',-1);callout(X(4),Y(2),X(-8),Y(-4),'R1',-1);nb(1035,360,1);detailRef(X(1.5),Y(10),28,'DETAIL A',X(-7),Y(23));title(860,480,'Plan · checked control','Scale 10:1 · md · specified geometry');
 at(8,.009,.4);notes([[1,'Selection fills a ring, leaving the center open.'],[2,'Label wrapper hugs content; whole row is clickable.'],[3,'A group shares size; each child can override it.'],[4,'Focus ring sits beyond the neutral outer border.'],[5,'Layer separation is schematic, not CSS depth.'],[0,'Default renderer shrinks on press; no hover effect.'],[0,'Custom rendering owns its press animation.'],[0,'HUG labels shown schematically, never measured.']]);
 // Focus and radial build-up.
-at(8.2,.008,.4);const fx=255,fy=438,fk=6;circle(fx,fy,84,'env');circle(fx,fy,72,'thin');control(fx-60,fy-60,20,fk);dimH(fx+60,fx+72,fy-95,fy,fy,'S3',{dx:-12});dimH(fx+72,fx+84,fy-120,fy,fy,'B2',{dx:12});line(fx-100,fy,fx+100,fy,'cl');dimH(fx-84,fx+84,fy+108,fy+84,fy+84,'E1');nb(365,445,4);title(fx,585,'Detail A · focus envelope','Scale 6:1 · focus extent is not the hit target');lines(75,620,['NO RESTING BOX-SHADOW; THE WELL HAS A REAL BORDER.','INVALID USES THE SAME RING WIDTH WITHOUT AN OFFSET.','COLOR SIGNALS ARE REPRESENTED IN GRAYSCALE.']);
+at(8.2,.008,.4);const fx=255,fy=438,fk=6;circle(fx,fy,84,'env');circle(fx,fy,72,'thin');control(fx-60,fy-60,20,fk);dimH(fx+60,fx+72,fy-95,fy,fy,'F2',{dx:-12});dimH(fx+72,fx+84,fy-120,fy,fy,'F1',{dx:12});line(fx-100,fy,fx+100,fy,'cl');dimH(fx-84,fx+84,fy+108,fy,fy,'E1');nb(365,445,4);title(fx,585,'Detail A · focus envelope','Scale 6:1 · focus extent is not the hit target');lines(75,620,['NO RESTING BOX-SHADOW; THE WELL HAS A REAL BORDER.','INVALID USES THE SAME RING WIDTH WITHOUT AN OFFSET.','COLOR SIGNALS ARE REPRESENTED IN GRAYSCALE.']);
 // Plan of optional label composition; label widths deliberately schematic.
 at(8.35,.007,.4);const gx=710,gy=555,gk=2.8;[0,30,60].forEach((y,i)=>{control(gx,gy+y*gk,20,gk,i===0);rr(gx+28*gk,gy+y*gk,240,20*gk,0,'slot');slotLabel(gx+28*gk,gy+y*gk,240,20*gk,'LABEL SLOT · HUG');line(gx-15,gy+(y+10)*gk,gx+330,gy+(y+10)*gk,'cl')});dimH(gx+20*gk,gx+28*gk,gy-23,gy,gy,'S1');dimV(gy,gy+20*gk,gx-35,gx,gx,'H1',{side:'l'});dimV(gy+20*gk,gy+30*gk,gx-35,gx,gx,'S2',{side:'l'});dimV(gy,gy+80*gk,gx+365,gx+330,gx+330,'H2');nb(gx+345,gy+15,2);nb(gx+345,gy+75,3);title(860,813,'Label + group composition','Scale 2.8:1 · widths schematic · three single-line rows');
 // True-size relationships across the available controls.
 at(8.55,.01,.4);[[16,660,'SM'],[20,820,'MD'],[24,990,'LG']].forEach(([z,x,l])=>{const yy=918-z*2;control(x,yy,z,4);dimH(x,x+z*4,986,918+z*2,918+z*2,'Z1');title(x+z*2,1010,l,'Scale 4:1')});
 // Variable tables: source nominal values are distinct from rasterized browser measurements.
-at(8.3,.001,.35);let ty=table(1240,72,'Geometry · sm / md / lg',[['Z1','control-diameter','16 / 20 / 24'],['B','outer-border','1.5'],['Z2','indicator-diameter','Z1−2·B = 13 / 17 / 21'],['B1','ring-thickness','3.5 / 4.5 / 5.5'],['Z3','open-center','Z2−2·B1 = 6 / 8 / 10'],['R1','outer-radius','Z1÷2 = 8 / 10 / 12'],['R2','indicator-radius','R1−B = 6.5 / 8.5 / 10.5'],['R3','center-radius','Z3÷2 = 3 / 4 / 5']]);
-ty=table(1240,ty,'Layout / focus',[['S1','label-gap','8'],['S2','group-row-gap','6 / 10 / 12'],['F1','label-font / line','13 / ≈20'],['H1','single-line row','max(Z1,20) = 20 / 20 / 24'],['H2','three-row height','3·H1+2·S2 = 72 / 80 / 96'],['S3','focus-offset','2'],['B2','focus-ring-width','2'],['E1','focus-diameter','Z1+2·(S3+B2) = 28 (md)'],['T1','touch-minimum','caller-defined [TBD]'],['W','label / group width','HUG / caller [TBD]']]);
-ty=table(1240,ty,'Motion / state',[['D1','box-shadow','200ms; reduced 1ms'],['D2','indicator','450ms; reduced 1ms'],['Q1','indicator-scale','0 → 1; opacity 0 → 1'],['BL','indicator-blur','4 → 0'],['P1','press-scale','0.95; disabled/reduced: off'],['K1','press k / d / m','500 / 30 / 0.6'],['O1','disabled-opacity','0.5 on control']]);
-ty=table(1240,ty,'Browser sample · md / DPR 1',[['B′','computed-border','1 (source B = 1.5)'],['B1′','computed-ring','4 (source B1 = 4.5)'],['Z2′','computed-indicator','20−2·1 = 18'],['Z3′','computed-center','18−2·4 = 10']]);
-lines(1240,ty+2,['SOURCE: RADIO.TSX / RADIO.VARIANTS.TS','TOKENS: GLOBALS.CSS / REGISTRY/LIB/MOTION','CHROMIUM /DOCS/RADIO · 2026-11-14','BROWSER ROUNDS FRACTIONAL BORDER WIDTHS.','DRAWINGS USE SOURCE NOMINAL GEOMETRY.','ROVING FOCUS / SINGLE SELECTION / FORM INPUT.'],'dts',15);
+at(8.3,.001,.35);let ty=table(1240,72,'Geometry · sm / md / lg',[['Z1','control-diameter','16 / 20 / 24'],['B','Specified border','1.5'],['Z2','Specified indicator','Z1−2·B = 13 / 17 / 21'],['B1','Specified ring','3.5 / 4.5 / 5.5'],['Z3','Specified center','Z2−2·B1 = 6 / 8 / 10'],['R1','outer-radius','Z1÷2 = 8 / 10 / 12'],['R2','indicator-radius','R1−B = 6.5 / 8.5 / 10.5'],['R3','center-radius','Z3÷2 = 3 / 4 / 5']]);
+ty=table(1240,ty,'Layout / focus',[['S1','label-gap','8'],['S2','group-row-gap','6 / 10 / 12'],['L1','label-font / line','13 / ≈20'],['H1','single-line row','max(Z1,20) = 20 / 20 / 24'],['H2','three-row height','3·H1+2·S2 = 72 / 80 / 96'],['F1','focus ring width','2'],['F2','focus ring offset','2'],['E1','focus diameter','Z1+2·(F1+F2) = 28 (md)'],['T1','SM / MD / LG hit','16×16 / 20×20 / 24×24'],['W','label / group width','Content-sized / caller-defined']]);
+ty=table(1240,ty,'Motion / state',[['D1','box-shadow','200 ms; reduced 1 ms'],['D2','indicator','450 ms; reduced 1 ms'],['Q1','indicator-scale','0 → 1; opacity 0% → 100%'],['BL','indicator-blur','4 → 0'],['P1','press-scale','0.95; disabled/reduced: off'],['K1','press spring','stiffness 500 · damping 30 · mass 0.6'],['O1','disabled-opacity','50% on control']]);
+ty=table(1240,ty,'Measured · MD / DPR 1',[['B′','Measured border','1 (specified 1.5)'],['B1′','Measured ring','4 (specified 4.5)'],['Z2′','Measured indicator','20−2·1 = 18'],['Z3′','Measured center','18−2·4 = 10']]);
+lines(1240,ty+2,['SOURCE: RADIO.TSX / RADIO.VARIANTS.TS','TOKENS: GLOBALS.CSS / REGISTRY/LIB/MOTION','CHROMIUM /DOCS/RADIO · 2026-11-14','BROWSER ROUNDS FRACTIONAL BORDER WIDTHS.','THE PLAN SHOWS THE SPECIFIED GEOMETRY.','ROVING FOCUS / SINGLE SELECTION / FORM INPUT.'],'dts',15);
 // Exploded circle planes and concentric ring section.
 const sc=10,TX=280,TY=860,gap=62,ia=.94*sc,ib=.17*sc,ic=-.34*sc,id=.47*sc;
 const P=(x,y,z)=>[TX+ia*x+ic*y,TY+ib*x+id*y-z];

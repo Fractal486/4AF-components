@@ -10,9 +10,9 @@ kit.scene('drawing', {
     kit.css('.dw-svg .dt{font-size:11px;fill:var(--main);paint-order:stroke;stroke:var(--ground);stroke-width:4px;stroke-linejoin:round}' +
       '.dw-svg .dts{font-size:9.5px;fill:color-mix(in srgb,var(--second) 75%,var(--ground));letter-spacing:.06em;paint-order:stroke;stroke:var(--ground);stroke-width:3px}' +
       '.dw-svg .sl{font-size:9px;fill:color-mix(in srgb,var(--second) 75%,var(--ground));letter-spacing:.08em}' +
-      '.dw-svg .nt{font-size:11.5px;fill:var(--main);letter-spacing:.06em}.dw-svg .nth{font-size:13px;font-weight:700;fill:var(--main);letter-spacing:.06em}' +
+      '.dw-svg .nt{font-size:10.5px;fill:var(--main);letter-spacing:.035em}.dw-svg .nth{font-size:13px;font-weight:700;fill:var(--main);letter-spacing:.06em}' +
       '.dw-svg .vt{font-size:12px;fill:var(--main);letter-spacing:.1em}.dw-svg .nbt{font-size:9.5px;fill:var(--main)}' +
-      '.dw-svg .th{font-size:10.5px;fill:var(--main);letter-spacing:.05em}.dw-svg .tc{font-size:10.5px;fill:var(--main);text-transform:none}');
+      '.dw-svg .th{font-size:9.5px;fill:var(--main);letter-spacing:.05em;font-weight:600;text-transform:uppercase}.dw-svg .tc{font-size:10px;fill:var(--main);text-transform:none}');
     const root = kit.h('<div class="ground"><div class="dw-cam"></div></div>');
     kit.stage.append(root);
     const camEl = root.querySelector('.dw-cam');
@@ -46,7 +46,22 @@ kit.scene('drawing', {
     function title(x, y, t, s) { tx(x, y, t, 'vt', { 'text-anchor': 'middle' }); if (s) tx(x, y + 14, s, 'dts', { 'text-anchor': 'middle' }); }
     function xbox(x, y, w, h, p) { mk('rect', { x: x, y: y, width: w, height: h, class: 'thin' }, p); mk('path', { d: 'M' + x + ',' + y + ' l' + w + ',' + h + ' M' + (x + w) + ',' + y + ' l' + (-w) + ',' + h, class: 'thin' }, p); }
     function detailRef(cx, cy, r, lbl, lx, ly) { mk('circle', { cx: cx, cy: cy, r: r, class: 'ph' }); const a = Math.atan2(ly - cy, lx - cx); mk('line', { x1: cx + r * Math.cos(a), y1: cy + r * Math.sin(a), x2: lx, y2: ly, class: 'lead' }); tx(lx + (lx < cx ? -4 : 4), ly + 4, lbl, 'dts', { 'text-anchor': lx < cx ? 'end' : 'start' }); }
-    function table(x, y, ttl, rows) { const ws = [38, 105, 145], rh = 21; tx(x, y - 8, ttl, 'vt'); [['Code', 'Variable', 'Value']].concat(rows).forEach((r, i) => { let c2 = x; r.forEach((c, j) => { mk('rect', { x: c2, y: y + i * rh, width: ws[j], height: rh, class: 'thin' }); tx(c2 + (j ? ws[j] / 2 : 6), y + i * rh + 12, c, i ? 'tc' : 'th', { 'text-anchor': j ? 'middle' : 'start' }); c2 += ws[j]; }); }); return y + (rows.length + 1) * rh + 36; }
+    function table(x, y, ttl, rows) {
+      const widths = [42, 101, 145];
+      const perSize = rows.some(row => row.length === 6);
+      const headers = perSize ? ['Code', 'Variable', 'XS', 'SM', 'MD', 'LG'] : ['Code', 'Variable', 'Value'];
+      tx(x, y - 8, ttl, 'vt');
+      [headers, ...rows].forEach((row, i) => {
+        let left = x;
+        row.forEach((cell, column) => {
+          const width = row.length === 6 && column >= 2 ? widths[2] / 4 : widths[column];
+          mk('rect', { x: left, y: y + i * 20, width, height: 20, class: 'thin' });
+          tx(left + 6, y + i * 20 + 13.5, cell, i ? 'tc' : 'th');
+          left += width;
+        });
+      });
+      return y + (rows.length + 1) * 20 + 36;
+    }
     function notes(list) { tx(50, 58, 'Notes:', 'nth'); tx(112, 58, '(unless otherwise specified)', 'nt'); list.forEach(([n, t], i) => { const y = 88 + i * 24; nb(56, y - 4, n); tx(72, y, t, 'nt'); }); }
 
     // Source: button.variants.ts, button.tsx, app/globals.css, registry/lib/motion.ts.
@@ -56,13 +71,13 @@ kit.scene('drawing', {
     at(-.6,0,2.0);r(0,0,W,H,8,'obj');
     at(.2,.09,.6);xbox(X(12),Y(9),64,64);
     at(.85,.05,.6);r(38,7,98,20,0,'slot','LABEL SLOT · HUG');
-    at(1.5,.015,.4);dimH(X(0),X(12),Y(-9),Y(0),Y(9),'S2');dimH(X(12),X(28),Y(-9),null,Y(9),'I1');dimH(X(28),X(38),Y(-9),null,Y(7),'S3');
+    at(1.5,.015,.4);dimH(X(0),X(12),Y(-9),Y(0),Y(9),'S3');dimH(X(12),X(28),Y(-9),null,Y(9),'I1');dimH(X(28),X(38),Y(-9),null,Y(7),'S2');
     at(2.5,.02,.5);dimH(X(38),X(136),Y(-9),null,Y(7),'HUG');dimH(X(136),X(150),Y(-9),null,Y(0),'S1');
     at(2.8,.02,.5);dimV(Y(0),Y(H),X(-11),X(0),X(0),'H1');dimV(Y(9),Y(25),X(160),X(150),X(150),'I1',{side:'r'});
-    at(3.1,.03,.5);dimH(X(0),X(W),Y(-23),Y(-13),Y(-13),'W · CONTENT DEPENDENT [TBD]');
+    at(3.1,.03,.5);dimH(X(0),X(W),Y(-23),Y(-13),Y(-13),'W · CONTENT-SIZED');
     at(3.35,.04,.45);mk('line',{x1:X(-6),y1:Y(17),x2:X(156),y2:Y(17),class:'cl'});rad(X(W),Y(H),32,'br','R1',24);nb(X(3),Y(40),1);nb(X(23),Y(40),2);
     at(3.6,.03,.5);title(920,440,'PLAN · LEADING ICON + LABEL','SCALE 4:1 IN HEIGHT · WIDTH SCHEMATIC · MD');
-    at(3.85,.04,.45);detailRef(X(12),Y(17),45,'DETAIL A',735,415);tx(920,465,'W = S2 + I1 + S3 + LABEL HUG + S1','dts',{'text-anchor':'middle'});
+    at(3.85,.04,.45);detailRef(X(12),Y(17),45,'DETAIL A',735,415);tx(920,465,'W = S3 + I1 + S2 + LABEL HUG + S1','dts',{'text-anchor':'middle'});
 
     // Lift the outline surface, retained content, and absolute loader from the plan.
     const sc=3,TX=290,TY=630,gap=64,ia=.94*sc,ib=.17*sc,ic=-.34*sc,id=.47*sc;
@@ -77,14 +92,14 @@ kit.scene('drawing', {
     noreg=0;this.flat=[k,0,0,k,PX,PY];this.iso=[ia,ib,ic,id,TX,TY];
     at(6.55,.01,.5);[[0,0],[W,0],[W,H],[0,H]].forEach(([x,y])=>{const a=P(x,y,0),b=P(x,y,gap*3);mk('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],class:'ph'})});
     at(6.8,.025,.5);[[0,'L0 · PARENT','MD TEXT: DRAWN HIT BOX'],[gap,'L1 · SURFACE','NO LAYOUT BORDER'],[gap*2,'L2 · CONTENT','RETAINED DURING LOADING'],[gap*3,'L3 · LOADER','ABSOLUTE · CENTERED · I1']].forEach(([z,t,s])=>{const p=P(0,H,z);mk('line',{x1:240,y1:p[1],x2:p[0],y2:p[1],class:'lead'});tx(230,p[1]-3,t,'vt',{'text-anchor':'end'});tx(230,p[1]+12,s,'dts',{'text-anchor':'end'})});
-    at(7.1,.06,.5);title(465,790,'EXPLODED · LOADING COMPOSITION','AXONOMETRIC · LAYER SEPARATION SCHEMATIC [TBD]');
+    at(7.1,.06,.5);title(465,790,'EXPLODED · LOADING COMPOSITION','AXONOMETRIC · SCHEMATIC LAYER SPACING');
 
     at(7.65,0,1.0);rr(20,20,1660,1020,16,'border');
-    at(8,.007,.4);notes([[1,'LABEL HUGS; WHITESPACE DOES NOT WRAP.'],[2,'ICON EDGE PADDING = S1 − 2 CSS PX.'],[3,'LOADING RETAINS LABEL GEOMETRY.'],[4,'40 PX HIT AREA APPLIES TO COMPACT SIZES.'],[5,'PRESS SCALE P1 = .95; LAYOUT IS STABLE.'],[6,'OUTLINE SHADOW HAS NO BORDER BOX COST.']]);
-    at(8.3,.001,.35);let yy=table(1345,82,'MD GEOMETRY',[['H1','drawn-height','34'],['S1','label-pad-x','14'],['S2','icon-edge-pad','S1 − 2 = 12'],['S3','content-gap','10'],['I1','icon / loader','16'],['R1','corner','8'],['R2','pill','H1 ÷ 2 = 17'],['W','text-width','HUG · [TBD]']]);
-    yy=table(1345,yy,'INTERACTION',[['T1','expanded-hit','40'],['S4','icon-inset','(H1−I1)÷2 = 9'],['P1','pressed-scale','0.95'],['F1','focus-ring','2'],['F2','ring-offset','2'],['D1','disabled-alpha','0.5'],['B','layout-border','0']]);
-    yy=table(1345,yy,'OUTLINE SHADOW · LIGHT',[['Y','ambient-y','2'],['BL','ambient-blur','4'],['SP','ambient-spread','0'],['E1','top-envelope','BL+SP−Y = 2'],['E2','side-envelope','BL+SP = 4'],['E3','bottom-envelope','BL+SP+Y = 6']]);
-    table(1345,yy,'SCHEMATIC',[['Z','layer-lift','[TBD]'],['W','label-width','[TBD]']]);
+    at(8,.007,.4);notes([[1,'LABEL HUGS; WHITESPACE DOES NOT WRAP.'],[2,'ICON EDGE PADDING = S1 − 2 CSS PX.'],[3,'LOADING RETAINS LABEL GEOMETRY.'],[4,'COMPACT TARGETS: ICON T1 / TEXT T2.'],[5,'PRESS SCALE P1 = .95; LAYOUT IS STABLE.'],[6,'OUTLINE SHADOW HAS NO BORDER BOX COST.']]);
+    at(8.3,.001,.35);let yy=table(1345,82,'MD GEOMETRY',[['H1','drawn-height','34'],['S1','label-pad-x','14'],['S3','icon-edge-pad','S1 − 2 = 12'],['S2','content-gap','10'],['I1','icon / loader','16'],['R1','corner','8'],['R2','pill','H1 ÷ 2 = 17'],['W','outer width','Content-sized']]);
+    yy=table(1345,yy,'INTERACTION',[['T1','Icon hit · XS/SM/MD','40 × 40'], ['T2','XS / SM text hit','max(W, 40) × 40'],['S4','icon-inset','(H1−I1)÷2 = 9'],['P1','pressed-scale','0.95'],['F1','focus-ring','2'],['F2','ring-offset','2'],['D1','disabled-alpha','50%'],['B','layout-border','0']]);
+    yy=table(1345,yy,'Light outline · offset/blur/spread',[['SH0','Ring','0 / 0 / 1 · Y / BL / SP'],['SH1','Lift','1 / 2 / −1'],['SH2','Ambient','2 / 4 / 0'],['E1','top-envelope','max(BL+SP−Y) = 2'],['E2','side-envelope','max(BL+SP) = 4'],['E3','bottom-envelope','max(BL+SP+Y) = 6']]);
+    table(1345,yy,'SCHEMATIC',[['Z','layer-lift','Schematic'],['HUG','label width','Content-sized']]);
 
     // State comparison: same schematic width, all actual height and radius geometry.
     at(8.6,.009,.4);
@@ -97,14 +112,14 @@ kit.scene('drawing', {
     rr(455,300,68,68,16,'obj');rr(447,292,84,84,24,'thin');rr(451,296,76,76,20,'thin');callout(447,310,438,275,'F1 + F2',-1);title(490,403,'FOCUS','RING + OFFSET');
     at(9.0,.015,.45);
     const ax=85,ay=873;rr(ax-9,ay-9,120,120,0,'env');rr(ax,ay,102,102,24,'obj');xbox(ax+27,ay+27,48,48);mk('line',{x1:ax-18,y1:ay+51,x2:ax+120,y2:ay+51,class:'cl'});
-    dimV(ay-9,ay+111,ax-24,ax-9,ax-9,'T1');dimH(ax,ax+27,ay-20,ay,ay+27,'S4');dimH(ax+27,ax+75,ay-20,null,ay+27,'I1');nb(ax+119,ay+10,4);title(145,1013,'A · ICON TARGET','SCALE 3:1 · SIZE ICON');
+    dimV(ay-9,ay+111,ax-24,ax-9,ax-9,'T1');dimH(ax,ax+27,ay-20,ay,ay+27,'S4');dimH(ax+27,ax+75,ay-20,null,ay+27,'I1');nb(ax+119,ay+10,4);title(145,1013,'DETAIL A · ICON TARGET','SCALE 3:1 · SIZE ICON');
 
     at(9.15,.015,.45);
     mk('path',{d:'M700,90 V74 A16,16 0 0 1 716,58 H748',class:'thin'});callout(705,62,762,57,'R1',1);title(735,112,'CORNER · SCALE 2:1');
     rr(1000,54,180,68,34,'obj');slotLabel(1000,54,180,68,'LABEL SLOT · HUG');callout(1178,72,1210,60,'R2',1);
     at(9.25,.009,.4);title(590,850,'SIZE FAMILY','SCALE 2:1 · ALL WIDTHS SCHEMATIC');
-    [['XS',24,6,'H2'],['SM',30,6,'H3'],['MD',34,8,'H1'],['LG',38,8,'H4']].forEach(([n,h,r,c],i)=>{const x=320+i*146,y=980-h*2;rr(x,y,116,h*2,r*2,'obj');rr(x+20,y+h-10,76,20,0,'slot');dimV(y,980,x-13,x,x,c);tx(x+58,1003,n,'dts',{'text-anchor':'middle'})});
-    at(9.5,.001,.35);table(928,868,'SIZE MAP · XS / SM / MD / LG',[['H#','H2/H3/H1/H4','24 / 30 / 34 / 38'],['S1','pad-x','10 / 12 / 14 / 20'],['S3','gap','8 / 8 / 10 / 12'],['I1','icon','14 / 14 / 16 / 16'],['R1','radius','6 / 6 / 8 / 8']]);
+    [['XS',24,6],['SM',30,6],['MD',34,8],['LG',38,8]].forEach(([n,h,r],i)=>{const x=320+i*146,y=980-h*2;rr(x,y,116,h*2,r*2,'obj');rr(x+20,y+h-10,76,20,0,'slot');dimV(y,980,x-13,x,x,'H1');tx(x+58,1003,n,'dts',{'text-anchor':'middle'})});
+    at(9.5,.001,.35);table(928,868,'SIZE MAP',[['H1','control height','24','30','34','38'],['S1','pad-x','10','12','14','20'],['S2','gap','8','8','10','12'],['I1','icon','14','14','16','16'],['R1','radius','6','6','8','8']]);
     at(9.65,.01,.4);tx(1345,1002,'SHADOW: RING + LIFT + AMBIENT','dts');tx(1345,1018,'DARK: 1 PX RING ONLY. GRAYSCALE.','dts');
   },
   render(t) {

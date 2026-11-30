@@ -16,7 +16,7 @@
 h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-transform:uppercase;margin:8px 0 0}
 .v{margin-top:6px;font-size:12px;line-height:1.5;letter-spacing:.05em;text-transform:uppercase}.scope{font-size:10.5px;line-height:1.6;max-width:460px}
 .tb .notes{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:22px;border-right:0;font-size:10.5px;line-height:1.9;text-transform:uppercase;letter-spacing:.035em}
-.notes strong{font-size:12px;letter-spacing:.06em}.notes strong span{font-size:10px;font-weight:400}.notes ol{padding-left:18px;margin:5px 0 0}
+.notes strong{font-size:12px;letter-spacing:.06em}.notes strong span{font-size:10.5px;font-weight:400}.notes ol{padding-left:18px;margin:5px 0 0}
 .tb .figs{grid-column:1/-1;display:grid;grid-template-columns:repeat(7,1fr);padding:14px 16px;border:0}
 .figs>div{padding-left:16px;border-left:.8px solid var(--ink)}.figs>div:first-child{padding-left:0;border-left:0}.figs .v{font-size:18px;text-transform:none;letter-spacing:0;white-space:nowrap}
 .scroll{overflow-x:auto;background:var(--sheet);border-radius:16px}svg{display:block;width:100%;min-width:1100px;height:auto}
@@ -42,7 +42,7 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
 .dts{font:400 9.5px var(--f);fill:var(--ink2);letter-spacing:.06em;text-transform:uppercase;paint-order:stroke;stroke:var(--sheet);stroke-width:3px}
 .sl{font:400 9px var(--f);fill:var(--ink2);letter-spacing:.08em;text-transform:uppercase}
 .spec{font:500 28px var(--f);fill:var(--ink);letter-spacing:-.01em}.spec-dim{fill:var(--ink3)}
-.nt{font:400 11.5px var(--f);fill:var(--ink);letter-spacing:.06em;text-transform:uppercase}
+.nt{font:400 10.5px var(--f);fill:var(--ink);letter-spacing:.06em;text-transform:uppercase}
 .nth{font:700 13px var(--f);fill:var(--ink);letter-spacing:.06em}
 .vt{font:400 12px var(--f);fill:var(--ink);letter-spacing:.1em;text-transform:uppercase}
 .vtb{font:400 20px var(--f);fill:var(--ink);letter-spacing:.06em}
@@ -50,14 +50,14 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
 .nbt{font:400 9.5px var(--f);fill:var(--ink)}
 .lead{stroke:var(--ink);stroke-width:.7;fill:none}
 .dot{fill:var(--ink)}
-.th{font:400 10.5px var(--f);fill:var(--ink);letter-spacing:.05em;text-transform:uppercase}
-.tc{font:400 10.5px var(--f);fill:var(--ink)}
+.th{font:600 9.5px var(--f);fill:var(--ink);letter-spacing:.05em;text-transform:uppercase}
+.tc{font:400 10px var(--f);fill:var(--ink);text-transform:none}
 .tbk{font:400 7px var(--f);fill:var(--ink2);letter-spacing:.04em;text-transform:uppercase}
 .tbt{font:700 15px var(--f);fill:var(--ink)}
 .tbv{font:400 17px var(--f);fill:var(--ink);letter-spacing:.06em}
 
 
-.tc{font-size:10px}.nt{font-size:10.5px;letter-spacing:.035em}.source{font:400 10px var(--f);fill:var(--ink2)}
+.nt{font-size:10.5px;letter-spacing:.035em}.source{font:400 10px var(--f);fill:var(--ink2)}
 .accent-free{fill:#555;stroke:var(--ink);stroke-width:1}.faint{fill:#fafafa;stroke:#aaa;stroke-width:.55}
 .rule{stroke:#ccc;stroke-width:.55}.white-label{font:400 9px var(--f);fill:#fff;letter-spacing:.08em}
 @media(max-width:760px){.wrap{padding:12px}.tb{grid-template-columns:1fr 1fr}.tb .big{grid-column:1/-1;grid-row:auto}.tb .notes{grid-template-columns:1fr;gap:0}.tb .figs{grid-template-columns:repeat(2,1fr);gap:16px}.figs>div:nth-child(odd){border-left:0;padding-left:0}h1{font-size:32px}.foot{flex-wrap:wrap}}
@@ -73,8 +73,8 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
  <div><div class="lbl">Units</div><div class="v">CSS em / px · timing ms</div></div>
  <div><div class="lbl">Scale</div><div class="v">As noted · do not scale</div></div>
  <div><div class="lbl">Source</div><div class="v">Local component source<br>+ measured browser layout</div></div>
- <div class="notes"><div><strong>Notes: <span>(unless otherwise specified)</span></strong><ol><li>Use variable tables; screen and printed sizes are not authoritative.</li><li>Dimensions use border-box geometry. Slots replace all real content.</li><li>HUG widths are schematic; FLEX takes remaining space; FILL spans its parent.</li></ol></div><div><strong aria-hidden="true">&nbsp;</strong><ol start="4"><li>Baseline: light theme, inherited typography and settled motion.</li><li>Em values scale with the caller font. Browser geometry may round subpixels.</li><li>[TBD] means unspecified. Grayscale distinguishes structure, not color tokens.</li></ol></div></div>
-<div class="figs"><div><div class="lbl">W(t) · flow width</div><div class="v">HUG</div></div><div><div class="lbl">H1 · flow height</div><div class="v">inherited</div></div><div><div class="lbl">N · segments</div><div class="v">graphemes</div></div><div><div class="lbl">M · max steps</div><div class="v">48</div></div><div><div class="lbl">I · interval</div><div class="v">32ms</div></div><div><div class="lbl">Q · batch</div><div class="v">max(1, …)</div></div><div><div class="lbl">AX · hidden box</div><div class="v">1 × 1px</div></div></div>
+ <div class="notes"><div><strong>Notes: <span>(unless otherwise specified)</span></strong><ol><li>Use variable tables; screen and printed sizes are not authoritative.</li><li>Dimensions use border-box geometry. Slots replace all real content.</li><li>HUG widths are schematic; FLEX takes remaining space; FILL spans its parent.</li></ol></div><div><strong aria-hidden="true">&nbsp;</strong><ol start="4"><li>Baseline: light theme, inherited typography and settled motion.</li><li>Em values scale with the caller font. Browser geometry may round subpixels.</li><li>Grayscale distinguishes structural layers.</li></ol></div></div>
+<div class="figs"><div><div class="lbl">W(t) · flow width</div><div class="v">HUG</div></div><div><div class="lbl">H1 · flow height</div><div class="v">inherited</div></div><div><div class="lbl">N · segments</div><div class="v">graphemes</div></div><div><div class="lbl">M · max steps</div><div class="v">48</div></div><div><div class="lbl">I · interval</div><div class="v">32 ms</div></div><div><div class="lbl">Q · batch</div><div class="v">max(1, …)</div></div><div><div class="lbl">AX · hidden box</div><div class="v">1 × 1px</div></div></div>
 </header>
 <div class="scroll"><svg id="sheet" viewBox="0 0 1700 1060" role="img" aria-labelledby="drawing-title drawing-desc"></svg></div>
 <footer class="foot"><span>2026-11-14 &nbsp;|&nbsp; UI component reference</span><span>Scramble text, architecture &nbsp;|&nbsp; 1</span></footer>
@@ -102,8 +102,8 @@ function slotLabel(x,y,w,h,l,al){tx(al==='l'?x+6:x+w/2,y+h/2+3.2,l,'sl',{'text-a
 function title(x,y,t,s){tx(x,y,t,'vt',{'text-anchor':'middle'});if(s)tx(x,y+14,s,'dts',{'text-anchor':'middle'})}
 function notes(list,extra){const NX=50,NY=58;tx(NX,NY,'NOTES:','nth');tx(NX+62,NY,'(UNLESS OTHERWISE SPECIFIED)','nt');
  list.forEach(([n,t],i)=>{const y=NY+30+i*24;if(n){nb(NX+6,y-4,n);tx(NX+22,y,t,'nt')}else tx(NX,y,t,'nt')})}
-function table(x,y,ttl,rows){const ws=[40,88,96],rh=17;tx(x,y-8,ttl,'vt');
- const all=[['Code','Variable','Value']].concat(rows);all.forEach((r,i)=>{let cx2=x;r.forEach((c,j)=>{mk('rect',{x:cx2,y:y+i*rh,width:ws[j],height:rh,class:'thin'});tx(cx2+(j?ws[j]/2:6),y+i*rh+12,c,i?'tc':'th',{'text-anchor':j?'middle':'start'});cx2+=ws[j]})});return y+all.length*rh+36}
+function table(x,y,ttl,rows){const ws=[40,88,96],rh=16;tx(x,y-8,ttl,'vt');
+ const all=[['Code','Variable','Value']].concat(rows);all.forEach((r,i)=>{let cx2=x;r.forEach((c,j)=>{mk('rect',{x:cx2,y:y+i*rh,width:ws[j],height:rh,class:'thin'});tx(cx2+(j?ws[j]/2:6),y+i*rh+11.5,c,i?'tc':'th',{'text-anchor':j?'middle':'start'});cx2+=ws[j]})});return y+all.length*rh+36}
 function detailRef(cx,cy,r,lbl,lx,ly){mk('circle',{cx:cx,cy:cy,r:r,class:'ph'});const a=Math.atan2(ly-cy,lx-cx);mk('line',{x1:cx+r*Math.cos(a),y1:cy+r*Math.sin(a),x2:lx,y2:ly,class:'lead'});tx(lx+(lx<cx?-4:4),ly+4,lbl,'dts',{'text-anchor':lx<cx?'end':'start'})}
 
 // Slightly wider tables accommodate the source formulas without abbreviating them.
@@ -126,7 +126,7 @@ const ns=[
  ['FINAL TEXT HAS A SEPARATE LIVE REGION.', 'ABSOLUTE SR-ONLY BOX ADDS NO FLOW WIDTH.'],
  ['REVEAL RESTARTS WHEN TEXT / INTERVAL CHANGE.', 'EACH EFFECT CLEANS UP ITS INTERVAL.'],
  ['TYPE, WRAPPING AND WIDTH POLICY INHERIT.', 'NO SURFACE, BORDER, RADIUS OR SHADOW.']];
-ns.forEach((ls,i)=>{nb(56,84+i*36,i+1);lines(74,88+i*36,ls,'nt',14)});
+ns.forEach((ls,i)=>{const n=[1, 2, 3, 4, 5, 0][i];if(n)nb(56,84+i*36,n);lines(n?74:50,88+i*36,ls,'nt',14)});
 
 // Plan: no numeric typography or content widths. Slot lengths are schematic.
 at(3.8,.02,.4);title(862,58,'PLAN · ONE INLINE STRING','PROPORTIONAL SCHEMATIC · NO FIXED CHARACTER CELLS');
@@ -144,7 +144,7 @@ at(3.5,.025,.4);detailRef(1152,285,27,'DETAIL A',1080,418);
 lines(565,397,['ROOT: SPAN · INLINE-BLOCK · NATIVE PROPS / REF', 'VISUAL CHILD: SPAN · ARIA-HIDDEN = TRUE · ONE TEXT NODE'],'dts',18);
 
 // Exploded semantic planes. AX is a sibling, not a literal positioned overlay.
-at(7.0,.02,.4);title(259,379,'EXPLODED · TWO OUTPUT PATHS','SCHEMATIC PLANES · SEPARATION DOES NOT IMPLY Z-INDEX');
+at(7.0,.02,.4);nb(428,579,4);title(259,379,'EXPLODED · TWO OUTPUT PATHS','SCHEMATIC PLANES · SEPARATION DOES NOT IMPLY Z-INDEX');
 const iso=[.47,.085,-.17,.235,300,740], flat=[605/460,0,0,110/90,565,210];
 const layerDefs=[['ROOT · NORMAL FLOW',0],['VISUAL · CURRENT STRING',78],['ACCESSIBLE · FINAL STRING',156]];
 function layer(g,z){
@@ -178,22 +178,22 @@ line(565,524,565,784,'cl');dimV(541,585,540,565,565,'H1');
 lines(565,799,['NO HIDDEN FULL-SIZE MEASURER; NO MIN-WIDTH RESERVE.', 'W(t) CAN CHANGE AS SYMBOL ADVANCES CHANGE. WRAPPING IS CALLER-DEFINED.'],'dts',18);
 
 // Timer lattice and prefix progression.
-at(8.6,.005,.4);title(885,868,'DETAIL B · REVEAL CLOCK','N COUNTS SEGMENTS, INCLUDING WHITESPACE');
+at(8.6,.005,.4);nb(1185,902,5);title(885,868,'REVEAL CLOCK','N COUNTS SEGMENTS, INCLUDING WHITESPACE');
 line(579,921,1161,921,'dl');
 for(let i=0;i<6;i++){const x=589+i*110;line(x,910,x,932,'thin');tx(x,949,['0','I','2·I','…','(K−1)·I','K·I'][i],'dt',{'text-anchor':'middle'});}
 rr(579,889,160,19,0,'slot');slotLabel(579,889,160,19,'PREFIX GROWS BY Q');
 rr(1010,889,151,19,0,'hug');slotLabel(1010,889,151,19,'Rk = N · STOP');
-lines(565,982,['Rk = min(N, k·Q)     Q = max(1, ceil(N / M))', 'K = ceil(N / Q) ≤ M     T = K·I ≤ 48·32 = 1536ms (DEFAULT)'],'dt',21);
+lines(565,982,['Rk = min(N, k·Q)     Q = max(1, ceil(N / M))', 'K = ceil(N / Q) ≤ M     T = K·I ≤ 48·32 = 1536 ms (DEFAULT)'],'dt',21);
 
 // Sources and specimen audit: no content-dependent width number promoted to API.
 at(8.6,.004,.4);tx(50,894,'SOURCE + BROWSER AUDIT','vt');
-lines(50,916,['scramble-text.tsx + reduced-motion.ts; globals.css;', 'Tailwind sr-only; inspector demo and landing preview.', 'Survey: two live call sites + five test instances.', 'After fonts / hydration: demo F = 18px, LH ≈ 26px;', 'weight 500; tracking −0.18px; one-line H1 = 25.984px.', 'Measured AX box = 1 × 1px; position absolute.', 'Specimen type is inherited, not a component constant.'],'source',15);
+lines(50,916,['scramble-text.tsx + reduced-motion.ts; globals.css;', 'Tailwind sr-only; inspector demo and landing preview.', 'Survey: two live call sites + five test instances.', 'After fonts / hydration: demo F = 18px, LH ≈ 26px;', 'weight 500; tracking −0.18px; one-line H1 ≈ 25.98px.', 'Measured AX box = 1 × 1px; position absolute.', 'Specimen type is inherited, not a component constant.'],'source',15);
 
 at(8.35,.001,.4);let yy=70;const xx=1256;
 yy=table(xx,yy,'LAYOUT / TYPOGRAPHY',[
- ['W(t)','flow width','HUG · current string / available width'],['H1','root height','Line boxes · inherited LH / wrapping'],['F','font-size','Inherited · [TBD] per caller'],['LH','line-height','Inherited · [TBD] per caller'],['LS','letter spacing','Inherited · [TBD] per caller'],['S1','internal padding','0; caller may override'],['B / R','border / radius','0 / 0 · no component chrome'],['WR','width reservation','None built in; caller policy [TBD]'],['WS','white-space','Inherited · [TBD] per caller']]);
+ ['W(t)','flow width','HUG · current string / available width'],['H1','root height','Line boxes · inherited LH / wrapping'],['F','font-size','Inherited'],['LH','line-height','Inherited'],['LS','letter spacing','Inherited'],['S1','internal padding','0; caller may override'],['B / R','border / radius','0 / 0 · no component chrome'],['WR','width reservation','No built-in reservation'],['WS','white-space','Inherited']]);
 at(8.45,.001,.4);yy=table(xx,yy,'REVEAL / TIMING',[
- ['N','segment count','Graphemes; code-point fallback'],['M','maximum steps','48'],['Q','segments per tick','max(1, ceil(N / M))'],['Rk','revealed prefix','min(N, k·Q)'],['I','intervalMs','32ms default; caller override'],['K','tick count','ceil(N / Q) ≤ 48'],['T','nominal duration','K·I; scheduling may delay ticks'],['C','symbol pool','28 punctuation characters'],['RM','reduced motion','Final text at effect start'],['OFF','disabled reveal','N = 0 or I ≤ 0 → final text']]);
+ ['N','segment count','Graphemes; code-point fallback'],['M','maximum steps','48'],['Q','segments per tick','max(1, ceil(N / M))'],['Rk','revealed prefix','min(N, k·Q)'],['I','intervalMs','32 ms default; caller override'],['K','tick count','ceil(N / Q) ≤ 48'],['T','nominal duration','K·I; scheduling may delay ticks'],['C','symbol pool','28 punctuation characters'],['RM','reduced motion','Final text at effect start'],['OFF','disabled reveal','N = 0 or I ≤ 0 → final text']]);
 at(8.55,.001,.4);yy=table(xx,yy,'ACCESSIBILITY / SEMANTICS',[
  ['AX','sr-only box','1 × 1px; absolute; clipped'],['S2','sr-only margin','−1px; padding = 0'],['CP','sr-only clip','inset(50%); overflow hidden'],['AL','live-region mode','polite; aria-atomic = true'],['VH','visual exposure','aria-hidden = true'],['ROOT','outer element','span; inline-block'],['SWAP','element replacement','Fixed span; no asChild / render']]);
 at(8.7,.002,.4);tx(xx,yy,'STATE / RESTART RULES','vt');

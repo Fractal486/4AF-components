@@ -21,7 +21,7 @@
 h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-transform:uppercase;margin:8px 0 0}
 .v{margin-top:6px;font-size:12px;line-height:1.5;letter-spacing:.05em;text-transform:uppercase}.scope{font-size:10.5px;line-height:1.6;max-width:460px}
 .tb .notes{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:22px;border-right:0;font-size:10.5px;line-height:1.9;text-transform:uppercase;letter-spacing:.035em}
-.notes strong{font-size:12px;letter-spacing:.06em}.notes strong span{font-size:10px;font-weight:400}.notes ol{padding-left:18px;margin:5px 0 0}
+.notes strong{font-size:12px;letter-spacing:.06em}.notes strong span{font-size:10.5px;font-weight:400}.notes ol{padding-left:18px;margin:5px 0 0}
 .tb .figs{grid-column:1/-1;display:grid;grid-template-columns:repeat(7,1fr);padding:14px 16px;border:0}
 .figs>div{padding-left:16px;border-left:.8px solid var(--ink)}.figs>div:first-child{padding-left:0;border-left:0}.figs .v{font-size:18px;text-transform:none;letter-spacing:0;white-space:nowrap}
 .scroll{overflow-x:auto;background:var(--sheet);border-radius:16px}svg{display:block;width:100%;min-width:1100px;height:auto}
@@ -46,7 +46,7 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
 .dt{font:400 11px var(--f);fill:var(--ink);paint-order:stroke;stroke:var(--sheet);stroke-width:4px;stroke-linejoin:round}
 .dts{font:400 9.5px var(--f);fill:var(--ink2);letter-spacing:.06em;text-transform:uppercase;paint-order:stroke;stroke:var(--sheet);stroke-width:3px}
 .sl{font:400 9px var(--f);fill:var(--ink2);letter-spacing:.08em;text-transform:uppercase}
-.nt{font:400 11.5px var(--f);fill:var(--ink);letter-spacing:.06em;text-transform:uppercase}
+.nt{font:400 10.5px var(--f);fill:var(--ink);letter-spacing:.06em;text-transform:uppercase}
 .nth{font:700 13px var(--f);fill:var(--ink);letter-spacing:.06em}
 .vt{font:400 12px var(--f);fill:var(--ink);letter-spacing:.1em;text-transform:uppercase}
 .vtb{font:400 20px var(--f);fill:var(--ink);letter-spacing:.06em}
@@ -54,20 +54,20 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
 .nbt{font:400 9.5px var(--f);fill:var(--ink)}
 .lead{stroke:var(--ink);stroke-width:.7;fill:none}
 .dot{fill:var(--ink)}
-.th{font:400 10.5px var(--f);fill:var(--ink);letter-spacing:.05em;text-transform:uppercase}
-.tc{font:400 10.5px var(--f);fill:var(--ink)}
+.th{font:600 9.5px var(--f);fill:var(--ink);letter-spacing:.05em;text-transform:uppercase}
+.tc{font:400 10px var(--f);fill:var(--ink);text-transform:none}
 .tbk{font:400 7px var(--f);fill:var(--ink2);letter-spacing:.04em;text-transform:uppercase}
 .tbt{font:700 15px var(--f);fill:var(--ink)}
 .tbv{font:400 17px var(--f);fill:var(--ink);letter-spacing:.06em}
 
 
-.tc{font-size:10px}.nt{font-size:10.5px;letter-spacing:.035em}.source{font:400 10px var(--f);fill:var(--ink2)}
+.nt{font-size:10.5px;letter-spacing:.035em}.source{font:400 10px var(--f);fill:var(--ink2)}
 .accent-free{fill:#555;stroke:var(--ink);stroke-width:1}.faint{fill:#fafafa;stroke:#aaa;stroke-width:.55}
 .rule{stroke:#ccc;stroke-width:.55}.white-label{font:400 9px var(--f);fill:#fff;letter-spacing:.08em}
 @media(max-width:760px){.wrap{padding:12px}.tb{grid-template-columns:1fr 1fr}.tb .big{grid-column:1/-1;grid-row:auto}.tb .notes{grid-template-columns:1fr;gap:0}.tb .figs{grid-template-columns:repeat(2,1fr);gap:16px}.figs>div:nth-child(odd){border-left:0;padding-left:0}h1{font-size:32px}.foot{flex-wrap:wrap}}
 @media print{@page{size:A3 landscape;margin:8mm}body{background:#fff}.wrap{max-width:none;padding:0}.tb{margin-bottom:8px}.scroll{overflow:visible}svg{min-width:0}.foot{padding-top:6px}.tb>div{padding:8px 12px}.tb .figs{padding:8px 12px}.tb .notes{line-height:1.6}h1{font-size:32px}}
 
-:root{--sans:Helvetica,Arial,sans-serif;--main:#111;--ground:#fff;--u:1}.tc{text-transform:none;font-size:10px}.nt{font-size:10px}.dts{font-size:9px}.sl{font-size:9px}.dw-cam{transform-origin:0 0}.dw-svg{overflow:visible}.ground{background:#fff}.obj,.well,.hug,.slot,.thin,.ph{vector-effect:non-scaling-stroke}
+:root{--sans:Helvetica,Arial,sans-serif;--main:#111;--ground:#fff;--u:1}.tc{text-transform:none;font-size:10px}.nt{font-size:10.5px}.dts{font-size:9px}.sl{font-size:9px}.dw-cam{transform-origin:0 0}.dw-svg{overflow:visible}.ground{background:#fff}.obj,.well,.hug,.slot,.thin,.ph{vector-effect:non-scaling-stroke}
 
 .dw-cam{position:absolute;left:0;top:0;width:1700px;height:1060px}.dw-svg{width:1700px;height:1060px;min-width:0}.ground{position:absolute;inset:0}
 </style>
@@ -115,6 +115,9 @@ kit.scene('drawing', {
     this.cam = camEl.style;
     const svg = document.createElementNS(DW_NS, 'svg');
     svg.setAttribute('id','sheet'); svg.setAttribute('role','img'); svg.setAttribute('aria-label','Skeleton dimensional drawing'); svg.setAttribute('viewBox', '0 0 1700 1060'); svg.setAttribute('width', '1700'); svg.setAttribute('height', '1060'); svg.setAttribute('class', 'dw-svg');
+    const description = document.createElementNS(DW_NS, 'desc');
+    description.textContent = 'The wrapper keeps its children in layout while loading, so their dimensions determine the size of the pulsing placeholder.';
+    svg.appendChild(description);
     camEl.appendChild(svg);
     const REG = this.reg = []; let sv = svg, CUR = { a: 0, s: 0, d: .6, i: 0 }, noreg = 0;
     const at = (a, s, d) => { CUR = { a: a, s: s || 0, d: d || .6, i: 0 }; };
@@ -142,23 +145,23 @@ kit.scene('drawing', {
     function title(x, y, t, s) { tx(x, y, t, 'vt', { 'text-anchor': 'middle' }); if (s) tx(x, y + 14, s, 'dts', { 'text-anchor': 'middle' }); }
     function xbox(x, y, w, h, p) { mk('rect', { x: x, y: y, width: w, height: h, class: 'thin' }, p); mk('path', { d: 'M' + x + ',' + y + ' l' + w + ',' + h + ' M' + (x + w) + ',' + y + ' l' + (-w) + ',' + h, class: 'thin' }, p); }
     function detailRef(cx, cy, r, lbl, lx, ly) { mk('circle', { cx: cx, cy: cy, r: r, class: 'ph' }); const a = Math.atan2(ly - cy, lx - cx); mk('line', { x1: cx + r * Math.cos(a), y1: cy + r * Math.sin(a), x2: lx, y2: ly, class: 'lead' }); tx(lx + (lx < cx ? -4 : 4), ly + 4, lbl, 'dts', { 'text-anchor': lx < cx ? 'end' : 'start' }); }
-    function table(x, y, ttl, rows) { const ws = [40, 88, 96], rh = 17; tx(x, y - 8, ttl, 'vt'); [['Code', 'Variable', 'Value']].concat(rows).forEach((r, i) => { let c2 = x; r.forEach((c, j) => { mk('rect', { x: c2, y: y + i * rh, width: ws[j], height: rh, class: 'thin' }); tx(c2 + (j ? ws[j] / 2 : 6), y + i * rh + 12, c, i ? 'tc' : 'th', { 'text-anchor': j ? 'middle' : 'start' }); c2 += ws[j]; }); }); return y + (rows.length + 1) * rh + 36; }
+    function table(x, y, ttl, rows) { const ws = [40, 88, 96], rh = 16; tx(x, y - 8, ttl, 'vt'); [['Code', 'Variable', 'Value']].concat(rows).forEach((r, i) => { let c2 = x; r.forEach((c, j) => { mk('rect', { x: c2, y: y + i * rh, width: ws[j], height: rh, class: 'thin' }); tx(c2 + (j ? ws[j] / 2 : 6), y + i * rh + 11.5, c, i ? 'tc' : 'th', { 'text-anchor': j ? 'middle' : 'start' }); c2 += ws[j]; }); }); return y + (rows.length + 1) * rh + 36; }
     function notes(list) { tx(50, 58, 'Notes:', 'nth'); tx(112, 58, '(unless otherwise specified)', 'nt'); list.forEach(([n, t], i) => { const y = 88 + i * 24; nb(56, y - 4, n); tx(72, y, t, 'nt'); }); }
     // Source-grounded geometry. The assembly below is a caller example, not a root contract.
     const k=1.25, PX=620, PY=200;
     const X=v=>PX+v*k,Y=v=>PY+v*k;
     const line=(x1,y1,x2,y2,c='thin',p)=>mk('line',{x1,y1,x2,y2,class:c},p);
     const lines=(x,y,a,c='dts',step=17)=>a.forEach((s,i)=>tx(x,y+i*step,s,c));
-    const tableWide=(x,y,ttl,rows)=>{const ws=[40,132,202],rh=20;tx(x,y-12,ttl,'vt');[['CODE','VARIABLE','VALUE / FORMULA'],...rows].forEach((r,i)=>{let xx=x;r.forEach((v,j)=>{rr(xx,y+i*rh,ws[j],rh,0,'thin');tx(xx+7,y+i*rh+14,v,i?'tc':'th');xx+=ws[j]})});return y+(rows.length+1)*rh+42};
+    const tableWide=(x,y,ttl,rows)=>{const ws=[41,131,202],rh=20;tx(x,y-12,ttl,'vt');[['CODE','VARIABLE','VALUE / FORMULA'],...rows].forEach((r,i)=>{let xx=x;r.forEach((v,j)=>{rr(xx,y+i*rh,ws[j],rh,0,'thin');tx(xx+7,y+i*rh+13.5,v,i?'tc':'th');xx+=ws[j]})});return y+(rows.length+1)*rh+42};
     at(-.4,.08,1.1);rr(X(0),Y(0),384*k,48*k,0,'ph');
-    at(0,.1,.8);mk('circle',{cx:X(24),cy:Y(24),r:24*k,class:'hug'});xbox(X(12),Y(12),24*k,24*k);
+    at(0,.1,.8);mk('circle',{cx:X(24),cy:Y(24),r:24*k,class:'hug'});
     at(.7,.1,.6);rr(X(64),Y(3),320*2/3*k,16*k,0,'hug');
     at(1,.1,.6);rr(X(64),Y(29),320*k,16*k,0,'hug');
     at(1.5,.025,.45);dimH(X(0),X(48),Y(-25),Y(0),Y(0),'Z1');dimH(X(48),X(64),Y(-25),Y(0),Y(3),'S1',{dx:9});dimH(X(64),X(384),Y(-25),Y(0),Y(0),'W1 · FLEX');
     at(2.5,.02,.5);dimH(X(0),X(384),Y(-56),Y(-30),Y(-30),'W0 · CALLER MAX');dimH(X(64),X(64+320*2/3),Y(75),Y(19),Y(19),'W2',{below:true});
     dimV(Y(3),Y(19),X(414),X(384),X(384),'H1',{side:'r'});dimV(Y(19),Y(29),X(414),null,X(384),'S2',{side:'r'});dimV(Y(29),Y(45),X(414),null,X(384),'H1',{side:'r'});
-    at(3.1,.04,.5);callout(X(4),Y(11),X(-22),Y(55),'R1',-1);callout(X(64),Y(29),X(78),Y(112),'R0 = 0',1);title(860,365,'A · caller-sized assembly','Scale 1.25:1 · default playground · no enclosing card');nb(1115,208,1);
-    at(3.5,.02,.5);title(855,432,'B · typography-driven text','Scale 2:1 · F=13 and L≈20 are caller typography');
+    at(3.1,.04,.5);callout(X(4),Y(11),X(-22),Y(55),'R1',-1);callout(X(64),Y(29),X(78),Y(112),'R0 = 0',1);title(860,365,'Caller-sized assembly','Scale 1.25:1 · default playground · no enclosing card');nb(1115,208,1);
+    at(3.5,.02,.5);title(855,432,'Typography-driven text','Scale 2:1 · F=13 and L≈20 are caller typography');
     [0,1,2].forEach((i)=>{rr(620,472+i*40,400,40,0,'ph');rr(620,481.6+i*40,i===2?240:400,20.8,0,'hug')});
     at(3.9,.02,.4);dimV(472,512,584,620,620,'L',{side:'l'});dimV(512,552,584,620,620,'L',{side:'l'});dimV(552,592,584,620,620,'L',{side:'l'});dimV(481.6,502.4,1055,1020,1020,'H2',{side:'r'});dimV(472,481.6,1104,1020,1020,'S3',{side:'r'});dimH(620,1020,623,592,552,'W3 · FILL');dimH(620,860,652,592,592,'W4 = 0.6 · W3');nb(1070,577,2);
     // Conceptual layers for wrapper. Contents remains in flow; no invented surfaces.
@@ -172,28 +175,28 @@ kit.scene('drawing', {
     q=mg(128,5.4);rr(0,0,W,H,0,'slot',q);xbox(12,14,28,28,q);slotLabel(50,0,180,H,'Content slot · hidden',null,q);
     noreg=0;
     at(6.7,.025,.5);for(const [x,y]of[[0,0],[W,0],[W,H],[0,H]]){const a=P(x,y,0),b=P(x,y,128);line(a[0],a[1],b[0],b[1],'ph')}
-    at(6.9,.08,.5);[[128,'CHILD CONTENT','display: contents · invisible'],[64,'LOADING ROOT','child-sized · clipped'],[0,'NORMAL FLOW','same mounted children']].forEach(([z,a,b])=>{const p=P(0,H,z);line(210,p[1],p[0],p[1],'lead');tx(200,p[1]-3,a,'vt',{'text-anchor':'end'});tx(200,p[1]+12,b,'dts',{'text-anchor':'end'})});title(350,971,'C · wrapped loading anatomy','Axonometric · conceptual separation, not CSS z-index');
-    at(8,.001,.5);rr(18,18,1664,1024,16,'border');
+    at(6.9,.08,.5);[[128,'CHILD CONTENT','display: contents · invisible'],[64,'LOADING ROOT','child-sized · clipped'],[0,'NORMAL FLOW','same mounted children']].forEach(([z,a,b])=>{const p=P(0,H,z);line(210,p[1],p[0],p[1],'lead');tx(200,p[1]-3,a,'vt',{'text-anchor':'end'});tx(200,p[1]+12,b,'dts',{'text-anchor':'end'})});title(350,971,'Wrapped loading anatomy','Axonometric · conceptual separation, not CSS z-index');
+    at(8,.001,.5);rr(20,20,1660,1020,16,'border');
     notes([[1,'Standalone dimensions belong to the caller.'],[2,'Text rows inherit font size and line height.'],[3,'Loading wrappers keep real children mounted.'],[4,'Pulse and reveal stop under reduced motion.']]);
     lines(50,208,['Square corners by default; no border or shadow.','Muted fill pulses as a whole: no sheen layer.','Decorative placeholders are aria-hidden + inert.','Wrapped loading content is invisible + inert.','Root marks aria-busy while loading.']);
-    title(240,348,'D · shape is a caller choice','Scale 2:1 · schematic width, not a size preset');
-    rr(65,390,155,42,0,'hug');rr(320,373,96,96,48,'hug');callout(65,390,80,368,'R0',1);callout(330,390,285,370,'R1',-1);lines(65,490,['DEFAULT · SQUARE','SIZE = CALLER [TBD]']);lines(300,490,['DEMO · CIRCLE','R1 = Z1 ÷ 2']);
+    title(240,348,'Shape is a caller choice','Scale 2:1 · schematic width, not a size preset');
+    rr(65,390,155,42,0,'hug');rr(320,373,96,96,48,'hug');callout(65,390,80,368,'R0',1);callout(330,390,285,370,'R1',-1);lines(65,490,['DEFAULT · SQUARE','CALLER-SIZED']);lines(300,490,['DEMO · CIRCLE','R1 = Z1 ÷ 2']);
     lines(50,562,['No intrinsic height on a bare empty div.','Wrapped root: width fit-content, max-width 100%.','An inline span aligns to the text bottom.','Children must already have stable dimensions.'], 'nt',21);
     at(8.4,.001,.5);let ty=75;
-    ty=tableWide(1255,ty,'Caller geometry · view A',[
+    ty=tableWide(1255,ty,'Caller geometry · Caller-sized assembly',[
       ['W0','assembly max','384 = 24rem'],['Z1','avatar size','48 = 3rem'],['S1','horizontal gap','16 = 1rem'],['S2','bar stack gap','10 = 0.625rem'],['H1','bar height','16 = 1rem'],['W1','remaining width','W0 − Z1 − S1 = 320'],['W2','short bar width','(2/3) · W1 ≈ 213.33'],['R1','circle radius','Z1 ÷ 2 = 24']]);
-    ty=tableWide(1255,ty,'Intrinsic rules · view B',[
-      ['R0','default radius','0'],['F','font size','inherited · example 13'],['L','row height','1lh · example ≈20'],['H2','text bar height','0.8em = 0.8 · F = 10.4'],['S3','vertical inset','(L − H2) ÷ 2 ≈4.8'],['W3','text width','parent FILL [TBD]'],['W4','last line width','0.6 · W3 (N > 1)'],['N','line count','floor + clamp 1–50; default 3'],['H3','text stack height','N · L; default example ≈60']]);
-    ty=tableWide(1255,ty,'Animation · view F',[
-      ['T1','pulse cycle','2s · infinite'],['A1','pulse opacity','1 → 0.5 → 1'],['T2','reveal time','--duration-base = 200ms'],['A2','reveal opacity','0 → 1'],['E1','pulse easing','cubic-bezier(.4,0,.6,1)'],['E2','reveal easing','--ease-out: (.16,1,.3,1)']]);
-    at(8.8,.004,.5);title(870,724,'E · size-preserving wrapper','Proportional · width + height from children [TBD]');
+    ty=tableWide(1255,ty,'Intrinsic rules · Typography-driven text',[
+      ['R0','default radius','0'],['F','font size','inherited · example 13'],['L','row height','1lh · example ≈20'],['H2','text bar height','0.8em = 0.8 · F = 10.4'],['S3','vertical inset','(L − H2) ÷ 2 ≈4.8'],['W3','text width','Fills parent'],['W4','last line width','0.6 · W3 (N > 1)'],['N','line count','floor + clamp 1–50; default 3'],['H3','text stack height','N · L; default example ≈60']]);
+    ty=tableWide(1255,ty,'Animation · Whole-root pulse',[
+      ['T1','pulse cycle','2 s · infinite'],['A1','pulse opacity','100% → 50% → 100%'],['T2','reveal time','--duration-base = 200 ms'],['A2','reveal opacity','0% → 100%'],['E1','pulse easing','cubic-bezier(.4,0,.6,1)'],['E2','reveal easing','--ease-out: (.16,1,.3,1)']]);
+    at(8.8,.004,.5);title(870,724,'Size-preserving wrapper','Proportional · width and height follow the children');
     rr(655,773,180,58,0,'hug');slotLabel(655,773,180,58,'Content hidden');rr(941,773,180,58,0,'slot');slotLabel(941,773,180,58,'Content visible');line(855,802,920,802,'dl');mk('path',{d:'M913,797 L920,802 L913,807',class:'thin'});tx(888,786,'T2','dt',{'text-anchor':'middle'});
     lines(655,855,['LOADING = TRUE','aria-busy · children inert'], 'dts');lines(941,855,['LOADING = FALSE','same child nodes exposed'],'dts');
     lines(655,910,['Only true → false reveals with A2 over T2 / E2.','Initially ready: immediate. Loading again resets reveal.','Preserves layout only while the child geometry stays stable.'],'nt',20);nb(1137,802,3);
-    at(9.2,.001,.5);title(1440,840,'F · whole-root pulse','Opacity schematic · T1 and E1');
+    at(9.2,.001,.5);title(1440,840,'Whole-root pulse','Opacity schematic · T1 and E1');
     line(1292,960,1618,960,'thin');line(1292,874,1292,960,'thin');
     mk('path',{d:'M1292,882 C1360,882 1358,940 1445,940 C1532,940 1530,882 1618,882',class:'thin'});
-    tx(1275,886,'1','dt',{'text-anchor':'end'});tx(1275,944,'0.5','dt',{'text-anchor':'end'});tx(1292,981,'0','dt');tx(1445,981,'T1 / 2','dt',{'text-anchor':'middle'});tx(1618,981,'T1','dt',{'text-anchor':'end'});nb(1640,874,4);
+    tx(1275,886,'100%','dt',{'text-anchor':'end'});tx(1275,944,'50%','dt',{'text-anchor':'end'});tx(1292,981,'0','dt');tx(1445,981,'T1 / 2','dt',{'text-anchor':'middle'});tx(1618,981,'T1','dt',{'text-anchor':'end'});nb(1640,874,4);
     tx(50,1010,'SOURCE · skeleton.tsx / skeleton.variants.ts · globals.css · tailwind theme · inspector usages','dts');
     tx(50,1026,'UI-SKL-001 · 2026-11-14 · source + browser verified · grayscale geometry; fills are illustrative','dts');
   },

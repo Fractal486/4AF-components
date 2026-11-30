@@ -16,7 +16,7 @@
 h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-transform:uppercase;margin:8px 0 0}
 .v{margin-top:6px;font-size:12px;line-height:1.5;letter-spacing:.05em;text-transform:uppercase}.scope{font-size:10.5px;line-height:1.6;max-width:460px}
 .tb .notes{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:22px;border-right:0;font-size:10.5px;line-height:1.9;text-transform:uppercase;letter-spacing:.035em}
-.notes strong{font-size:12px;letter-spacing:.06em}.notes strong span{font-size:10px;font-weight:400}.notes ol{padding-left:18px;margin:5px 0 0}
+.notes strong{font-size:12px;letter-spacing:.06em}.notes strong span{font-size:10.5px;font-weight:400}.notes ol{padding-left:18px;margin:5px 0 0}
 .tb .figs{grid-column:1/-1;display:grid;grid-template-columns:repeat(7,1fr);padding:14px 16px;border:0}
 .figs>div{padding-left:16px;border-left:.8px solid var(--ink)}.figs>div:first-child{padding-left:0;border-left:0}.figs .v{font-size:18px;text-transform:none;letter-spacing:0;white-space:nowrap}
 .scroll{overflow-x:auto;background:var(--sheet);border-radius:16px}svg{display:block;width:100%;min-width:1100px;height:auto}
@@ -41,7 +41,7 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
 .dt{font:400 11px var(--f);fill:var(--ink);paint-order:stroke;stroke:var(--sheet);stroke-width:4px;stroke-linejoin:round}
 .dts{font:400 9.5px var(--f);fill:var(--ink2);letter-spacing:.06em;text-transform:uppercase;paint-order:stroke;stroke:var(--sheet);stroke-width:3px}
 .sl{font:400 9px var(--f);fill:var(--ink2);letter-spacing:.08em;text-transform:uppercase}
-.nt{font:400 11.5px var(--f);fill:var(--ink);letter-spacing:.06em;text-transform:uppercase}
+.nt{font:400 10.5px var(--f);fill:var(--ink);letter-spacing:.06em;text-transform:uppercase}
 .nth{font:700 13px var(--f);fill:var(--ink);letter-spacing:.06em}
 .vt{font:400 12px var(--f);fill:var(--ink);letter-spacing:.1em;text-transform:uppercase}
 .vtb{font:400 20px var(--f);fill:var(--ink);letter-spacing:.06em}
@@ -49,14 +49,14 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
 .nbt{font:400 9.5px var(--f);fill:var(--ink)}
 .lead{stroke:var(--ink);stroke-width:.7;fill:none}
 .dot{fill:var(--ink)}
-.th{font:400 10.5px var(--f);fill:var(--ink);letter-spacing:.05em;text-transform:uppercase}
-.tc{font:400 10.5px var(--f);fill:var(--ink)}
+.th{font:600 9.5px var(--f);fill:var(--ink);letter-spacing:.05em;text-transform:uppercase}
+.tc{font:400 10px var(--f);fill:var(--ink);text-transform:none}
 .tbk{font:400 7px var(--f);fill:var(--ink2);letter-spacing:.04em;text-transform:uppercase}
 .tbt{font:700 15px var(--f);fill:var(--ink)}
 .tbv{font:400 17px var(--f);fill:var(--ink);letter-spacing:.06em}
 
 
-.tc{font-size:10px}.nt{font-size:10.5px;letter-spacing:.035em}.source{font:400 10px var(--f);fill:var(--ink2)}
+.nt{font-size:10.5px;letter-spacing:.035em}.source{font:400 10px var(--f);fill:var(--ink2)}
 .accent-free{fill:#555;stroke:var(--ink);stroke-width:1}.faint{fill:#fafafa;stroke:#aaa;stroke-width:.55}
 .rule{stroke:#ccc;stroke-width:.55}.white-label{font:400 9px var(--f);fill:#fff;letter-spacing:.08em}
 @media(max-width:760px){.wrap{padding:12px}.tb{grid-template-columns:1fr 1fr}.tb .big{grid-column:1/-1;grid-row:auto}.tb .notes{grid-template-columns:1fr;gap:0}.tb .figs{grid-template-columns:repeat(2,1fr);gap:16px}.figs>div:nth-child(odd){border-left:0;padding-left:0}h1{font-size:32px}.foot{flex-wrap:wrap}}
@@ -72,7 +72,7 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
  <div><div class="lbl">Units</div><div class="v">CSS px · root 16 px</div></div>
  <div><div class="lbl">Scale</div><div class="v">As noted · do not scale</div></div>
  <div><div class="lbl">Source</div><div class="v">Local component source<br>+ measured browser layout</div></div>
- <div class="notes"><div><strong>Notes: <span>(unless otherwise specified)</span></strong><ol><li>Use variable tables; screen and printed sizes are not authoritative.</li><li>Dimensions use border-box geometry. Slots replace all real content.</li><li>HUG widths are schematic; FLEX takes remaining space; FILL spans its parent.</li></ol></div><div><strong aria-hidden="true">&nbsp;</strong><ol start="4"><li>Baseline: light theme, root 16 px, default spacing; no motion in the component.</li><li>Nominal dimensions round browser subpixels. Formulas describe the source.</li><li>[TBD] means unspecified. Grayscale distinguishes structure, not color tokens.</li></ol></div></div>
+ <div class="notes"><div><strong>Notes: <span>(unless otherwise specified)</span></strong><ol><li>Use variable tables; screen and printed sizes are not authoritative.</li><li>Dimensions use border-box geometry. Slots replace all real content.</li><li>HUG widths are schematic; FLEX takes remaining space; FILL spans its parent.</li></ol></div><div><strong aria-hidden="true">&nbsp;</strong><ol start="4"><li>Baseline: light theme, root 16 px, default spacing; no motion in the component.</li><li>Nominal dimensions round browser subpixels. Formulas describe the source.</li><li>Grayscale distinguishes structural layers.</li></ol></div></div>
  <div class="figs"><div><div class="lbl">B · hairline</div><div class="v">1 / .5 / .333333</div></div><div><div class="lbl">S1 · label gap</div><div class="v">12</div></div><div><div class="lbl">S2 · icon gap</div><div class="v">6</div></div><div><div class="lbl">L1 · line minimum</div><div class="v">16</div></div><div><div class="lbl">I1 · label icon</div><div class="v">14</div></div><div><div class="lbl">H1 · text line</div><div class="v">≈16</div></div><div><div class="lbl">W · width</div><div class="v">parent fill</div></div></div>
 </header>
 <div class="scroll"><svg id="sheet" viewBox="0 0 1700 1060" role="img" aria-labelledby="drawing-title drawing-desc"></svg></div>
@@ -101,15 +101,15 @@ function slotLabel(x,y,w,h,l,al){tx(al==='l'?x+6:x+w/2,y+h/2+3.2,l,'sl',{'text-a
 function title(x,y,t,s){tx(x,y,t,'vt',{'text-anchor':'middle'});if(s)tx(x,y+14,s,'dts',{'text-anchor':'middle'})}
 function notes(list,extra){const NX=50,NY=58;tx(NX,NY,'NOTES:','nth');tx(NX+62,NY,'(UNLESS OTHERWISE SPECIFIED)','nt');
  list.forEach(([n,t],i)=>{const y=NY+30+i*24;if(n){nb(NX+6,y-4,n);tx(NX+22,y,t,'nt')}else tx(NX,y,t,'nt')})}
-function table(x,y,ttl,rows){const ws=[40,88,96],rh=17;tx(x,y-8,ttl,'vt');
- const all=[['Code','Variable','Value']].concat(rows);all.forEach((r,i)=>{let cx2=x;r.forEach((c,j)=>{mk('rect',{x:cx2,y:y+i*rh,width:ws[j],height:rh,class:'thin'});tx(cx2+(j?ws[j]/2:6),y+i*rh+12,c,i?'tc':'th',{'text-anchor':j?'middle':'start'});cx2+=ws[j]})});return y+all.length*rh+36}
+function table(x,y,ttl,rows){const ws=[40,88,96],rh=16;tx(x,y-8,ttl,'vt');
+ const all=[['Code','Variable','Value']].concat(rows);all.forEach((r,i)=>{let cx2=x;r.forEach((c,j)=>{mk('rect',{x:cx2,y:y+i*rh,width:ws[j],height:rh,class:'thin'});tx(cx2+(j?ws[j]/2:6),y+i*rh+11.5,c,i?'tc':'th',{'text-anchor':j?'middle':'start'});cx2+=ws[j]})});return y+all.length*rh+36}
 function detailRef(cx,cy,r,lbl,lx,ly){mk('circle',{cx:cx,cy:cy,r:r,class:'ph'});const a=Math.atan2(ly-cy,lx-cx);mk('line',{x1:cx+r*Math.cos(a),y1:cy+r*Math.sin(a),x2:lx,y2:ly,class:'lead'});tx(lx+(lx<cx?-4:4),ly+4,lbl,'dts',{'text-anchor':lx<cx?'end':'start'})}
 
 
 function line(x1,y1,x2,y2,c='thin',p){return mk('line',{x1,y1,x2,y2,class:c},p)}
 function cross(x,y,w,h,p){mk('rect',{x,y,width:w,height:h,class:'thin'},p);line(x,y,x+w,y+h,'thin',p);line(x+w,y,x,y+h,'thin',p)}
 function lines(x,y,items,c='dts',step=16){items.forEach((s,i)=>tx(x,y+i*step,s,c))}
-table=function(x,y,ttl,rows){const ws=[38,124,180],rh=23;tx(x,y-12,ttl,'vt');const all=[['Code','Variable','Value / formula']].concat(rows);all.forEach((r,i)=>{let xx=x;r.forEach((c,j)=>{mk('rect',{x:xx,y:y+i*rh,width:ws[j],height:rh,class:'thin'});tx(xx+7,y+i*rh+15,c,i?'tc':'th');xx+=ws[j]})});return y+all.length*rh+43};
+table=function(x,y,ttl,rows){const ws=[42,120,180],rh=20;tx(x,y-12,ttl,'vt');const all=[['Code','Variable','Value / formula']].concat(rows);all.forEach((r,i)=>{let xx=x;r.forEach((c,j)=>{mk('rect',{x:xx,y:y+i*rh,width:ws[j],height:rh,class:'thin'});tx(xx+7,y+i*rh+13.5,c,i?'tc':'th');xx+=ws[j]})});return y+all.length*rh+43};
 
 begin('sheet');const at=()=>{};mk('title',{id:'drawing-title'}).textContent='Separator dimensional drawing';mk('desc',{id:'drawing-desc'}).textContent='Horizontal and vertical dividers, intrinsic label composition, density-aware hairlines, alignment variants and construction layers.';
 
@@ -125,7 +125,7 @@ at(2.2,.025,.5);
 dimH(560,1200,110,210,210,'W · FILL');
 line(880,135,880,265,'cl');
 dimH(560,796,260,210,210,'L2 · FLEX');dimH(820,940,260,226,226,'HUG');dimH(964,1200,260,210,210,'L2 · FLEX');
-nb(1185,190,1);detailRef(785,210,18,'DETAIL B',743,310);
+nb(1185,190,1);detailRef(785,210,18,'DETAIL B',743,310);detailRef(899,210,24,'DETAIL A',975,260);
 title(880,68,'Horizontal · centered label','SCALE 2:1 · HUG WIDTH IS SCHEMATIC');
 at(2.6,.03,.5);
 line(560,365,1200,365,'cut');dimH(560,1200,337,365,365,'W · FILL');callout(1000,365,1030,400,'B');
@@ -138,16 +138,16 @@ dimH(1056,1080,618,580,596,'S1',{below:true});tx(560,618,'BEFORE · FLEX','dts')
 // Details, orientation and variables resolve with the full sheet.
 at(8.3,.006,.32);
 tx(50,58,'NOTES:','nth');tx(112,58,'(UNLESS OTHERWISE SPECIFIED)','nt');
-[[1,'Labeled roots are transparent flex containers.'],[2,'Center keeps both line spans; start / end hide one.'],[3,'Line thickness changes at density thresholds.'],[4,'Plain vertical dividers stretch in the parent.'],[5,'Label content remains semantically readable.'],[6,'No border, shadow, radius or built-in animation.']].forEach(([n,s],i)=>{nb(56,88+i*27,n);tx(72,92+i*27,s,'nt')});
+[[1,'Labeled roots are transparent flex containers.'],[2,'Center keeps both line spans; start / end hide one.'],[3,'Line thickness changes at density thresholds.'],[4,'Plain vertical dividers stretch in the parent.'],[0,'Label content remains semantically readable.'],[0,'No border, shadow, radius or built-in animation.']].forEach(([n,s],i)=>{if(n)nb(56,88+i*27,n);tx(n?72:50,92+i*27,s,'nt')});
 lines(50,285,['W AND H2 COME FROM THE CALLER.','LABEL SLOT WIDTH IS CONTENT-DEPENDENT.','CONSTRUCTION LAYERS ARE EXPLANATORY;','THERE IS NO Z-AXIS STACK IN THE COMPONENT.','FLEX FORMULAS ASSUME AVAILABLE SPACE.','LINE SPANS KEEP THE L1 MINIMUM.']);
 // One physical pixel at canonical density thresholds.
 at(8.6,.01,.4);
-title(220,825,'Detail B · density thresholds','ENLARGED · CSS THICKNESS SHOWN PROPORTIONALLY');
+nb(411,829,3);title(220,825,'Detail B · density thresholds','ENLARGED · CSS THICKNESS SHOWN PROPORTIONALLY');
 [[50,40,'D1'],[185,20,'D2'],[320,13.33332,'D3']].forEach(([x,h,c])=>{rr(x,890,90,h,0,'hug');dimV(890,890+h,x+105,x+90,x+90,'B',{side:'r'});tx(x+45,960,c,'dt',{'text-anchor':'middle'})});
 lines(50,999,['AT 1× / 2× / 3×: ONE DEVICE PIXEL.'],'dts');
 // Label interior at 4:1, source icon and label line height.
 at(8.9,.012,.35);
-title(785,716,'Detail A · label composition','SCALE 4:1 · NO FIXED LABEL WIDTH');
+nb(1060,695,2);title(785,716,'Detail A · label composition','SCALE 4:1 · NO FIXED LABEL WIDTH');
 rr(620,780,290,64,0,'slot');cross(620,784,56,56);rr(700,780,210,64,0,'slot');slotLabel(700,780,210,64,'TEXT SLOT · HUG / WRAPS');
 dimH(620,676,758,784,784,'I1');dimH(676,700,873,840,844,'S2',{below:true});dimV(780,844,940,910,910,'H1',{side:'r'});
 lines(620,928,['LABEL: MIN-WIDTH 0 · MAX-WIDTH 100%','FLEX ITEMS CENTERED · WRAP ANYWHERE','DIRECT SVG CHILDREN NEVER SHRINK']);
@@ -159,13 +159,12 @@ line(1200,760,1200,988,'cut');dimV(760,988,1250,1200,1200,'H2');
 dimV(834,858,1160,1080,1140,'S1',{side:'r'});dimV(890,914,1160,1140,1080,'S1',{side:'r'});nb(1200,1010,4);
 at(8.7,.003,.3);
 let yy=table(1300,85,'Spacing + size',[
- ['S1','label-gap','12'],['S2','icon-gap','6'],['L1','line-min','16'],['I1','label-icon','14'],['H1','text-line','12 × 1.3333 ≈ 16'],['F1','label-type','12'],['W','horizontal-w','100% parent'],['H2','vertical-h','parent stretch [TBD]']]);
+ ['S1','label-gap','12'],['S2','icon-gap','6'],['L1','line-min','16'],['I1','label-icon','14'],['H1','text-line','12 × 1.3333 ≈ 16'],['F1','label-type','12'],['W','horizontal-w','100% parent'],['H2','vertical-h','Stretches to parent']]);
 yy=table(1300,yy,'Hairline density',[
  ['D1','default density','< 2 dppx'],['D2','density step','≥ 2 dppx'],['D3','density step','≥ 3 dppx'],['B','line-thickness','D1: 1 / D2: .5'],['B','line-thickness','D3: .333333']]);
 yy=table(1300,yy,'Composition + constraints',[
- ['L2','center-line','(W − HUG − 2·S1) ÷ 2'],['L3','edge-line','W − HUG − S1'],['R1','radius','0'],['S3','root-padding','0'],['V1','outer clearance','[TBD] caller'],['H3','rich-label-h','HUG [TBD]']]);
+ ['L2','center-line','(W − HUG − 2·S1) ÷ 2'],['L3','edge-line','W − HUG − S1'],['R1','radius','0'],['S3','root-padding','0'],['V1','outer clearance','Caller-defined'],['H3','rich-label-h','Content-sized (HUG)']]);
 lines(1300,yy+7,['SOURCE: SEPARATOR.TSX + VARIANTS','ROOT 16 PX · DEFAULT THEME SPACING','TYPE LINE-HEIGHT ROUNDED FOR LEGIBILITY','NO INTERACTION HIT-AREA CONTRACT'], 'dts',18);
-at(8,.0,1);rr(20,20,1660,1020,16,'border');
 
 const W=320,H=16,k=2,PX=560,PY=194;
 const sc=1,TX=140,TY=675,gap=64,ia=.94*sc,ib=.17*sc,ic=-.34*sc,id=.47*sc;

@@ -8,11 +8,11 @@
 
 <style>
   html, body { margin: 0; background: var(--bg, #fff); }
-  #stage { position: absolute; left: 0; top: 0; overflow: hidden; --sans: Arimo, Helvetica, Arial, sans-serif; }
+  #stage { position: absolute; left: 0; top: 0; overflow: hidden; --sans: Helvetica, Arial, sans-serif; }
 .dw-svg .accent-free{fill:#555;stroke:#111;stroke-width:1}</style>
 <style id="scene-css">#stage { --ground:#ffffff; --main:#111111; --second:#111111; --accent:#767676; color:var(--second); font-family:var(--sans, system-ui, sans-serif) }
 .ground { position:absolute; inset:0; background:var(--ground) }
-.dw-cam { position:absolute; left:0; top:0; width:1900px; height:1060px; transform-origin:0 0 }
+.dw-cam { position:absolute; left:0; top:0; width:1700px; height:1060px; transform-origin:0 0 }
 .dw-svg { position:absolute; left:0; top:0; overflow:visible; --u:1 }
 .dw-svg text { font-family:var(--sans, system-ui, sans-serif); text-transform:uppercase }
 .dw-svg .border { fill:none; stroke:var(--main); stroke-width:1.2 }
@@ -72,15 +72,15 @@ kit.scene('drawing', {
     kit.css('.dw-svg .dt{font-size:11px;fill:var(--main);paint-order:stroke;stroke:var(--ground);stroke-width:4px;stroke-linejoin:round}' +
       '.dw-svg .dts{font-size:9.5px;fill:color-mix(in srgb,var(--second) 75%,var(--ground));letter-spacing:.06em;paint-order:stroke;stroke:var(--ground);stroke-width:3px}' +
       '.dw-svg .sl{font-size:9px;fill:color-mix(in srgb,var(--second) 75%,var(--ground));letter-spacing:.08em}' +
-      '.dw-svg .nt{font-size:11.5px;fill:var(--main);letter-spacing:.06em}.dw-svg .nth{font-size:13px;font-weight:700;fill:var(--main);letter-spacing:.06em}' +
+      '.dw-svg .nt{font-size:10.5px;fill:var(--main);letter-spacing:.035em}.dw-svg .nth{font-size:13px;font-weight:700;fill:var(--main);letter-spacing:.06em}' +
       '.dw-svg .vt{font-size:12px;fill:var(--main);letter-spacing:.1em}.dw-svg .nbt{font-size:9.5px;fill:var(--main)}' +
-      '.dw-svg .th{font-size:10.5px;fill:var(--main);letter-spacing:.05em}.dw-svg .tc{font-size:10.5px;fill:var(--main);text-transform:none}');
+      '.dw-svg .th{font-size:9.5px;fill:var(--main);letter-spacing:.05em;font-weight:600;text-transform:uppercase}.dw-svg .tc{font-size:10px;fill:var(--main);text-transform:none}');
     const root = kit.h('<div class="ground"><div class="dw-cam"></div></div>');
     kit.stage.append(root);
     const camEl = root.querySelector('.dw-cam');
     this.cam = camEl.style;
     const svg = document.createElementNS(DW_NS, 'svg');
-    svg.setAttribute('viewBox', '-100 0 1900 1060'); svg.setAttribute('width', '1900'); svg.setAttribute('height', '1060'); svg.setAttribute('class', 'dw-svg'); svg.id='sheet';
+    svg.setAttribute('viewBox', '0 0 1700 1060'); svg.setAttribute('width', '1700'); svg.setAttribute('height', '1060'); svg.setAttribute('class', 'dw-svg'); svg.id='sheet';
     camEl.appendChild(svg);
     const REG = this.reg = []; let sv = svg, CUR = { a: 0, s: 0, d: .6, i: 0 }, noreg = 0;
     const at = (a, s, d) => { CUR = { a: a, s: s || 0, d: d || .6, i: 0 }; };
@@ -108,8 +108,23 @@ kit.scene('drawing', {
     function title(x, y, t, s) { tx(x, y, t, 'vt', { 'text-anchor': 'middle' }); if (s) tx(x, y + 14, s, 'dts', { 'text-anchor': 'middle' }); }
     function xbox(x, y, w, h, p) { mk('rect', { x: x, y: y, width: w, height: h, class: 'thin' }, p); mk('path', { d: 'M' + x + ',' + y + ' l' + w + ',' + h + ' M' + (x + w) + ',' + y + ' l' + (-w) + ',' + h, class: 'thin' }, p); }
     function detailRef(cx, cy, r, lbl, lx, ly) { mk('circle', { cx: cx, cy: cy, r: r, class: 'ph' }); const a = Math.atan2(ly - cy, lx - cx); mk('line', { x1: cx + r * Math.cos(a), y1: cy + r * Math.sin(a), x2: lx, y2: ly, class: 'lead' }); tx(lx + (lx < cx ? -4 : 4), ly + 4, lbl, 'dts', { 'text-anchor': lx < cx ? 'end' : 'start' }); }
-    function table(x, y, ttl, rows) { const ws = [38, 105, 145], rh = 21; tx(x, y - 8, ttl, 'vt'); [['Code', 'Variable', 'Value']].concat(rows).forEach((r, i) => { let c2 = x; r.forEach((c, j) => { mk('rect', { x: c2, y: y + i * rh, width: ws[j], height: rh, class: 'thin' }); tx(c2 + (j ? ws[j] / 2 : 6), y + i * rh + 12, c, i ? 'tc' : 'th', { 'text-anchor': j ? 'middle' : 'start' }); c2 += ws[j]; }); }); return y + (rows.length + 1) * rh + 36; }
-    function notes(list) { tx(50, 58, 'Notes:', 'nth'); tx(112, 58, '(unless otherwise specified)', 'nt'); list.forEach(([n, t], i) => { const y = 88 + i * 24; nb(56, y - 4, n); tx(72, y, t, 'nt'); }); }
+    function table(x, y, ttl, rows) {
+      const widths = [42, 101, 145];
+      const perSize = rows.some(row => row.length === 6);
+      const headers = perSize ? ['Code', 'Variable', 'XS', 'SM', 'MD', 'LG'] : ['Code', 'Variable', 'Value'];
+      tx(x, y - 8, ttl, 'vt');
+      [headers, ...rows].forEach((row, i) => {
+        let left = x;
+        row.forEach((cell, column) => {
+          const width = row.length === 6 && column >= 2 ? widths[2] / 4 : widths[column];
+          mk('rect', { x: left, y: y + i * 20, width, height: 20, class: 'thin' });
+          tx(left + 6, y + i * 20 + 13.5, cell, i ? 'tc' : 'th');
+          left += width;
+        });
+      });
+      return y + (rows.length + 1) * 20 + 36;
+    }
+    function notes(list) { tx(50, 58, 'Notes:', 'nth'); tx(112, 58, '(unless otherwise specified)', 'nt'); list.forEach(([n, t], i) => { const y = 88 + i * 24; if (n) nb(56, y - 4, n); tx(n ? 72 : 50, y, t, 'nt'); }); }
 
     // Source-grounded: toggle.tsx, toggle.variants.ts, shared button.variants.ts,
     // motion.ts and globals.css. Live /docs/toggle measured 2026-11-14.
@@ -120,7 +135,7 @@ kit.scene('drawing', {
     at(1.2,.03,.55);dimH(X(0),X(9),Y(-9),Y(0),Y(9),'S1');dimH(X(9),X(25),Y(-9),null,Y(9),'I1');dimH(X(25),X(34),Y(-9),null,Y(0),'S1');
     at(2.2,.025,.5);r(-3,-3,40,40,0,'env');dimH(X(-3),X(37),Y(-20),Y(-3),Y(-3),'T1');dimV(Y(0),Y(34),X(-12),X(0),X(0),'Z1');dimV(Y(9),Y(25),X(46),X(25),X(25),'I1',{side:'r'});
     at(2.8,.025,.5);mk('line',{x1:X(-7),y1:Y(17),x2:X(41),y2:Y(17),class:'cl'});mk('line',{x1:X(17),y1:Y(-7),x2:X(17),y2:Y(41),class:'cl'});rad(X(34),Y(34),48,'br','R1',30);nb(1028,195,1);nb(1028,237,2);
-    at(3.3,.04,.45);detailRef(X(0),Y(0),34,'DETAIL A',689,157);title(892,465,'PLAN · ICON CONTROL','SCALE 6:1 · SIZE ICON · RECTANGULAR');tx(892,490,'Z1 = 2·S1 + I1','dts',{'text-anchor':'middle'});tx(892,510,'GHOST DEFAULT · OUTLINE-GHOST DEMO','dts',{'text-anchor':'middle'});
+    at(3.3,.04,.45);detailRef(X(0),Y(0),34,'DETAIL A',689,157);title(892,465,'PLAN · ICON CONTROL','SCALE 6:1 · SIZE ICON · RECTANGULAR');tx(892,490,'Z1 = 2·S1 + I1','dts',{'text-anchor':'middle'});tx(892,510,'GHOST DEFAULT · OUTLINE-GHOST DEMO','dts',{'text-anchor':'middle'});nb(750,503,3);
 
     const sc=6,TX=365,TY=695,gap=74,ia=.94*sc,ib=.17*sc,ic=-.34*sc,id=.47*sc;
     const P=(x,y,z)=>[TX+ia*x+ic*y,TY+ib*x+id*y-z];
@@ -133,23 +148,28 @@ kit.scene('drawing', {
     noreg=0;this.flat=[k,0,0,k,PX,PY];this.iso=[ia,ib,ic,id,TX,TY];
     at(6.5,.01,.5);[[0,0],[W,0],[W,H],[0,H]].forEach(([x,y])=>{const a=P(x,y,0),b=P(x,y,gap*3);mk('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],class:'ph'})});
     at(6.7,.02,.5);[[0,'PARENT / TARGET','T1 · PSEUDO-ELEMENT'],[gap,'SURFACE','SINGLE BUTTON ELEMENT'],[gap*2,'PRESSED WASH','OPT-IN · SAME SURFACE'],[gap*3,'ICON SLOT','FILL OPTION · I1']].forEach(([z,t,s])=>{const p=P(0,H,z);mk('line',{x1:255,y1:p[1],x2:p[0],y2:p[1],class:'lead'});tx(246,p[1]-3,t,'vt',{'text-anchor':'end'});tx(246,p[1]+12,s,'dts',{'text-anchor':'end'})});
-    at(7,.03,.5);title(380,855,'EXPLODED · STATE COMPOSITION','AXONOMETRIC · LOGICAL LAYERS · Z [TBD]');
-    at(7.65,0,1);rr(-80,20,1860,1020,16,'border');
-    at(8,.006,.4);notes([[1,'PRESSED STATE IS PERSISTENT; TAP SCALE IS NOT.'],[2,'ICON AND BACKGROUND FILL ARE INDEPENDENT.'],[3,'DEFAULT GHOST HAS NO PAINTED EDGE.'],[4,'COMPACT HIT AREA EXTENDS TO T1.'],[5,'CUSTOM RENDER OWNS ITS PRESS ANIMATION.'],[6,'OPTICAL EDGE ATTRIBUTES ARE CALLER-OWNED.']]);
-    at(8.3,.001,.35);let yy=table(1340,82,'ICON GEOMETRY',[['Z1','control-square','34'],['I1','icon-box','16'],['S1','icon-inset','(Z1−I1)÷2 = 9'],['R1','corner','8'],['R2','pill / circle','Z1÷2 = 17'],['T1','hit-square','40'],['S2','hit-outset','(T1−Z1)÷2 = 3'],['B','layout-border','0']]);
-    yy=table(1340,yy,'INTERACTION',[['P1','tap-scale','0.95'],['F1','focus-ring','2'],['F2','ring-offset','2'],['D1','disabled-alpha','0.5'],['M1','fill-duration','150 ms'],['M2','reduced-css','1 ms']]);
-    yy=table(1340,yy,'OUTLINE SHADOW · LIGHT',[['Y','ambient-y','2'],['BL','ambient-blur','4'],['SP','ambient-spread','0'],['E1','top-envelope','BL+SP−Y = 2'],['E2','side-envelope','BL+SP = 4'],['E3','bottom-envelope','BL+SP+Y = 6']]);
-    yy=table(1340,yy,'CALLER / SCHEMATIC',[['W','control-width','HUG · [TBD]'],['Z','layer-lift','[TBD]']]);
+    at(7,.03,.5);title(380,855,'EXPLODED · STATE COMPOSITION','AXONOMETRIC · SCHEMATIC LAYER SPACING Z');
+    at(7.65,0,1);rr(20,20,1660,1020,16,'border');
+    at(8,.006,.4);notes([[1,'PRESSED STATE IS PERSISTENT; TAP SCALE IS NOT.'],[2,'ICON AND BACKGROUND FILL ARE INDEPENDENT.'],[3,'DEFAULT GHOST HAS NO PAINTED EDGE.'],[4,'COMPACT HIT AREA EXTENDS TO T1.'],[0,'CUSTOM RENDER OWNS ITS PRESS ANIMATION.'],[5,'OPTICAL EDGE ATTRIBUTES ARE CALLER-OWNED.']]);
+    at(8.3,.001,.35);let yy=table(1340,82,'MD ICON GEOMETRY',[['Z1','control-square','H1 = 34'],['I1','icon-box','16'],['S1','icon-inset','(Z1−I1)÷2 = 9'],['R1','corner','8'],['R2','pill / circle','Z1÷2 = 17'],['T1','Icon hit · XS/SM/MD','40 × 40'], ['T2','XS / SM text hit','max(W, 40) × 40'],['S4','hit-outset','(40−Z1)÷2 = 3'],['B','layout-border','0']]);
+    yy=table(1340,yy,'INTERACTION',[['P1','tap-scale','0.95'],['F1','focus-ring','2'],['F2','ring-offset','2'],['D1','disabled-alpha','50%'],['M1','fill-duration','150 ms'],['RM','reduced motion','Press scale off; CSS 1 ms']]);
+    yy=table(1340,yy,'Light outline · offset/blur/spread',[['SH0','Ring','0 / 0 / 1 · Y / BL / SP'],['SH1','Lift','1 / 2 / −1'],['SH2','Ambient','2 / 4 / 0'],['E1','top-envelope','max(BL+SP−Y) = 2'],['E2','side-envelope','max(BL+SP) = 4'],['E3','bottom-envelope','max(BL+SP+Y) = 6']]);
+    yy=table(1340,yy,'CALLER / SCHEMATIC',[['W','control-width','Content-sized (HUG)'],['Z','layer-lift','Schematic']]);
     at(8.5,.009,.4);
     [['NONE',false,false],['ICON',true,false],['BACKGROUND',false,true],['BOTH',true,true]].forEach(([n,fi,fb],i)=>{const x=710+i*137,y=602;rr(x,y,102,102,24,fb?'hug':'obj');const el=rr(x+27,y+27,48,48,0,fi?'accent-free':'thin');mk('path',{d:`M${x+27},${y+27} l48,48 M${x+75},${y+27} l-48,48`,class:'thin'});tx(x+51,y+125,n,'dts',{'text-anchor':'middle'});});
     title(965,565,'PRESSED FILL OPTIONS','SCALE 3:1 · ALL FOUR ARE PRESSED');tx(965,753,'FILL CHANGES PAINT ONLY; GEOMETRY IS IDENTICAL.','dts',{'text-anchor':'middle'});nb(1270,621,2);
-    at(8.7,.015,.4);const fp=rr(83,301,168,168,40,'hs');fp.setAttribute('fill',HAT);rr(99,309,136,136,32,'obj');rr(83,301,168,168,40,'env');dimV(301,309,65,83,99,'E1',{side:'l'});dimH(83,99,486,469,445,'E2',{dx:-4});dimV(445,469,270,235,251,'E3',{side:'r'});title(169,522,'OUTLINE ENVELOPE','SCALE 4:1 · AMBIENT REFERENCE');
-    rr(370,269,136,136,32,'obj');rr(354,253,168,168,48,'thin');rr(362,261,152,152,40,'thin');callout(355,272,328,241,'F1 + F2',-1);title(438,455,'FOCUS ENVELOPE','SCALE 4:1 · RING + OFFSET');
-    at(8.9,.01,.4);title(986,814,'TEXT COMPOSITION','SCALE 3:1 IN HEIGHT · WIDTH SCHEMATIC');rr(750,851,450,102,24,'obj');xbox(792,878,48,48);rr(870,876,288,52,0,'slot');slotLabel(870,876,288,52,'LABEL SLOT · HUG');dimH(750,792,973,953,926,'S3');dimH(792,840,973,null,926,'I1');dimH(840,870,973,null,926,'S4');dimH(1158,1200,973,928,953,'S3');dimV(851,953,1220,1200,1200,'H1');nb(1260,870,6);tx(975,1014,'W = 2·S3 + I1 + S4 + LABEL HUG','dts',{'text-anchor':'middle'});
-    at(9,.01,.45);title(240,918,'A · CORNER / SHAPE');mk('path',{d:'M85,1000 V976 A32,32 0 0 1 117,944 H144',class:'thin'});callout(95,952,155,947,'R1',1);rr(245,940,68,68,34,'obj');callout(306,945,340,935,'R2',1);title(235,1020,'SCALE 4:1 CORNER · 2:1 CIRCLE');
-    at(9.2,.001,.35);table(1340,yy,'SIZE MAP · XS / SM / MD / LG',[['Z#','Z2/Z3/Z1/Z4','24 / 30 / 34 / 38'],['I1','icon','14 / 14 / 16 / 16'],['R1','radius','6 / 6 / 8 / 8']]);
-    at(9.3,.001,.35);table(400,908,'TEXT SIZE MD',[['H1','text-height','34'],['S3','label-pad-x','14'],['S4','content-gap','10'],['S5','optical-pad','S3−2 = 12']]);
-    at(9.4,.01,.4);tx(1130,460,'T1: XS / SM / ICON-XS / ICON-SM / ICON','dts',{'text-anchor':'middle'});tx(1130,478,'ICON-LG USES ITS DRAWN TARGET.','dts',{'text-anchor':'middle'});tx(1340,1003,'SHADOW: RING + LIFT + AMBIENT','dts');tx(1340,1020,'DARK: 1 PX RING ONLY. GRAYSCALE.','dts');
+    at(8.7,.015,.4);
+    const fp=rr(125,339,84,84,20,'hs');fp.setAttribute('fill',HAT);
+    rr(133,343,68,68,16,'obj');rr(125,339,84,84,20,'env');
+    dimV(339,343,106,125,133,'E1',{side:'l'});dimH(125,133,443,423,411,'E2',{dx:-4});
+    dimV(411,423,233,201,209,'E3',{side:'r'});title(169,473,'OUTLINE ENVELOPE','SCALE 2:1 · AMBIENT REFERENCE');
+    rr(404,343,68,68,16,'obj');rr(396,335,84,84,24,'thin');rr(400,339,76,76,20,'thin');
+    callout(398,349,367,321,'F1 + F2',-1);title(438,473,'FOCUS ENVELOPE','SCALE 2:1 · RING + OFFSET');
+    at(8.9,.01,.4);title(986,814,'TEXT COMPOSITION','SCALE 3:1 IN HEIGHT · WIDTH SCHEMATIC');rr(750,851,450,102,24,'obj');xbox(792,878,48,48);rr(870,876,288,52,0,'slot');slotLabel(870,876,288,52,'LABEL SLOT · HUG');dimH(750,792,973,953,926,'S3');dimH(792,840,973,null,926,'I1');dimH(840,870,973,null,926,'S2');dimH(1158,1200,973,928,953,'S3');dimV(851,953,1220,1200,1200,'H1');nb(1260,870,5);tx(975,1014,'W = 2·S3 + I1 + S2 + LABEL HUG','dts',{'text-anchor':'middle'});
+    at(9,.01,.45);title(240,918,'DETAIL A · CORNER / SHAPE');mk('path',{d:'M85,1000 V976 A32,32 0 0 1 117,944 H144',class:'thin'});callout(95,952,155,947,'R1',1);rr(245,940,68,68,34,'obj');callout(306,945,340,935,'R2',1);title(235,1020,'SCALE 4:1 CORNER · 2:1 CIRCLE');
+    at(9.2,.001,.35);table(1340,yy,'SIZE MAP',[['H1','control height','24','30','34','38'],['I1','icon','14','14','16','16'],['R1','radius','6','6','8','8']]);
+    at(9.3,.001,.35);table(400,908,'TEXT SIZE MD',[['H1','text-height','34'],['S3','label-pad-x','14'],['S2','content-gap','10'],['S5','optical-pad','S3−2 = 12']]);
+    at(9.4,.01,.4);tx(1130,460,'T1: ICON-XS / ICON-SM / ICON. T2: XS / SM TEXT.','dts',{'text-anchor':'middle'});nb(1255,456,4);tx(1130,478,'ICON-LG USES ITS DRAWN TARGET.','dts',{'text-anchor':'middle'});tx(1340,1003,'SHADOW: RING + LIFT + AMBIENT','dts');tx(1340,1020,'DARK: 1 PX RING ONLY. GRAYSCALE.','dts');
 
   },
   render(t) {
@@ -157,7 +177,7 @@ kit.scene('drawing', {
     let i = 0; while (i < DW_CAM.length - 2 && t > DW_CAM[i + 1].t) i++;
     const c0 = DW_CAM[i], c1 = DW_CAM[i + 1], p = eio(seg(t, c0.t, c1.t));
     const z = Math.exp(lerp(Math.log(c0.z), Math.log(c1.z), p)), cx = lerp(c0.cx, c1.cx, p), cy = lerp(c0.cy, c1.cy, p);
-    this.cam.transform = 'translate(' + (960 - (cx+100) * z) + 'px,' + (540 - cy * z) + 'px) scale(' + z + ')';
+    this.cam.transform = 'translate(' + (960 - cx * z) + 'px,' + (540 - cy * z) + 'px) scale(' + z + ')';
     for (const it of this.reg) {
       let v = clamp01((t - it.a) / (it.b - it.a)); v = Math.round(v * 400) / 400;
       if (v === it.last) continue; it.last = v; const s = it.e.style;

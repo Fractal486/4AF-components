@@ -8,7 +8,7 @@
 
 <style>
   html, body { margin: 0; background: var(--bg, #fff); }
-  #stage { position: absolute; left: 0; top: 0; overflow: hidden; --sans: Arimo, Helvetica, Arial, sans-serif; }
+  #stage { position: absolute; left: 0; top: 0; overflow: hidden; --sans: Helvetica, Arial, sans-serif; }
 </style>
 <style id="scene-css">#stage { --ground:#ffffff; --main:#111111; --second:#111111; --accent:#767676; color:var(--second); font-family:var(--sans, system-ui, sans-serif) }
 .ground { position:absolute; inset:0; background:var(--ground) }
@@ -31,7 +31,7 @@
 .dw-svg .env { fill:none; stroke:var(--main); stroke-width:.8; stroke-dasharray:10 3 2 3 }
 .dw-svg .nb { fill:var(--ground); stroke:var(--main); stroke-width:.9 }
 
-.rail{fill:none;stroke:var(--accent);stroke-width:1;stroke-dasharray:3 3;stroke-linecap:round}.marker{fill:none;stroke:var(--main);stroke-width:2;stroke-linecap:round}.markerwide{fill:none;stroke:var(--main);stroke-width:16;stroke-linecap:round}.hatch{fill:url(#dwhat);stroke:var(--accent);stroke-width:.5}.source{font:400 9.5px var(--sans);fill:var(--second)}.tc{font-size:10px}.nt{font-size:10px;letter-spacing:.025em}h1{font-size:36px}</style>
+.rail{fill:none;stroke:var(--accent);stroke-width:1;stroke-dasharray:3 3;stroke-linecap:round}.marker{fill:none;stroke:var(--main);stroke-width:2;stroke-linecap:round}.markerwide{fill:none;stroke:var(--main);stroke-width:16;stroke-linecap:round}.hatch{fill:url(#dwhat);stroke:var(--accent);stroke-width:.5}.source{font:400 10px var(--sans);fill:var(--second)}.nt{font-size:10.5px;letter-spacing:.035em}h1{font-size:36px}</style>
 </head>
 <body>
 <div id="stage"></div>
@@ -69,9 +69,9 @@ kit.scene('drawing', {
     kit.css('.dw-svg .dt{font-size:11px;fill:var(--main);paint-order:stroke;stroke:var(--ground);stroke-width:4px;stroke-linejoin:round}' +
       '.dw-svg .dts{font-size:9.5px;fill:color-mix(in srgb,var(--second) 75%,var(--ground));letter-spacing:.06em;paint-order:stroke;stroke:var(--ground);stroke-width:3px}' +
       '.dw-svg .sl{font-size:9px;fill:color-mix(in srgb,var(--second) 75%,var(--ground));letter-spacing:.08em}' +
-      '.dw-svg .nt{font-size:11.5px;fill:var(--main);letter-spacing:.06em}.dw-svg .nth{font-size:13px;font-weight:700;fill:var(--main);letter-spacing:.06em}' +
+      '.dw-svg .nt{font-size:10.5px;fill:var(--main);letter-spacing:.035em}.dw-svg .nth{font-size:13px;font-weight:700;fill:var(--main);letter-spacing:.06em}' +
       '.dw-svg .vt{font-size:12px;fill:var(--main);letter-spacing:.1em}.dw-svg .nbt{font-size:9.5px;fill:var(--main)}' +
-      '.dw-svg .th{font-size:10.5px;fill:var(--main);letter-spacing:.05em}.dw-svg .tc{font-size:10.5px;fill:var(--main);text-transform:none}');
+      '.dw-svg .th{font-size:9.5px;fill:var(--main);letter-spacing:.05em;font-weight:600;text-transform:uppercase}.dw-svg .tc{font-size:10px;fill:var(--main);text-transform:none}');
     const root = kit.h('<div class="ground"><div class="dw-cam"></div></div>');
     kit.stage.append(root);
     const camEl = root.querySelector('.dw-cam');
@@ -105,7 +105,7 @@ kit.scene('drawing', {
     function title(x, y, t, s) { tx(x, y, t, 'vt', { 'text-anchor': 'middle' }); if (s) tx(x, y + 14, s, 'dts', { 'text-anchor': 'middle' }); }
     function xbox(x, y, w, h, p) { mk('rect', { x: x, y: y, width: w, height: h, class: 'thin' }, p); mk('path', { d: 'M' + x + ',' + y + ' l' + w + ',' + h + ' M' + (x + w) + ',' + y + ' l' + (-w) + ',' + h, class: 'thin' }, p); }
     function detailRef(cx, cy, r, lbl, lx, ly) { mk('circle', { cx: cx, cy: cy, r: r, class: 'ph' }); const a = Math.atan2(ly - cy, lx - cx); mk('line', { x1: cx + r * Math.cos(a), y1: cy + r * Math.sin(a), x2: lx, y2: ly, class: 'lead' }); tx(lx + (lx < cx ? -4 : 4), ly + 4, lbl, 'dts', { 'text-anchor': lx < cx ? 'end' : 'start' }); }
-    function table(x, y, ttl, rows) { const ws = [40, 88, 96], rh = 17; tx(x, y - 8, ttl, 'vt'); [['Code', 'Variable', 'Value']].concat(rows).forEach((r, i) => { let c2 = x; r.forEach((c, j) => { mk('rect', { x: c2, y: y + i * rh, width: ws[j], height: rh, class: 'thin' }); tx(c2 + (j ? ws[j] / 2 : 6), y + i * rh + 12, c, i ? 'tc' : 'th', { 'text-anchor': j ? 'middle' : 'start' }); c2 += ws[j]; }); }); return y + (rows.length + 1) * rh + 36; }
+    function table(x, y, ttl, rows) { const ws = [40, 88, 96], rh = 16; tx(x, y - 8, ttl, 'vt'); [['Code', 'Variable', 'Value']].concat(rows).forEach((r, i) => { let c2 = x; r.forEach((c, j) => { mk('rect', { x: c2, y: y + i * rh, width: ws[j], height: rh, class: 'thin' }); tx(c2 + (j ? ws[j] / 2 : 6), y + i * rh + 11.5, c, i ? 'tc' : 'th', { 'text-anchor': j ? 'middle' : 'start' }); c2 += ws[j]; }); }); return y + (rows.length + 1) * rh + 36; }
     function notes(list) { tx(50, 58, 'Notes:', 'nth'); tx(112, 58, '(unless otherwise specified)', 'nt'); list.forEach(([n, t], i) => { const y = 88 + i * 24; nb(56, y - 4, n); tx(72, y, t, 'nt'); }); }
 const MOTION=true,owner=this;
 // Canonical geometry: source values use a 16px root; caller dimensions remain schematic.
@@ -115,14 +115,14 @@ function ln(x1,y1,x2,y2,c='thin',p){return mk('line',{x1,y1,x2,y2,class:c,'vecto
 function txts(x,y,list,c='dts',step=15){list.forEach((s,i)=>tx(x,y+i*step,s,c))}
 function track(x,y,h,c='rail',p){return mk('path',{d:`M ${x} ${y} V ${y+h}`,class:c,'vector-effect':p?'non-scaling-stroke':null},p)}
 function row(x,y,w,depth=0,label=true,p){rect(x,y,w,RH,'ph',p);rect(x+12+12*depth,y+6,w-20-12*depth,17.875,'slot',p);if(label)tx(x+18+12*depth,y+18,'LABEL SLOT · FILL','sl',{},p)}
-function tab(x,y,ttl,rows){const widths=[43,138,261],rh=18;tx(x,y-10,ttl,'vt');[['CODE','VARIABLE','VALUE / FORMULA']].concat(rows).forEach((r,i)=>{let xx=x;r.forEach((c,j)=>{rect(xx,y+i*rh,widths[j],rh);tx(xx+6,y+i*rh+12.5,c,i?'tc':'th');xx+=widths[j]})});return y+(rows.length+1)*rh+33}
+function tab(x,y,ttl,rows){const widths=[43,138,261],rh=20;tx(x,y-10,ttl,'vt');[['CODE','VARIABLE','VALUE / FORMULA']].concat(rows).forEach((r,i)=>{let xx=x;r.forEach((c,j)=>{rect(xx,y+i*rh,widths[j],rh);tx(xx+6,y+i*rh+13.5,c,i?'tc':'th');xx+=widths[j]})});return y+(rows.length+1)*rh+33}
 at(-.3,.06,.8);track(PX+1,PY+4,H-8);track(PX+1,PY+RH+4,3*RH-8,'marker');
 at(.3,.1,.5);row(PX,PY,W-4,0);row(PX,PY+RH,W-4,0);
 at(1.3,.045,.4);dimV(PY+RH,PY+2*RH,PX-26,PX,PX,'H1');dimH(PX,PX+12,PY-23,PY,PY+6,'S1',{dx:-8});
 at(2.6,.025,.45);[0,1,1,0,0].forEach((d,i)=>row(PX,PY+(i+2)*RH,W-4,d));rect(PX,PY,W,H,'env');
 at(3.1,.015,.4);dimH(PX,PX+W,PY-65,PY,PY,'W · CALLER');dimV(PY,PY+H,PX-65,PX,PX,'H2 · HUG');dimH(PX+24,PX+W-12,PY+H+34,PY+H,PY+H,'FILL');dimH(PX+W-12,PX+W-4,PY+H+34,PY+H,PY+H,'S3',{dx:-5,dy:17});dimH(PX+W-4,PX+W,PY+H+34,PY+H,PY+H,'S4',{dx:13});
-at(3.8,.04,.4);title(PX+W/2,58,'PLAN · SPAN VARIANT','SCALE 1:1 · W SCHEMATIC · SEVEN SINGLE-LINE ROWS');nb(PX+W+18,PY+50,1);nb(PX+W+18,PY+150,2);detailRef(PX+1,PY+RH+4,12,'DETAIL A',PX-75,PY-25);callout(PX+24,PY+3*RH+6,PX+W+15,PY+3*RH+6,'S1 + D·S2');
-at(8.6,.015,.4);title(1070,95,'SINGLE','SAME GEOMETRY');track(1030,156+4,H-8);track(1030,156+2*RH+4,RH-8,'marker');for(let i=0;i<7;i++)rect(1042,162+i*RH,73,17.875,'slot');txts(1014,397,['ONE CURRENT ROW','ARIA-CURRENT','LOCATION']);
+at(3.8,.04,.4);title(PX+W/2,58,'PLAN · SPAN VARIANT','SCALE 1:1 · W SCHEMATIC · SEVEN SINGLE-LINE ROWS');nb(PX+W+18,PY+50,1);nb(PX+W+18,PY+150,2);detailRef(PX+1,PY+RH+4,12,'DETAIL A',PX-75,PY-25);detailRef(PX+109,PY+3*RH+14,20,'DETAIL B',PX+W+12,PY+4*RH+8);callout(PX+24,PY+3*RH+6,PX+W+15,PY+3*RH+6,'S1 + D·S2');
+at(8.6,.015,.4);title(1070,95,'SINGLE','SAME GEOMETRY');track(1030,156+4,H-8);track(1030,156+2*RH+4,RH-8,'marker');for(let i=0;i<7;i++)rect(1042,162+i*RH,73,17.875,'slot');txts(1014,397,['ONE CURRENT ROW','ARIA-CURRENT','LOCATION']);nb(1130,275,3);
 at(8.5,.012,.4);tx(50,58,'NOTES:','nth');tx(112,58,'(UNLESS OTHERWISE SPECIFIED)','nt');[
  ['NATIVE NAV → UL → LI → ANCHOR.', 'ROW OUTLINES ARE CONSTRUCTION LINES ONLY.'],
  ['DEPTH INDENTS TEXT; RAIL STAYS STRAIGHT.', 'D = LEVEL − MINIMUM LEVEL; DEFAULT LEVEL IS 2.'],
@@ -130,9 +130,9 @@ at(8.5,.012,.4);tx(50,58,'NOTES:','nth');tx(112,58,'(UNLESS OTHERWISE SPECIFIED)
  ['WIDTH AND MAXIMUM HEIGHT BELONG TO CALLER.', 'OVERFLOW-Y AUTO; X CLIPPED; SCROLLBAR HIDDEN.'],
  ['HOVER LABELS KEEP THEIR LAYOUT BOXES.', 'POINTER, KEYBOARD FOCUS OR TOUCH REVEAL THEM.'],
  ['NO CONTAINER FILL, BORDER, SHADOW OR RADIUS.', 'LAYER SEPARATIONS BELOW ARE EXPLANATORY.']
-].forEach((a,i)=>{nb(56,88+i*43-4,i+1);txts(72,88+i*43,a,'nt',14)});
+].forEach((a,i)=>{const n=[1, 2, 3, 4, 5, 0][i];if(n)nb(56,88+i*43-4,n);txts(n?72:50,88+i*43,a,'nt',14)});
 // Hierarchy and label state, separated from source chrome.
-at(9,.014,.4);title(263,392,'HIERARCHY / LABEL VISIBILITY','SCHEMATIC · UNCHANGED ROW BOXES');[0,1,2].forEach((d,i)=>{row(95,424+i*RH,250,d);dimH(95,107+d*12,548+i*18,424+i*RH,430+i*RH,`S1${d?' + '+d+'·S2':''}`)});track(96,428,3*RH-8);nb(366,440,5);txts(80,622,['LABELS=HOVER: TRANSLATE-X −S6 → 0; OPACITY 0 → 1.','NO COLLAPSE; ROW AND MARKER MEASUREMENTS STAY VALID.']);
+at(9,.014,.4);title(263,392,'HIERARCHY / LABEL VISIBILITY','SCHEMATIC · UNCHANGED ROW BOXES');[0,1,2].forEach((d,i)=>{row(95,424+i*RH,250,d);dimH(95,107+d*12,548+i*18,424+i*RH,430+i*RH,`S1${d?' + '+d+'·S2':''}`)});track(96,428,3*RH-8);nb(366,440,5);txts(80,622,['LABELS=HOVER: TRANSLATE-X −S6 → 0; OPACITY 0% → 100%.','NO COLLAPSE; ROW AND MARKER MEASUREMENTS STAY VALID.']);
 // Row construction detail.
 at(9.1,.012,.4);title(820,468,'DETAIL B · ROW AND WRAPPING','SCALE 2:1 · WIDTH SYMBOLIC');const dx=613,dy=512,dw=430;rect(dx,dy,dw,2*RH,'ph');rect(dx+24,dy+12,dw-40,35.75,'slot');slotLabel(dx+24,dy+12,dw-40,35.75,'LABEL SLOT · FILL · WRAPS');track(dx+2,dy+8,2*RH-16,'marker');dimV(dy,dy+12,dx+dw+25,dx+dw,dx+dw,'S5',{side:'r'});dimV(dy+12,dy+47.75,dx+dw+25,dx+dw,dx+dw,'L1',{side:'r'});dimV(dy+47.75,dy+2*RH,dx+dw+25,dx+dw,dx+dw,'S5',{side:'r'});dimH(dx,dx+24,dy-19,dy,dy+12,'S1');dimH(dx+dw-16,dx+dw,dy-19,dy,dy,'S3');txts(614,605,['H1 = 2·S5 + N·L1.  N IS THE WRAPPED LINE COUNT.','ANCHOR FILLS ITS LI; NO FIXED HEIGHT OR ELLIPSIS.']);
 // Marker cap detail with explicit path and visual bounds.
@@ -145,17 +145,17 @@ const P=(x,y,z)=>[TX+ia*x+ic*y,TY+ib*x+id*y-z];
 const layers=[{z:0,a:5.0,name:'NAV VIEWPORT',sub:'CLIP + EDGE MASK',draw:g=>rect(0,0,W,H,'env',g)},{z:52,a:5.1,name:'LIST GEOMETRY',sub:'RELATIVE UL / LI',draw:g=>{for(let i=0;i<7;i++)rect(0,i*RH,W-4,RH,'ph',g)}},{z:104,a:5.2,name:'SVG RAIL + MARKER',sub:'POINTER EVENTS NONE',draw:g=>{track(1,4,H-8,'rail',g);track(1,RH+4,3*RH-8,'marker',g)}},{z:156,a:5.3,name:'ANCHOR LABELS',sub:'FILL / NESTING / WRAP',draw:g=>{for(let i=0;i<7;i++)rect(12+(i===3||i===4?12:0),i*RH+6,W-24-(i===3||i===4?12:0),17.875,'slot',g)}}];
 owner.morph=[];owner.flat=[1,0,0,1,PX,PY];owner.iso=[ia,ib,ic,id,TX,TY];
 for(const l of layers){const g=mk('g',{transform:`matrix(${ia},${ib},${ic},${id},${TX},${TY-l.z})`});if(MOTION){noreg=1;owner.morph.push({g,z:l.z,a:l.a});}l.draw(g);if(MOTION)noreg=0;at(6.85,.015,.4);const p=P(0,H,l.z);ln(235,p[1],p[0]-5,p[1],'lead');tx(228,p[1]-3,l.name,'dts',{'text-anchor':'end'});tx(228,p[1]+10,l.sub,'source',{'text-anchor':'end'});}
-at(7.1,.02,.45);title(310,1010,'EXPLODED VIEW','AXONOMETRIC · LAYER GAPS NOT TO SCALE');nb(550,989,6);
+at(7.1,.02,.45);title(310,1010,'EXPLODED VIEW','AXONOMETRIC · LAYER GAPS NOT TO SCALE');
 // Source tables.
 at(9.1,.0007,.4);let yy=tab(1190,70,'SPACING / HIERARCHY',[
  ['S1','base start inset','0.75rem = 12'],['S2','depth increment','0.75rem = 12'],['S3','anchor end inset','0.5rem = 8'],['S4','nav end padding','0.25rem = 4'],['S5','row block padding','0.375rem = 6'],['S6','label translation','0.25rem = 4'],['S7','marker path inset','MARKER_PAD = 4'],['S8','edge fade depth','1.75rem = 28'],['D','normalized depth','level − min(level); default 2']]);
 yy=tab(1190,yy,'SIZE / MEASUREMENT',[
- ['W','nav width','[TBD] caller; fills available width'],['V1','viewport height','[TBD] caller constraint'],['F1','label font size','--text-sm = 13'],['L1','line height','1.375·F1 = 17.875'],['N','wrapped lines','content-dependent; ≥ 1'],['H1','row height','2·S5 + N·L1; N=1 → 29.875'],['H2','natural list height','Σ H1; no row gap'],['T','rail total','last.offsetTop + height − first.top']]);
+ ['W','nav width','Caller-defined; fills available width'],['V1','viewport height','Caller-defined'],['F1','label font size','--text-sm = 13'],['L1','line height','1.375·F1 = 17.875'],['N','wrapped lines','content-dependent; ≥ 1'],['H1','row height','2·S5 + N·L1; N=1 → 29.875'],['H2','natural list height','Σ H1; no row gap'],['T','rail total','last.offsetTop + height − first.top']]);
 yy=tab(1190,yy,'RAIL / MARKER / SURFACE',[
  ['B1','static rail stroke','1; dash = 3 3; x = 1'],['B2','marker stroke','2; x = 1; round caps'],['R1','static cap radius','B1 ÷ 2 = 0.5'],['R2','marker cap radius','B2 ÷ 2 = 1'],['M1','marker start','first active.start + S7'],['M2','marker length','max(last.end − first.start − 2·S7, 0)'],['M3','dash + offset','M2, T+1; offset = −M1'],['B','container border','0; no fill / shadow / radius']]);
 yy=tab(1190,yy,'OVERFLOW / MOTION',[
- ['P1','start edge space','max((V1 − first.height) ÷ 2, 0)'],['P2','end edge space','max((V1 − last.height) ÷ 2, 0)'],['E','overflow tolerance','0.5; P1=P2=0 when list fits'],['T1','marker duration','--duration-slower = 450ms'],['T2','label duration','--duration-slow = 300ms'],['T3','edge fade duration','--duration-base = 200ms'],['T4','scroll response','80ms exponential; settle ≤ E']]);
-at(10.1,.01,.35);txts(1190,yy,['OFFSET / HEIGHT INPUTS ARE INTEGER DOM MEASUREMENTS.','REDUCED MOTION: CSS 1ms; JS SCROLLS IMMEDIATELY.'],'source',14);
+ ['P1','start edge space','max((V1 − first.height) ÷ 2, 0)'],['P2','end edge space','max((V1 − last.height) ÷ 2, 0)'],['ε','overflow tolerance','0.5 px; P1=P2=0 when list fits'],['T1','marker duration','--duration-slower = 450 ms'],['T2','label duration','--duration-slow = 300 ms'],['T3','edge fade duration','--duration-base = 200 ms'],['T4','centering response','80 ms exponential; settle ≤ ε'],['T5','settle fallback','120 ms after the last scroll event']]);
+at(10.1,.01,.35);txts(1190,yy,['OFFSET / HEIGHT INPUTS ARE INTEGER DOM MEASUREMENTS.','REDUCED MOTION: CSS 1 ms; JS SCROLLS IMMEDIATELY.'],'source',14);
 at(10.2,.01,.3);txts(650,1028,['SOURCE: registry/ui/table-of-contents + shared scroll / tracking helpers; app/globals.css.'],'source');
 
 at(8.1,0,1.2);rr(20,20,1660,1020,16,'border');

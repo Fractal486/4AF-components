@@ -7,7 +7,7 @@
      The scene API matches Claude Motion's kit: kit.scene(id, { init(kit), render(t) }). -->
 <style>
   html, body { margin: 0; background: var(--bg, #fff); }
-  #stage { position: absolute; left: 0; top: 0; overflow: hidden; --sans: Arimo, Helvetica, Arial, sans-serif; }
+  #stage { position: absolute; left: 0; top: 0; overflow: hidden; --sans: Helvetica, Arial, sans-serif; }
 </style>
 <style id="scene-css">#stage { --ground:#ffffff; --main:#111111; --second:#111111; --accent:#767676; color:var(--second); font-family:var(--sans, system-ui, sans-serif) }
 .ground { position:absolute; inset:0; background:var(--ground) }
@@ -50,7 +50,7 @@
 .dt{font:400 11px var(--f);fill:var(--ink);paint-order:stroke;stroke:var(--sheet);stroke-width:4px;stroke-linejoin:round}
 .dts{font:400 9.5px var(--f);fill:var(--ink2);letter-spacing:.06em;text-transform:uppercase;paint-order:stroke;stroke:var(--sheet);stroke-width:3px}
 .sl{font:400 9px var(--f);fill:var(--ink2);letter-spacing:.08em;text-transform:uppercase}
-.nt{font:400 11.5px var(--f);fill:var(--ink);letter-spacing:.06em;text-transform:uppercase}
+.nt{font:400 10.5px var(--f);fill:var(--ink);letter-spacing:.035em;text-transform:uppercase}
 .nth{font:700 13px var(--f);fill:var(--ink);letter-spacing:.06em}
 .vt{font:400 12px var(--f);fill:var(--ink);letter-spacing:.1em;text-transform:uppercase}
 .vtb{font:400 20px var(--f);fill:var(--ink);letter-spacing:.06em}
@@ -58,8 +58,8 @@
 .nbt{font:400 9.5px var(--f);fill:var(--ink)}
 .lead{stroke:var(--ink);stroke-width:.7;fill:none}
 .dot{fill:var(--ink)}
-.th{font:400 10.5px var(--f);fill:var(--ink);letter-spacing:.05em;text-transform:uppercase}
-.tc{font:400 10.5px var(--f);fill:var(--ink)}
+.th{font:600 9.5px var(--f);fill:var(--ink);letter-spacing:.05em;text-transform:uppercase}
+.tc{font:400 10px var(--f);fill:var(--ink);text-transform:none}
 .tbk{font:400 7px var(--f);fill:var(--ink2);letter-spacing:.04em;text-transform:uppercase}
 .tbt{font:700 15px var(--f);fill:var(--ink)}
 .tbv{font:400 17px var(--f);fill:var(--ink);letter-spacing:.06em}
@@ -142,8 +142,8 @@ function slotLabel(x,y,w,h,l,al){tx(al==='l'?x+6:x+w/2,y+h/2+3.2,l,'sl',{'text-a
 function title(x,y,t,s){tx(x,y,t,'vt',{'text-anchor':'middle'});if(s)tx(x,y+14,s,'dts',{'text-anchor':'middle'})}
 function notes(list,extra){const NX=50,NY=58;tx(NX,NY,'NOTES:','nth');tx(NX+62,NY,'(UNLESS OTHERWISE SPECIFIED)','nt');
  list.forEach(([n,t],i)=>{const y=NY+30+i*24;if(n){nb(NX+6,y-4,n);tx(NX+22,y,t,'nt')}else tx(NX,y,t,'nt')})}
-function table(x,y,ttl,rows){const ws=[42,113,225],rh=23;tx(x,y-8,ttl,'vt');
- const all=[['Code','Variable','Value']].concat(rows);all.forEach((r,i)=>{let cx2=x;r.forEach((c,j)=>{mk('rect',{x:cx2,y:y+i*rh,width:ws[j],height:rh,class:'thin'});tx(cx2+(j?ws[j]/2:6),y+i*rh+15,c,i?'tc':'th',{'text-anchor':j?'middle':'start'});cx2+=ws[j]})});return y+all.length*rh+36}
+function table(x,y,ttl,rows){const ws=[42,113,225],rh=20;tx(x,y-8,ttl,'vt');
+ const all=[['Code','Variable','Value']].concat(rows);all.forEach((r,i)=>{let cx2=x;r.forEach((c,j)=>{mk('rect',{x:cx2,y:y+i*rh,width:ws[j],height:rh,class:'thin'});tx(cx2+6,y+i*rh+13.5,c,i?'tc':'th');cx2+=ws[j]})});return y+all.length*rh+36}
 function detailRef(cx,cy,r,lbl,lx,ly){mk('circle',{cx:cx,cy:cy,r:r,class:'ph'});const a=Math.atan2(ly-cy,lx-cx);mk('line',{x1:cx+r*Math.cos(a),y1:cy+r*Math.sin(a),x2:lx,y2:ly,class:'lead'});tx(lx+(lx<cx?-4:4),ly+4,lbl,'dts',{'text-anchor':lx<cx?'end':'start'})}
 at(8,0,.85);
 begin('sheet');
@@ -218,7 +218,7 @@ sv.appendChild(this.plan);
 
 at(8.0,.009,.48);
 let ty=table(1250,82,'Frame construction · CSS pixels',[
- ['W','host width','[TBD] · caller'],['H','host height','[TBD] · caller'],
+ ['W','host width','Caller-defined'],['H','host height','Caller-defined'],
  ['U','frame unit','1.15 × min(H, 0.9 × W)'],['H1','crown inset','horizon × H = 0.275 × H by default'],
  ['R1','outer radius','0.382 × U'],['R2','inner radius','0.29 × U'],['S1','center drop','0.031 × U']]);
 at(8.25,.009,.48);
@@ -228,7 +228,7 @@ ty=table(1250,ty,'Character grid · device pixels unless noted',[
  ['N','atlas slots','11 by default · range 2–24'],['W1','atlas width','N × C1 = 99 at defaults, P = 1']]);
 at(8.55,.01,.48);
 ty=table(1250,ty,'Field response',[
- ['K','ripple count','4 by default · range 0–6'],['T','intro duration','2.4 s by default'],
+ ['K','ripple count','4 by default · range 0–6'],['T','intro duration','2400 ms by default'],
  ['R3','pointer falloff','120 CSS px · Gaussian scale']]);
 heading(1250,ty+5,'Registration','The grid splits the leftover pixels between opposite edges.');
 tx(1250,ty+55,'At P = 1 and F = 15, each cell occupies 9 × 16 device pixels.','tc');

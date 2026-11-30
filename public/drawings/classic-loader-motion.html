@@ -8,7 +8,7 @@
 
 <style>
   html, body { margin: 0; background: var(--bg, #fff); }
-  #stage { position: absolute; left: 0; top: 0; overflow: hidden; --sans: Arimo, Helvetica, Arial, sans-serif; }
+  #stage { position: absolute; left: 0; top: 0; overflow: hidden; --sans: Helvetica, Arial, sans-serif; }
 </style>
 <style id="scene-css">#stage { --ground:#ffffff; --main:#111111; --second:#111111; --accent:#767676; color:var(--second); font-family:var(--sans, system-ui, sans-serif) }
 .ground { position:absolute; inset:0; background:var(--ground) }
@@ -31,7 +31,7 @@
 .dw-svg .env { fill:none; stroke:var(--main); stroke-width:.8; stroke-dasharray:10 3 2 3 }
 .dw-svg .nb { fill:var(--ground); stroke:var(--main); stroke-width:.9 }
 
-#stage{--ink:#111;--ink2:#444;--sheet:#fff}.dw-svg .bar{fill:var(--main);stroke:var(--main);stroke-width:.3;vector-effect:non-scaling-stroke}.dw-svg .dt{text-transform:none}.dw-svg .tc{font-size:10px}.dw-svg .nt{font-size:10px;letter-spacing:.035em}.dw-svg .source{font-size:10px;fill:#444;text-transform:none}.dw-svg *{vector-effect:non-scaling-stroke}
+#stage{--ink:#111;--ink2:#444;--sheet:#fff}.dw-svg .bar{fill:var(--main);stroke:var(--main);stroke-width:.3;vector-effect:non-scaling-stroke}.dw-svg .dt{text-transform:none}.dw-svg .nt{font-size:10.5px;letter-spacing:.035em}.dw-svg .source{font-size:10px;fill:#444;text-transform:none}.dw-svg *{vector-effect:non-scaling-stroke}
 </style>
 </head>
 <body>
@@ -74,9 +74,9 @@ kit.scene('classic-loader', {
     kit.css('.dw-svg .dt{font-size:11px;fill:var(--main);paint-order:stroke;stroke:var(--ground);stroke-width:4px;stroke-linejoin:round}' +
       '.dw-svg .dts{font-size:9.5px;fill:color-mix(in srgb,var(--second) 75%,var(--ground));letter-spacing:.06em;paint-order:stroke;stroke:var(--ground);stroke-width:3px}' +
       '.dw-svg .sl{font-size:9px;fill:color-mix(in srgb,var(--second) 75%,var(--ground));letter-spacing:.08em}' +
-      '.dw-svg .nt{font-size:11.5px;fill:var(--main);letter-spacing:.06em}.dw-svg .nth{font-size:13px;font-weight:700;fill:var(--main);letter-spacing:.06em}' +
+      '.dw-svg .nt{font-size:10.5px;fill:var(--main);letter-spacing:.035em}.dw-svg .nth{font-size:13px;font-weight:700;fill:var(--main);letter-spacing:.06em}' +
       '.dw-svg .vt{font-size:12px;fill:var(--main);letter-spacing:.1em}.dw-svg .nbt{font-size:9.5px;fill:var(--main)}' +
-      '.dw-svg .th{font-size:10.5px;fill:var(--main);letter-spacing:.05em}.dw-svg .tc{font-size:10.5px;fill:var(--main);text-transform:none}');
+      '.dw-svg .th{font-size:9.5px;fill:var(--main);letter-spacing:.05em;font-weight:600;text-transform:uppercase}.dw-svg .tc{font-size:10px;fill:var(--main);text-transform:none}');
     const root = kit.h('<div class="ground"><div class="dw-cam"></div></div>');
     kit.stage.append(root);
     const camEl = root.querySelector('.dw-cam');
@@ -110,12 +110,12 @@ kit.scene('classic-loader', {
     function title(x, y, t, s) { tx(x, y, t, 'vt', { 'text-anchor': 'middle' }); if (s) tx(x, y + 14, s, 'dts', { 'text-anchor': 'middle' }); }
     function xbox(x, y, w, h, p) { mk('rect', { x: x, y: y, width: w, height: h, class: 'thin' }, p); mk('path', { d: 'M' + x + ',' + y + ' l' + w + ',' + h + ' M' + (x + w) + ',' + y + ' l' + (-w) + ',' + h, class: 'thin' }, p); }
     function detailRef(cx, cy, r, lbl, lx, ly) { mk('circle', { cx: cx, cy: cy, r: r, class: 'ph' }); const a = Math.atan2(ly - cy, lx - cx); mk('line', { x1: cx + r * Math.cos(a), y1: cy + r * Math.sin(a), x2: lx, y2: ly, class: 'lead' }); tx(lx + (lx < cx ? -4 : 4), ly + 4, lbl, 'dts', { 'text-anchor': lx < cx ? 'end' : 'start' }); }
-    function table(x, y, ttl, rows) { const ws = [40, 88, 96], rh = 17; tx(x, y - 8, ttl, 'vt'); [['Code', 'Variable', 'Value']].concat(rows).forEach((r, i) => { let c2 = x; r.forEach((c, j) => { mk('rect', { x: c2, y: y + i * rh, width: ws[j], height: rh, class: 'thin' }); tx(c2 + (j ? ws[j] / 2 : 6), y + i * rh + 12, c, i ? 'tc' : 'th', { 'text-anchor': j ? 'middle' : 'start' }); c2 += ws[j]; }); }); return y + (rows.length + 1) * rh + 36; }
+    function table(x, y, ttl, rows) { const ws = [40, 88, 96], rh = 16; tx(x, y - 8, ttl, 'vt'); [['Code', 'Variable', 'Value']].concat(rows).forEach((r, i) => { let c2 = x; r.forEach((c, j) => { mk('rect', { x: c2, y: y + i * rh, width: ws[j], height: rh, class: 'thin' }); tx(c2 + (j ? ws[j] / 2 : 6), y + i * rh + 11.5, c, i ? 'tc' : 'th', { 'text-anchor': j ? 'middle' : 'start' }); c2 += ws[j]; }); }); return y + (rows.length + 1) * rh + 36; }
     function notes(list) { tx(50, 58, 'Notes:', 'nth'); tx(112, 58, '(unless otherwise specified)', 'nt'); list.forEach(([n, t], i) => { const y = 88 + i * 24; nb(56, y - 4, n); tx(72, y, t, 'nt'); }); }
 // Canonical source geometry: 100-unit SVG; twelve pill bars. All CSS-px conversions use Z1 / U.
 function line(x1,y1,x2,y2,c='thin',p){return mk('line',{x1,y1,x2,y2,class:c},p)}
 function lines(x,y,a,c='dts',step=16){a.forEach((s,i)=>tx(x,y+i*step,s,c))}
-table=function(x,y,titleText,rows){const ws=[42,112,216],rh=21;tx(x,y-10,titleText,'vt');[['Code','Variable','Value / formula']].concat(rows).forEach((r,i)=>{let xx=x;r.forEach((v,j)=>{rr(xx,y+i*rh,ws[j],rh,0,'thin');tx(xx+6,y+i*rh+14,v,i?'tc':'th');xx+=ws[j]})});return y+(rows.length+1)*rh+35};
+table=function(x,y,titleText,rows){const ws=[46,108,216],rh=20;tx(x,y-10,titleText,'vt');[['Code','Variable','Value / formula']].concat(rows).forEach((r,i)=>{let xx=x;r.forEach((v,j)=>{rr(xx,y+i*rh,ws[j],rh,0,'thin');tx(xx+6,y+i*rh+13.5,v,i?'tc':'th');xx+=ws[j]})});return y+(rows.length+1)*rh+35};
 function bars(x,y,z,p,phase=0,timeline=false){for(let i=0;i<12;i++){if(timeline)at(.1+i*.14,0,.7);const k=z/100;let g=mk('g',{transform:'rotate('+i*30+' '+(x+z/2)+' '+(y+z/2)+')'},p);let f=mk('g',{opacity:1-.85*((phase-i/12+1)%1)},g);rr(x+73*k,y+46*k,24*k,8*k,4*k,'bar',f)}}
 
 sv=mk('g',{},svg);this.plan=sv;
@@ -130,11 +130,11 @@ at(3.5,.06,.5);title(735,68,'PLAN · RADIAL CONSTRUCTION','SCALE 18:1 AT MD · E
 sv=svg;
 at(8.1,.012,.45);tx(50,58,'NOTES:','nth');tx(112,58,'(UNLESS OTHERWISE SPECIFIED)','nt');
 const ns=[['TWELVE IDENTICAL SVG PILLS; ROTATE ABOUT C.','THE ROOT AND INNER SVG HAVE NO PAINTED FRAME.'],['ONLY OPACITY ANIMATES; THE GEOMETRY IS FIXED.','NEGATIVE DELAYS SHOW A COMPLETE TRAIL AT MOUNT.'],['SIZE UTILITIES MAY OVERRIDE THE SIZE FAMILY.','BAR INK INHERITS CURRENTCOLOR FROM THE CALLER.'],['LOADING = FALSE REMOVES THE ENTIRE ROOT.','NO RESERVED BOX OR STATUS REMAINS.'],['LABEL SUPPLIES THE ACCESSIBLE STATUS NAME.','WITHOUT LABEL, THE ROOT IS DECORATIVE.'],['REDUCED MOTION KEEPS THE LOOP DURATION.','THE INDICATOR DOES NOT COLLAPSE TO A STROBE.']];
-ns.forEach((a,i)=>{nb(56,87+i*39,i+1);lines(74,91+i*39,a,'nt',14)});
+ns.forEach((a,i)=>{const n=[1, 2, 3, 0, 0, 4][i];if(n)nb(56,87+i*39,n);lines(n?74:50,91+i*39,a,'nt',14)});
 // Painted footprint: exact geometry has no shadow or surface.
 at(8.25,.025,.4);title(245,358,'INK ENVELOPE','SCALE 8:1 AT MD · NO SHADOW / NO BORDER');
 rr(165,397,160,160,0,'slot');bars(165,397,160,sv);rr(169.8,401.8,150.4,150.4,0,'env');
-dimH(165,325,585,557,557,'Z1');dimV(401.8,552.2,355,325,325,'D1');callout(168,420,111,405,'S1',-1);lines(77,618,['AXIS-ALIGNED INK EXTENT = D1.', 'CLEARANCE IS INTERNAL; EXTERNAL GAP = S2 [TBD].']);
+dimH(165,325,585,557,557,'Z1');dimV(401.8,552.2,355,325,325,'D1');callout(168,420,111,405,'S1',-1);lines(77,618,['AXIS-ALIGNED INK EXTENT = D1.', 'CLEARANCE IS INTERNAL; THE CALLER SETS EXTERNAL GAP S2.']);
 // Detail A: exact local bar and capsule endpoints.
 at(8.4,.025,.4);title(1104,68,'DETAIL A · ONE BAR','SCALE 40:1 AT MD · INDEX i = 0');
 const bx=1015,by=157,bk=8;rr(bx,by,24*bk,8*bk,4*bk,'hug');
@@ -159,19 +159,19 @@ at(8.6,.04,.4);lines(70,1000,['ROOT: INLINE-BLOCK · SHRINK 0 · ALIGN-MIDDLE.',
 at(8.65,.025,.4);title(877,683,'OPACITY CYCLE · FIXED GEOMETRY','LINEAR FADE THEN INSTANT RESET · PHASE OF BAR i');
 const gx=618,gy=879,gw=520,gh=125;line(gx,gy-gh-15,gx,gy+12);line(gx-10,gy,gx+gw+18,gy);line(gx,gy-gh,gx+gw,gy-gh,'ph');line(gx,gy-.15*gh,gx+gw,gy-.15*gh,'ph');
 mk('path',{d:'M'+gx+','+(gy-gh)+' L'+(gx+gw)+','+(gy-.15*gh)+' L'+(gx+gw)+','+(gy-gh),class:'obj',style:'fill:none'});
-tx(gx-12,gy-gh+4,'α0','dt',{'text-anchor':'end'});tx(gx-12,gy-.15*gh+4,'α1','dt',{'text-anchor':'end'});tx(gx-12,gy+4,'0','dts',{'text-anchor':'end'});tx(gx,gy+24,'0','dt');tx(gx+gw,gy+24,'T','dt',{'text-anchor':'middle'});tx(gx+gw/2,gy+43,'αi(t) = α0 − (α0 − α1) · frac((t − Δi) / T)','dt',{'text-anchor':'middle'});nb(1170,760,6);
+tx(gx-12,gy-gh+4,'α0','dt',{'text-anchor':'end'});tx(gx-12,gy-.15*gh+4,'α1','dt',{'text-anchor':'end'});tx(gx-12,gy+4,'0%','dts',{'text-anchor':'end'});tx(gx,gy+24,'0','dt');tx(gx+gw,gy+24,'T','dt',{'text-anchor':'middle'});tx(gx+gw/2,gy+43,'αi(t) = α0 − (α0 − α1) · frac((t − Δi) / T)','dt',{'text-anchor':'middle'});nb(1170,760,4);
 // Size-family strip: actual CSS dimensions enlarged equally.
-at(8.8,.018,.4);title(878,938,'SIZE FAMILY','SCALE 2:1 · UTILITY OVERRIDES PERMITTED');
+at(8.8,.018,.4);nb(1170,989,3);title(878,938,'SIZE FAMILY','SCALE 2:1 · UTILITY OVERRIDES PERMITTED');
 for(const [i,z,name]of [[0,16,'SM'],[1,20,'MD'],[2,32,'LG']]){let x=650+i*190,y=994-z;rr(x,y,z*2,z*2,0,'slot');bars(x,y,z*2,sv);tx(x+z+48,y+z+4,name+' · Z1','dts')}
 // All dimension codes are defined here, including unspecified integration constraints.
 at(8.25,.001,.35);let yy=70;yy=table(1280,yy,'SIZE / RADIAL GEOMETRY',[
 ['U','SVG viewbox','100 × 100 SVG units'],['Z1','CSS square','16 / 20 / 32 px (sm / md / lg)'],['C','rotation centre','(U/2, U/2) = (50, 50)'],['N','bar count','12'],['A1','angular pitch','360° / N = 30°'],['X1','bar local x','73 SVG units'],['Y1','bar local y','46 SVG units'],['L1','bar length','24 units = .24·Z1'],['H1','bar thickness','8 units = .08·Z1'],['R1','bar corner','H1 / 2 = 4 units = .04·Z1'],['R2','inner reach','X1 − U/2 = 23 = .23·Z1'],['R3','outer reach','R2 + L1 = 47 = .47·Z1'],['D1','painted extent','2·R3 = 94 units = .94·Z1'],['S1','box clearance','(U−D1)/2 = 3 = .03·Z1']]);
 at(8.45,.001,.35);yy=table(1280,yy,'TIME / OPACITY',[
-['v','valid speed','finite and > 0; otherwise 1'],['T','cycle period','1.2 s / v (default v = 1)'],['Δ','phase step','T / N = 0.1 s at v = 1'],['Δi','bar delay','T·(i−N)/N; i = 0…11'],['α0','peak opacity','1'],['α1','minimum opacity','0.15'],['t','elapsed time','seconds; frac = fractional part']]);
+['v','valid speed','finite and > 0; otherwise 1'],['T','cycle period','1.2 s / v (default v = 1)'],['Δ','phase step','T / N = 100 ms at v = 1'],['Δi','bar delay','T·(i−N)/N; i = 0…11'],['α0','peak opacity','100%'],['α1','minimum opacity','15%'],['t','elapsed time','seconds; frac = fractional part']]);
 at(8.6,.001,.35);yy=table(1280,yy,'MD SIZE · DERIVED CSS PX',[
 ['L1 / H1','length / thick','4.8 / 1.6'],['R1','capsule radius','0.8'],['R2 / R3','inner / outer','4.6 / 9.4'],['D1 / S1','extent / inset','18.8 / 0.6']]);
 at(8.75,.001,.35);yy=table(1280,yy,'CALLER / INTEGRATION',[
-['S2','external spacing','[TBD] caller-owned'],['V1','page placement','[TBD] caller-owned'],['Z2','shared loader slot','1em; children max-width/height 100%']]);
+['S2','external spacing','Caller-defined'],['V1','page placement','Caller-defined'],['Z2','shared loader slot','1em; children max-width/height 100%']]);
 lines(1280,950,['NO SHADOW, SCRIM OR INTERACTIVE HIT TARGET.', 'SOURCE: classic-loader.tsx / .variants.ts', 'globals.css · registry/lib/loader.tsx', 'MD MEASURED 20 × 20; ROOT FONT 16 PX.'],'source',14);
 at(8.05,0,1.1);rr(20,20,1660,1020,16,'border');
   },

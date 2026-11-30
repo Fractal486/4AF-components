@@ -16,7 +16,7 @@
 h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-transform:uppercase;margin:8px 0 0}
 .v{margin-top:6px;font-size:12px;line-height:1.5;letter-spacing:.05em;text-transform:uppercase}.scope{font-size:10.5px;line-height:1.6;max-width:460px}
 .tb .notes{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:22px;border-right:0;font-size:10.5px;line-height:1.9;text-transform:uppercase;letter-spacing:.035em}
-.notes strong{font-size:12px;letter-spacing:.06em}.notes strong span{font-size:10px;font-weight:400}.notes ol{padding-left:18px;margin:5px 0 0}
+.notes strong{font-size:12px;letter-spacing:.06em}.notes strong span{font-size:10.5px;font-weight:400}.notes ol{padding-left:18px;margin:5px 0 0}
 .tb .figs{grid-column:1/-1;display:grid;grid-template-columns:repeat(7,1fr);padding:14px 16px;border:0}
 .figs>div{padding-left:16px;border-left:.8px solid var(--ink)}.figs>div:first-child{padding-left:0;border-left:0}.figs .v{font-size:18px;text-transform:none;letter-spacing:0;white-space:nowrap}
 .scroll{overflow-x:auto;background:var(--sheet);border-radius:16px}svg{display:block;width:100%;min-width:1100px;height:auto}
@@ -41,7 +41,7 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
 .dt{font:400 11px var(--f);fill:var(--ink);paint-order:stroke;stroke:var(--sheet);stroke-width:4px;stroke-linejoin:round}
 .dts{font:400 9.5px var(--f);fill:var(--ink2);letter-spacing:.06em;text-transform:uppercase;paint-order:stroke;stroke:var(--sheet);stroke-width:3px}
 .sl{font:400 9px var(--f);fill:var(--ink2);letter-spacing:.08em;text-transform:uppercase}
-.nt{font:400 11.5px var(--f);fill:var(--ink);letter-spacing:.06em;text-transform:uppercase}
+.nt{font:400 10.5px var(--f);fill:var(--ink);letter-spacing:.06em;text-transform:uppercase}
 .nth{font:700 13px var(--f);fill:var(--ink);letter-spacing:.06em}
 .vt{font:400 12px var(--f);fill:var(--ink);letter-spacing:.1em;text-transform:uppercase}
 .vtb{font:400 20px var(--f);fill:var(--ink);letter-spacing:.06em}
@@ -49,14 +49,14 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
 .nbt{font:400 9.5px var(--f);fill:var(--ink)}
 .lead{stroke:var(--ink);stroke-width:.7;fill:none}
 .dot{fill:var(--ink)}
-.th{font:400 10.5px var(--f);fill:var(--ink);letter-spacing:.05em;text-transform:uppercase}
-.tc{font:400 10.5px var(--f);fill:var(--ink)}
+.th{font:600 9.5px var(--f);fill:var(--ink);letter-spacing:.05em;text-transform:uppercase}
+.tc{font:400 10px var(--f);fill:var(--ink);text-transform:none}
 .tbk{font:400 7px var(--f);fill:var(--ink2);letter-spacing:.04em;text-transform:uppercase}
 .tbt{font:700 15px var(--f);fill:var(--ink)}
 .tbv{font:400 17px var(--f);fill:var(--ink);letter-spacing:.06em}
 
 
-.tc{font-size:10px}.nt{font-size:10.5px;letter-spacing:.035em}.source{font:400 10px var(--f);fill:var(--ink2)}
+.nt{font-size:10.5px;letter-spacing:.035em}.source{font:400 10px var(--f);fill:var(--ink2)}
 .accent-free{fill:#555;stroke:var(--ink);stroke-width:1}.faint{fill:#fafafa;stroke:#aaa;stroke-width:.55}
 .rule{stroke:#ccc;stroke-width:.55}.white-label{font:400 9px var(--f);fill:#fff;letter-spacing:.08em}
 @media(max-width:760px){.wrap{padding:12px}.tb{grid-template-columns:1fr 1fr}.tb .big{grid-column:1/-1;grid-row:auto}.tb .notes{grid-template-columns:1fr;gap:0}.tb .figs{grid-template-columns:repeat(2,1fr);gap:16px}.figs>div:nth-child(odd){border-left:0;padding-left:0}h1{font-size:32px}.foot{flex-wrap:wrap}}
@@ -72,7 +72,7 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
  <div><div class="lbl">Units</div><div class="v">CSS px · root 16 px</div></div>
  <div><div class="lbl">Scale</div><div class="v">As noted · do not scale</div></div>
  <div><div class="lbl">Source</div><div class="v">Local component source<br>+ measured browser layout</div></div>
- <div class="notes"><div><strong>Notes: <span>(unless otherwise specified)</span></strong><ol><li>Use variable tables; screen and printed sizes are not authoritative.</li><li>Dimensions use border-box geometry. Slots replace all real content.</li><li>HUG widths are schematic; FLEX takes remaining space; FILL spans its parent.</li></ol></div><div><strong aria-hidden="true">&nbsp;</strong><ol start="4"><li>Baseline: light theme, default spacing, settled motion and one open list.</li><li>Nominal dimensions round browser subpixels. Formulas describe the source.</li><li>[TBD] means unspecified. Grayscale distinguishes structure, not color tokens.</li></ol></div></div>
+ <div class="notes"><div><strong>Notes: <span>(unless otherwise specified)</span></strong><ol><li>Use variable tables; screen and printed sizes are not authoritative.</li><li>Dimensions use border-box geometry. Slots replace all real content.</li><li>HUG widths are schematic; FLEX takes remaining space; FILL spans its parent.</li></ol></div><div><strong aria-hidden="true">&nbsp;</strong><ol start="4"><li>Baseline: light theme, default spacing, settled motion and one open list.</li><li>Nominal dimensions round browser subpixels. Formulas describe the source.</li><li>Grayscale distinguishes structural layers.</li></ol></div></div>
  <div class="figs"><div><div class="lbl">H1 · trigger</div><div class="v">24 / 30 / 34</div></div><div><div class="lbl">H2 · default row</div><div class="v">≥ 30</div></div><div><div class="lbl">S1 · list inset</div><div class="v">4</div></div><div><div class="lbl">S5 · anchor gap</div><div class="v">6</div></div><div><div class="lbl">R1 · panel radius</div><div class="v">7</div></div><div><div class="lbl">I2 · check slot</div><div class="v">14</div></div><div><div class="lbl">W · panel</div><div class="v">hug + width floor</div></div></div>
 </header>
 <div class="scroll"><svg id="sheet" viewBox="0 0 1700 1060" role="img" aria-labelledby="drawing-title drawing-desc"></svg></div>
@@ -100,15 +100,15 @@ function slotLabel(x,y,w,h,l,al,p){tx(al==='l'?x+6:x+w/2,y+h/2+3.2,l,'sl',{'text
 function title(x,y,t,s){tx(x,y,t,'vt',{'text-anchor':'middle'});if(s)tx(x,y+14,s,'dts',{'text-anchor':'middle'})}
 function notes(list,extra){const NX=50,NY=58;tx(NX,NY,'NOTES:','nth');tx(NX+62,NY,'(UNLESS OTHERWISE SPECIFIED)','nt');
  list.forEach(([n,t],i)=>{const y=NY+30+i*24;if(n){nb(NX+6,y-4,n);tx(NX+22,y,t,'nt')}else tx(NX,y,t,'nt')})}
-function table(x,y,ttl,rows){const ws=[40,88,96],rh=17;tx(x,y-8,ttl,'vt');
- const all=[['Code','Variable','Value']].concat(rows);all.forEach((r,i)=>{let cx2=x;r.forEach((c,j)=>{mk('rect',{x:cx2,y:y+i*rh,width:ws[j],height:rh,class:'thin'});tx(cx2+(j?ws[j]/2:6),y+i*rh+12,c,i?'tc':'th',{'text-anchor':j?'middle':'start'});cx2+=ws[j]})});return y+all.length*rh+36}
+function table(x,y,ttl,rows){const ws=[40,88,96],rh=16;tx(x,y-8,ttl,'vt');
+ const all=[['Code','Variable','Value']].concat(rows);all.forEach((r,i)=>{let cx2=x;r.forEach((c,j)=>{mk('rect',{x:cx2,y:y+i*rh,width:ws[j],height:rh,class:'thin'});tx(cx2+(j?ws[j]/2:6),y+i*rh+11.5,c,i?'tc':'th',{'text-anchor':j?'middle':'start'});cx2+=ws[j]})});return y+all.length*rh+36}
 function detailRef(cx,cy,r,lbl,lx,ly){mk('circle',{cx:cx,cy:cy,r:r,class:'ph'});const a=Math.atan2(ly-cy,lx-cx);mk('line',{x1:cx+r*Math.cos(a),y1:cy+r*Math.sin(a),x2:lx,y2:ly,class:'lead'});tx(lx+(lx<cx?-4:4),ly+4,lbl,'dts',{'text-anchor':lx<cx?'end':'start'})}
 
 
 begin('sheet');mk('title',{id:'drawing-title'}).textContent='Select dimensional drawing';mk('desc',{id:'drawing-desc'}).textContent='Source-backed field trigger and floating selection list with size variants, optional search and footer, nested placement, exploded layers, and variable tables.';const MOTION=false,SELF={};function at(){};
 
 // The same source-backed geometry is used by the static sheet and canonical motion scene.
-table=function(x,y,ttl,rows){const ws=[43,122,215],rh=17;tx(x,y-9,ttl,'vt');[['Code','Variable','Value / formula'],...rows].forEach((r,i)=>{let xx=x;r.forEach((c,j)=>{mk('rect',{x:xx,y:y+i*rh,width:ws[j],height:rh,class:'thin'});tx(xx+6,y+i*rh+12,c,i?'tc':'th');xx+=ws[j]})});return y+(rows.length+1)*rh+31};
+table=function(x,y,ttl,rows){const ws=[43,122,215],rh=16;tx(x,y-9,ttl,'vt');[['Code','Variable','Value / formula'],...rows].forEach((r,i)=>{let xx=x;r.forEach((c,j)=>{mk('rect',{x:xx,y:y+i*rh,width:ws[j],height:rh,class:'thin'});tx(xx+6,y+i*rh+11.5,c,i?'tc':'th');xx+=ws[j]})});return y+(rows.length+1)*rh+31};
 function line(x1,y1,x2,y2,c='thin',p){return mk('line',{x1,y1,x2,y2,class:c},p)}
 function cross(x,y,w,h,p){mk('rect',{x,y,width:w,height:h,class:'thin'},p);line(x,y,x+w,y+h,'thin',p);line(x+w,y,x,y+h,'thin',p)}
 function lines(x,y,items,c='dts',step=15){items.forEach((s,i)=>tx(x,y+i*step,s,c))}
@@ -135,7 +135,7 @@ panel(600,190,{timeline:true,count:6,search:true,sub:4});at(3.05,.035,.4);title(
 rr(832,348,200,100,7,'obj');[[0,true],[1,false],[2,false]].forEach(([i,c])=>row(837,353+i*30,190,30,false,true,false,null,'LABEL SLOT · FLEX',c));callout(828,375,868,330,'S6',1);dimV(190,228,566,600,600,'H4');nb(585,209,4);
 line(712,141,712,437,'cl');dimV(184,190,860,824,824,'S5',{side:'r'});nb(893,187,5);
 dimV(190,418,536,600,600,'H4 + H3 (N = 6)');dimV(233,263,860,824,819,'H2',{side:'r'});dimV(263,293,860,819,819,'H2',{side:'r'});
-dimH(600,605,448,418,413,'B+S1',{dx:-25,dy:12});dimH(605,819,448,413,413,'ROW · FILL');dimH(819,824,448,413,418,'S1+B',{dx:25,dy:12});rad(824,190,7,'tr','R1',24);nb(585,278,3);nb(585,167,1);detailRef(808,278,20,'DETAIL A',900,304);detailRef(605,412,15,'DETAIL C',900,470);
+dimH(600,605,448,418,413,'B+S1',{dx:-25,dy:12});dimH(605,819,448,413,413,'ROW · FILL');dimH(819,824,448,413,418,'S1+B',{dx:25,dy:12});rad(824,190,7,'tr','R1',24);nb(585,278,3);nb(585,167,1);detailRef(808,278,20,'DETAIL A',900,304);detailRef(605,412,15,'DETAIL C',900,470);nb(855,483,2);
 at(8.45,.04,.4);lines(574,481,['W0 = 224 MEASURED; N = 6 WITH SEARCH (H4).','PANEL W MAY EXCEED THE TRIGGER FOR LONG ROWS.','SUB PANEL: RIGHT / START; S6 GAP, S7 ALIGN OFFSET.'],'dts',16);
 sv=planParent;
 if(MOTION)sv=mk('g',{transform:'translate(160,0)'},svg);
@@ -167,7 +167,7 @@ if(MOTION)sv=mk('g',{transform:'translate(80,0)'},svg);
 at(8.6,.008,.45);title(711,584,'DETAIL C · NESTED CORNER','SCALE 4:1 · SOLID SOURCE; DASH-DOT REFERENCE');
 const cx=579,cy=670;mk('path',{d:`M${cx},${cy-12} V${cy+28} A28,28 0 0 0 ${cx+28},${cy+56} H${cx+114}`,class:'thin'});mk('path',{d:`M${cx+4},${cy-12} V${cy+28} A24,24 0 0 0 ${cx+28},${cy+52} H${cx+114}`,class:'thin'});mk('path',{d:`M${cx+20},${cy-8} V${cy+24} A12,12 0 0 0 ${cx+32},${cy+36} H${cx+108}`,class:'thin'});mk('path',{d:`M${cx+20},${cy+8} V${cy+28} A8,8 0 0 0 ${cx+28},${cy+36} H${cx+54}`,class:'env'});line(cx+13,cy+28,cx+44,cy+28,'cl');line(cx+28,cy+13,cx+28,cy+44,'cl');dimH(cx,cx+4,cy-35,cy-12,cy-12,'B',{dx:-14});dimH(cx+4,cx+20,cy-35,cy-12,cy-8,'S1',{dx:16});lines(723,650,['R1 = 7 · R2 = 3 (SOURCE)','R4 = R1 − B − S1 = 2','R4: CONCENTRIC REFERENCE','R2: INDEPENDENT CENTER'],'dt',17);callout(cx+6,cy+47,552,719,'R1',-1);callout(cx+24,cy+32,679,730,'R2',1);
 // Trigger size family.
-at(8.7,.006,.4);title(711,784,'TRIGGER SIZE FAMILY','SCALE 1:1 · ALL WIDTHS SCHEMATIC');for(const [i,name,h,r,ic] of [[0,'XS',24,6,14],[1,'SM',30,6,14],[2,'MD',34,8,16]]){tx(550,830+i*54,name,'dts');field(600,813+i*54,224,h,r,ic);dimV(813+i*54,813+i*54+h,861,824,824,'H1',{side:'r'})}lines(555,999,['BOXED: S4 PAD-X; PLAIN: NO BORDER / PAD, GAP = 6.','SORT ICON-ONLY: SQUARE H1. TEXT SORT: HUG WIDTH.']);
+at(8.7,.006,.4);nb(889,846,6);title(711,784,'TRIGGER SIZE FAMILY','SCALE 1:1 · ALL WIDTHS SCHEMATIC');for(const [i,name,h,r,ic] of [[0,'XS',24,6,14],[1,'SM',30,6,14],[2,'MD',34,8,16]]){tx(550,830+i*54,name,'dts');field(600,813+i*54,224,h,r,ic);dimV(813+i*54,813+i*54+h,861,824,824,'H1',{side:'r'})}lines(555,999,['BOXED: S4 PAD-X; PLAIN: NO BORDER / PAD, GAP = 6.','SORT ICON-ONLY: SQUARE H1. TEXT SORT: HUG WIDTH.']);
 if(MOTION)sv=mk('g',{transform:'translate(160,0)'},svg);
 // Nested placement and viewport constraints.
 
@@ -176,12 +176,12 @@ sv=planParent;at(8.9,.01,.4);tx(50,994,'SOURCE AUDIT','vt');lines(50,1013,['Nine
 at(8.4,.001,.35);let yy=70;const xx=MOTION?1470:1270;yy=table(xx,yy,'SPACING / BORDERS',[
 ['B','popup / field border','1; plain field: 0'],['S1','viewport / footer pad','4'],['S2','option pad-x','10'],['S3','row / field gap','8 (plain field: 6)'],['S4','field / search pad-x','14 (+ B for field edge)'],['S5','panel side offset','6'],['S6','nested side offset','8'],['S7','nested align offset','−4'],['S8','option pad-y','4 / 6 / 6 (xs / sm / md)'],['S9','sort text pad-x','10 / 12 / 14'],['S10','group label pad','x:10; top:8; bottom:4']]);
 yy=table(xx,yy,'SIZE / WIDTH POLICIES',[
-['W0','measured demo width','224 (caller max-w-56)'],['W','popup width','HUG; ≥ anchor or ≥ 200; ≤ MW'],['WT','caller trigger width','[TBD] (default fills parent)'],['H1','trigger height','24 / 30 / 34 (xs / sm / md)'],['H2','row height','24 fixed / ≥30 / ≥34'],['H3','plain popup height','2·B + 2·S1 + N·H2 = 220*'],['H4','search region','38 including hairline'],['H5','footer region','B + 2·S1 + H7 = 33'],['H6','composed height','H3 + H4 + H5 = 171**'],['H7','footer button','24'],['I1','leading / trigger icon','14 / 14 / 16'],['I2','reserved check slot','14 at every size'],['N','visible option count','Caller-defined; *7 / **3 shown']]);
+['W0','measured demo width','224 (caller max-w-56)'],['W','popup width','HUG; ≥ anchor or ≥ 200; ≤ MW'],['WT','caller trigger width','Fills parent by default'],['H1','trigger height','24 / 30 / 34 (xs / sm / md)'],['H2','row height','24 fixed / ≥30 / ≥34'],['H3','plain popup height','2·B + 2·S1 + N·H2 = 220 px (7 rows)'],['H4','search region','38 including hairline'],['H5','footer region','B + 2·S1 + H7 = 33'],['H6','composed height','H3 + H4 + H5 = 171 px (3 rows)'],['H7','footer button','24'],['I1','leading / trigger icon','14 / 14 / 16'],['I2','reserved check slot','14 at every size'],['N','visible option count','Caller-defined']]);
 yy=table(xx,yy,'RADII / VIEWPORT',[
-['R1','popup corner','7'],['R2','option / footer corner','3'],['R3','trigger corner','6 / 6 / 8'],['R4','concentric reference','R1 − B − S1 = 2 (not source)'],['MW','width cap','--available-width'],['MH','list height cap','min(available-height, 288)'],['V1','collision padding','[TBD] wrapper leaves to primitive'],['T1','minimum touch policy','[TBD]; row hit area follows H2']]);
+['R1','popup corner','7'],['R2','option / footer corner','3'],['R3','trigger corner','6 / 6 / 8'],['R4','concentric reference','R1 − B − S1 = 2 (not source)'],['MW','width cap','--available-width'],['MH','list height cap','min(available-height, 288)'],['V1','collision padding','5 px · Base UI default'],['T1','Option hit area','Row width × H2']]);
 yy=table(xx,yy,'SHADOW · LIGHT LIFT / AMBIENT',[
-['Y','offset-y','8 / 16'],['BL','blur','16 / 32'],['SP','spread','−6 / −8'],['E1','nominal top','max(BL+SP−Y) = 8'],['E2','nominal side','max(BL+SP) = 24'],['E3','nominal bottom','max(BL+SP+Y) = 40']]);
+['Key','Y / BL / SP','Offset / blur / spread'],['SH1','Lift','8 / 16 / −6'],['SH2','Ambient','16 / 32 / −8'],['E1','nominal top','max(BL+SP−Y) = 8'],['E2','nominal side','max(BL+SP) = 24'],['E3','nominal bottom','max(BL+SP+Y) = 40']]);
 if(!MOTION)document.querySelectorAll('#sheet g *').forEach(e=>e.setAttribute('vector-effect','non-scaling-stroke'));
-window.drawingAudit={component:'select',demoWidth:224,defaultRow:30,plainHeight:220,composedHeight:171,tableBottom:yy-31,unknowns:['caller trigger width','wrapper collision padding','minimum touch policy'],sourceDate:'2026-11-14'};
+window.drawingAudit={component:'select',demoWidth:224,defaultRow:30,plainHeight:220,composedHeight:171,tableBottom:yy-31,unknowns:['caller trigger width','minimum touch policy'],sourceDate:'2026-11-14'};
 
 })();</script></body></html>

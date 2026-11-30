@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&display=swap">
 <style>
   html, body { margin: 0; background: var(--bg, #fff); }
-  #stage { position: absolute; left: 0; top: 0; overflow: hidden; --sans: Arimo, Helvetica, Arial, sans-serif; }
+  #stage { position: absolute; left: 0; top: 0; overflow: hidden; --sans: Helvetica, Arial, sans-serif; }
 </style>
 <style id="scene-css">#stage { --ground:#ffffff; --main:#111111; --second:#111111; --accent:#767676; color:var(--second); font-family:var(--sans, system-ui, sans-serif) }
 .ground { position:absolute; inset:0; background:var(--ground) }
@@ -73,9 +73,9 @@ kit.scene('drawing', {
     kit.css('.dw-svg .dt{font-size:11px;fill:var(--main);paint-order:stroke;stroke:var(--ground);stroke-width:4px;stroke-linejoin:round}' +
       '.dw-svg .dts{font-size:9.5px;fill:color-mix(in srgb,var(--second) 75%,var(--ground));letter-spacing:.06em;paint-order:stroke;stroke:var(--ground);stroke-width:3px}' +
       '.dw-svg .sl{font-size:9px;fill:color-mix(in srgb,var(--second) 75%,var(--ground));letter-spacing:.08em}' +
-      '.dw-svg .nt{font-size:11.5px;fill:var(--main);letter-spacing:.06em}.dw-svg .nth{font-size:13px;font-weight:700;fill:var(--main);letter-spacing:.06em}' +
+      '.dw-svg .nt{font-size:10.5px;fill:var(--main);letter-spacing:.035em}.dw-svg .nth{font-size:13px;font-weight:700;fill:var(--main);letter-spacing:.06em}' +
       '.dw-svg .vt{font-size:12px;fill:var(--main);letter-spacing:.1em}.dw-svg .nbt{font-size:9.5px;fill:var(--main)}' +
-      '.dw-svg .th{font-size:10.5px;fill:var(--main);letter-spacing:.05em}.dw-svg .tc{font-size:10.5px;fill:var(--main);text-transform:none}');
+      '.dw-svg .th{font-size:9.5px;fill:var(--main);letter-spacing:.05em;font-weight:600;text-transform:uppercase}.dw-svg .tc{font-size:10px;fill:var(--main);text-transform:none}');
     const root = kit.h('<div class="ground"><div class="dw-cam"></div></div>');
     kit.stage.append(root);
     const camEl = root.querySelector('.dw-cam');
@@ -109,13 +109,13 @@ kit.scene('drawing', {
     function title(x, y, t, s) { tx(x, y, t, 'vt', { 'text-anchor': 'middle' }); if (s) tx(x, y + 14, s, 'dts', { 'text-anchor': 'middle' }); }
     function xbox(x, y, w, h, p) { mk('rect', { x: x, y: y, width: w, height: h, class: 'thin' }, p); mk('path', { d: 'M' + x + ',' + y + ' l' + w + ',' + h + ' M' + (x + w) + ',' + y + ' l' + (-w) + ',' + h, class: 'thin' }, p); }
     function detailRef(cx, cy, r, lbl, lx, ly) { mk('circle', { cx: cx, cy: cy, r: r, class: 'ph' }); const a = Math.atan2(ly - cy, lx - cx); mk('line', { x1: cx + r * Math.cos(a), y1: cy + r * Math.sin(a), x2: lx, y2: ly, class: 'lead' }); tx(lx + (lx < cx ? -4 : 4), ly + 4, lbl, 'dts', { 'text-anchor': lx < cx ? 'end' : 'start' }); }
-    function table(x, y, ttl, rows) { const ws = [40, 88, 96], rh = 17; tx(x, y - 8, ttl, 'vt'); [['Code', 'Variable', 'Value']].concat(rows).forEach((r, i) => { let c2 = x; r.forEach((c, j) => { mk('rect', { x: c2, y: y + i * rh, width: ws[j], height: rh, class: 'thin' }); tx(c2 + (j ? ws[j] / 2 : 6), y + i * rh + 12, c, i ? 'tc' : 'th', { 'text-anchor': j ? 'middle' : 'start' }); c2 += ws[j]; }); }); return y + (rows.length + 1) * rh + 36; }
+    function table(x, y, ttl, rows) { const ws = [40, 88, 96], rh = 16; tx(x, y - 8, ttl, 'vt'); [['Code', 'Variable', 'Value']].concat(rows).forEach((r, i) => { let c2 = x; r.forEach((c, j) => { mk('rect', { x: c2, y: y + i * rh, width: ws[j], height: rh, class: 'thin' }); tx(c2 + (j ? ws[j] / 2 : 6), y + i * rh + 11.5, c, i ? 'tc' : 'th', { 'text-anchor': j ? 'middle' : 'start' }); c2 += ws[j]; }); }); return y + (rows.length + 1) * rh + 36; }
     function notes(list) { tx(50, 58, 'Notes:', 'nth'); tx(112, 58, '(unless otherwise specified)', 'nt'); list.forEach(([n, t], i) => { const y = 88 + i * 24; nb(56, y - 4, n); tx(72, y, t, 'nt'); }); }
 
 function line(x1,y1,x2,y2,c='thin',p){return mk('line',{x1,y1,x2,y2,class:c},p)}
 function cross(x,y,w,h,p){mk('rect',{x,y,width:w,height:h,class:'thin'},p);line(x,y,x+w,y+h,'thin',p);line(x+w,y,x,y+h,'thin',p)}
 function lines(x,y,items,c='dts',step=16){items.forEach((s,i)=>tx(x,y+i*step,s,c))}
-table=function(x,y,ttl,rows){const ws=[38,124,180],rh=23;tx(x,y-12,ttl,'vt');const all=[['Code','Variable','Value / formula']].concat(rows);all.forEach((r,i)=>{let xx=x;r.forEach((c,j)=>{mk('rect',{x:xx,y:y+i*rh,width:ws[j],height:rh,class:'thin'});tx(xx+7,y+i*rh+15,c,i?'tc':'th');xx+=ws[j]})});return y+all.length*rh+43};
+table=function(x,y,ttl,rows){const ws=[42,120,180],rh=20;tx(x,y-12,ttl,'vt');const all=[['Code','Variable','Value / formula']].concat(rows);all.forEach((r,i)=>{let xx=x;r.forEach((c,j)=>{mk('rect',{x:xx,y:y+i*rh,width:ws[j],height:rh,class:'thin'});tx(xx+7,y+i*rh+13.5,c,i?'tc':'th');xx+=ws[j]})});return y+all.length*rh+43};
 
 // Characteristic labeled divider, reference width 320 CSS px at 2:1.
 at(0,.03,.75);
@@ -129,7 +129,7 @@ at(2.2,.025,.5);
 dimH(560,1200,110,210,210,'W · FILL');
 line(880,135,880,265,'cl');
 dimH(560,796,260,210,210,'L2 · FLEX');dimH(820,940,260,226,226,'HUG');dimH(964,1200,260,210,210,'L2 · FLEX');
-nb(1185,190,1);detailRef(785,210,18,'DETAIL B',743,310);
+nb(1185,190,1);detailRef(785,210,18,'DETAIL B',743,310);detailRef(899,210,24,'DETAIL A',975,260);
 title(880,68,'Horizontal · centered label','SCALE 2:1 · HUG WIDTH IS SCHEMATIC');
 at(2.6,.03,.5);
 line(560,365,1200,365,'cut');dimH(560,1200,337,365,365,'W · FILL');callout(1000,365,1030,400,'B');
@@ -142,16 +142,16 @@ dimH(1056,1080,618,580,596,'S1',{below:true});tx(560,618,'BEFORE · FLEX','dts')
 // Details, orientation and variables resolve with the full sheet.
 at(8.3,.006,.32);
 tx(50,58,'NOTES:','nth');tx(112,58,'(UNLESS OTHERWISE SPECIFIED)','nt');
-[[1,'Labeled roots are transparent flex containers.'],[2,'Center keeps both line spans; start / end hide one.'],[3,'Line thickness changes at density thresholds.'],[4,'Plain vertical dividers stretch in the parent.'],[5,'Label content remains semantically readable.'],[6,'No border, shadow, radius or built-in animation.']].forEach(([n,s],i)=>{nb(56,88+i*27,n);tx(72,92+i*27,s,'nt')});
+[[1,'Labeled roots are transparent flex containers.'],[2,'Center keeps both line spans; start / end hide one.'],[3,'Line thickness changes at density thresholds.'],[4,'Plain vertical dividers stretch in the parent.'],[0,'Label content remains semantically readable.'],[0,'No border, shadow, radius or built-in animation.']].forEach(([n,s],i)=>{if(n)nb(56,88+i*27,n);tx(n?72:50,92+i*27,s,'nt')});
 lines(50,285,['W AND H2 COME FROM THE CALLER.','LABEL SLOT WIDTH IS CONTENT-DEPENDENT.','CONSTRUCTION LAYERS ARE EXPLANATORY;','THERE IS NO Z-AXIS STACK IN THE COMPONENT.','FLEX FORMULAS ASSUME AVAILABLE SPACE.','LINE SPANS KEEP THE L1 MINIMUM.']);
 // One physical pixel at canonical density thresholds.
 at(8.6,.01,.4);
-title(220,825,'Detail B · density thresholds','ENLARGED · CSS THICKNESS SHOWN PROPORTIONALLY');
+nb(411,829,3);title(220,825,'Detail B · density thresholds','ENLARGED · CSS THICKNESS SHOWN PROPORTIONALLY');
 [[50,40,'D1'],[185,20,'D2'],[320,13.33332,'D3']].forEach(([x,h,c])=>{rr(x,890,90,h,0,'hug');dimV(890,890+h,x+105,x+90,x+90,'B',{side:'r'});tx(x+45,960,c,'dt',{'text-anchor':'middle'})});
 lines(50,999,['AT 1× / 2× / 3×: ONE DEVICE PIXEL.'],'dts');
 // Label interior at 4:1, source icon and label line height.
 at(8.9,.012,.35);
-title(785,716,'Detail A · label composition','SCALE 4:1 · NO FIXED LABEL WIDTH');
+nb(1060,695,2);title(785,716,'Detail A · label composition','SCALE 4:1 · NO FIXED LABEL WIDTH');
 rr(620,780,290,64,0,'slot');cross(620,784,56,56);rr(700,780,210,64,0,'slot');slotLabel(700,780,210,64,'TEXT SLOT · HUG / WRAPS');
 dimH(620,676,758,784,784,'I1');dimH(676,700,873,840,844,'S2',{below:true});dimV(780,844,940,910,910,'H1',{side:'r'});
 lines(620,928,['LABEL: MIN-WIDTH 0 · MAX-WIDTH 100%','FLEX ITEMS CENTERED · WRAP ANYWHERE','DIRECT SVG CHILDREN NEVER SHRINK']);
@@ -163,11 +163,11 @@ line(1200,760,1200,988,'cut');dimV(760,988,1250,1200,1200,'H2');
 dimV(834,858,1160,1080,1140,'S1',{side:'r'});dimV(890,914,1160,1140,1080,'S1',{side:'r'});nb(1200,1010,4);
 at(8.7,.003,.3);
 let yy=table(1300,85,'Spacing + size',[
- ['S1','label-gap','12'],['S2','icon-gap','6'],['L1','line-min','16'],['I1','label-icon','14'],['H1','text-line','12 × 1.3333 ≈ 16'],['F1','label-type','12'],['W','horizontal-w','100% parent'],['H2','vertical-h','parent stretch [TBD]']]);
+ ['S1','label-gap','12'],['S2','icon-gap','6'],['L1','line-min','16'],['I1','label-icon','14'],['H1','text-line','12 × 1.3333 ≈ 16'],['F1','label-type','12'],['W','horizontal-w','100% parent'],['H2','vertical-h','Stretches to parent']]);
 yy=table(1300,yy,'Hairline density',[
  ['D1','default density','< 2 dppx'],['D2','density step','≥ 2 dppx'],['D3','density step','≥ 3 dppx'],['B','line-thickness','D1: 1 / D2: .5'],['B','line-thickness','D3: .333333']]);
 yy=table(1300,yy,'Composition + constraints',[
- ['L2','center-line','(W − HUG − 2·S1) ÷ 2'],['L3','edge-line','W − HUG − S1'],['R1','radius','0'],['S3','root-padding','0'],['V1','outer clearance','[TBD] caller'],['H3','rich-label-h','HUG [TBD]']]);
+ ['L2','center-line','(W − HUG − 2·S1) ÷ 2'],['L3','edge-line','W − HUG − S1'],['R1','radius','0'],['S3','root-padding','0'],['V1','outer clearance','Caller-defined'],['H3','rich-label-h','Content-sized (HUG)']]);
 lines(1300,yy+7,['SOURCE: SEPARATOR.TSX + VARIANTS','ROOT 16 PX · DEFAULT THEME SPACING','TYPE LINE-HEIGHT ROUNDED FOR LEGIBILITY','NO INTERACTION HIT-AREA CONTRACT'], 'dts',18);
 at(8,.0,1);rr(20,20,1660,1020,16,'border');
 

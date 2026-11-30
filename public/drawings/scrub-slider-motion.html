@@ -65,13 +65,13 @@ const DW_NS = 'http://www.w3.org/2000/svg';
 const DW_CAM=[{t:0,cx:948,cy:213,z:4.4},{t:2.3,cx:945,cy:216,z:4.2},{t:4.2,cx:848,cy:254,z:2.1},{t:4.9,cx:848,cy:255,z:2.08},{t:7.1,cx:390,cy:640,z:2.0},{t:7.6,cx:390,cy:642,z:1.98},{t:9.4,cx:850,cy:530,z:.998},{t:13,cx:850,cy:530,z:.988}];
 kit.scene('scrub-slider', {
   init(kit) {
-    kit.css('.dw-svg .dt{font-size:11px;fill:var(--main);paint-order:stroke;stroke:var(--ground);stroke-width:4px;stroke-linejoin:round}' +
+    kit.css('.dw-svg .dt{text-transform:none;font-size:11px;fill:var(--main);paint-order:stroke;stroke:var(--ground);stroke-width:4px;stroke-linejoin:round}' +
       '.dw-svg .dts{font-size:9.5px;fill:color-mix(in srgb,var(--second) 75%,var(--ground));letter-spacing:.06em;paint-order:stroke;stroke:var(--ground);stroke-width:3px}' +
       '.dw-svg .sl{font-size:9px;fill:color-mix(in srgb,var(--second) 75%,var(--ground));letter-spacing:.08em}' +
-      '.dw-svg .nt{font-size:11.5px;fill:var(--main);letter-spacing:.06em}.dw-svg .nth{font-size:13px;font-weight:700;fill:var(--main);letter-spacing:.06em}' +
+      '.dw-svg .nt{font-size:10.5px;fill:var(--main);letter-spacing:.06em}.dw-svg .nth{font-size:13px;font-weight:700;fill:var(--main);letter-spacing:.06em}' +
       '.dw-svg .vt{font-size:12px;fill:var(--main);letter-spacing:.1em}.dw-svg .nbt{font-size:9.5px;fill:var(--main)}' +
-      '.dw-svg .th{font-size:10.5px;fill:var(--main);letter-spacing:.05em}.dw-svg .tc{font-size:10.5px;fill:var(--main);text-transform:none}');
-    kit.css('.dw-svg{--sheet:#fff;--ink:#111;--ink2:#444;--ink3:#7a7a7a;--fill:#f3f3f3;--fill2:#e6e6e6;--f:Helvetica,Arial,sans-serif}.dw-svg .tc{font-size:10px}.dw-svg .nt{font-size:10.5px;letter-spacing:.035em}.dw-svg .source{font-size:10px;fill:#444;text-transform:none}.dw-svg .faint{fill:#fafafa;stroke:#aaa;stroke-width:.55}');
+      '.dw-svg .th{font-size:9.5px;fill:var(--main);letter-spacing:.05em;font-weight:600;text-transform:uppercase}.dw-svg .tc{font-size:10px;fill:var(--main);text-transform:none}');
+    kit.css('.dw-svg{--sheet:#fff;--ink:#111;--ink2:#444;--ink3:#7a7a7a;--fill:#f3f3f3;--fill2:#e6e6e6;--f:Helvetica,Arial,sans-serif}.dw-svg .nt{font-size:10.5px;letter-spacing:.035em}.dw-svg .source{font-size:10px;fill:#444;text-transform:none}.dw-svg .faint{fill:#fafafa;stroke:#aaa;stroke-width:.55}');
     const root = kit.h('<div class="ground"><div class="dw-cam"></div></div>');
     kit.stage.append(root);
     const camEl = root.querySelector('.dw-cam');
@@ -105,21 +105,25 @@ kit.scene('scrub-slider', {
     function title(x, y, t, s) { tx(x, y, t, 'vt', { 'text-anchor': 'middle' }); if (s) tx(x, y + 14, s, 'dts', { 'text-anchor': 'middle' }); }
     function xbox(x, y, w, h, p) { mk('rect', { x: x, y: y, width: w, height: h, class: 'thin' }, p); mk('path', { d: 'M' + x + ',' + y + ' l' + w + ',' + h + ' M' + (x + w) + ',' + y + ' l' + (-w) + ',' + h, class: 'thin' }, p); }
     function detailRef(cx, cy, r, lbl, lx, ly) { mk('circle', { cx: cx, cy: cy, r: r, class: 'ph' }); const a = Math.atan2(ly - cy, lx - cx); mk('line', { x1: cx + r * Math.cos(a), y1: cy + r * Math.sin(a), x2: lx, y2: ly, class: 'lead' }); tx(lx + (lx < cx ? -4 : 4), ly + 4, lbl, 'dts', { 'text-anchor': lx < cx ? 'end' : 'start' }); }
-    function table(x, y, ttl, rows) { const ws = [40, 88, 96], rh = 17; tx(x, y - 8, ttl, 'vt'); [['Code', 'Variable', 'Value']].concat(rows).forEach((r, i) => { let c2 = x; r.forEach((c, j) => { mk('rect', { x: c2, y: y + i * rh, width: ws[j], height: rh, class: 'thin' }); tx(c2 + (j ? ws[j] / 2 : 6), y + i * rh + 12, c, i ? 'tc' : 'th', { 'text-anchor': j ? 'middle' : 'start' }); c2 += ws[j]; }); }); return y + (rows.length + 1) * rh + 36; }
+    function table(x, y, ttl, rows) { const ws = [40, 88, 96], rh = 16; tx(x, y - 8, ttl, 'vt'); [['Code', 'Variable', 'Value']].concat(rows).forEach((r, i) => { let c2 = x; r.forEach((c, j) => { mk('rect', { x: c2, y: y + i * rh, width: ws[j], height: rh, class: 'thin' }); tx(c2 + (j ? ws[j] / 2 : 6), y + i * rh + 11.5, c, i ? 'tc' : 'th', { 'text-anchor': j ? 'middle' : 'start' }); c2 += ws[j]; }); }); return y + (rows.length + 1) * rh + 36; }
     function notes(list) { tx(50, 58, 'Notes:', 'nth'); tx(112, 58, '(unless otherwise specified)', 'nt'); list.forEach(([n, t], i) => { const y = 88 + i * 24; nb(56, y - 4, n); tx(72, y, t, 'nt'); }); }
 function line(x1,y1,x2,y2,c='thin',p){return mk('line',{x1,y1,x2,y2,class:c},p)}
 function lines(x,y,arr,c='dts',step=15){arr.forEach((s,i)=>tx(x,y+i*step,s,c))}
-function cross(x,y,w,h){rr(x,y,w,h,0,'thin');line(x,y,x+w,y+h);line(x+w,y,x,y+h)}
+function stepperChevron(x,y,size,direction){
+  const d=direction==='left'?'m15 18-6-6 6-6':'m9 18 6-6-6-6';
+  const transform=`translate(${x} ${y}) scale(${size/24})`;
+  mk('path',{d,transform,class:'stepper-chevron',fill:'none',stroke:'var(--ink2)','stroke-width':2,'stroke-linecap':'round','stroke-linejoin':'round'});
+}
 function hatch(x,y,w,h){return mk('rect',{x,y,width:w,height:h,fill:HAT,class:'hs'})}
 function ruler(x,y,w,k=1,active=true,small=false){
 const pitch=small?5:6,rh=small?14:16,heights=small?[3,5,7]:[4,6,8],peak=small?9:10;
 for(let j=0;j<=Math.floor(w/(pitch*k));j++){const d=j*pitch-w/(2*k),rest=heights[j%10===0?2:j%5===0?1:0];const lens=active&&Math.abs(d)<5*pitch?.5*(1+Math.cos(Math.PI*d/(5*pitch))):0;const ht=rest+lens*(peak-rest);rr(x+j*pitch*k-.5*k,y+(rh-ht)*k,k,ht*k,0,'hug')}
 if(active)rr(x+w/2-k,y,2*k,rh*k,k,'obj');}
 function content(x,y,k,active){const cy=(active?21:30),base=cy-10;rr(x+16*k,y+base*k,135*k,20*k,0,'slot');slotLabel(x+16*k,y+base*k,135*k,20*k,'LABEL SLOT · FLEX');
-for(const xx of [260,348]){rr(x+xx*k,y+base*k,20*k,20*k,5*k,'hug');cross(x+(xx+3)*k,y+(base+3)*k,14*k,14*k)}
+for(const [xx,direction] of [[260,'left'],[348,'right']]){rr(x+xx*k,y+base*k,20*k,20*k,5*k,'hug');stepperChevron(x+(xx+3)*k,y+(base+3)*k,14*k,direction)}
 rr(x+284*k,y+base*k,60*k,20*k,0,'slot');slotLabel(x+284*k,y+base*k,60*k,20*k,'VALUE + UNIT');}
 function card(x,y,k,active,labels){rr(x,y,384*k,60*k,14*k,'obj');content(x,y,k,active);ruler(x+16*k,y+38*k,352*k,k,active)}
-table=function(x,y,ttl,rows){const ws=[39,129,249],rh=17;tx(x,y-9,ttl,'vt');[['CODE','VARIABLE','VALUE / FORMULA']].concat(rows).forEach((r,i)=>{let xx=x;r.forEach((c,j)=>{mk('rect',{x:xx,y:y+i*rh,width:ws[j],height:rh,class:'thin'});tx(xx+5,y+i*rh+12,c,i?'tc':'th');xx+=ws[j]})});return y+(rows.length+1)*rh+30};
+table=function(x,y,ttl,rows){const ws=[39,129,249],rh=16;tx(x,y-9,ttl,'vt');[['CODE','VARIABLE','VALUE / FORMULA']].concat(rows).forEach((r,i)=>{let xx=x;r.forEach((c,j)=>{mk('rect',{x:xx,y:y+i*rh,width:ws[j],height:rh,class:'thin'});tx(xx+5,y+i*rh+11.5,c,i?'tc':'th');xx+=ws[j]})});return y+(rows.length+1)*rh+30};
 
 const self=this;function section(name){if(name==='plan'){sv=mk('g',{},svg);self.plan=sv;}else if(name!=='dims')sv=svg;const windows={shadow:[8.3,.003,.45],notes:[8.2,.003,.4],plan:[0,.016,1.1],dims:[2.7,.005,.6],detail:[8.0,.002,.5],layers:[6.6,.001,.45],inline:[8.4,.002,.45],details2:[8.6,.003,.45],edge:[8.5,.004,.45],tables:[8.35,.0006,.4],source:[8.9,.01,.4]};at(...windows[name]);}
 at(7.9,0,1.2);rr(20,20,1660,1020,16,'border');
@@ -147,7 +151,7 @@ dimV(PY+38*K,PY+54*K,1178,1136,1136,'H3',{side:'r'});
 dimV(PY+54*K,PY+60*K,1178,1136,1136,'S3',{side:'r'});
 rad(PX+W*K,PY,14*K,'tr','R1',24);nb(545,196,1);nb(545,246,2);
 line(PX-10,PY+30*K,PX+W*K+10,PY+30*K,'cl');
-detailRef(PX+192*K,PY+48*K,21,'DETAIL A',1040,357);
+detailRef(PX+192*K,PY+48*K,21,'DETAIL A',1040,357);detailRef(PX+W*K-34,PY+26,17,'DETAIL B',PX+W*K+9,PY+28);
 lines(590,348,['CONTENT CENTRE: H1 ÷ 2 − S2; RULER BASELINE: H1 − S3.', 'LABEL / VALUE WIDTHS FOLLOW CONTENT; NO TEXT WIDTH IS SPECIFIED.']);
 section('detail');
 title(854,398,'DETAIL A · TICK LENS','SCALE 5:1 · MD · ACTIVE INDICATOR AT CENTRE');
@@ -175,7 +179,7 @@ for(const [label,z] of layerData){const g=mk('g',{'data-lift':z,transform:`matri
  if(z===114){rr(16,38,352,16,0,'slot');ruler(16,38,352,1,true);}
  if(z===152)content(0,0,1,true);
  if(z===190)rr(0,0,384,60,0,'slot');
- sv=save;[...g.querySelectorAll('*')].forEach(e=>e.setAttribute('vector-effect','non-scaling-stroke'));
+ sv=save;[...g.querySelectorAll(':not(.stepper-chevron)')].forEach(e=>e.setAttribute('vector-effect','non-scaling-stroke'));
  const yy=750-z+30;line(185,yy,243,yy,'lead');tx(179,yy-3,label,'dts',{'text-anchor':'end'});
 }
 lines(50,836,['LAYER GAPS ARE EXPLANATORY; NO SCRIM OR PORTAL.', 'RANGE INPUT IS INVISIBLE; POINTERS BELONG TO ROOT.', 'OUTLINE-GHOST ADDS SHADOW; CARD ADDS FILL; PLAIN ADDS NEITHER.']);nb(57,892,5);
@@ -187,24 +191,24 @@ dimH(ix,ix+168,771,iy+36,iy+36,'FLEX');dimH(ix+168,ix+180,771,iy+36,iy+36,'S6',{
 lines(905,716,['RULER = FLEX', 'VALUE = HUG, MIN W2', 'INLINE GAP = S6', 'LABEL = SR-ONLY'],'dts',17);nb(1160,718,6);
 section('details2');
 title(790,837,'DETAIL B · STEPPER','SCALE 4:1 · MD');
-rr(703,868,80,80,20,'hug');cross(715,880,56,56);dimH(703,783,965,948,948,'Z1');dimV(868,948,678,703,703,'Z1');callout(715,880,650,854,'I1',-1);rad(783,868,20,'tr','R3',18);
-lines(825,892,['ICON INSET = (Z1 − I1) ÷ 2', 'OPTIONAL PAIR; GAP S4 TO VALUE.', 'BUTTON HIT = Z1; NO EXPANDED TARGET.', 'MINIMUM TOUCH TARGET POLICY: T1 [TBD].'],'dts',20);
+rr(703,868,80,80,20,'hug');rr(715,880,56,56,0,'slot');stepperChevron(715,880,56,'right');dimH(703,783,965,948,948,'Z1');dimV(868,948,678,703,703,'Z1');callout(715,880,650,854,'I1',-1);rad(783,868,20,'tr','R3',18);
+lines(825,892,['ICON INSET = (Z1 − I1) ÷ 2', 'OPTIONAL PAIR; GAP S4 TO VALUE.', 'BUTTON HIT = Z1 × Z1.', 'THE STEPPER HAS ITS OWN HIT AREA; SEE T1.'],'dts',20);
 section('edge');
 title(268,947,'EDGE / FADE MAP','SCALE 0.9:1 · RULER FOOTPRINT');
 rr(90,969,316.8,22,0,'slot');hatch(90,969,36,22);hatch(370.8,969,36,22);dimH(90,126,1015,991,991,'S9');dimH(370.8,406.8,1015,991,991,'S9');tx(249,985,'FIXED MODE: NO EDGE SCROLL','sl',{'text-anchor':'middle'});nb(438,980,4);
 section('tables');
 let yy=66,xx=1240;
-yy=table(xx,yy,'SPACING · MD / SM',[
-['S1','card inset-x','16 / 12'],['S2','active row lift','9 / 7'],['S3','ruler bottom','6'],['S4','stepper → value','4'],['S5','value → unit','2'],['S6','inline gap','8'],['S7','tick pitch','6 / 5'],['S8','lens reach / side','5·S7 = 30 / 25'],['S9','edge zone','min(40, .15·WR)'],['S10','fade / side','32 card; 12 inline'],['S11','label ↔ controls','12 minimum']
+yy=table(xx,yy,'SPACING · SM / MD',[
+['S1','card inset-x','12 / 16'],['S2','active row lift','7 / 9'],['S3','ruler bottom','6'],['S4','stepper → value','4'],['S5','value → unit','2'],['S6','inline gap','8'],['S7','tick pitch','5 / 6'],['S8','lens reach / side','5·S7 = 25 / 30'],['S9','edge zone','min(40, .15·WR)'],['S10','fade / side','32 card; 12 inline'],['S11','label ↔ controls','12 minimum']
 ]);
-yy=table(xx,yy,'SIZE / DERIVED GEOMETRY',[
-['W','root width','FILL; measured demo: 384'],['WR','card ruler width','W − 2·S1 = 352 at md demo'],['W2','inline value min','32'],['H1','card height','60 / 48'],['H2','inline height','28 / 24'],['H3','ruler / active head','16 / 14'],['H4','minor tick rest','4 / 3'],['H5','fifth tick rest','6 / 5'],['H6','tenth tick rest','8 / 7'],['H7','lens peak','10 / 9'],['Z1','stepper / hit size','20 / 16'],['I1','stepper icon box','14 / 12'],['B1','tick width','1'],['B2','indicator width','2'],['T1','touch target policy','[TBD]'],['B','layout border','0; edge is shadow']
+yy=table(xx,yy,'SIZE / DERIVED GEOMETRY · SM / MD',[
+['W','root width','FILL; measured demo: 384'],['WR','card ruler width','W − 2·S1 = 352 at md demo'],['W2','inline value min','32'],['H1','card height','48 / 60'],['H2','inline height','24 / 28'],['H3','ruler / active head','14 / 16'],['H4','minor tick rest','3 / 4'],['H5','fifth tick rest','5 / 6'],['H6','tenth tick rest','7 / 8'],['H7','lens peak','9 / 10'],['Z1','Stepper side · SM/MD','16 / 20'],['I1','stepper icon box','12 / 14'],['B1','tick width','1'],['B2','indicator width','2'],['T1','Stepper hit · SM/MD','16 × 16 / 20 × 20'],['B','layout border','0; edge is shadow']
 ]);
-yy=table(xx,yy,'RADIUS / SHADOW',[
-['R1','card radius','14 / 10'],['R2','inline radius','7'],['R3','stepper radius','5'],['R4','head radius','B2 ÷ 2 = 1'],['Y','shadow offsets','0 / 1 / 2'],['BL','shadow blur','0 / 2 / 4'],['SP','shadow spread','1 / −1 / 0'],['E1','nominal top extent','max(BL+SP−Y) = 2'],['E2','nominal side extent','max(BL+SP) = 4'],['E3','nominal bottom','max(BL+SP+Y) = 6']
+yy=table(xx,yy,'RADIUS / SHADOW · offset / blur / spread',[
+['R1','card radius','10 / 14 (sm / md)'],['R2','inline radius','7'],['R3','stepper radius','5'],['R4','head radius','B2 ÷ 2 = 1'],['SH0','Ring','0 / 0 / 1 · Y / BL / SP'],['SH1','Lift','1 / 2 / −1'],['SH2','Ambient','2 / 4 / 0'],['E1','nominal top extent','max(BL+SP−Y) = 2'],['E2','nominal side extent','max(BL+SP) = 4'],['E3','nominal bottom','max(BL+SP+Y) = 6']
 ]);
 yy=table(xx,yy,'STATE / TIMING',[
-['D1','drag threshold','3 px'],['D2','ruler rise / blur','4 px / 2 px'],['D3','hover / active tick layer','55% / 100% opacity'],['D4','rest head height','H3 ÷ 2 = 8 / 7'],['D5','fast / slow duration','150 / 300 ms; reduced: 1 ms'],['D6','nudge preview','1000 ms'],['D7','edge speed','30·depth²·min(1+1.5t,8) ticks/s']
+['D1','drag threshold','3 px'],['D2','ruler rise / blur','4 px / 2 px'],['D3','hover / active tick layer','55% / 100% opacity'],['D4','rest head height','H3 ÷ 2 = 7 / 8 (sm / md)'],['D5','fast / slow duration','150 / 300 ms; reduced: 1 ms'],['D6','nudge preview','1000 ms'],['D7','edge speed','30·depth²·min(1+1.5t,8) ticks/s']
 ]);
 section('source');
 lines(590,1005,['SOURCE: SCRUB-SLIDER.TSX / .VARIANTS.TS / -GEOMETRY.TS + GLOBAL TOKENS.', 'MEASURED: 1800 PX VIEWPORT · LIGHT · 16 PX ROOT · FONTS READY.'],'source',15);

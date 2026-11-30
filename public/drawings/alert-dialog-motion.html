@@ -8,7 +8,7 @@
 
 <style>
   html, body { margin: 0; background: var(--bg, #fff); }
-  #stage { position: absolute; left: 0; top: 0; overflow: hidden; --sans: Arimo, Helvetica, Arial, sans-serif; }
+  #stage { position: absolute; left: 0; top: 0; overflow: hidden; --sans: Helvetica, Arial, sans-serif; }
 </style>
 <style id="scene-css">#stage { --ground:#ffffff; --main:#111111; --second:#111111; --accent:#767676; color:var(--second); font-family:var(--sans, system-ui, sans-serif) }
 .ground { position:absolute; inset:0; background:var(--ground) }
@@ -31,7 +31,7 @@
 .dw-svg .env { fill:none; stroke:var(--main); stroke-width:.8; stroke-dasharray:10 3 2 3 }
 .dw-svg .nb { fill:var(--ground); stroke:var(--main); stroke-width:.9 }
 
-.dw-svg .tc{font-size:9px}.dw-svg .nt{font-size:9.5px;letter-spacing:.015em}.dw-svg .source{font-size:10px;fill:var(--second)}.dw-svg .cut{stroke:var(--main);stroke-width:2}.dw-svg .dw-cam{width:1700px}
+.dw-svg .nt{font-size:10.5px;letter-spacing:.015em}.dw-svg .source{font-size:10px;fill:var(--second)}.dw-svg .cut{stroke:var(--main);stroke-width:2}.dw-svg .dw-cam{width:1700px}
 </style>
 </head>
 <body>
@@ -74,9 +74,9 @@ kit.scene('drawing', {
     kit.css('.dw-svg .dt{font-size:11px;fill:var(--main);paint-order:stroke;stroke:var(--ground);stroke-width:4px;stroke-linejoin:round}' +
       '.dw-svg .dts{font-size:9.5px;fill:color-mix(in srgb,var(--second) 75%,var(--ground));letter-spacing:.06em;paint-order:stroke;stroke:var(--ground);stroke-width:3px}' +
       '.dw-svg .sl{font-size:9px;fill:color-mix(in srgb,var(--second) 75%,var(--ground));letter-spacing:.08em}' +
-      '.dw-svg .nt{font-size:11.5px;fill:var(--main);letter-spacing:.06em}.dw-svg .nth{font-size:13px;font-weight:700;fill:var(--main);letter-spacing:.06em}' +
+      '.dw-svg .nt{font-size:10.5px;fill:var(--main);letter-spacing:.035em}.dw-svg .nth{font-size:13px;font-weight:700;fill:var(--main);letter-spacing:.06em}' +
       '.dw-svg .vt{font-size:12px;fill:var(--main);letter-spacing:.1em}.dw-svg .nbt{font-size:9.5px;fill:var(--main)}' +
-      '.dw-svg .th{font-size:10.5px;fill:var(--main);letter-spacing:.05em}.dw-svg .tc{font-size:10.5px;fill:var(--main);text-transform:none}');
+      '.dw-svg .th{font-size:9.5px;fill:var(--main);letter-spacing:.05em;font-weight:600;text-transform:uppercase}.dw-svg .tc{font-size:10px;fill:var(--main);text-transform:none}');
     const root = kit.h('<div class="ground"><div class="dw-cam"></div></div>');
     kit.stage.append(root);
     const camEl = root.querySelector('.dw-cam');
@@ -108,12 +108,21 @@ kit.scene('drawing', {
     function rr(x, y, w, h, r, c, p) { return mk('rect', { x: x, y: y, width: w, height: h, rx: r, class: c }, p); }
     function slotLabel(x, y, w, h, l, al, p) { tx(al === 'l' ? x + 6 : x + w / 2, y + h / 2 + 3.2, l, 'sl', { 'text-anchor': al === 'l' ? 'start' : 'middle' }, p); }
     function title(x, y, t, s) { tx(x, y, t, 'vt', { 'text-anchor': 'middle' }); if (s) tx(x, y + 14, s, 'dts', { 'text-anchor': 'middle' }); }
+    function classicLoader(x,y,size) {
+      const transform=`translate(${x} ${y}) scale(${size/100})`;
+      const bars=mk('g',{class:'dot classic-loader',transform});
+      for(let i=0;i<12;i++){
+        const phase=((12-i)%12)/12;
+        const bar=mk('g',{opacity:1-.85*phase},bars);
+        mk('rect',{x:73,y:46,width:24,height:8,rx:4,transform:`rotate(${i*30} 50 50)`},bar);
+      }
+    }
     function xbox(x, y, w, h, p) { mk('rect', { x: x, y: y, width: w, height: h, class: 'thin' }, p); mk('path', { d: 'M' + x + ',' + y + ' l' + w + ',' + h + ' M' + (x + w) + ',' + y + ' l' + (-w) + ',' + h, class: 'thin' }, p); }
     function detailRef(cx, cy, r, lbl, lx, ly) { mk('circle', { cx: cx, cy: cy, r: r, class: 'ph' }); const a = Math.atan2(ly - cy, lx - cx); mk('line', { x1: cx + r * Math.cos(a), y1: cy + r * Math.sin(a), x2: lx, y2: ly, class: 'lead' }); tx(lx + (lx < cx ? -4 : 4), ly + 4, lbl, 'dts', { 'text-anchor': lx < cx ? 'end' : 'start' }); }
-    function table(x, y, ttl, rows) { const ws = [40, 88, 96], rh = 17; tx(x, y - 8, ttl, 'vt'); [['Code', 'Variable', 'Value']].concat(rows).forEach((r, i) => { let c2 = x; r.forEach((c, j) => { mk('rect', { x: c2, y: y + i * rh, width: ws[j], height: rh, class: 'thin' }); tx(c2 + (j ? ws[j] / 2 : 6), y + i * rh + 12, c, i ? 'tc' : 'th', { 'text-anchor': j ? 'middle' : 'start' }); c2 += ws[j]; }); }); return y + (rows.length + 1) * rh + 36; }
+    function table(x, y, ttl, rows) { const ws = [40, 88, 96], rh = 16; tx(x, y - 8, ttl, 'vt'); [['Code', 'Variable', 'Value']].concat(rows).forEach((r, i) => { let c2 = x; r.forEach((c, j) => { mk('rect', { x: c2, y: y + i * rh, width: ws[j], height: rh, class: 'thin' }); tx(c2 + (j ? ws[j] / 2 : 6), y + i * rh + 11.5, c, i ? 'tc' : 'th', { 'text-anchor': j ? 'middle' : 'start' }); c2 += ws[j]; }); }); return y + (rows.length + 1) * rh + 36; }
     function notes(list) { tx(50, 58, 'Notes:', 'nth'); tx(112, 58, '(unless otherwise specified)', 'nt'); list.forEach(([n, t], i) => { const y = 88 + i * 24; nb(56, y - 4, n); tx(72, y, t, 'nt'); }); }
     // Source audited 2026-11-14; every caller-sized slot below is schematic.
-    table=function(x,y,ttl,rows){const ws=[42,118,216],rh=16;tx(x,y-9,ttl,'vt');[['CODE','VARIABLE','VALUE / FORMULA'],...rows].forEach((r,i)=>{let xx=x;r.forEach((c,j)=>{rr(xx,y+i*rh,ws[j],rh,0,'thin');tx(xx+5,y+i*rh+11.5,c,i?'tc':'th');xx+=ws[j]})});return y+(rows.length+1)*rh+29};
+    table=function(x,y,ttl,rows){const ws=[46,114,216],rh=16;tx(x,y-9,ttl,'vt');[['CODE','VARIABLE','VALUE / FORMULA'],...rows].forEach((r,i)=>{let xx=x;r.forEach((c,j)=>{rr(xx,y+i*rh,ws[j],rh,0,'thin');tx(xx+5,y+i*rh+11.5,c,i?'tc':'th');xx+=ws[j]})});return y+(rows.length+1)*rh+29};
     function line(x1,y1,x2,y2,c='thin',p){mk('line',{x1,y1,x2,y2,class:c},p)}
     function lines(x,y,ls,c='dts',step=15){ls.forEach((s,i)=>tx(x,y+i*step,s,c))}
     function hatch(x,y,w,h,r=0,p){return mk('rect',{x,y,width:w,height:h,rx:r,fill:HAT,class:'hs'},p)}
@@ -146,12 +155,12 @@ kit.scene('drawing', {
     at(7,.035,.4);[['VIEWPORT',0,-28,-28,885],['MODAL SCRIM',30,-28,-28,850],['DROP SHADOW',60,-24,-8,815],['BORDER + GLASS',100,0,0,778],['BODY / MEDIA / SLOTS',170,25,25,731],['FOOTER CONTROLS',240,299,111,683]].forEach(([label,z,x,y,ly])=>{const p=P(x,y,z);line(205,ly,p[0],p[1],'lead');line(180,ly,205,ly,'lead');tx(171,ly+4,label,'dts',{'text-anchor':'end'})});title(340,674,'EXPLODED AXONOMETRIC · SCHEMATIC','');lines(60,992,['PORTAL FIXED AT THE VIEWPORT OR CALLER CONTAINER.','EACH NESTED MODAL ADDS ITS OWN BACKDROP ABOVE THE PARENT.']);
     at(7.7,0,1);rr(20,20,1660,1020,16,'border');
     at(8,.008,.35);tx(50,58,'NOTES:','nth');tx(112,58,'(UNLESS OTHERWISE SPECIFIED)','nt');
-    [['CONTENT HAS NO AUTOMATIC CLOSE CONTROL.','OUTSIDE PRESS DISMISSAL DEFAULTS OFF.'],['ENABLED CANCEL RECEIVES INITIAL FOCUS.','FOOTER ARROWS LOOP; TAB VISITS EACH CONTROL.'],['PENDING ACTION LOCKS DISMISSAL AND PEERS.','RESOLUTION CLOSES; REJECTION RETAINS THE FRAME.'],['MEDIA: BESIDE TEXT AT BP; ABOVE BELOW BP.','PHONE ACTION ORDER IS REVERSED IN THE DOM.'],['BODY DIRECTLY IN CONTENT SCROLLS ALONE.','WITHOUT BODY, THE CONTENT LAYOUT SCROLLS.'],['ALL WIDTHS MARKED HUG ARE CALLER-DEFINED.','ROOT 16 PX; ONE PRODUCTION DEMO AUDITED.']].forEach((ls,i)=>{nb(56,84+i*36,i+1);lines(73,88+i*36,ls,'nt',13)});
+    [['CONTENT HAS NO AUTOMATIC CLOSE CONTROL.','OUTSIDE PRESS DISMISSAL DEFAULTS OFF.'],['ENABLED CANCEL RECEIVES INITIAL FOCUS.','FOOTER ARROWS LOOP; TAB VISITS EACH CONTROL.'],['PENDING ACTION LOCKS DISMISSAL AND PEERS.','RESOLUTION CLOSES; REJECTION RETAINS THE FRAME.'],['MEDIA: BESIDE TEXT AT BP; ABOVE BELOW BP.','PHONE ACTION ORDER IS REVERSED IN THE DOM.'],['BODY DIRECTLY IN CONTENT SCROLLS ALONE.','WITHOUT BODY, THE CONTENT LAYOUT SCROLLS.'],['ALL WIDTHS MARKED HUG ARE CALLER-DEFINED.','ROOT 16 PX; ONE PRODUCTION DEMO AUDITED.']].forEach((ls,i)=>{const n=[1, 2, 3, 4, 5, 0][i];if(n)nb(56,84+i*36,n);lines(n?73:50,88+i*36,ls,'nt',13)});
     // Shadow footprint uses the two light-theme drop-shadow layers.
     at(8.25,.012,.4);title(260,345,'SHADOW ENVELOPE','NOMINAL EXTENTS · NO HARD BLUR CUTOFF');hatch(122,375,280,106,9);rr(122,375,280,106,9,'env');rr(146,383,232,58,7,'obj');slotLabel(146,383,232,58,'SURFACE FOOTPRINT');dimH(122,146,510,481,441,'E2');dimV(375,383,427,402,378,'E1',{side:'r'});dimV(441,481,427,378,402,'E3',{side:'r'});lines(74,548,['E1 / E2 / E3 TAKE MAXIMUM OF BOTH LAYERS.','BORDER B IS REAL; SHADOW ADDS NO LAYOUT SIZE.']);
     // Footer detail shows actual control height and symbolic widths, including pending indicator.
     at(8.45,.012,.4);title(871,476,'FOOTER · IDLE / PENDING','SCALE 1.5:1 · HUG WIDTHS ARE SCHEMATIC');
-    const fx=652,fy=522;rr(fx,fy,156,51,12,'hug');slotLabel(fx,fy,156,51,'CANCEL · HUG');rr(fx+168,fy,225,51,12,'hug');xbox(fx+268.5,fy+13.5,24,24);line(fx+280.5,fy-7,fx+280.5,fy+58,'cl');dimV(fy,fy+51,fx-27,fx,fx,'H3',{side:'l'});dimH(fx+156,fx+168,fy-17,fy,fy,'S5');dimH(fx+268.5,fx+292.5,fy+73,fy+37.5,fy+37.5,'I2');nb(1080,fy+26,3);lines(635,625,['PENDING: I2 CENTERED; HIDDEN CHILDREN RETAIN HUG WIDTH.','LOADER: LOCAL / PROVIDER / FALLBACK. PEERS DISABLED, STILL FOCUSABLE.','IDLE LABEL PAD: S6 · OPTIONAL ICON GAP: S7 · FRAME: ARIA-BUSY.']);
+    const fx=652,fy=522;rr(fx,fy,156,51,12,'hug');slotLabel(fx,fy,156,51,'CANCEL · HUG');rr(fx+168,fy,225,51,12,'hug');line(fx+280.5,fy-7,fx+280.5,fy+58,'cl');classicLoader(fx+268.5,fy+13.5,24);dimV(fy,fy+51,fx-27,fx,fx,'H3',{side:'l'});dimH(fx+156,fx+168,fy-17,fy,fy,'S5');dimH(fx+268.5,fx+292.5,fy+73,fy+37.5,fy+37.5,'I2');nb(1080,fy+26,3);lines(635,625,['PENDING: I2 CENTERED; HIDDEN CHILDREN RETAIN HUG WIDTH.','LOADER: LOCAL / PROVIDER / FALLBACK. PEERS DISABLED, STILL FOCUSABLE.','IDLE LABEL PAD: S6 · OPTIONAL ICON GAP: S7 · FRAME: ARIA-BUSY.']);
     // Media construction: shared center icon box and explicit independent radii.
     at(8.7,.014,.4);title(665,684,'DETAIL A · MEDIA','SCALE 2.4:1 · DECORATIVE');rr(617,736,96,96,24,'hug');xbox(641,760,48,48);line(606,784,724,784,'cl');line(665,725,665,843,'cl');dimH(617,713,715,736,736,'Z1');dimH(641,689,864,808,808,'I1');callout(629,784,577,822,'S8',-1);rad(713,736,24,'tr','R2',18);
     // Compact responsive plan. Width intentionally schematic, kept independent of text.
@@ -167,13 +176,13 @@ kit.scene('drawing', {
     yy=table(xx,yy,'SPACING',[
       ['B','surface border','1'],['S1','layout padding','24'],['S2','layout / body gap','16'],['S3','header row gap','6'],['S4','media → text (≥BP)','16'],['S5','footer control gap','8'],['S6','button inline pad','14; icon-facing side: 12'],['S7','button icon → label','10'],['S8','media icon inset','(Z1 − I1) ÷ 2 = 10'],['S9','media margin (<BP)','8; plus grid row gap S3']]);
     yy=table(xx,yy,'SIZE / CONTENT-DRIVEN GEOMETRY',[
-      ['W','surface width','min(512, containing width − 32)'],['WC','layout inner width','W − 2·B − 2·S1'],['Z1 / I1','media / icon','40 / 20'],['I2','button / loader icon','16 (default md)'],['H3','button height','34 (default md)'],['HT / HD','title / description','24·title lines / 20·description lines'],['H1','desktop media header','max(Z1, HT + S3 + HD)'],['H2','footer (N controls)','H3; <BP: N·H3 + (N−1)·S5'],['H','shown composition','2·B + 2·S1 + H1 + S2 + H2'],['N','footer controls','caller-defined; 2 shown'],['T1','button hit target','34 (md; no extra target layer)'],['BP','responsive breakpoint','640; JS phone query ≤639']]);
+      ['W','surface width','min(512, containing width − 32)'],['WC','layout inner width','W − 2·B − 2·S1'],['Z1 / I1','media / icon','40 / 20'],['I2','button / loader icon','16 (default md)'],['H3','button height','34 (default md)'],['HT / HD','title / description','24·title lines / 20·description lines'],['H1','desktop media header','max(Z1, HT + S3 + HD)'],['H2','footer (N controls)','H3; <BP: N·H3 + (N−1)·S5'],['H','shown composition','2·B + 2·S1 + H1 + S2 + H2'],['N','footer controls','caller-defined; 2 shown'],['T1','MD button hit','Button width × 34'],['BP','responsive breakpoint','sm ≥ 40rem (640px); JS phone ≤639px']]);
     yy=table(xx,yy,'RADII / LAYERS',[
-      ['R1','popup surface','7'],['R2','media','10'],['R3','button','8 (default md)'],['R4','inner border edge','R1 − B = 6'],['A1','scrim opacity','50%; nested 25%'],['F1 / F2','scrim / glass blur','8 / 12']]);
+      ['R1','popup surface','7'],['R2','media','10'],['R3','button','8 (default md)'],['R4','inner border edge','R1 − B = 6'],['A1','scrim opacity','50%; nested 25%'],['F1 / F2','glass / scrim blur','12 / 8']]);
     yy=table(xx,yy,'SHADOW · LIGHT THEME / TWO LAYERS',[
-      ['Y','offset-y','8 / 16'],['BL','blur','16 / 32'],['SP','spread','−6 / −8'],['E1','nominal top','max(BL + SP − Y) = 8'],['E2','nominal side','max(BL + SP) = 24'],['E3','nominal bottom','max(BL + SP + Y) = 40']]);
-    yy=table(xx,yy,'VIEWPORT / UNDEFINED POLICY',[
-      ['V1','viewport reserve','16'],['MH','popup max-height','100dvh − 2·V1'],['MH2','inner frame limit','MH − 2·B'],['T2','product touch policy','[TBD]'],['KO','external clear space','[TBD] beyond viewport reserve']]);
+      ['Key','Y / BL / SP','Offset / blur / spread'],['SH1','Lift','8 / 16 / −6'],['SH2','Ambient','16 / 32 / −8'],['E1','nominal top','max(BL + SP − Y) = 8'],['E2','nominal side','max(BL + SP) = 24'],['E3','nominal bottom','max(BL + SP + Y) = 40']]);
+    yy=table(xx,yy,'VIEWPORT / CALLER POLICY',[
+      ['V1','viewport reserve','16'],['MH','popup max-height','100dvh − 2·V1'],['MH2','inner frame limit','MH − 2·B'],['T2','Extra target minimum','No component minimum'],['KO','external clear space','Caller-defined beyond reserve']]);
     at(9.7,.015,.4);lines(1260,941,['SOURCE: ALERT-DIALOG MODULES · DIALOG SHARED / VARIANTS','BUTTON VARIANTS · GLOBALS.CSS · LIVE DESKTOP / PHONE AUDIT'],'source',14);
     window.drawingAudit={sourceDate:'2026-11-14',maxWidth:512,padding:24,media:40,icon:20,tableBottom:yy-29,unknowns:['product touch target policy','external clear space beyond viewport reserve']};
 

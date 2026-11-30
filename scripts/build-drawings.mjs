@@ -112,14 +112,16 @@ function render(slug, html) {
       if (attr.value.includes("url(#")) el.setAttribute(attr.name, attr.value.replaceAll("url(#", `url(#${slug}-`));
     }
   }
-  const label = svg.querySelector("title")?.textContent;
+  const title = svg.querySelector(":scope > title");
+  const label = svg.getAttribute("aria-label")?.trim() || title?.textContent.trim();
+  if (!label) throw new Error(`${slug}: svg#sheet needs an accessible name`);
   svg.removeAttribute("id");
   svg.removeAttribute("aria-labelledby");
   svg.setAttribute("data-drawing", slug);
   svg.setAttribute("xmlns", "http://www.w3.org/2000/svg");
-  if (label) svg.setAttribute("aria-label", label);
-  svg.querySelector("title")?.remove();
-  svg.querySelector("desc")?.remove();
+  svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", label);
+  title?.remove();
 
   const style = document.createElement("style");
   style.textContent = [

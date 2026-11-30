@@ -16,7 +16,7 @@
 h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-transform:uppercase;margin:8px 0 0}
 .v{margin-top:6px;font-size:12px;line-height:1.5;letter-spacing:.05em;text-transform:uppercase}.scope{font-size:10.5px;line-height:1.6;max-width:460px}
 .tb .notes{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:22px;border-right:0;font-size:10.5px;line-height:1.9;text-transform:uppercase;letter-spacing:.035em}
-.notes strong{font-size:12px;letter-spacing:.06em}.notes strong span{font-size:10px;font-weight:400}.notes ol{padding-left:18px;margin:5px 0 0}
+.notes strong{font-size:12px;letter-spacing:.06em}.notes strong span{font-size:10.5px;font-weight:400}.notes ol{padding-left:18px;margin:5px 0 0}
 .tb .figs{grid-column:1/-1;display:grid;grid-template-columns:repeat(7,1fr);padding:14px 16px;border:0}
 .figs>div{padding-left:16px;border-left:.8px solid var(--ink)}.figs>div:first-child{padding-left:0;border-left:0}.figs .v{font-size:18px;text-transform:none;letter-spacing:0;white-space:nowrap}
 .scroll{overflow-x:auto;background:var(--sheet);border-radius:16px}svg{display:block;width:100%;min-width:1100px;height:auto}
@@ -41,7 +41,7 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
 .dt{font:400 11px var(--f);fill:var(--ink);paint-order:stroke;stroke:var(--sheet);stroke-width:4px;stroke-linejoin:round}
 .dts{font:400 9.5px var(--f);fill:var(--ink2);letter-spacing:.06em;text-transform:uppercase;paint-order:stroke;stroke:var(--sheet);stroke-width:3px}
 .sl{font:400 9px var(--f);fill:var(--ink2);letter-spacing:.08em;text-transform:uppercase}
-.nt{font:400 11.5px var(--f);fill:var(--ink);letter-spacing:.06em;text-transform:uppercase}
+.nt{font:400 10.5px var(--f);fill:var(--ink);letter-spacing:.06em;text-transform:uppercase}
 .nth{font:700 13px var(--f);fill:var(--ink);letter-spacing:.06em}
 .vt{font:400 12px var(--f);fill:var(--ink);letter-spacing:.1em;text-transform:uppercase}
 .vtb{font:400 20px var(--f);fill:var(--ink);letter-spacing:.06em}
@@ -49,14 +49,14 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
 .nbt{font:400 9.5px var(--f);fill:var(--ink)}
 .lead{stroke:var(--ink);stroke-width:.7;fill:none}
 .dot{fill:var(--ink)}
-.th{font:400 10.5px var(--f);fill:var(--ink);letter-spacing:.05em;text-transform:uppercase}
-.tc{font:400 10.5px var(--f);fill:var(--ink)}
+.th{font:600 9.5px var(--f);fill:var(--ink);letter-spacing:.05em;text-transform:uppercase}
+.tc{font:400 10px var(--f);fill:var(--ink);text-transform:none}
 .tbk{font:400 7px var(--f);fill:var(--ink2);letter-spacing:.04em;text-transform:uppercase}
 .tbt{font:700 15px var(--f);fill:var(--ink)}
 .tbv{font:400 17px var(--f);fill:var(--ink);letter-spacing:.06em}
 
 
-.tc{font-size:10px}.iso *{vector-effect:non-scaling-stroke}.nt{font-size:10.5px;letter-spacing:.035em}.source{font:400 10px var(--f);fill:var(--ink2)}
+.iso *{vector-effect:non-scaling-stroke}.nt{font-size:10.5px;letter-spacing:.035em}.source{font:400 10px var(--f);fill:var(--ink2)}
 .accent-free{fill:#555;stroke:var(--ink);stroke-width:1}.faint{fill:#fafafa;stroke:#aaa;stroke-width:.55}
 .rule{stroke:#ccc;stroke-width:.55}.white-label{font:400 9px var(--f);fill:#fff;letter-spacing:.08em}
 @media(max-width:760px){.wrap{padding:12px}.tb{grid-template-columns:1fr 1fr}.tb .big{grid-column:1/-1;grid-row:auto}.tb .notes{grid-template-columns:1fr;gap:0}.tb .figs{grid-template-columns:repeat(2,1fr);gap:16px}.figs>div:nth-child(odd){border-left:0;padding-left:0}h1{font-size:32px}.foot{flex-wrap:wrap}}
@@ -72,7 +72,7 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
  <div><div class="lbl">Units</div><div class="v">CSS px · root 16 px</div></div>
  <div><div class="lbl">Scale</div><div class="v">As noted · do not scale</div></div>
  <div><div class="lbl">Source</div><div class="v">Local component source<br>+ measured browser layout</div></div>
- <div class="notes"><div><strong>Notes: <span>(unless otherwise specified)</span></strong><ol><li>Use variable tables; screen and printed sizes are not authoritative.</li><li>Dimensions use border-box geometry. Slots replace all real content.</li><li>HUG widths are schematic; FLEX takes remaining space; FILL spans its parent.</li></ol></div><div><strong aria-hidden="true">&nbsp;</strong><ol start="4"><li>Baseline: light theme, default spacing, settled motion and default input.</li><li>Nominal dimensions round browser subpixels. Formulas describe the source.</li><li>[TBD] means unspecified. Grayscale distinguishes structure, not color tokens.</li></ol></div></div>
+ <div class="notes"><div><strong>Notes: <span>(unless otherwise specified)</span></strong><ol><li>Use variable tables; screen and printed sizes are not authoritative.</li><li>Dimensions use border-box geometry. Slots replace all real content.</li><li>HUG widths are schematic; FLEX takes remaining space; FILL spans its parent.</li></ol></div><div><strong aria-hidden="true">&nbsp;</strong><ol start="4"><li>Baseline: light theme, default spacing, settled motion and default input.</li><li>Nominal dimensions round browser subpixels. Formulas describe the source.</li><li>Grayscale distinguishes structural layers.</li></ol></div></div>
  <div class="figs"><div><div class="lbl">W · width</div><div class="v">caller-defined</div></div><div><div class="lbl">S1 · field gap</div><div class="v">6</div></div><div><div class="lbl">S2 · row gap</div><div class="v">12</div></div><div><div class="lbl">H3 · input</div><div class="v">34</div></div><div><div class="lbl">H4 · line</div><div class="v">20</div></div><div><div class="lbl">I1 · status</div><div class="v">16</div></div><div><div class="lbl">H1 · one error</div><div class="v">h3 + 3·h4 + 3·s1</div></div></div>
 </header>
 <div class="scroll"><svg id="sheet" viewBox="0 0 1700 1060" role="img" aria-labelledby="drawing-title drawing-desc"></svg></div>
@@ -100,8 +100,8 @@ function slotLabel(x,y,w,h,l,al){tx(al==='l'?x+6:x+w/2,y+h/2+3.2,l,'sl',{'text-a
 function title(x,y,t,s){tx(x,y,t,'vt',{'text-anchor':'middle'});if(s)tx(x,y+14,s,'dts',{'text-anchor':'middle'})}
 function notes(list,extra){const NX=50,NY=58;tx(NX,NY,'NOTES:','nth');tx(NX+62,NY,'(UNLESS OTHERWISE SPECIFIED)','nt');
  list.forEach(([n,t],i)=>{const y=NY+30+i*24;if(n){nb(NX+6,y-4,n);tx(NX+22,y,t,'nt')}else tx(NX,y,t,'nt')})}
-function table(x,y,ttl,rows){const ws=[40,88,96],rh=17;tx(x,y-8,ttl,'vt');
- const all=[['Code','Variable','Value']].concat(rows);all.forEach((r,i)=>{let cx2=x;r.forEach((c,j)=>{mk('rect',{x:cx2,y:y+i*rh,width:ws[j],height:rh,class:'thin'});tx(cx2+(j?ws[j]/2:6),y+i*rh+12,c,i?'tc':'th',{'text-anchor':j?'middle':'start'});cx2+=ws[j]})});return y+all.length*rh+36}
+function table(x,y,ttl,rows){const ws=[40,88,96],rh=16;tx(x,y-8,ttl,'vt');
+ const all=[['Code','Variable','Value']].concat(rows);all.forEach((r,i)=>{let cx2=x;r.forEach((c,j)=>{mk('rect',{x:cx2,y:y+i*rh,width:ws[j],height:rh,class:'thin'});tx(cx2+(j?ws[j]/2:6),y+i*rh+11.5,c,i?'tc':'th',{'text-anchor':j?'middle':'start'});cx2+=ws[j]})});return y+all.length*rh+36}
 function detailRef(cx,cy,r,lbl,lx,ly){mk('circle',{cx:cx,cy:cy,r:r,class:'ph'});const a=Math.atan2(ly-cy,lx-cx);mk('line',{x1:cx+r*Math.cos(a),y1:cy+r*Math.sin(a),x2:lx,y2:ly,class:'lead'});tx(lx+(lx<cx?-4:4),ly+4,lbl,'dts',{'text-anchor':lx<cx?'end':'start'})}
 
 // Slightly wider tables accommodate the source formulas without abbreviating them.
@@ -130,26 +130,57 @@ line(HX-20,HY+10*HK,HX+W*HK+18,HY+10*HK,'cl');dimH(HX,HX+16*HK,HY-25,HY+2*HK,HY+
 // Input corner and ring; Field itself paints no surface.
 at(8.5,.012,.45);const AX=90,AY=370,AK=4;rr(AX-12,AY-12,344,160,44,'env');rr(AX,AY,320,136,32,'obj');rr(AX+4,AY+4,312,128,28,'thin');rr(AX+52,AY+28,216,80,0,'slot');slotLabel(AX+52,AY+28,216,80,'VALUE SLOT');dimH(AX,AX+4,AY+166,AY+136,AY+136,'B',{dx:-14});dimH(AX+4,AX+52,AY+166,null,AY+108,'S6');dimV(AY,AY+136,AX-30,AX,AX,'H3');rad(AX,AY,32,'tl','R1',24);callout(AX+7,AY+12,AX+83,AY-30,'R2 = R1−B',1);callout(AX+320,AY+70,AX+350,AY+104,'E1',1);title(AX+160,AY+214,'Detail A · sample control corner','Scale 4:1 · Input default; no Field border or shadow');
 // Status occupancy and error/list architecture.
-at(8.6,.01,.4);const SX=70,SY=820;rr(SX,SY,64,64,0,'slot');xbox(SX,SY,64,64);rr(SX+110,SY,64,64,0,'slot');mk('circle',{cx:SX+142,cy:SY+32,r:27,class:'thin'});line(SX+128,SY+32,SX+139,SY+43);line(SX+139,SY+43,SX+158,SY+22);dimH(SX,SX+64,SY-20,SY,SY,'I1');title(SX+90,SY+96,'Status · shared icon box','Scale 4:1 · two absolute icons, one visible');lines(SX,SY+128,['VALID: DIRTY + VALID → OPACITY 1, SCALE 1','INVALID: INVALID → OPACITY 1, SCALE 1','REST / EXIT: OPACITY 0; SCALE RETURNS TO .75']);
+at(8.6,.01,.4);const SX=70,SY=820;
+function statusBox(x,state){
+  const side=64;
+  rr(x,SY,side,side,0,'slot');
+  tx(x+side/2,SY+79,state,'dts',{'text-anchor':'middle'});
+  // Lucide's 24-unit artwork inside the enlarged 16 px FieldStatus box.
+  return mk('g',{transform:'translate('+x+','+SY+') scale('+side/24+')','stroke-linecap':'round','stroke-linejoin':'round'});
+}
+const ink={class:'thin',style:'stroke-width:2'};
+const valid=statusBox(SX,'VALID');
+mk('circle',{...ink,cx:12,cy:12,r:10},valid);
+mk('path',{...ink,d:'m16 9-5.5 5.5L8 12'},valid);
+const invalid=statusBox(SX+110,'INVALID');
+mk('path',{...ink,d:'M15.312 2a2 2 0 0 1 1.414.586l4.688 4.688A2 2 0 0 1 22 8.688v6.624a2 2 0 0 1-.586 1.414l-4.688 4.688a2 2 0 0 1-1.414.586H8.688a2 2 0 0 1-1.414-.586l-4.688-4.688A2 2 0 0 1 2 15.312V8.688a2 2 0 0 1 .586-1.414l4.688-4.688A2 2 0 0 1 8.688 2z'},invalid);
+mk('path',{...ink,d:'M12 8v4'},invalid);
+mk('path',{...ink,d:'M12 16h.01'},invalid);
+dimH(SX,SX+64,SY-20,SY,SY,'I1');title(SX+90,SY+96,'Status · shared icon box','Scale 4:1 · two absolute icons, one visible');lines(SX,SY+128,['VALID: DIRTY + VALID → OPACITY 100%, SCALE 1','INVALID: INVALID → OPACITY 100%, SCALE 1','REST / EXIT: OPACITY 0%; SCALE RETURNS TO .75']);
 const EX=400,EY=870;rr(EX,EY,270,30,0,'slot');slotLabel(EX,EY,270,30,'ERROR SLOT · WRAPS','l');rr(EX,EY+56,270,63,0,'slot');for(let j=0;j<2;j++){mk('circle',{cx:EX+9,cy:EY+71+j*33,r:2,class:'dot'});rr(EX+24,EY+56+j*33,246,30,0,'slot');slotLabel(EX+24,EY+56+j*33,246,30,'MESSAGE SLOT','l')};dimH(EX,EX+24,EY+141,EY+119,EY+119,'S8');dimV(EY+86,EY+89,EX+290,EX+270,EX+270,'S9',{side:'r'});title(EX+135,EY-25,'Error alternatives','Scale 1.5:1 · one message / deduplicated list');
 // Set/group hierarchy.
 at(8.65,.01,.4);{const GX=780,GW=380;title(GX+GW/2,738,'Field compositions · icons + buttons','Scale 1:1 · MD · input H3 = 34 · label → control S1');
  // 24-unit lucide paths drawn at icon size.
  const icon=(x,y,s,paths,circles=[])=>{const g=mk('g',{transform:'translate('+x+','+y+') scale('+s+')'});for(const d of paths)mk('path',{d,class:'thin',style:'fill:none;stroke-width:1.8'},g);for(const [cx,cy,r] of circles)mk('circle',{cx,cy,r,class:'thin',style:'fill:none;stroke-width:1.8'},g);};
- const field=(yy,tag)=>{rr(GX,yy,120,16,0,'slot');slotLabel(GX,yy,120,16,'LABEL SLOT','l');tx(GX+GW,yy+12,tag,'dts',{'text-anchor':'end'});rr(GX,yy+22,GW,34,8,'obj');};
+ const labelHeight=20, gap=6;
+ const field=(labelY,tag)=>{
+   const inputY=labelY+labelHeight+gap;
+   rr(GX,labelY,120,labelHeight,0,'slot');
+   slotLabel(GX,labelY,120,labelHeight,'LABEL SLOT','l');
+   tx(GX+GW,labelY+14,tag,'dts',{'text-anchor':'end'});
+   rr(GX,inputY,GW,34,8,'obj');
+   return inputY;
+ };
  // Start icon: Search inside the leading edge.
- let yy=768;field(yy,'START ICON');icon(GX+12,yy+31,.6667,['m21 21-4.3-4.3'],[[11,11,8]]);rr(GX+38,yy+32,GW-50,14,0,'slot');slotLabel(GX+38,yy+32,GW-50,14,'VALUE · FLEX','l');
+ const startY=field(768,'START ICON');
+ icon(GX+12,startY+9,16/24,['m21 21-4.3-4.3'],[[11,11,8]]);
+ rr(GX+38,startY+10,GW-50,14,0,'slot');slotLabel(GX+38,startY+10,GW-50,14,'VALUE · FLEX','l');
  // End action: an icon button inside the trailing edge.
- yy=846;field(yy,'END ACTION · ICON BUTTON');rr(GX+12,yy+32,GW-60,14,0,'slot');slotLabel(GX+12,yy+32,GW-60,14,'VALUE · FLEX','l');rr(GX+GW-34,yy+27,26,24,6,'thin');icon(GX+GW-27,yy+33,.5,['M18 6 6 18','m6 6 12 12']);
+ const clearY=field(846,'END ACTION · ICON BUTTON');
+ rr(GX+13,clearY+10,GW-51,14,0,'slot');slotLabel(GX+13,clearY+10,GW-51,14,'VALUE · FLEX','l');
+ rr(GX+GW-29,clearY+5,24,24,3,'thin');icon(GX+GW-24,clearY+10,14/24,['M18 6 6 18','m6 6 12 12']);
  // Joined button: input and button in one Button Group frame.
- yy=924;field(yy,'JOINED BUTTON · BUTTON GROUP');line(GX+GW-96,yy+22,GX+GW-96,yy+56);rr(GX+12,yy+32,GW-130,14,0,'slot');slotLabel(GX+12,yy+32,GW-130,14,'VALUE · FLEX','l');rr(GX+GW-84,yy+32,72,14,0,'slot');slotLabel(GX+GW-84,yy+32,72,14,'LABEL');
- dimV(768+16,768+22,GX-20,GX,GX,'S1',{side:'l'});nb(GX+GW+16,760,4);}
+ const joinedY=field(924,'JOINED BUTTON · BUTTON GROUP');
+ line(GX+GW-96,joinedY,GX+GW-96,joinedY+34);
+ rr(GX+12,joinedY+10,GW-130,14,0,'slot');slotLabel(GX+12,joinedY+10,GW-130,14,'VALUE · FLEX','l');
+ rr(GX+GW-84,joinedY+10,72,14,0,'slot');slotLabel(GX+GW-84,joinedY+10,72,14,'LABEL');
+ dimV(startY-gap,startY,GX-20,GX,GX,'S1',{side:'l'});nb(GX+GW+16,760,4);}
 // Notes and variables resolve last.
-at(8.15,.008,.35);notes([[1,'Label and marker align on their text baseline.'],[2,'Error adds flow height; no space reserved at rest.'],[3,'Content flexes, min-width 0; text wraps naturally.'],[4,'Icons and buttons sit inside or join the control.'],[5,'Exploded planes are semantic, not CSS z-index.'],[6,'Control geometry belongs to the chosen control.'],[0,'FIELD HAS NO OWN BORDER, RADIUS OR SHADOW.'],[0,'WIDTH, WRAP COUNT AND TOUCH MINIMUM: [TBD].']]);
+at(8.15,.008,.35);notes([[1,'Label and marker align on their text baseline.'],[2,'Error adds flow height; no space reserved at rest.'],[3,'Content flexes, min-width 0; text wraps naturally.'],[4,'Icons and buttons sit inside or join the control.'],[0,'Exploded planes are semantic, not CSS z-index.'],[0,'Control geometry belongs to the chosen control.'],[0,'FIELD HAS NO OWN BORDER, RADIUS OR SHADOW.'],[0,'HOST WIDTH CONTROLS WRAPPING; CHILD CONTROL SETS THE HIT AREA.']]);
 at(8.4,.003,.3);let ty=table(1240,80,'Spacing · root 16px',[['S1','vertical-gap','6'],['S2','horizontal-gap','12'],['S3','content-gap','4'],['S4','marker-gap','4'],['S5','checkbox-offset','(H4−Z1)÷2 = 2'],['S6','input-pad-x','12 (+ B edge)'],['S7','set-gap','16'],['S8','error-list-inset','16'],['S9','error-list-gap','2'],['S10','group-gap','20']]);
-ty=table(1240,ty,'Size · reference composition',[['W','field-width','caller-defined [TBD]'],['Wd','demo-max-width','384'],['H1','with-one-error','H3+3·H4+3·S1 = 112'],['H2','with-description','H3+2·H4+2·S1 = 86'],['H3','sample-input','34'],['H4','single-text-line','20'],['H5','legend-line','24'],['H6','two-field-group','2·(H3+H4+S1)+S10 = 140'],['Z1','checkbox-size','16'],['I1','status-size','16'],['T1','touch-minimum','caller-defined [TBD]']]);
-ty=table(1240,ty,'Control treatment · sample Input',[['B','input-border','1'],['R1','input-radius','8'],['R2','inner-border','R1−B = 7'],['E1','focus-ring-outset','3 on each edge'],['Y','ring-offset-y','0'],['BL','ring-blur','0'],['SP','ring-spread','3']]);
-ty=table(1240,ty,'Text / motion / state',[['F1','label-size','13 / weight 500'],['F2','description-error','13 / weight 400'],['F3','legend-size','15 / weight 600'],['D1','base-duration','200ms; reduced 1ms'],['D2','error-blur','2 → 0 px on enter'],['O1','disabled-field','opacity .5']]);
+ty=table(1240,ty,'Size · reference composition',[['W','field-width','Caller-defined'],['Wd','demo-max-width','384'],['H1','with-one-error','H3+3·H4+3·S1 = 112'],['H2','with-description','H3+2·H4+2·S1 = 86'],['H3','sample-input','34'],['H4','single-text-line','20'],['H5','legend-line','24'],['H6','two-field-group','2·(H3+H4+S1)+S10 = 140'],['Z1','checkbox-size','16'],['I1','status-size','16'],['T1','Control hit area','Set by child control']]);
+ty=table(1240,ty,'Control treatment · sample Input',[['B','input-border','1'],['R1','input-radius','8'],['R2','inner-border','R1−B = 7'],['E1','focus-ring-outset','3 on each edge'],['Key','Y / BL / SP','Offset / blur / spread'],['SH','Focus ring','0 / 0 / 3']]);
+ty=table(1240,ty,'Text / motion / state',[['F1','label-size','13 / weight 500'],['F2','description-error','13 / weight 400'],['F3','legend-size','15 / weight 600'],['D1','base-duration','200 ms; reduced 1 ms'],['D2','error-blur','2 → 0 px on enter'],['O1','disabled-field','opacity 50%']]);
 lines(1240,ty+6,['SOURCE: FIELD.TSX + FIELD.VARIANTS.TS','SAMPLE: INPUT / CHECKBOX VARIANTS','TOKENS: APP/GLOBALS.CSS · ROOT 16PX','DEMO: INSPECTOR/ENTRIES/FIELD.TSX','ALL CONTENT WIDTHS ARE SCHEMATIC.']);
 const sc=.85,TX=265,TY=688,gap=32,ia=.94*sc,ib=.17*sc,ic=-.34*sc,id=.47*sc;
 const P=(x,y,z)=>[TX+ia*x+ic*y,TY+ib*x+id*y-z];
@@ -159,5 +190,5 @@ q=layer(gap,4.7);rr(0,26,W,34,8,'obj',q);
 q=layer(gap*2,4.8);rr(0,0,190,20,0,'slot',q);rr(194,0,55,20,0,'slot',q);rr(13,33,340,20,0,'slot',q);
 q=layer(gap*3,4.9);rr(0,66,W,20,0,'slot',q);rr(0,92,W,20,0,'slot',q);
 at(6.0,.025,.4);[[0,0],[W,0],[W,H],[0,H]].forEach(([x,y])=>{let a=P(x,y,0),b=P(x,y,gap*3);line(...a,...b,'ph')});
-at(6.25,.03,.45);[[0,'FLOW BOX · UNPAINTED'],[gap,'CONTROL SURFACE'],[gap*2,'LABEL · MARKER · VALUE'],[gap*3,'DESCRIPTION · ERROR']].forEach(([z,l])=>{let p=P(0,H,z);line(p[0],p[1],185,p[1],'lead');tx(177,p[1]+3,l,'dts',{'text-anchor':'end'})});nb(570,720,5);title(390,810,'Exploded semantic layers','Axonometric · separation schematic');
+at(6.25,.03,.45);[[0,'FLOW BOX · UNPAINTED'],[gap,'CONTROL SURFACE'],[gap*2,'LABEL · MARKER · VALUE'],[gap*3,'DESCRIPTION · ERROR']].forEach(([z,l])=>{let p=P(0,H,z);line(p[0],p[1],185,p[1],'lead');tx(177,p[1]+3,l,'dts',{'text-anchor':'end'})});title(390,810,'Exploded semantic layers','Axonometric · separation schematic');
 document.querySelectorAll(".iso *").forEach(e=>e.setAttribute("vector-effect","non-scaling-stroke"));})();</script></body></html>

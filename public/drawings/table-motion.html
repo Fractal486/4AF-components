@@ -12,7 +12,7 @@
 </style>
 <style id="scene-css">#stage { --ground:#ffffff; --main:#111111; --second:#111111; --accent:#767676; color:var(--second); font-family:var(--sans, system-ui, sans-serif) }
 .ground { position:absolute; inset:0; background:var(--ground) }
-.dw-cam { position:absolute; left:0; top:0; width:1900px; height:1060px; transform-origin:0 0 }
+.dw-cam { position:absolute; left:0; top:0; width:1700px; height:1060px; transform-origin:0 0 }
 .dw-svg { position:absolute; left:0; top:0; overflow:visible; --u:1 }
 .dw-svg text { font-family:var(--sans, system-ui, sans-serif); text-transform:uppercase }
 .dw-svg .border { fill:none; stroke:var(--main); stroke-width:1.2 }
@@ -63,32 +63,32 @@
 <script id="scene-js">const { seg, lerp, eo, eio, clamp01 } = kit;
 const DW_NS = 'http://www.w3.org/2000/svg';
 const DW_CAM = [
-{t:0,cx:817,cy:167,z:4.4},{t:2.3,cx:821,cy:171,z:4.22},
-{t:4.2,cx:958,cy:294,z:1.85},{t:4.8,cx:958,cy:298,z:1.83},
-{t:6.9,cx:455,cy:793,z:2.1},{t:7.6,cx:457,cy:795,z:2.08},
-{t:9.4,cx:950,cy:530,z:.998},{t:13,cx:950,cy:530,z:.988}];
+{t:0,cx:717,cy:167,z:4.4},{t:2.3,cx:721,cy:171,z:4.22},
+{t:4.2,cx:858,cy:294,z:1.85},{t:4.8,cx:858,cy:298,z:1.83},
+{t:6.9,cx:355,cy:743,z:2.1},{t:7.6,cx:357,cy:745,z:2.08},
+{t:9.4,cx:850,cy:530,z:.998},{t:13,cx:850,cy:530,z:.988}];
 kit.scene('table', {
   init(kit) {
     kit.css('.dw-svg .dt{font-size:11px;fill:var(--main);paint-order:stroke;stroke:var(--ground);stroke-width:4px;stroke-linejoin:round}' +
       '.dw-svg .dts{font-size:9.5px;fill:color-mix(in srgb,var(--second) 75%,var(--ground));letter-spacing:.06em;paint-order:stroke;stroke:var(--ground);stroke-width:3px}' +
       '.dw-svg .sl{font-size:9px;fill:color-mix(in srgb,var(--second) 75%,var(--ground));letter-spacing:.08em}' +
-      '.dw-svg .nt{font-size:11.5px;fill:var(--main);letter-spacing:.06em}.dw-svg .nth{font-size:13px;font-weight:700;fill:var(--main);letter-spacing:.06em}' +
+      '.dw-svg .nt{font-size:10.5px;fill:var(--main);letter-spacing:.06em}.dw-svg .nth{font-size:13px;font-weight:700;fill:var(--main);letter-spacing:.06em}' +
       '.dw-svg .vt{font-size:12px;fill:var(--main);letter-spacing:.1em}.dw-svg .nbt{font-size:9.5px;fill:var(--main)}' +
-      '.dw-svg .th{font-size:10.5px;fill:var(--main);letter-spacing:.05em}.dw-svg .tc{font-size:10.5px;fill:var(--main);text-transform:none}');
-    kit.css('.dw-svg{--sheet:#fff;--ink:#111;--ink2:#444;--ink3:#7a7a7a;--fill:#f3f3f3;--fill2:#e6e6e6;--f:Helvetica,Arial,sans-serif}.dw-svg .tc{font-size:10px}.dw-svg .nt{font-size:10.5px;letter-spacing:.035em}.dw-svg .source{font-size:10px;fill:#444;text-transform:none}.dw-svg .faint{fill:#fafafa;stroke:#aaa;stroke-width:.55}');
+      '.dw-svg .th{font-size:9.5px;fill:var(--main);letter-spacing:.05em;font-weight:600;text-transform:uppercase}.dw-svg .tc{font-size:10px;fill:var(--main);text-transform:none}');
+    kit.css('.dw-svg{--sheet:#fff;--ink:#111;--ink2:#444;--ink3:#7a7a7a;--fill:#f3f3f3;--fill2:#e6e6e6;--f:Helvetica,Arial,sans-serif}.dw-svg .nt{font-size:10.5px;letter-spacing:.035em}.dw-svg .source{font-size:10px;fill:#444;text-transform:none}.dw-svg .faint{fill:#fafafa;stroke:#aaa;stroke-width:.55}');
     const root = kit.h('<div class="ground"><div class="dw-cam"></div></div>');
     kit.stage.append(root);
     const camEl = root.querySelector('.dw-cam');
     this.cam = camEl.style;
     const svg = document.createElementNS(DW_NS, 'svg');
-    svg.setAttribute('viewBox', '0 0 1900 1060'); svg.setAttribute('width', '1900'); svg.setAttribute('height', '1060'); svg.setAttribute('class', 'dw-svg');
+    svg.setAttribute('viewBox', '0 0 1700 1060'); svg.setAttribute('width', '1700'); svg.setAttribute('height', '1060'); svg.setAttribute('class', 'dw-svg');
     camEl.appendChild(svg);
     const REG = this.reg = []; let sv = svg, CUR = { a: 0, s: 0, d: .6, i: 0 }, noreg = 0;
     const at = (a, s, d) => { CUR = { a: a, s: s || 0, d: d || .6, i: 0 }; };
     const kind = (e, t) => { if (t === 'text') return 'f'; const c = ' ' + (e.getAttribute('class') || '') + ' ';
       if (/ (slot|ph|cl|env|hs) /.test(c) || (e.getAttribute('fill') || '').indexOf('url') === 0) return 'f'; return 'd'; };
-    function mk(t, a, p) { const e = document.createElementNS(DW_NS, t); for (const k in a) if (a[k] != null) e.setAttribute(k, a[k]); (p || sv).appendChild(e);
-      if (!noreg && t !== 'g') { const s = CUR.a + CUR.i * CUR.s; CUR.i++; const k = kind(e, t); if (k === 'd') e.setAttribute('pathLength', '1'); e.style.opacity = 0; REG.push({ e: e, a: s, b: s + CUR.d, k: k, last: -1 }); }
+    function mk(t, a, p, sameTimeAsPrevious = false) { const e = document.createElementNS(DW_NS, t); for (const k in a) if (a[k] != null) e.setAttribute(k, a[k]); (p || sv).appendChild(e);
+      if (!noreg && t !== 'g') { const index = sameTimeAsPrevious ? CUR.i - 1 : CUR.i++; const s = CUR.a + index * CUR.s; const k = kind(e, t); if (k === 'd') e.setAttribute('pathLength', '1'); e.style.opacity = 0; REG.push({ e: e, a: s, b: s + CUR.d, k: k, last: -1 }); }
       return e; }
     function tx(x, y, s, c, a, p) { const t = mk('text', Object.assign({ x: x, y: y, class: c || 'dt' }, a || {}), p); t.textContent = s; return t; }
     noreg = 1; const d = mk('defs', {}); const m = mk('marker', { id: 'dwar', viewBox: '0 0 10 10', refX: 10, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse', markerUnits: 'userSpaceOnUse' }, d);
@@ -96,10 +96,14 @@ kit.scene('table', {
     const pt = mk('pattern', { id: 'dwhat', width: 5, height: 5, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, d); mk('line', { x1: 0, y1: 0, x2: 0, y2: 5, class: 'hl' }, pt); noreg = 0;
     const A = 'url(#dwar)', HAT = 'url(#dwhat)';
     function dimH(x1, x2, y, e1, e2, l, o) { o = o || {}; [[x1, e1], [x2, e2]].forEach(([x, e]) => { if (e == null) return; const s = Math.sign(y - e) || 1; mk('line', { x1: x, y1: e + s * 3, x2: x, y2: y + s * 5, class: 'ext' }); });
-      if (x2 - x1 >= 28) mk('line', { x1: x1, y1: y, x2: x2, y2: y, class: 'dl', 'marker-start': A, 'marker-end': A }); else { mk('line', { x1: x1 - 13, y1: y, x2: x1, y2: y, class: 'dl', 'marker-end': A }); mk('line', { x1: x2 + 13, y1: y, x2: x2, y2: y, class: 'dl', 'marker-end': A }); }
+      if (x2 - x1 >= 28) mk('line', { x1: x1, y1: y, x2: x2, y2: y, class: 'dl', 'marker-start': A, 'marker-end': A }); else { mk('line', { x1: x1 - 13, y1: y, x2: x1, y2: y, class: 'dl', 'marker-end': A }); mk('line', { x1: x2 + 13, y1: y, x2: x2, y2: y, class: 'dl', 'marker-end': A });
+        mk('line', { x1, y1: y, x2, y2: y, class: 'dl' }, undefined, true);
+      }
       tx((x1 + x2) / 2 + (o.dx || 0), (o.below ? y + 13 : y - 4) + (o.dy || 0), l, o.c || 'dt', { 'text-anchor': 'middle' }); }
     function dimV(y1, y2, x, e1, e2, l, o) { o = o || {}; [[y1, e1], [y2, e2]].forEach(([y, e]) => { if (e == null) return; const s = Math.sign(x - e) || 1; mk('line', { x1: e + s * 3, y1: y, x2: x + s * 5, y2: y, class: 'ext' }); });
-      if (y2 - y1 >= 28) mk('line', { x1: x, y1: y1, x2: x, y2: y2, class: 'dl', 'marker-start': A, 'marker-end': A }); else { mk('line', { x1: x, y1: y1 - 13, x2: x, y2: y1, class: 'dl', 'marker-end': A }); mk('line', { x1: x, y1: y2 + 13, x2: x, y2: y2, class: 'dl', 'marker-end': A }); }
+      if (y2 - y1 >= 28) mk('line', { x1: x, y1: y1, x2: x, y2: y2, class: 'dl', 'marker-start': A, 'marker-end': A }); else { mk('line', { x1: x, y1: y1 - 13, x2: x, y2: y1, class: 'dl', 'marker-end': A }); mk('line', { x1: x, y1: y2 + 13, x2: x, y2: y2, class: 'dl', 'marker-end': A });
+        mk('line', { x1: x, y1, x2: x, y2, class: 'dl' }, undefined, true);
+      }
       const c = (y1 + y2) / 2; if (o.side) { const r = o.side === 'r'; tx(r ? x + 6 : x - 6, c + 4, l, o.c || 'dt', { 'text-anchor': r ? 'start' : 'end' }); } else tx(x - 5, c, l, o.c || 'dt', { 'text-anchor': 'middle', transform: 'rotate(-90 ' + (x - 5) + ' ' + c + ')' }); }
     function callout(px, py, ex, ey, l, dir, c) { const s = dir || (ex >= px ? 1 : -1); mk('circle', { cx: px, cy: py, r: 1.8, class: 'dot' }); mk('polyline', { points: px + ',' + py + ' ' + ex + ',' + ey + ' ' + (ex + s * 10) + ',' + ey, class: 'lead' }); tx(ex + s * 14, ey + 4, l, c || 'dt', { 'text-anchor': s > 0 ? 'start' : 'end' }); }
     function rad(cx, cy, r, c, l, L) { const sx = c.indexOf('l') > -1 ? -1 : 1, sy = c.indexOf('t') > -1 ? -1 : 1; const ox = cx - sx * r, oy = cy - sy * r; callout(ox + sx * r * Math.SQRT1_2, oy + sy * r * Math.SQRT1_2, ox + sx * r * Math.SQRT1_2 + sx * L, oy + sy * r * Math.SQRT1_2 + sy * L, l, sx); }
@@ -109,16 +113,16 @@ kit.scene('table', {
     function title(x, y, t, s) { tx(x, y, t, 'vt', { 'text-anchor': 'middle' }); if (s) tx(x, y + 14, s, 'dts', { 'text-anchor': 'middle' }); }
     function xbox(x, y, w, h, p) { mk('rect', { x: x, y: y, width: w, height: h, class: 'thin' }, p); mk('path', { d: 'M' + x + ',' + y + ' l' + w + ',' + h + ' M' + (x + w) + ',' + y + ' l' + (-w) + ',' + h, class: 'thin' }, p); }
     function detailRef(cx, cy, r, lbl, lx, ly) { mk('circle', { cx: cx, cy: cy, r: r, class: 'ph' }); const a = Math.atan2(ly - cy, lx - cx); mk('line', { x1: cx + r * Math.cos(a), y1: cy + r * Math.sin(a), x2: lx, y2: ly, class: 'lead' }); tx(lx + (lx < cx ? -4 : 4), ly + 4, lbl, 'dts', { 'text-anchor': lx < cx ? 'end' : 'start' }); }
-    function table(x, y, ttl, rows) { const ws = [40, 88, 96], rh = 17; tx(x, y - 8, ttl, 'vt'); [['Code', 'Variable', 'Value']].concat(rows).forEach((r, i) => { let c2 = x; r.forEach((c, j) => { mk('rect', { x: c2, y: y + i * rh, width: ws[j], height: rh, class: 'thin' }); tx(c2 + (j ? ws[j] / 2 : 6), y + i * rh + 12, c, i ? 'tc' : 'th', { 'text-anchor': j ? 'middle' : 'start' }); c2 += ws[j]; }); }); return y + (rows.length + 1) * rh + 36; }
+    function table(x, y, ttl, rows) { const ws = [40, 88, 96], rh = 16; tx(x, y - 8, ttl, 'vt'); [['Code', 'Variable', 'Value']].concat(rows).forEach((r, i) => { let c2 = x; r.forEach((c, j) => { mk('rect', { x: c2, y: y + i * rh, width: ws[j], height: rh, class: 'thin' }); tx(c2 + (j ? ws[j] / 2 : 6), y + i * rh + 11.5, c, i ? 'tc' : 'th', { 'text-anchor': j ? 'middle' : 'start' }); c2 += ws[j]; }); }); return y + (rows.length + 1) * rh + 36; }
     function notes(list) { tx(50, 58, 'Notes:', 'nth'); tx(112, 58, '(unless otherwise specified)', 'nt'); list.forEach(([n, t], i) => { const y = 88 + i * 24; nb(56, y - 4, n); tx(72, y, t, 'nt'); }); }
 // Slightly wider tables accommodate the source formulas without abbreviating them.
-table=function(x,y,ttl,rows){const ws=[43,125,212],rh=16;tx(x,y-9,ttl,'vt');const all=[['Code','Variable','Value / formula']].concat(rows);all.forEach((r,i)=>{let xx=x;r.forEach((c,j)=>{mk('rect',{x:xx,y:y+i*rh,width:ws[j],height:rh,class:'thin'});tx(xx+6,y+i*rh+11.5,c,i?'tc':'th');xx+=ws[j]})});return y+all.length*rh+29};
+table=function(x,y,ttl,rows){const ws=[44,125,211],rh=16;tx(x,y-9,ttl,'vt');const all=[['Code','Variable','Value / formula']].concat(rows);all.forEach((r,i)=>{let xx=x;r.forEach((c,j)=>{mk('rect',{x:xx,y:y+i*rh,width:ws[j],height:rh,class:'thin'});tx(xx+(j===0?5:6),y+i*rh+11.5,c,i?'tc':'th');xx+=ws[j]})});return y+all.length*rh+29};
 function line(x1,y1,x2,y2,c='thin',p){return mk('line',{x1,y1,x2,y2,class:c},p)}
 function cross(x,y,w,h,p){mk('rect',{x,y,width:w,height:h,class:'thin'},p);line(x,y,x+w,y+h,'thin',p);line(x+w,y,x,y+h,'thin',p)}
 function lines(x,y,items,c='dts',step=15){items.forEach((s,i)=>tx(x,y+i*step,s,c))}
 function hatch(x,y,w,h,r=0){return mk('rect',{x,y,width:w,height:h,rx:r,fill:HAT,class:'hs'})}
 
-const MOTION=true;sv=mk('g',{transform:'translate(100,0)'});
+const MOTION=true;
 // Canonical table geometry shared by the static sheet and pure-time film.
 function slab(p,kind){
  rr(0,0,576,256,7,kind==='frame'?'obj':'thin',p);
@@ -135,12 +139,12 @@ const notesData=[
  ['PIN OFFSETS SUM MEASURED LEAF-COLUMN WIDTHS.', 'LOGICAL START / END REVERSE WITH DIRECTION.'],
  ['CAPTION IS OUTSIDE THE SCROLL CONTAINER.', 'LOADING / EMPTY KEEP THE COLUMN STRUCTURE.']];
 notesData.forEach((ls,i)=>{const yy=88+i*34;nb(56,yy-4,i+1);lines(72,yy,ls,'nt',13)});
-at(8.4,.015,.4);title(245,328,'EDGE MODEL','CELL-OWNED RULES · NO DROP SHADOW');
+at(8.4,.015,.4);nb(384,410,3);title(245,328,'EDGE MODEL','CELL-OWNED RULES · NO DROP SHADOW');
 rr(90,360,300,82,7,'obj');line(91,396,389,396);line(190,361,190,441);line(290,361,290,441);
 callout(90,410,64,462,'B1',-1);callout(190,410,227,474,'B2',1);callout(250,396,270,349,'B2',1);
 lines(70,507,['BORDER-SEPARATE · BORDER-SPACING ZERO.', 'NO BORDER ON TR / THEAD / TBODY.', 'LAST BODY ROW DROPS ITS BOTTOM RULE.']);
 // Plan view: wrapper dimensions are a measured demonstration, not defaults.
-const sheet=sv;const plan=mk('g',{});sv=plan;
+const plan=mk('g',{});sv=plan;
 if(MOTION)this.plan=plan;
 const PX=570,PY=142;
 at(3.7,.025,.45);title(858,58,'PLAN · PINNED TABLE','SCALE 1:1 · SM · OPTIONAL OUTLINE / GRID · SCROLLED');
@@ -165,21 +169,21 @@ dimV(PY+256,PY+264,PX+606,PX+576,PX+576,'S3',{side:'r'});
 dimV(PY+264,PY+280,PX+640,PX+576,PX+576,'H4',{side:'r'});
 dimH(PX,PX+110,PY+316,PY+256,PY+256,'P1');dimH(PX+110,PX+476,PY+316,PY+256,PY+256,'W − P1 − P2');dimH(PX+476,PX+576,PY+316,PY+256,PY+256,'P2');
 rad(PX+576,PY,7,'tr','R1',25);nb(PX+590,PY+18,4);nb(PX-14,PY+124,5);nb(PX+590,PY+272,6);
-detailRef(PX+110,PY+102,18,'DETAIL B',PX+186,PY+95);detailRef(PX+2,PY+2,16,'DETAIL C',PX-58,PY-22);
-lines(590,493,['COLUMN WIDTHS Cᵢ: AUTO / CALLER-DEFINED; ALL [TBD].', 'WIDTH AND HEIGHT HERE ARE PROPORTIONAL TO THE DEMO.', 'HATCH = EDGE FADES; HORIZONTAL MASK PRESERVES PINS.']);
-sv=sheet;
+detailRef(PX+110,PY+102,18,'DETAIL B',PX+152,PY+75);detailRef(PX+2,PY+2,16,'DETAIL C',PX-58,PY-22);nb(1170,220,1);detailRef(PX+410,PY+184,17,'DETAIL A',PX+470,PY+212);
+lines(590,493,['COLUMN WIDTHS Cᵢ: AUTO OR CALLER-DEFINED.', 'WIDTH AND HEIGHT HERE ARE PROPORTIONAL TO THE DEMO.', 'HATCH = EDGE FADES; HORIZONTAL MASK PRESERVES PINS.']);
+sv=svg;
 // Exploded view: lift the frame, body grid, pinned cells, then the sticky header.
 at(7.05,.025,.4);title(296,588,'EXPLODED AXONOMETRIC','PROPORTIONAL · SEPARATION IS DIAGRAMMATIC');
-const IA=.564,IB=.102,IC=-.204,ID=.282,TX=232,TY=850;
+const IA=.564,IB=.102,IC=-.204,ID=.282,TX=232,TY=800;
 const layers=[['SCROLL CLIP / FRAME',0,'frame'],['FLOWING BODY + RULES',46,'body'],['OPAQUE PINNED CELLS',92,'pinned'],['STICKY HEADER',138,'header']];
 if(MOTION){
  noreg=1;this.morph=[];for(const [label,z,kind] of layers){const g=mk('g',{});slab(g,kind);this.morph.push({g,z,a:5.05+z/460});}
  noreg=0;this.flat=[1,0,0,1,PX,PY];this.iso=[IA,IB,IC,ID,TX,TY];
 }else{for(const [label,z,kind]of layers){const g=mk('g',{transform:`matrix(${IA},${IB},${IC},${ID},${TX},${TY-z})`});slab(g,kind);[...g.querySelectorAll('*')].forEach(e=>e.setAttribute('vector-effect','non-scaling-stroke'));}}
 at(6.8,.03,.45);for(const [label,z]of layers){line(215,TY-z,232,TY-z,'lead');line(70,TY-z,215,TY-z,'lead');tx(70,TY-z-7,label,'dts');}
-lines(65,965,['NO SCRIM OR ELEVATION LAYER.', 'HEADER ABOVE BODY PINS; PINNED CELLS SCROLL WITH ROWS.', 'CAPTION REMAINS BELOW THE SCROLLPORT.']);
+lines(65,940,['NO SCRIM OR ELEVATION LAYER.', 'HEADER ABOVE BODY PINS; PINNED CELLS SCROLL WITH ROWS.', 'CAPTION REMAINS BELOW THE SCROLLPORT.']);
 // Detail A: body cell vertical minimum versus content-led height.
-at(8.55,.009,.42);title(858,565,'DETAIL A · CELL DENSITY','SCALE 2:1 · MINIMUM HEIGHTS, CONTENT CAN GROW');
+at(8.55,.009,.42);nb(1135,626,2);title(858,565,'DETAIL A · CELL DENSITY','SCALE 2:1 · MINIMUM HEIGHTS, CONTENT CAN GROW');
 for(const [i,size,h,pad,py]of [[0,'SM',36,10,6],[1,'MD',44,12,8]]){
  const x=605+i*288,y=602;rr(x,y,210,h*2,0,'obj');rr(x+pad*2,y+(h-20)/2*2,210-pad*4,40,0,'slot');slotLabel(x+pad*2,y+(h-20),210-pad*4,40,'VALUE SLOT');
  dimV(y,y+h*2,x-25,x,x,'H2');dimV(y+(h-20),y+(h+20),x+235,x+210,x+210,'H5');dimH(x,x+pad*2,y+h*2+25,y+h*2,y+h*2,'S1',{dx:-9});tx(x+105,y+h*2+51,size,'dts',{'text-anchor':'middle'});
@@ -196,21 +200,21 @@ at(8.35,.0015,.4);let yy=70;const xx=1270;
 yy=table(xx,yy,'SPACING / RULES',[
  ['S1','cell pad-inline','10 / 12 (sm / md)'],['S2','body pad-block','6 / 8 (sm / md)'],['S3','caption gap','8 / 12 (sm / md)'],['B1','optional outline','1 · full border token'],['B2','cell separator','1 · 60% border token'],['G','border spacing','0 · separate model']]);
 yy=table(xx,yy,'SIZE / CONTENT GEOMETRY',[
- ['W','viewport width','FILL; caller [TBD]'],['WT','table width','≥ W; intrinsic / caller'],['Cᵢ','column width','auto / caller [TBD]'],['VH','viewport height','caller [TBD]; demo max 256'],['H1','header row minimum','36 (both densities)'],['H2','body min-height','36 / 44 (sm / md)'],['H3','footer min-height','36 (both densities)'],['H4','caption line','16 nominal'],['H5','body line','20 nominal'],['H6','empty min-height','96; rich content can grow'],['H7','skeleton height','16'],['N','loading row count','5 default'],['K','skeleton widths','96 / 64 / 112 / 80 cycle']]);
+ ['W','viewport width','Fills parent'],['WT','table width','≥ W; intrinsic / caller'],['Cᵢ','column width','Auto or caller-defined'],['VH','viewport height','Caller-defined; demo max 256'],['H1','header row minimum','36 (both densities)'],['H2','body min-height','36 / 44 (sm / md)'],['H3','footer min-height','36 (both densities)'],['H4','caption line','16 nominal'],['H5','body line','20 nominal'],['H6','empty min-height','96; rich content can grow'],['H7','skeleton height','16'],['N','loading row count','5 default'],['K','skeleton widths','96 / 64 / 112 / 80 cycle']]);
 yy=table(xx,yy,'PINNING / SCROLL EDGES',[
- ['Oᵢ','auto pin offset','sum of preceding pin widths'],['P1 / P2','pinned groups','measured visible inner edges'],['D1 / D2','hidden content','max(0, covered distance)'],['F0','maximum fade','1.75rem = 28'],['F1 / F2','horizontal fades','min(D1 / D2, F0)'],['F3','top fade','min(scrollTop, F0)'],['S4','top inset','measured header height'],['T1','scrollbar hit width','10'],['T2','rail / thumb width','T1 − 2 − 3 = 5'],['S5','rail outer inset','3'],['Z','header / pin / focus','30 / 20 / 25']]);
+ ['Oᵢ','auto pin offset','sum of preceding pin widths'],['P1 / P2','pinned groups','measured visible inner edges'],['D1 / D2','hidden content','max(0, covered distance)'],['F0','maximum fade','1.75rem = 28'],['F1 / F2','horizontal fades','min(D1 / D2, F0)'],['F3','top fade','min(scrollTop, F0)'],['S4','top inset','measured header height'],['T1','Vertical scrollbar hit','10 × track length'],['T2','rail / thumb width','10 − 2 − 3 = 5'],['S5','rail outer inset','3'],['Z','header / pin / focus','30 / 20 / 25']]);
 yy=table(xx,yy,'RADIUS / SEAM',[
- ['R1','outline radius','7 (outline enabled)'],['R2','inner clip reference','R1 − B1 = 6'],['Y','header seam offset','−1'],['BL / SP','seam blur / spread','0 / 0']]);
+ ['R1','outline radius','7 (outline enabled)'],['R2','inner clip reference','R1 − B1 = 6'],['Key','Y / BL / SP','Offset / blur / spread'],['SH','Header seam','−1 / 0 / 0']]);
 at(8.9,.01,.4);title(1437,878,'DETAIL C · OUTLINED CORNER','SCALE 4:1 · SHARED CENTER REFERENCE');
 const cx=1310,cy=924;mk('path',{d:`M${cx},${cy+65} V${cy+28} A28,28 0 0 1 ${cx+28},${cy} H${cx+100}`,class:'thin'});
 mk('path',{d:`M${cx+4},${cy+65} V${cy+28} A24,24 0 0 1 ${cx+28},${cy+4} H${cx+100}`,class:'thin'});
 line(cx+13,cy+28,cx+43,cy+28,'cl');line(cx+28,cy+13,cx+28,cy+43,'cl');callout(cx+7,cy+9,cx+72,cy-14,'R1',1);callout(cx+13,cy+13,cx+72,cy+35,'R2',1);
 lines(1462,925,['R2 IS CLIP REFERENCE.', 'NO INSET SURFACE.', 'HEADER SEAM: Y = −1', 'BL = SP = 0.'],'dts',17);
 at(8.95,.003,.4);lines(50,1022,['SOURCE: table.tsx · table.variants.ts · table-scroll-fade.ts · scroll-area · globals.css'],'source');
-lines(610,1031,['AUDIT: FOUR PRODUCTION JSX CALL SITES; DEFAULT DEMO MEASURED AT 1800PX.'],'source');
-window.drawingAudit={component:'table',sourceDate:'2026-11-14',demo:{viewport:[576,256],tableWidth:656.640625,header:36,row:36},minimumRows:[36,44],columnPolicy:'intrinsic/caller [TBD]',tableBottom:yy-29};
+lines(610,1028,['AUDIT: FOUR PRODUCTION JSX CALL SITES; DEFAULT DEMO MEASURED AT 1800PX.'],'source');
+window.drawingAudit={component:'table',sourceDate:'2026-11-14',demo:{viewport:[576,256],tableWidth:656.640625,header:36,row:36},minimumRows:[36,44],columnPolicy:'Content or caller-sized',tableBottom:yy-29};
 
-sv=svg;at(8.1,0,1.1);rr(20,20,1860,1020,16,'border');at(8.4,.035,.4);
+sv=svg;at(8.1,0,1.1);rr(20,20,1660,1020,16,'border');at(8.4,.035,.4);
 },
   render(t) {
     t = t / 0.85;

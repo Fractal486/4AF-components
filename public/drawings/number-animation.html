@@ -16,7 +16,7 @@
 h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-transform:uppercase;margin:8px 0 0}
 .v{margin-top:6px;font-size:12px;line-height:1.5;letter-spacing:.05em;text-transform:uppercase}.scope{font-size:10.5px;line-height:1.6;max-width:460px}
 .tb .notes{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:22px;border-right:0;font-size:10.5px;line-height:1.9;text-transform:uppercase;letter-spacing:.035em}
-.notes strong{font-size:12px;letter-spacing:.06em}.notes strong span{font-size:10px;font-weight:400}.notes ol{padding-left:18px;margin:5px 0 0}
+.notes strong{font-size:12px;letter-spacing:.06em}.notes strong span{font-size:10.5px;font-weight:400}.notes ol{padding-left:18px;margin:5px 0 0}
 .tb .figs{grid-column:1/-1;display:grid;grid-template-columns:repeat(7,1fr);padding:14px 16px;border:0}
 .figs>div{padding-left:16px;border-left:.8px solid var(--ink)}.figs>div:first-child{padding-left:0;border-left:0}.figs .v{font-size:18px;text-transform:none;letter-spacing:0;white-space:nowrap}
 .scroll{overflow-x:auto;background:var(--sheet);border-radius:16px}svg{display:block;width:100%;min-width:1100px;height:auto}
@@ -41,7 +41,7 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
 .dt{font:400 11px var(--f);fill:var(--ink);paint-order:stroke;stroke:var(--sheet);stroke-width:4px;stroke-linejoin:round}
 .dts{font:400 9.5px var(--f);fill:var(--ink2);letter-spacing:.06em;text-transform:uppercase;paint-order:stroke;stroke:var(--sheet);stroke-width:3px}
 .sl{font:400 9px var(--f);fill:var(--ink2);letter-spacing:.08em;text-transform:uppercase}
-.nt{font:400 11.5px var(--f);fill:var(--ink);letter-spacing:.06em;text-transform:uppercase}
+.nt{font:400 10.5px var(--f);fill:var(--ink);letter-spacing:.06em;text-transform:uppercase}
 .nth{font:700 13px var(--f);fill:var(--ink);letter-spacing:.06em}
 .vt{font:400 12px var(--f);fill:var(--ink);letter-spacing:.1em;text-transform:uppercase}
 .vtb{font:400 20px var(--f);fill:var(--ink);letter-spacing:.06em}
@@ -49,14 +49,14 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
 .nbt{font:400 9.5px var(--f);fill:var(--ink)}
 .lead{stroke:var(--ink);stroke-width:.7;fill:none}
 .dot{fill:var(--ink)}
-.th{font:400 10.5px var(--f);fill:var(--ink);letter-spacing:.05em;text-transform:uppercase}
-.tc{font:400 10.5px var(--f);fill:var(--ink)}
+.th{font:600 9.5px var(--f);fill:var(--ink);letter-spacing:.05em;text-transform:uppercase}
+.tc{font:400 10px var(--f);fill:var(--ink);text-transform:none}
 .tbk{font:400 7px var(--f);fill:var(--ink2);letter-spacing:.04em;text-transform:uppercase}
 .tbt{font:700 15px var(--f);fill:var(--ink)}
 .tbv{font:400 17px var(--f);fill:var(--ink);letter-spacing:.06em}
 
 
-.tc{font-size:10px}.nt{font-size:10.5px;letter-spacing:.035em}.source{font:400 10px var(--f);fill:var(--ink2)}
+.nt{font-size:10.5px;letter-spacing:.035em}.source{font:400 10px var(--f);fill:var(--ink2)}
 .accent-free{fill:#555;stroke:var(--ink);stroke-width:1}.faint{fill:#fafafa;stroke:#aaa;stroke-width:.55}
 .rule{stroke:#ccc;stroke-width:.55}.white-label{font:400 9px var(--f);fill:#fff;letter-spacing:.08em}
 @media(max-width:760px){.wrap{padding:12px}.tb{grid-template-columns:1fr 1fr}.tb .big{grid-column:1/-1;grid-row:auto}.tb .notes{grid-template-columns:1fr;gap:0}.tb .figs{grid-template-columns:repeat(2,1fr);gap:16px}.figs>div:nth-child(odd){border-left:0;padding-left:0}h1{font-size:32px}.foot{flex-wrap:wrap}}
@@ -72,8 +72,8 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
  <div><div class="lbl">Units</div><div class="v">CSS em / px · timing ms</div></div>
  <div><div class="lbl">Scale</div><div class="v">As noted · do not scale</div></div>
  <div><div class="lbl">Source</div><div class="v">Local component source<br>+ measured browser layout</div></div>
- <div class="notes"><div><strong>Notes: <span>(unless otherwise specified)</span></strong><ol><li>Use variable tables; screen and printed sizes are not authoritative.</li><li>Dimensions use border-box geometry. Slots replace all real content.</li><li>HUG widths are schematic; FLEX takes remaining space; FILL spans its parent.</li></ol></div><div><strong aria-hidden="true">&nbsp;</strong><ol start="4"><li>Baseline: light theme, inherited typography and settled motion.</li><li>Em values scale with the caller font. Browser geometry may round subpixels.</li><li>[TBD] means unspecified. Grayscale distinguishes structure, not color tokens.</li></ol></div></div>
-<div class="figs"><div><div class="lbl">F · font-size</div><div class="v">inherited</div></div><div><div class="lbl">H1 · cell</div><div class="v">1.4em</div></div><div><div class="lbl">S1 · bleed</div><div class="v">.27em</div></div><div><div class="lbl">H2 · window</div><div class="v">1.94em</div></div><div><div class="lbl">H3 · strip</div><div class="v">42em</div></div><div><div class="lbl">P · target row</div><div class="v">d + 10</div></div><div><div class="lbl">T1 · roll</div><div class="v">≈ 520ms</div></div></div>
+ <div class="notes"><div><strong>Notes: <span>(unless otherwise specified)</span></strong><ol><li>Use variable tables; screen and printed sizes are not authoritative.</li><li>Dimensions use border-box geometry. Slots replace all real content.</li><li>HUG widths are schematic; FLEX takes remaining space; FILL spans its parent.</li></ol></div><div><strong aria-hidden="true">&nbsp;</strong><ol start="4"><li>Baseline: light theme, inherited typography and settled motion.</li><li>Em values scale with the caller font. Browser geometry may round subpixels.</li><li>Grayscale distinguishes structural layers.</li></ol></div></div>
+<div class="figs"><div><div class="lbl">F · font-size</div><div class="v">inherited</div></div><div><div class="lbl">H1 · cell</div><div class="v">1.4em</div></div><div><div class="lbl">S1 · bleed</div><div class="v">.27em</div></div><div><div class="lbl">H2 · window</div><div class="v">1.94em</div></div><div><div class="lbl">H3 · strip</div><div class="v">42em</div></div><div><div class="lbl">P · target row</div><div class="v">d + 10</div></div><div><div class="lbl">T1 · roll</div><div class="v">≈ 520 ms</div></div></div>
 </header>
 <div class="scroll"><svg id="sheet" viewBox="0 0 1700 1060" role="img" aria-labelledby="drawing-title drawing-desc"></svg></div>
 <footer class="foot"><span>2026-11-14 &nbsp;|&nbsp; UI component reference</span><span>Number animation, architecture &nbsp;|&nbsp; 1</span></footer>
@@ -101,8 +101,8 @@ function slotLabel(x,y,w,h,l,al){tx(al==='l'?x+6:x+w/2,y+h/2+3.2,l,'sl',{'text-a
 function title(x,y,t,s){tx(x,y,t,'vt',{'text-anchor':'middle'});if(s)tx(x,y+14,s,'dts',{'text-anchor':'middle'})}
 function notes(list,extra){const NX=50,NY=58;tx(NX,NY,'NOTES:','nth');tx(NX+62,NY,'(UNLESS OTHERWISE SPECIFIED)','nt');
  list.forEach(([n,t],i)=>{const y=NY+30+i*24;if(n){nb(NX+6,y-4,n);tx(NX+22,y,t,'nt')}else tx(NX,y,t,'nt')})}
-function table(x,y,ttl,rows){const ws=[40,88,96],rh=17;tx(x,y-8,ttl,'vt');
- const all=[['Code','Variable','Value']].concat(rows);all.forEach((r,i)=>{let cx2=x;r.forEach((c,j)=>{mk('rect',{x:cx2,y:y+i*rh,width:ws[j],height:rh,class:'thin'});tx(cx2+(j?ws[j]/2:6),y+i*rh+12,c,i?'tc':'th',{'text-anchor':j?'middle':'start'});cx2+=ws[j]})});return y+all.length*rh+36}
+function table(x,y,ttl,rows){const ws=[40,88,96],rh=16;tx(x,y-8,ttl,'vt');
+ const all=[['Code','Variable','Value']].concat(rows);all.forEach((r,i)=>{let cx2=x;r.forEach((c,j)=>{mk('rect',{x:cx2,y:y+i*rh,width:ws[j],height:rh,class:'thin'});tx(cx2+(j?ws[j]/2:6),y+i*rh+11.5,c,i?'tc':'th',{'text-anchor':j?'middle':'start'});cx2+=ws[j]})});return y+all.length*rh+36}
 function detailRef(cx,cy,r,lbl,lx,ly){mk('circle',{cx:cx,cy:cy,r:r,class:'ph'});const a=Math.atan2(ly-cy,lx-cx);mk('line',{x1:cx+r*Math.cos(a),y1:cy+r*Math.sin(a),x2:lx,y2:ly,class:'lead'});tx(lx+(lx<cx?-4:4),ly+4,lbl,'dts',{'text-anchor':lx<cx?'end':'start'})}
 
 // Slightly wider tables accommodate the source formulas without abbreviating them.
@@ -122,7 +122,7 @@ const noteRows=[
  ['FORMATTING PRECEDES THE ANIMATION.', 'SYMBOLS NEVER ROLL; DIGIT POSITIONS PERSIST.'],
  ['CHANGED DIGITS ROLL; ADDED COLUMNS GROW.', 'REDUCED MOTION SETTLES THE VALUE AT ONCE.'],
  ['NO FRAME, SHADOW OR RADIUS IS ADDED.', 'LINES ON THIS SHEET EXPLAIN BOXES ONLY.']];
-noteRows.forEach((ls,i)=>{nb(56,84+i*34,i+1);lines(74,88+i*34,ls,'nt',13)});
+noteRows.forEach((ls,i)=>{const n=[0, 1, 2, 3, 4, 0][i];if(n)nb(56,84+i*34,n);lines(n?74:50,88+i*34,ls,'nt',13)});
 
 // PLAN: dimensions in em; horizontal intervals are placeholder proportions.
 at(3.8,.025,.45);title(870,58,'PLAN · INLINE VALUE ARCHITECTURE','PROPORTIONAL SCHEMATIC · TYPOGRAPHY AND HUG WIDTHS ARE CALLER-DEFINED');
@@ -138,7 +138,7 @@ dimH(525,1185,135,py,py,'W · HUG = DIGIT ADVANCES + SYMBOL ADVANCES');
 dimH(735,825,165,py,py,'WD · HUG');
 dimV(py-27,py,498,525,525,'S1',{side:'l'});
 dimV(py+140,py+167,498,525,525,'S1',{side:'l'});
-nb(749,py-60,2);detailRef(780,280,45,'DETAIL A',1010,410);
+nb(718,py-45,1);detailRef(780,280,45,'DETAIL A',1010,410);
 at(3.7,.035,.4);lines(550,412,['INLINE-FLEX · BASELINE · NOWRAP · TABULAR NUMERALS · DIR = LTR', 'NO INTERNAL GAP; INHERITED LETTER-SPACING MAY CHANGE ADVANCES.'],'dts',18);
 
 // An exploded digit: layout box, absolute window, strip, visible glyph plane.
@@ -165,7 +165,7 @@ line(ax-12,ay+51.3,ax+aw+12,ay+51.3,'ph');line(ax-12,ay+142.7,ax+aw+12,ay+142.7,
 dimV(ay,ay+194,ax-43,ax,ax,'H2');dimV(ay+27,ay+167,ax+aw+35,ax+aw,ax+aw,'H1');
 dimV(ay,ay+27,ax+aw+73,ax+aw,ax+aw,'S1',{side:'r'});
 callout(ax+30,ay+51.3,576,594,'V2',-1);callout(ax+aw/2,ay+14,569,529,'V1',-1);
-nb(ax-62,ay+160,2);lines(539,791,['H2 = H1 + 2·S1 = 1.94em', 'V1: REST FADE DEPTH = 0.27em', 'V2: DEEPEST FADE = 0.513em AT 32%', 'DASH-DOT = DEEPEST FADE BOUNDARIES.'],'dt',19);
+nb(ax-62,ay+160,1);lines(539,791,['H2 = H1 + 2·S1 = 1.94em', 'V1: REST FADE DEPTH = 0.27em', 'V2: DEEPEST FADE = 0.513em AT 32%', 'DASH-DOT = DEEPEST FADE BOUNDARIES.'],'dt',19);detailRef(ax+aw/2,ay+95,18,'DETAIL B',901,581);
 
 // DETAIL B: expanded thirty-row strip, broken to preserve readable sheet scale.
 at(8.3,.008,.4);title(1081,482,'DETAIL B · STRIP POSITION','COMPRESSED REPEATS · EACH CYCLE HAS TEN GLYPHS');
@@ -178,22 +178,22 @@ for(let cycle=0;cycle<3;cycle++){
  mk('path',{d:'M'+(bx-5)+','+(yy+58)+' l25,-8 l25,16 l25,-16 l30,8',class:'obj',style:'fill:none'});
 }
 rr(bx,by+125,bw,25,0,'hug');slotLabel(bx,by+125,bw,25,'TARGET SLOT');
-dimV(by,by+300,bx-40,bx,bx,'H3 = N·H1');callout(bx+100,by+137.5,1150,690,'P',1);nb(bx-23,by+225,3);
+dimV(by,by+300,bx-40,bx,bx,'H3 = N·H1');callout(bx+100,by+137.5,1150,690,'P',1);nb(bx-23,by+225,2);
 lines(957,866,['P = D + 10; D IS THE TARGET DIGIT.', 'Y1 = −P·100% / N = −P·H1', 'GLYPH AT ROW J = GLYPHS[J MOD 10].'],'dt',18);
 
 // Ordered formatting skeleton and intentionally animated presence.
-at(8.6,.008,.4);title(848,938,'FORMATTING + COLUMN PRESENCE','SYMBOLS KEEP FORMATTED ORDER · INTEGERS KEY BY PLACE; FRACTIONS BY INDEX');
+at(8.6,.008,.4);nb(1190,943,3);nb(1208,1010,4);title(848,938,'FORMATTING + COLUMN PRESENCE','SYMBOLS KEEP FORMATTED ORDER · INTEGERS KEY BY PLACE; FRACTIONS BY INDEX');
 const segments=[['PREFIX',95],['SIGN',70],['INTEGER',130],['DECIMAL',85],['FRACTION',115],['SUFFIX',95]];let fx=550;
 for(const [name,w] of segments){rr(fx,961,w,30,0,'slot');slotLabel(fx,961,w,30,name);fx+=w;}
-lines(550,1018,['ENTER / EXIT: WIDTH 0 ↔ HUG, OPACITY 0 ↔ 1 OVER T2. GROUP SEPARATORS RETAIN THEIR PLACE.'],'dts');
+lines(550,1018,['ENTER / EXIT: WIDTH 0 ↔ HUG, OPACITY 0% ↔ 100% OVER T2. GROUP SEPARATORS RETAIN THEIR PLACE.'],'dts');
 
 at(8.6,.003,.35);tx(50,935,'SOURCE + MEASUREMENT AUDIT','vt');
-lines(50,955,['number-animation.tsx / .css / .variants.ts; reduced-motion.ts', 'globals.css duration tokens; six JSX uses across four files.', 'Browser F = 36: H1 = 50.391; H2 = 69.828 CSS px.', 'Subpixel layout rounds nominal H1 = 50.4; H2 = 69.84.', 'Glyph advance measured, never promoted to a fixed width.'],'source',15);
+lines(50,955,['number-animation.tsx / .css / .variants.ts; reduced-motion.ts', 'globals.css duration tokens; six JSX uses across four files.', 'Browser F = 36: H1 ≈ 50.39; H2 ≈ 69.83 CSS px.', 'Subpixel layout rounds nominal H1 = 50.4; H2 = 69.84.', 'Glyph advance measured, never promoted to a fixed width.'],'source',15);
 
 // Every dimensional code belongs to the source or a closed derived formula.
 at(8.4,.001,.35);let yy=70;const xx=1270;
 yy=table(xx,yy,'LAYOUT / TYPOGRAPHY',[
- ['F','font-size','Inherited · [TBD] per caller'],['WD','digit advance','HUG · hidden localized zero glyph'],['W','root width','HUG · sum of formatted advances'],
+ ['F','font-size','Inherited'],['WD','digit advance','HUG · hidden localized zero glyph'],['W','root width','HUG · sum of formatted advances'],
  ['H1','cell / flow height','1.4em = 1.4·F'],['S1','bleed','(H1 − .86em) / 2 = .27em'],['H2','window height','H1 + 2·S1 = 1.94em'],
  ['N','strip rows','30 = 3 cycles × 10 glyphs'],['H3','strip height','N·H1 = 42em'],['S2','inter-column gap','0; tracking inherits'],
  ['B / R','border / radius','0 / 0 · no component chrome'],['MW','root max-width','100% of parent; no root clip']]);
@@ -202,11 +202,11 @@ at(8.55,.001,.35);yy=table(xx,yy,'POSITION / FADE',[
  ['V1','rest veil depth','S1 × fade = .27em; fade = 1'],['V2','peak veil depth','V1 × 1.9 = .513em'],['K','softness','0 by default; mask alpha profile'],
  ['BL','peak motion blur','.09·F × min(1, |Δ| / 4)'],['Δ','roll distance','Trend-adjusted digit difference']]);
 at(8.65,.001,.35);yy=table(xx,yy,'TIMING / PRESENCE',[
- ['T1','roll duration','450ms × 1.15555556 ≈ 520ms'],['T2','width settle','min(240ms, T1)'],['T3','arrival stagger','min(arrival index, 4) × 18ms'],
+ ['T1','roll duration','450 ms × 1.15555556 ≈ 520 ms'],['T2','width settle','min(240 ms, T1)'],['T3','arrival stagger','min(arrival index, 4) × 18 ms'],
  ['Q','easing','cubic-bezier(.32, .72, 0, 1)'],['Y2','entry offset-y','−S1 / 2 = −.135em'],['X1','entry scale-x','.55 → 1'],
  ['A1','blur offsets','0 / .15 / .62 / 1'],['A2','veil offsets','0 / .32 / 1']]);
 at(8.8,.001,.35);yy=table(xx,yy,'CALLER CONTRACT / LIMITS',[
- ['LH','surrounding line-height','Inherited · [TBD]'],['LS','letter spacing','Inherited · [TBD]'],['WM','outer width policy','[TBD] · may exceed max-width'],
+ ['LH','surrounding line-height','Inherited'],['LS','letter spacing','Inherited'],['WM','outer width policy','Caller-defined; may overflow'],
  ['RM','reduced motion','No roll / blur / mask; value snaps'],['AX','accessible value','One sr-only string; slots aria-hidden'],['LF','locale / format','Caller / runtime; Intl formatToParts']]);
 at(8.9,.003,.4);lines(xx,yy+5,['CSS GAP / BLUR / EXIT VARIABLES ARE DECLARED;', 'THE JS PRESENCE PATH USES T2 AND BL ABOVE.', 'DURATION PROP OVERRIDES T1; TOKEN SCALE APPLIES.'],'dts',17);
 

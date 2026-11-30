@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&display=swap">
 <style>
   html, body { margin: 0; background: var(--bg, #fff); }
-  #stage { position: absolute; left: 0; top: 0; overflow: hidden; --sans: Arimo, Helvetica, Arial, sans-serif; }
+  #stage { position: absolute; left: 0; top: 0; overflow: hidden; --sans: Helvetica, Arial, sans-serif; }
 </style>
 <style id="scene-css">#stage { --ground:#ffffff; --main:#111111; --second:#111111; --accent:#767676; color:var(--second); font-family:var(--sans, system-ui, sans-serif) }
 .ground { position:absolute; inset:0; background:var(--ground) }
@@ -31,7 +31,7 @@
 .dw-svg .env { fill:none; stroke:var(--main); stroke-width:.8; stroke-dasharray:10 3 2 3 }
 .dw-svg .nb { fill:var(--ground); stroke:var(--main); stroke-width:.9 }
 
-.dw-svg .nt{font-size:10.5px;letter-spacing:.035em}.dw-svg .tc{font-size:10px}.dw-svg .vt{font-family:Helvetica,Arial,sans-serif}</style>
+.dw-svg .nt{font-size:10.5px;letter-spacing:.035em}.dw-svg .vt{font-family:Helvetica,Arial,sans-serif}</style>
 </head>
 <body>
 <div id="stage"></div>
@@ -69,9 +69,9 @@ kit.scene('field', {
     kit.css('.dw-svg .dt{font-size:11px;fill:var(--main);paint-order:stroke;stroke:var(--ground);stroke-width:4px;stroke-linejoin:round}' +
       '.dw-svg .dts{font-size:9.5px;fill:color-mix(in srgb,var(--second) 75%,var(--ground));letter-spacing:.06em;paint-order:stroke;stroke:var(--ground);stroke-width:3px}' +
       '.dw-svg .sl{font-size:9px;fill:color-mix(in srgb,var(--second) 75%,var(--ground));letter-spacing:.08em}' +
-      '.dw-svg .nt{font-size:11.5px;fill:var(--main);letter-spacing:.06em}.dw-svg .nth{font-size:13px;font-weight:700;fill:var(--main);letter-spacing:.06em}' +
+      '.dw-svg .nt{font-size:10.5px;fill:var(--main);letter-spacing:.035em}.dw-svg .nth{font-size:13px;font-weight:700;fill:var(--main);letter-spacing:.06em}' +
       '.dw-svg .vt{font-size:12px;fill:var(--main);letter-spacing:.1em}.dw-svg .nbt{font-size:9.5px;fill:var(--main)}' +
-      '.dw-svg .th{font-size:10.5px;fill:var(--main);letter-spacing:.05em}.dw-svg .tc{font-size:10.5px;fill:var(--main);text-transform:none}');
+      '.dw-svg .th{font-size:9.5px;fill:var(--main);letter-spacing:.05em;font-weight:600;text-transform:uppercase}.dw-svg .tc{font-size:10px;fill:var(--main);text-transform:none}');
     const root = kit.h('<div class="ground"><div class="dw-cam"></div></div>');
     kit.stage.append(root);
     const camEl = root.querySelector('.dw-cam');
@@ -105,7 +105,7 @@ kit.scene('field', {
     function title(x, y, t, s) { tx(x, y, t, 'vt', { 'text-anchor': 'middle' }); if (s) tx(x, y + 14, s, 'dts', { 'text-anchor': 'middle' }); }
     function xbox(x, y, w, h, p) { mk('rect', { x: x, y: y, width: w, height: h, class: 'thin' }, p); mk('path', { d: 'M' + x + ',' + y + ' l' + w + ',' + h + ' M' + (x + w) + ',' + y + ' l' + (-w) + ',' + h, class: 'thin' }, p); }
     function detailRef(cx, cy, r, lbl, lx, ly) { mk('circle', { cx: cx, cy: cy, r: r, class: 'ph' }); const a = Math.atan2(ly - cy, lx - cx); mk('line', { x1: cx + r * Math.cos(a), y1: cy + r * Math.sin(a), x2: lx, y2: ly, class: 'lead' }); tx(lx + (lx < cx ? -4 : 4), ly + 4, lbl, 'dts', { 'text-anchor': lx < cx ? 'end' : 'start' }); }
-    function table(x, y, ttl, rows) { const ws = [40, 88, 96], rh = 17; tx(x, y - 8, ttl, 'vt'); [['Code', 'Variable', 'Value']].concat(rows).forEach((r, i) => { let c2 = x; r.forEach((c, j) => { mk('rect', { x: c2, y: y + i * rh, width: ws[j], height: rh, class: 'thin' }); tx(c2 + (j ? ws[j] / 2 : 6), y + i * rh + 12, c, i ? 'tc' : 'th', { 'text-anchor': j ? 'middle' : 'start' }); c2 += ws[j]; }); }); return y + (rows.length + 1) * rh + 36; }
+    function table(x, y, ttl, rows) { const ws = [40, 88, 96], rh = 16; tx(x, y - 8, ttl, 'vt'); [['Code', 'Variable', 'Value']].concat(rows).forEach((r, i) => { let c2 = x; r.forEach((c, j) => { mk('rect', { x: c2, y: y + i * rh, width: ws[j], height: rh, class: 'thin' }); tx(c2 + (j ? ws[j] / 2 : 6), y + i * rh + 11.5, c, i ? 'tc' : 'th', { 'text-anchor': j ? 'middle' : 'start' }); c2 += ws[j]; }); }); return y + (rows.length + 1) * rh + 36; }
     function notes(list) { tx(50, 58, 'Notes:', 'nth'); tx(112, 58, '(unless otherwise specified)', 'nt'); list.forEach(([n, t], i) => { const y = 88 + i * 24; if(n)nb(56, y - 4, n); tx(n?72:50, y, t, 'nt'); }); }
 
 function line(x1,y1,x2,y2,c='thin',p){return mk('line',{x1,y1,x2,y2,class:c},p)}
@@ -129,26 +129,57 @@ line(HX-20,HY+10*HK,HX+W*HK+18,HY+10*HK,'cl');dimH(HX,HX+16*HK,HY-25,HY+2*HK,HY+
 // Input corner and ring; Field itself paints no surface.
 at(8.5,.012,.45);const AX=90,AY=370,AK=4;rr(AX-12,AY-12,344,160,44,'env');rr(AX,AY,320,136,32,'obj');rr(AX+4,AY+4,312,128,28,'thin');rr(AX+52,AY+28,216,80,0,'slot');slotLabel(AX+52,AY+28,216,80,'VALUE SLOT');dimH(AX,AX+4,AY+166,AY+136,AY+136,'B',{dx:-14});dimH(AX+4,AX+52,AY+166,null,AY+108,'S6');dimV(AY,AY+136,AX-30,AX,AX,'H3');rad(AX,AY,32,'tl','R1',24);callout(AX+7,AY+12,AX+83,AY-30,'R2 = R1−B',1);callout(AX+320,AY+70,AX+350,AY+104,'E1',1);title(AX+160,AY+214,'Detail A · sample control corner','Scale 4:1 · Input default; no Field border or shadow');
 // Status occupancy and error/list architecture.
-at(8.6,.01,.4);const SX=70,SY=820;rr(SX,SY,64,64,0,'slot');xbox(SX,SY,64,64);rr(SX+110,SY,64,64,0,'slot');mk('circle',{cx:SX+142,cy:SY+32,r:27,class:'thin'});line(SX+128,SY+32,SX+139,SY+43);line(SX+139,SY+43,SX+158,SY+22);dimH(SX,SX+64,SY-20,SY,SY,'I1');title(SX+90,SY+96,'Status · shared icon box','Scale 4:1 · two absolute icons, one visible');lines(SX,SY+128,['VALID: DIRTY + VALID → OPACITY 1, SCALE 1','INVALID: INVALID → OPACITY 1, SCALE 1','REST / EXIT: OPACITY 0; SCALE RETURNS TO .75']);
+at(8.6,.01,.4);const SX=70,SY=820;
+function statusBox(x,state){
+  const side=64;
+  rr(x,SY,side,side,0,'slot');
+  tx(x+side/2,SY+79,state,'dts',{'text-anchor':'middle'});
+  // Lucide's 24-unit artwork inside the enlarged 16 px FieldStatus box.
+  return mk('g',{transform:'translate('+x+','+SY+') scale('+side/24+')','stroke-linecap':'round','stroke-linejoin':'round'});
+}
+const ink={class:'thin',style:'stroke-width:2'};
+const valid=statusBox(SX,'VALID');
+mk('circle',{...ink,cx:12,cy:12,r:10},valid);
+mk('path',{...ink,d:'m16 9-5.5 5.5L8 12'},valid);
+const invalid=statusBox(SX+110,'INVALID');
+mk('path',{...ink,d:'M15.312 2a2 2 0 0 1 1.414.586l4.688 4.688A2 2 0 0 1 22 8.688v6.624a2 2 0 0 1-.586 1.414l-4.688 4.688a2 2 0 0 1-1.414.586H8.688a2 2 0 0 1-1.414-.586l-4.688-4.688A2 2 0 0 1 2 15.312V8.688a2 2 0 0 1 .586-1.414l4.688-4.688A2 2 0 0 1 8.688 2z'},invalid);
+mk('path',{...ink,d:'M12 8v4'},invalid);
+mk('path',{...ink,d:'M12 16h.01'},invalid);
+dimH(SX,SX+64,SY-20,SY,SY,'I1');title(SX+90,SY+96,'Status · shared icon box','Scale 4:1 · two absolute icons, one visible');lines(SX,SY+128,['VALID: DIRTY + VALID → OPACITY 100%, SCALE 1','INVALID: INVALID → OPACITY 100%, SCALE 1','REST / EXIT: OPACITY 0%; SCALE RETURNS TO .75']);
 const EX=400,EY=870;rr(EX,EY,270,30,0,'slot');slotLabel(EX,EY,270,30,'ERROR SLOT · WRAPS','l');rr(EX,EY+56,270,63,0,'slot');for(let j=0;j<2;j++){mk('circle',{cx:EX+9,cy:EY+71+j*33,r:2,class:'dot'});rr(EX+24,EY+56+j*33,246,30,0,'slot');slotLabel(EX+24,EY+56+j*33,246,30,'MESSAGE SLOT','l')};dimH(EX,EX+24,EY+141,EY+119,EY+119,'S8');dimV(EY+86,EY+89,EX+290,EX+270,EX+270,'S9',{side:'r'});title(EX+135,EY-25,'Error alternatives','Scale 1.5:1 · one message / deduplicated list');
 // Set/group hierarchy.
 at(8.65,.01,.4);{const GX=780,GW=380;title(GX+GW/2,738,'Field compositions · icons + buttons','Scale 1:1 · MD · input H3 = 34 · label → control S1');
  // 24-unit lucide paths drawn at icon size.
  const icon=(x,y,s,paths,circles=[])=>{const g=mk('g',{transform:'translate('+x+','+y+') scale('+s+')'});for(const d of paths)mk('path',{d,class:'thin',style:'fill:none;stroke-width:1.8'},g);for(const [cx,cy,r] of circles)mk('circle',{cx,cy,r,class:'thin',style:'fill:none;stroke-width:1.8'},g);};
- const field=(yy,tag)=>{rr(GX,yy,120,16,0,'slot');slotLabel(GX,yy,120,16,'LABEL SLOT','l');tx(GX+GW,yy+12,tag,'dts',{'text-anchor':'end'});rr(GX,yy+22,GW,34,8,'obj');};
+ const labelHeight=20, gap=6;
+ const field=(labelY,tag)=>{
+   const inputY=labelY+labelHeight+gap;
+   rr(GX,labelY,120,labelHeight,0,'slot');
+   slotLabel(GX,labelY,120,labelHeight,'LABEL SLOT','l');
+   tx(GX+GW,labelY+14,tag,'dts',{'text-anchor':'end'});
+   rr(GX,inputY,GW,34,8,'obj');
+   return inputY;
+ };
  // Start icon: Search inside the leading edge.
- let yy=768;field(yy,'START ICON');icon(GX+12,yy+31,.6667,['m21 21-4.3-4.3'],[[11,11,8]]);rr(GX+38,yy+32,GW-50,14,0,'slot');slotLabel(GX+38,yy+32,GW-50,14,'VALUE · FLEX','l');
+ const startY=field(768,'START ICON');
+ icon(GX+12,startY+9,16/24,['m21 21-4.3-4.3'],[[11,11,8]]);
+ rr(GX+38,startY+10,GW-50,14,0,'slot');slotLabel(GX+38,startY+10,GW-50,14,'VALUE · FLEX','l');
  // End action: an icon button inside the trailing edge.
- yy=846;field(yy,'END ACTION · ICON BUTTON');rr(GX+12,yy+32,GW-60,14,0,'slot');slotLabel(GX+12,yy+32,GW-60,14,'VALUE · FLEX','l');rr(GX+GW-34,yy+27,26,24,6,'thin');icon(GX+GW-27,yy+33,.5,['M18 6 6 18','m6 6 12 12']);
+ const clearY=field(846,'END ACTION · ICON BUTTON');
+ rr(GX+13,clearY+10,GW-51,14,0,'slot');slotLabel(GX+13,clearY+10,GW-51,14,'VALUE · FLEX','l');
+ rr(GX+GW-29,clearY+5,24,24,3,'thin');icon(GX+GW-24,clearY+10,14/24,['M18 6 6 18','m6 6 12 12']);
  // Joined button: input and button in one Button Group frame.
- yy=924;field(yy,'JOINED BUTTON · BUTTON GROUP');line(GX+GW-96,yy+22,GX+GW-96,yy+56);rr(GX+12,yy+32,GW-130,14,0,'slot');slotLabel(GX+12,yy+32,GW-130,14,'VALUE · FLEX','l');rr(GX+GW-84,yy+32,72,14,0,'slot');slotLabel(GX+GW-84,yy+32,72,14,'LABEL');
- dimV(768+16,768+22,GX-20,GX,GX,'S1',{side:'l'});nb(GX+GW+16,760,4);}
+ const joinedY=field(924,'JOINED BUTTON · BUTTON GROUP');
+ line(GX+GW-96,joinedY,GX+GW-96,joinedY+34);
+ rr(GX+12,joinedY+10,GW-130,14,0,'slot');slotLabel(GX+12,joinedY+10,GW-130,14,'VALUE · FLEX','l');
+ rr(GX+GW-84,joinedY+10,72,14,0,'slot');slotLabel(GX+GW-84,joinedY+10,72,14,'LABEL');
+ dimV(startY-gap,startY,GX-20,GX,GX,'S1',{side:'l'});nb(GX+GW+16,760,4);}
 // Notes and variables resolve last.
-at(8.15,.008,.35);notes([[1,'Label and marker align on their text baseline.'],[2,'Error adds flow height; no space reserved at rest.'],[3,'Content flexes, min-width 0; text wraps naturally.'],[4,'Icons and buttons sit inside or join the control.'],[5,'Exploded planes are semantic, not CSS z-index.'],[6,'Control geometry belongs to the chosen control.'],[0,'FIELD HAS NO OWN BORDER, RADIUS OR SHADOW.'],[0,'WIDTH, WRAP COUNT AND TOUCH MINIMUM: [TBD].']]);
+at(8.15,.008,.35);notes([[1,'Label and marker align on their text baseline.'],[2,'Error adds flow height; no space reserved at rest.'],[3,'Content flexes, min-width 0; text wraps naturally.'],[4,'Icons and buttons sit inside or join the control.'],[0,'Exploded planes are semantic, not CSS z-index.'],[0,'Control geometry belongs to the chosen control.'],[0,'FIELD HAS NO OWN BORDER, RADIUS OR SHADOW.'],[0,'HOST WIDTH CONTROLS WRAPPING; CHILD CONTROL SETS THE HIT AREA.']]);
 at(8.4,.003,.3);let ty=table(1240,80,'Spacing · root 16px',[['S1','vertical-gap','6'],['S2','horizontal-gap','12'],['S3','content-gap','4'],['S4','marker-gap','4'],['S5','checkbox-offset','(H4−Z1)÷2 = 2'],['S6','input-pad-x','12 (+ B edge)'],['S7','set-gap','16'],['S8','error-list-inset','16'],['S9','error-list-gap','2'],['S10','group-gap','20']]);
-ty=table(1240,ty,'Size · reference composition',[['W','field-width','caller-defined [TBD]'],['Wd','demo-max-width','384'],['H1','with-one-error','H3+3·H4+3·S1 = 112'],['H2','with-description','H3+2·H4+2·S1 = 86'],['H3','sample-input','34'],['H4','single-text-line','20'],['H5','legend-line','24'],['H6','two-field-group','2·(H3+H4+S1)+S10 = 140'],['Z1','checkbox-size','16'],['I1','status-size','16'],['T1','touch-minimum','caller-defined [TBD]']]);
-ty=table(1240,ty,'Control treatment · sample Input',[['B','input-border','1'],['R1','input-radius','8'],['R2','inner-border','R1−B = 7'],['E1','focus-ring-outset','3 on each edge'],['Y','ring-offset-y','0'],['BL','ring-blur','0'],['SP','ring-spread','3']]);
-ty=table(1240,ty,'Text / motion / state',[['F1','label-size','13 / weight 500'],['F2','description-error','13 / weight 400'],['F3','legend-size','15 / weight 600'],['D1','base-duration','200ms; reduced 1ms'],['D2','error-blur','2 → 0 px on enter'],['O1','disabled-field','opacity .5']]);
+ty=table(1240,ty,'Size · reference composition',[['W','field-width','Caller-defined'],['Wd','demo-max-width','384'],['H1','with-one-error','H3+3·H4+3·S1 = 112'],['H2','with-description','H3+2·H4+2·S1 = 86'],['H3','sample-input','34'],['H4','single-text-line','20'],['H5','legend-line','24'],['H6','two-field-group','2·(H3+H4+S1)+S10 = 140'],['Z1','checkbox-size','16'],['I1','status-size','16'],['T1','Control hit area','Set by child control']]);
+ty=table(1240,ty,'Control treatment · sample Input',[['B','input-border','1'],['R1','input-radius','8'],['R2','inner-border','R1−B = 7'],['E1','focus-ring-outset','3 on each edge'],['Key','Y / BL / SP','Offset / blur / spread'],['SH','Focus ring','0 / 0 / 3']]);
+ty=table(1240,ty,'Text / motion / state',[['F1','label-size','13 / weight 500'],['F2','description-error','13 / weight 400'],['F3','legend-size','15 / weight 600'],['D1','base-duration','200 ms; reduced 1 ms'],['D2','error-blur','2 → 0 px on enter'],['O1','disabled-field','opacity 50%']]);
 lines(1240,ty+6,['SOURCE: FIELD.TSX + FIELD.VARIANTS.TS','SAMPLE: INPUT / CHECKBOX VARIANTS','TOKENS: APP/GLOBALS.CSS · ROOT 16PX','DEMO: INSPECTOR/ENTRIES/FIELD.TSX','ALL CONTENT WIDTHS ARE SCHEMATIC.']);
 const sc=.85,TX=265,TY=688,gap=32,ia=.94*sc,ib=.17*sc,ic=-.34*sc,id=.47*sc;
 const P=(x,y,z)=>[TX+ia*x+ic*y,TY+ib*x+id*y-z];
@@ -158,7 +189,7 @@ q=layer(gap,4.7);rr(0,26,W,34,8,'obj',q);
 q=layer(gap*2,4.8);rr(0,0,190,20,0,'slot',q);rr(194,0,55,20,0,'slot',q);rr(13,33,340,20,0,'slot',q);
 q=layer(gap*3,4.9);rr(0,66,W,20,0,'slot',q);rr(0,92,W,20,0,'slot',q);
 noreg=0;at(6.0,.025,.4);[[0,0],[W,0],[W,H],[0,H]].forEach(([x,y])=>{let a=P(x,y,0),b=P(x,y,gap*3);line(...a,...b,'ph')});
-at(6.25,.03,.45);[[0,'FLOW BOX · UNPAINTED'],[gap,'CONTROL SURFACE'],[gap*2,'LABEL · MARKER · VALUE'],[gap*3,'DESCRIPTION · ERROR']].forEach(([z,l])=>{let p=P(0,H,z);line(p[0],p[1],185,p[1],'lead');tx(177,p[1]+3,l,'dts',{'text-anchor':'end'})});nb(570,720,5);title(390,810,'Exploded semantic layers','Axonometric · separation schematic');
+at(6.25,.03,.45);[[0,'FLOW BOX · UNPAINTED'],[gap,'CONTROL SURFACE'],[gap*2,'LABEL · MARKER · VALUE'],[gap*3,'DESCRIPTION · ERROR']].forEach(([z,l])=>{let p=P(0,H,z);line(p[0],p[1],185,p[1],'lead');tx(177,p[1]+3,l,'dts',{'text-anchor':'end'})});title(390,810,'Exploded semantic layers','Axonometric · separation schematic');
 at(7.8,0,1.3);rr(20,20,1660,1020,16,'border');
 },
   render(t) {

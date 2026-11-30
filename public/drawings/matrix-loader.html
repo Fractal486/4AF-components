@@ -16,7 +16,7 @@
 h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-transform:uppercase;margin:8px 0 0}
 .v{margin-top:6px;font-size:12px;line-height:1.5;letter-spacing:.05em;text-transform:uppercase}.scope{font-size:10.5px;line-height:1.6;max-width:460px}
 .tb .notes{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:22px;border-right:0;font-size:10.5px;line-height:1.9;text-transform:uppercase;letter-spacing:.035em}
-.notes strong{font-size:12px;letter-spacing:.06em}.notes strong span{font-size:10px;font-weight:400}.notes ol{padding-left:18px;margin:5px 0 0}
+.notes strong{font-size:12px;letter-spacing:.06em}.notes strong span{font-size:10.5px;font-weight:400}.notes ol{padding-left:18px;margin:5px 0 0}
 .tb .figs{grid-column:1/-1;display:grid;grid-template-columns:repeat(7,1fr);padding:14px 16px;border:0}
 .figs>div{padding-left:16px;border-left:.8px solid var(--ink)}.figs>div:first-child{padding-left:0;border-left:0}.figs .v{font-size:18px;text-transform:none;letter-spacing:0;white-space:nowrap}
 .scroll{overflow-x:auto;background:var(--sheet);border-radius:16px}svg{display:block;width:100%;min-width:1100px;height:auto}
@@ -41,7 +41,7 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
 .dt{font:400 11px var(--f);fill:var(--ink);paint-order:stroke;stroke:var(--sheet);stroke-width:4px;stroke-linejoin:round}
 .dts{font:400 9.5px var(--f);fill:var(--ink2);letter-spacing:.06em;text-transform:uppercase;paint-order:stroke;stroke:var(--sheet);stroke-width:3px}
 .sl{font:400 9px var(--f);fill:var(--ink2);letter-spacing:.08em;text-transform:uppercase}
-.nt{font:400 11.5px var(--f);fill:var(--ink);letter-spacing:.06em;text-transform:uppercase}
+.nt{font:400 10.5px var(--f);fill:var(--ink);letter-spacing:.06em;text-transform:uppercase}
 .nth{font:700 13px var(--f);fill:var(--ink);letter-spacing:.06em}
 .vt{font:400 12px var(--f);fill:var(--ink);letter-spacing:.1em;text-transform:uppercase}
 .vtb{font:400 20px var(--f);fill:var(--ink);letter-spacing:.06em}
@@ -49,14 +49,14 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
 .nbt{font:400 9.5px var(--f);fill:var(--ink)}
 .lead{stroke:var(--ink);stroke-width:.7;fill:none}
 .dot{fill:var(--ink)}
-.th{font:400 10.5px var(--f);fill:var(--ink);letter-spacing:.05em;text-transform:uppercase}
-.tc{font:400 10.5px var(--f);fill:var(--ink)}
+.th{font:600 9.5px var(--f);fill:var(--ink);letter-spacing:.05em;text-transform:uppercase}
+.tc{font:400 10px var(--f);fill:var(--ink);text-transform:none}
 .tbk{font:400 7px var(--f);fill:var(--ink2);letter-spacing:.04em;text-transform:uppercase}
 .tbt{font:700 15px var(--f);fill:var(--ink)}
 .tbv{font:400 17px var(--f);fill:var(--ink);letter-spacing:.06em}
 
 
-.tc{font-size:10px}.nt{font-size:10.5px;letter-spacing:.035em}.source{font:400 10px var(--f);fill:var(--ink2)}
+.nt{font-size:10.5px;letter-spacing:.035em}.source{font:400 10px var(--f);fill:var(--ink2)}
 .accent-free{fill:#555;stroke:var(--ink);stroke-width:1}.faint{fill:#fafafa;stroke:#aaa;stroke-width:.55}
 .rule{stroke:#ccc;stroke-width:.55}.white-label{font:400 9px var(--f);fill:#fff;letter-spacing:.08em}
 @media(max-width:760px){.wrap{padding:12px}.tb{grid-template-columns:1fr 1fr}.tb .big{grid-column:1/-1;grid-row:auto}.tb .notes{grid-template-columns:1fr;gap:0}.tb .figs{grid-template-columns:repeat(2,1fr);gap:16px}.figs>div:nth-child(odd){border-left:0;padding-left:0}h1{font-size:32px}.foot{flex-wrap:wrap}}
@@ -67,15 +67,15 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
 </head>
 <body><main class="wrap">
 <header class="tb">
- <div class="big"><div><div class="lbl">UI component · dimensional drawing</div><h1>Matrix loader</h1></div><div class="v scope">4 × 4 or 5 × 5 grid of square cells or round dots.<br>Sizes, ten delay patterns, pulse phases and ownership.</div></div>
+ <div class="big"><div><div class="lbl">UI component · dimensional drawing</div><h1>Matrix loader</h1></div><div class="v scope">Fixed-size square with 3–8 cells per side.<br>Sizes, ten delay patterns, pulse phases and ownership.</div></div>
  <div><div class="lbl">Dwg no.</div><div class="v">UI-MATRIX-001</div></div>
  <div><div class="lbl">Rev</div><div class="v">B · 2026-11-15</div></div>
  <div><div class="lbl">Sheets</div><div class="v">1 of 1</div></div>
  <div><div class="lbl">Units</div><div class="v">CSS px · root 16 px</div></div>
  <div><div class="lbl">Scale</div><div class="v">As noted · do not scale</div></div>
  <div><div class="lbl">Source</div><div class="v">Local component source<br>+ measured browser layout</div></div>
- <div class="notes"><div><strong>Notes: <span>(unless otherwise specified)</span></strong><ol><li>Use variable tables; screen and printed sizes are not authoritative.</li><li>Dimensions use border-box geometry. Slots replace all real content.</li><li>HUG widths are schematic; FLEX takes remaining space; FILL spans its parent.</li></ol></div><div><strong aria-hidden="true">&nbsp;</strong><ol start="4"><li>Baseline: light theme, root 16 px, default size and settled motion.</li><li>Nominal dimensions round browser subpixels. Formulas describe the source.</li><li>[TBD] means unspecified. Grayscale distinguishes structure, not color tokens.</li></ol></div></div>
- <div class="figs"><div><div class="lbl">N · cells</div><div class="v">g × g · 16 / 25</div></div><div><div class="lbl">Z1 · cell side</div><div class="v">2 / 3 / 4</div></div><div><div class="lbl">S1 · gap</div><div class="v">2 / 2 / 3</div></div><div><div class="lbl">W0 · compact width</div><div class="v">g·z1 + (g−1)·s1</div></div><div><div class="lbl">H1 · compact height</div><div class="v">= w0</div></div><div><div class="lbl">D1 · cycle</div><div class="v">1.2–3.2 s</div></div><div><div class="lbl">R1 / R2 · corner</div><div class="v">0 / z1 ÷ 2</div></div></div>
+ <div class="notes"><div><strong>Notes: <span>(unless otherwise specified)</span></strong><ol><li>Use variable tables; screen and printed sizes are not authoritative.</li><li>Dimensions use border-box geometry. Slots replace all real content.</li><li>HUG widths are schematic; FLEX takes remaining space; FILL spans its parent.</li></ol></div><div><strong aria-hidden="true">&nbsp;</strong><ol start="4"><li>Baseline: light theme, root 16 px, default size and settled motion.</li><li>Nominal dimensions round browser subpixels. Formulas describe the source.</li><li>Grayscale distinguishes structural layers.</li></ol></div></div>
+ <div class="figs"><div><div class="lbl">N · cells</div><div class="v">g × g · 9–64</div></div><div><div class="lbl">Z1 · cell side</div><div class="v">2 px · both plans</div></div><div><div class="lbl">S1 · gap</div><div class="v">2 / 1 px · shown</div></div><div><div class="lbl">W0 · fixed width</div><div class="v">14 / 18 / 25</div></div><div><div class="lbl">H1 · fixed height</div><div class="v">= w0</div></div><div><div class="lbl">D1 · cycle</div><div class="v">1.2–3.2 s</div></div><div><div class="lbl">R1 / R2 · corner</div><div class="v">0 / z1 ÷ 2</div></div></div>
 </header>
 <div class="scroll"><svg id="sheet" viewBox="0 0 1700 1060" role="img" aria-labelledby="drawing-title drawing-desc"></svg></div>
 <footer class="foot"><span>2026-11-15 &nbsp;|&nbsp; UI component reference</span><span>Matrix loader, architecture &nbsp;|&nbsp; 1</span></footer>
@@ -103,12 +103,12 @@ function slotLabel(x,y,w,h,l,al){tx(al==='l'?x+6:x+w/2,y+h/2+3.2,l,'sl',{'text-a
 function title(x,y,t,s){tx(x,y,t,'vt',{'text-anchor':'middle'});if(s)tx(x,y+14,s,'dts',{'text-anchor':'middle'})}
 function notes(list,extra){const NX=50,NY=58;tx(NX,NY,'NOTES:','nth');tx(NX+62,NY,'(UNLESS OTHERWISE SPECIFIED)','nt');
  list.forEach(([n,t],i)=>{const y=NY+30+i*24;if(n){nb(NX+6,y-4,n);tx(NX+22,y,t,'nt')}else tx(NX,y,t,'nt')})}
-function table(x,y,ttl,rows){const ws=[40,88,96],rh=17;tx(x,y-8,ttl,'vt');
- const all=[['Code','Variable','Value']].concat(rows);all.forEach((r,i)=>{let cx2=x;r.forEach((c,j)=>{mk('rect',{x:cx2,y:y+i*rh,width:ws[j],height:rh,class:'thin'});tx(cx2+(j?ws[j]/2:6),y+i*rh+12,c,i?'tc':'th',{'text-anchor':j?'middle':'start'});cx2+=ws[j]})});return y+all.length*rh+36}
+function table(x,y,ttl,rows){const ws=[40,88,96],rh=16;tx(x,y-8,ttl,'vt');
+ const all=[['Code','Variable','Value']].concat(rows);all.forEach((r,i)=>{let cx2=x;r.forEach((c,j)=>{mk('rect',{x:cx2,y:y+i*rh,width:ws[j],height:rh,class:'thin'});tx(cx2+(j?ws[j]/2:6),y+i*rh+11.5,c,i?'tc':'th',{'text-anchor':j?'middle':'start'});cx2+=ws[j]})});return y+all.length*rh+36}
 function detailRef(cx,cy,r,lbl,lx,ly){mk('circle',{cx:cx,cy:cy,r:r,class:'ph'});const a=Math.atan2(ly-cy,lx-cx);mk('line',{x1:cx+r*Math.cos(a),y1:cy+r*Math.sin(a),x2:lx,y2:ly,class:'lead'});tx(lx+(lx<cx?-4:4),ly+4,lbl,'dts',{'text-anchor':lx<cx?'end':'start'})}
 
 // Slightly wider tables accommodate the source formulas without abbreviating them.
-table=function(x,y,ttl,rows){const ws=[43,116,221],rh=19;tx(x,y-9,ttl,'vt');const all=[['Code','Variable','Value / formula']].concat(rows);all.forEach((r,i)=>{let xx=x;r.forEach((c,j)=>{mk('rect',{x:xx,y:y+i*rh,width:ws[j],height:rh,class:'thin'});tx(xx+6,y+i*rh+11.5,c,i?'tc':'th');xx+=ws[j]})});return y+all.length*rh+29};
+table=function(x,y,ttl,rows){const ws=[43,116,221],rh=20;tx(x,y-9,ttl,'vt');const all=[['Code','Variable','Value / formula']].concat(rows);all.forEach((r,i)=>{let xx=x;r.forEach((c,j)=>{mk('rect',{x:xx,y:y+i*rh,width:ws[j],height:rh,class:'thin'});tx(xx+6,y+i*rh+13.5,c,i?'tc':'th');xx+=ws[j]})});return y+all.length*rh+29};
 function line(x1,y1,x2,y2,c='thin',p){return mk('line',{x1,y1,x2,y2,class:c},p)}
 function cross(x,y,w,h,p){mk('rect',{x,y,width:w,height:h,class:'thin'},p);line(x,y,x+w,y+h,'thin',p);line(x+w,y,x,y+h,'thin',p)}
 function lines(x,y,items,c='dts',step=15){items.forEach((s,i)=>tx(x,y+i*step,s,c))}
@@ -116,13 +116,13 @@ function hatch(x,y,w,h,r=0){return mk('rect',{x,y,width:w,height:h,rx:r,fill:HAT
 
 const at=()=>{};
 begin("sheet");
-mk("title",{id:"drawing-title"}).textContent="Matrix loader dimensional drawing";mk("desc",{id:"drawing-desc"}).textContent="Four-by-four and five-by-five grids of square cells or round dots, spacing, ten delay patterns, the scan and hash pulse, and exploded conceptual layers.";
+mk("title",{id:"drawing-title"}).textContent="Matrix loader dimensional drawing";mk("desc",{id:"drawing-desc"}).textContent="Four-by-four and five-by-five grids fitted to the same 14 px square, device-pixel spacing, ten delay patterns, the scan and hash pulse, and exploded conceptual layers.";
 function line(x1,y1,x2,y2,c='thin',p){return mk('line',{x1,y1,x2,y2,class:c},p)}
 function lines(x,y,items,c='dts',step=16){items.forEach((s,i)=>tx(x,y+i*step,s,c))}
 function grid(x,y,d,g,cls='hug',p,n=4,dot=false){for(let i=0;i<n*n;i++){const cx=x+(i%n)*(d+g),cy=y+Math.floor(i/n)*(d+g);dot?mk('circle',{cx:cx+d/2,cy:cy+d/2,r:d/2,class:cls},p):rr(cx,cy,d,d,0,cls,p)}}
-table=function(x,y,ttl,rows){const ws=[42,111,216],rh=18;tx(x,y-10,ttl,'vt');[['Code','Variable','Value / formula'],...rows].forEach((r,i)=>{let xx=x;r.forEach((c,j)=>{rr(xx,y+i*rh,ws[j],rh,0,'thin');tx(xx+6,y+i*rh+12,c,i?'tc':'th');xx+=ws[j]})});return y+(rows.length+1)*rh+30};
+table=function(x,y,ttl,rows){const ws=[46,107,216],rh=16;tx(x,y-10,ttl,'vt');[['Code','Variable','Value / formula'],...rows].forEach((r,i)=>{let xx=x;r.forEach((c,j)=>{rr(xx,y+i*rh,ws[j],rh,0,'thin');tx(xx+6,y+i*rh+11.5,c,i?'tc':'th');xx+=ws[j]})});return y+(rows.length+1)*rh+30};
 
-// PLAN · G = 4, SQUARE. Compact sm instance enlarged 20:1.
+// PLAN · G = 4, SQUARE. Default sm box at 1× device pixel ratio, enlarged 20:1.
 const PX=600,PY=150;
 at(.05,.065,.7);rr(PX,PY,280,280,0,'slot');
 for(let i=0;i<16;i++){at(.12+i*.105,0,.65);rr(PX+(i%4)*80,PY+Math.floor(i/4)*80,40,40,0,'hug')}
@@ -131,18 +131,18 @@ at(2.7,.016,.45);dimH(600,880,70,110,150,'W0');dimV(150,430,935,880,880,'H1',{si
 for(let r=0;r<4;r++)for(let c=0;c<4;c++)tx(620+c*80,175+r*80,String(4*r+c),'sl',{'text-anchor':'middle'});
 callout(880,430,918,460,'R1',1);nb(574,150,1);detailRef(640,190,33,'DETAIL A',735,211);
 at(3.2,.02,.4);title(740,510,'PLAN · G = 4 · SQUARE','SCALE 20:1 · SM · INDEX LABELS ARE ANNOTATIONS');
-lines(598,548,['INDEX = G·ROW + COLUMN; ZERO-BASED.', 'GRID IS A BLOCK. PARENT MAY STRETCH ITS TRACKS.', 'W0 IS THE COMPACT ENVELOPE, NOT A FIXED ROOT WIDTH.']);
+lines(598,548,['INDEX = G·ROW + COLUMN; ZERO-BASED.', 'BOTH PLANS: SM AT 1× DEVICE PIXEL RATIO.', 'SIZE SETS THE BOX; GRID COUNT SETS THE FIT.']);
 
 // NOTES
 at(8.1,.005,.4);tx(50,58,'NOTES:','nth');tx(112,58,'(UNLESS OTHERWISE SPECIFIED)','nt');
 [
-['N = G × G I ELEMENTS IN ROW-MAJOR ORDER.', 'GRID SIDE G IS 4 OR 5 (GRID PROP).'],
-['SIZE CHANGES CELL AND GAP TOGETHER.', 'SHAPE: SQUARE CELLS OR ROUND DOTS.'],
-['TEN PATTERNS. DELAYS ARE RULES OF ROW,', 'COLUMN AND G, SO EACH FITS BOTH GRIDS.'],
+['N = G × G I ELEMENTS IN ROW-MAJOR ORDER.', 'REQUEST 3–8 CELLS PER SIDE; DEFAULT 4.'],
+['DOTS AND GAPS SNAP TO DEVICE PIXELS.', 'SHAPE: SQUARE CELLS OR ROUND DOTS.'],
+['TEN PATTERNS. DELAYS ARE RULES OF ROW,', 'COLUMN AND G ACROSS THE FITTED GRID.'],
 ['HASH: RANDOM PER-DOT PHASE AND CYCLE,', 'SET ON THE CLIENT AFTER MOUNT.'],
 ['LOADING FALSE RETURNS NULL IMMEDIATELY.', 'LABEL ADDS ROLE STATUS AND A NAME.'],
 ['REDUCED MOTION PRESERVES THE LOOP.', 'LAYER LIFT BELOW IS EXPLANATORY ONLY.']
-].forEach((v,i)=>{nb(56,84+i*40,i+1);lines(72,88+i*40,v,'nt',14)});
+].forEach((v,i)=>{const n=[1, 2, 3, 4, 0, 0][i];if(n)nb(56,84+i*40,n);lines(n?72:50,88+i*40,v,'nt',14)});
 
 // DETAIL A · CELL SHAPES, 30:1
 at(8.25,.012,.45);title(1100,58,'DETAIL A · CELL SHAPES','SCALE 30:1 · SM');
@@ -151,12 +151,12 @@ dimH(1000,1060,112,140,140,'Z1');dimH(1060,1120,112,140,140,'S1');dimV(140,200,9
 callout(1000,200,1020,238,'SQUARE · R1',1);callout(1171,191,1190,238,'DOT · R2',1);
 lines(990,280,['CELL FILL: --MATRIX-ACTIVE (FOREGROUND).', 'ONLY OPACITY ANIMATES.', 'SHAPE DOES NOT CHANGE Z1, S1 OR W0.']);
 
-// PLAN · G = 5, DOT, 10:1
-at(8.3,.01,.45);title(1100,352,'PLAN · G = 5 · DOT','SCALE 10:1 · SM');
-rr(1010,402,180,180,0,'slot');grid(1010,402,20,20,'hug',null,5,true);
-dimH(1010,1190,390,402,402,'W0');dimV(402,582,1215,1190,1190,'H1',{side:'r'});
-dimH(1010,1030,606,582,582,'Z1',{below:true});dimH(1030,1050,606,582,582,'S1',{below:true,dx:14});
-nb(990,402,2);
+// PLAN · G = 5, DOT, 20:1
+at(8.3,.01,.45);title(1094,337,'PLAN · G = 5 · DOT','SCALE 20:1 · SM');
+rr(954,392,280,280,0,'slot');grid(954,392,40,20,'hug',null,5,true);
+dimH(954,1234,372,392,392,'W0');dimV(392,672,1248,1234,1234,'H1');
+dimH(954,994,696,672,672,'Z1',{below:true});dimH(994,1014,696,672,672,'S1',{below:true,dx:12});
+nb(974,382,2);
 
 // EXPLODED AXONOMETRIC
 at(5.05,.01,.65);title(264,393,'EXPLODED AXONOMETRIC','PROPORTIONAL · NO PHYSICAL DEPTH OR Z DIMENSION');
@@ -170,14 +170,14 @@ line(68,650-z,240,650-z,'lead');tx(68,642-z,label,'dts');}
 lines(65,777,['TRACKS → CELL FILL → CSS OPACITY PHASE.']);
 
 // PULSE · SCAN + HASH
-at(8.7,.008,.45);title(780,628,'PULSE · SCAN + HASH','SCHEMATIC · OTHER PATTERNS USE THEIR OWN KEYFRAMES');
+at(8.7,.008,.45);nb(924,665,4);title(780,628,'PULSE · SCAN + HASH','SCHEMATIC · OTHER PATTERNS USE THEIR OWN KEYFRAMES');
 line(620,760,940,760);line(620,760,620,664);line(620,720,940,720,'ph');
 mk('path',{d:'M620,720 C643,720 646,676 668,676 C707,676 721,720 764,720 H940',class:'thin'});
 [[620,'0'],[668,'.15·D1'],[764,'.45·D1'],[940,'D1']].forEach(([x,label])=>{line(x,758,x,766);tx(x,782,label,'dt',{'text-anchor':'middle'})});
 tx(604,680,'A2','dt',{'text-anchor':'end'});tx(604,724,'A1','dt',{'text-anchor':'end'});
 
 // PATTERN MAPS · G = 5. Fill darkness = delay order: darkest wakes first.
-at(8.55,.007,.4);title(640,822,'PATTERN MAPS · G = 5','WAKE ORDER · DARKEST FIRST · HATCHED = NOT YET LIT · LIT SHARE FOLLOWS PULSE WIDTH');
+at(8.55,.007,.4);nb(1038,817,3);title(640,822,'PATTERN MAPS · G = 5','WAKE ORDER · DARKEST FIRST · HATCHED = NOT YET LIT · LIT SHARE FOLLOWS PULSE WIDTH');
 const turn=(r,c,n)=>{const ce=(n-1)/2,dx=c-ce,dy=r-ce;if(!dx&&!dy)return .25;const a=Math.atan2(dx,-dy)/(2*Math.PI);return a<0?a+1:a};
 const MAPS=[
  ['SCAN','c ÷ 10',(r,c)=>c/10],
@@ -205,13 +205,17 @@ lines(62,1010,['TURN = CLOCKWISE ANGLE FROM UP AROUND THE GRID CENTRE ÷ 360°. 
 // TABLES
 at(8.2,.001,.4);let yy=70,xx=1262;
 yy=table(xx,yy,'GEOMETRY',[
-['G','grid side','4 / 5 · grid prop'],['N','cell count','G × G = 16 / 25'],['Z1','cell side','2 / 3 / 4 · sm / md / lg'],['S1','grid gap','2 / 2 / 3 · sm / md / lg'],['P1','pitch','Z1 + S1 = 4 / 5 / 7'],['W0','compact width','G·Z1 + (G−1)·S1'],['W4','W0 at G = 4','14 / 18 / 25 · sm / md / lg'],['W5','W0 at G = 5','18 / 23 / 32 · sm / md / lg'],['H1','compact height','= W0'],['R1 / R2','square / dot','0 / Z1 ÷ 2']]);
+['G','fitted grid side','3–8; depends on size, gaps and pixel ratio'],['N','active cell count','G × G; default G = 4'],
+['W0','fixed box width','14 / 18 / 25 · sm / md / lg'],['H1','fixed box height','= W0 for every grid'],
+['Z1','cell side','2 in both plans · sm at 1×'],['S1','grid gap','2 at G=4; 1 at G=5; 0 with gaps off'],
+['P1','pitch','Z1 + S1 = 4 / 3 in the plans'],['WG','grid span','G·Z1 + (G−1)·S1 ≤ W0'],
+['R1 / R2','square / dot','0 / Z1 ÷ 2']]);
 yy=table(xx,yy,'TIMING',[
-['D1','cycle','pattern default; positive finite'],['A1 / A2','pulse rest / peak','0.45 / 1 at 15%'],['E','pulse ease','cubic-bezier(.65,0,.35,1)'],['F','fill mode','none: scan, hash · both: others'],['HJ','hash jitter','phase 0–1 · cycle 0.7–1.3 · D1'],['RM','reduced motion','cycle remains D1']]);
+['D1','cycle','pattern default; positive finite'],['A1 / A2','pulse rest / peak','45% / 100% at 15%'],['E','pulse ease','cubic-bezier(.65,0,.35,1)'],['F','fill mode','none: scan, hash · both: others'],['HJ','hash jitter','phase 0–1 · cycle 0.7–1.3 · D1'],['RM','reduced motion','cycle remains D1']]);
 yy=table(xx,yy,'PATTERNS · D1 DEFAULT',[
 ['SCAN','1.2 s','columns, left to right'],['HASH','1.2 s','random, never repeats'],['ATTN','1.8 s','rows, top to bottom'],['BKPR','2.8 s','columns, forward then back'],['BCN','2.4 s','rotates around the centre'],['CMPL','2.0 s','rows, bottom to top'],['DRFT','3.2 s','soft diagonal wave'],['GRAD','2.4 s','rows descend, fading'],['HLX','2.6 s','two arcs wind round'],['VIDX','2.4 s','crisp diagonals']]);
 yy=table(xx,yy,'OWNERSHIP',[
-['T1','hit target','none; noninteractive display'],['S2','external spacing','caller [TBD]'],['INK','active fill','--matrix-active; foreground']]);
+['T1','hit target','none; noninteractive display'],['S2','external spacing','Caller-defined'],['INK','active fill','--matrix-active; foreground']]);
 tx(1262,yy+2,'SOURCE AUDIT','vt');lines(1262,yy+22,['matrix-loader.tsx + matrix-loader.variants.ts', 'globals.css keyframes · no behavior primitive', 'Measured default: G = 4, 14 × 14, square 2 × 2.'],'source',15);
 
 })();

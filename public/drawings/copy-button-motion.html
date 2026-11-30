@@ -8,7 +8,7 @@ Usage survey: 8 production call sites across 7 TSX files (plus component tests).
 Live /docs/copy-button measured after fonts/hydration: icon 34x34, glyph16,
 radius8, layout-border0, pseudo hit40. Labelled MD: height34, padding14/14,
 gap10, no data-icon-start; observed width148.65625 is content-specific and not dimensioned.
-No source geometry was changed. Width W and illustrative layer lift Z remain [TBD]. -->
+No source geometry was changed. Width W and schematic layer spacing Z vary. -->
 
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Copy Button · Motion drawing</title>
 <!-- Headless player for dimensional-drawing motion scenes.
@@ -81,9 +81,9 @@ kit.scene('drawing', {
     kit.css('.dw-svg .dt{font-size:11px;fill:var(--main);paint-order:stroke;stroke:var(--ground);stroke-width:4px;stroke-linejoin:round}' +
       '.dw-svg .dts{font-size:9.5px;fill:color-mix(in srgb,var(--second) 75%,var(--ground));letter-spacing:.06em;paint-order:stroke;stroke:var(--ground);stroke-width:3px}' +
       '.dw-svg .sl{font-size:9px;fill:color-mix(in srgb,var(--second) 75%,var(--ground));letter-spacing:.08em}' +
-      '.dw-svg .nt{font-size:11.5px;fill:var(--main);letter-spacing:.06em}.dw-svg .nth{font-size:13px;font-weight:700;fill:var(--main);letter-spacing:.06em}' +
+      '.dw-svg .nt{font-size:10.5px;fill:var(--main);letter-spacing:.035em}.dw-svg .nth{font-size:13px;font-weight:700;fill:var(--main);letter-spacing:.06em}' +
       '.dw-svg .vt{font-size:12px;fill:var(--main);letter-spacing:.1em}.dw-svg .nbt{font-size:9.5px;fill:var(--main)}' +
-      '.dw-svg .th{font-size:10.5px;fill:var(--main);letter-spacing:.05em}.dw-svg .tc{font-size:10.5px;fill:var(--main);text-transform:none}');
+      '.dw-svg .th{font-size:9.5px;fill:var(--main);letter-spacing:.05em;font-weight:600;text-transform:uppercase}.dw-svg .tc{font-size:10px;fill:var(--main);text-transform:none}');
     const root = kit.h('<div class="ground"><div class="dw-cam"></div></div>');
     kit.stage.append(root);
     const camEl = root.querySelector('.dw-cam');
@@ -112,13 +112,36 @@ kit.scene('drawing', {
     function callout(px, py, ex, ey, l, dir, c) { const s = dir || (ex >= px ? 1 : -1); mk('circle', { cx: px, cy: py, r: 1.8, class: 'dot' }); mk('polyline', { points: px + ',' + py + ' ' + ex + ',' + ey + ' ' + (ex + s * 10) + ',' + ey, class: 'lead' }); tx(ex + s * 14, ey + 4, l, c || 'dt', { 'text-anchor': s > 0 ? 'start' : 'end' }); }
     function rad(cx, cy, r, c, l, L) { const sx = c.indexOf('l') > -1 ? -1 : 1, sy = c.indexOf('t') > -1 ? -1 : 1; const ox = cx - sx * r, oy = cy - sy * r; callout(ox + sx * r * Math.SQRT1_2, oy + sy * r * Math.SQRT1_2, ox + sx * r * Math.SQRT1_2 + sx * L, oy + sy * r * Math.SQRT1_2 + sy * L, l, sx); }
     function nb(x, y, n) { mk('rect', { x: x - 6, y: y - 6, width: 12, height: 12, class: 'nb' }); tx(x, y + 3.5, String(n), 'nbt', { 'text-anchor': 'middle' }); }
+    function classicLoader(parent) {
+      const bars=mk('g',{transform:'scale(.24)',class:'dot'},parent);
+      for(let i=0;i<12;i++){
+        const phase=((12-i)%12)/12;
+        const bar=mk('g',{opacity:1-.85*phase},bars);
+        mk('rect',{x:73,y:46,width:24,height:8,rx:4,transform:`rotate(${i*30} 50 50)`},bar);
+      }
+    }
     function rr(x, y, w, h, r, c, p) { return mk('rect', { x: x, y: y, width: w, height: h, rx: r, class: c }, p); }
     function slotLabel(x, y, w, h, l, al, p) { tx(al === 'l' ? x + 6 : x + w / 2, y + h / 2 + 3.2, l, 'sl', { 'text-anchor': al === 'l' ? 'start' : 'middle' }, p); }
     function title(x, y, t, s) { tx(x, y, t, 'vt', { 'text-anchor': 'middle' }); if (s) tx(x, y + 14, s, 'dts', { 'text-anchor': 'middle' }); }
     function xbox(x, y, w, h, p) { mk('rect', { x: x, y: y, width: w, height: h, class: 'thin' }, p); mk('path', { d: 'M' + x + ',' + y + ' l' + w + ',' + h + ' M' + (x + w) + ',' + y + ' l' + (-w) + ',' + h, class: 'thin' }, p); }
     function detailRef(cx, cy, r, lbl, lx, ly) { mk('circle', { cx: cx, cy: cy, r: r, class: 'ph' }); const a = Math.atan2(ly - cy, lx - cx); mk('line', { x1: cx + r * Math.cos(a), y1: cy + r * Math.sin(a), x2: lx, y2: ly, class: 'lead' }); tx(lx + (lx < cx ? -4 : 4), ly + 4, lbl, 'dts', { 'text-anchor': lx < cx ? 'end' : 'start' }); }
-    function table(x, y, ttl, rows) { const ws = [38, 105, 145], rh = 21; tx(x, y - 8, ttl, 'vt'); [['Code', 'Variable', 'Value']].concat(rows).forEach((r, i) => { let c2 = x; r.forEach((c, j) => { mk('rect', { x: c2, y: y + i * rh, width: ws[j], height: rh, class: 'thin' }); tx(c2 + (j ? ws[j] / 2 : 6), y + i * rh + 12, c, i ? 'tc' : 'th', { 'text-anchor': j ? 'middle' : 'start' }); c2 += ws[j]; }); }); return y + (rows.length + 1) * rh + 36; }
-    function notes(list) { tx(50, 58, 'Notes:', 'nth'); tx(112, 58, '(unless otherwise specified)', 'nt'); list.forEach(([n, t], i) => { const y = 88 + i * 24; nb(56, y - 4, n); tx(72, y, t, 'nt'); }); }
+    function table(x, y, ttl, rows) {
+      const widths = [42, 101, 145];
+      const perSize = rows.some(row => row.length === 6);
+      const headers = perSize ? ['Code', 'Variable', 'XS', 'SM', 'MD', 'LG'] : ['Code', 'Variable', 'Value'];
+      tx(x, y - 8, ttl, 'vt');
+      [headers, ...rows].forEach((row, i) => {
+        let left = x;
+        row.forEach((cell, column) => {
+          const width = row.length === 6 && column >= 2 ? widths[2] / 4 : widths[column];
+          mk('rect', { x: left, y: y + i * 20, width, height: 20, class: 'thin' });
+          tx(left + 6, y + i * 20 + 13.5, cell, i ? 'tc' : 'th');
+          left += width;
+        });
+      });
+      return y + (rows.length + 1) * 20 + 36;
+    }
+    function notes(list) { tx(50, 58, 'Notes:', 'nth'); tx(112, 58, '(unless otherwise specified)', 'nt'); list.forEach(([n, t], i) => { const y = 88 + i * 24; if (n) nb(56, y - 4, n); tx(n ? 72 : 50, y, t, 'nt'); }); }
 
     // CopyButton -> ActionButton -> Button + independent Morph glyph/label grids.
     // Geometry sampled after live docs hydration and fonts; widths remain intrinsic.
@@ -130,11 +153,11 @@ kit.scene('drawing', {
     at(1.4,.015,.5);dimH(X(0),X(14),Y(-9),Y(0),Y(9),'S1');dimH(X(14),X(30),Y(-9),null,Y(9),'I1');dimH(X(30),X(40),Y(-9),null,Y(7),'S2');
     at(2.5,.02,.5);dimH(X(40),X(136),Y(-9),null,Y(7),'HUG');dimH(X(136),X(150),Y(-9),null,Y(0),'S1');
     at(2.8,.02,.5);dimV(Y(0),Y(H),X(-11),X(0),X(0),'H1');dimV(Y(9),Y(25),X(160),X(150),X(150),'I1',{side:'r'});
-    at(3.1,.02,.5);dimH(X(0),X(W),Y(-23),Y(-13),Y(-13),'W · WIDEST STATE [TBD]');
+    at(3.1,.02,.5);dimH(X(0),X(W),Y(-23),Y(-13),Y(-13),'W · WIDEST STATE');
     at(3.35,.03,.45);mk('line',{x1:X(-6),y1:Y(17),x2:X(156),y2:Y(17),class:'cl'});rad(X(W),Y(H),32,'br','R1',24);nb(X(4),Y(40),1);nb(X(26),Y(40),2);
-    at(3.6,.02,.5);title(920,417,'PLAN · LABELLED COPY ACTION','SCALE 4:1 IN HEIGHT · WIDTH SCHEMATIC · MD');
+    at(3.6,.02,.5);nb(X(75),Y(40),3);title(920,417,'PLAN · LABELLED COPY ACTION','SCALE 4:1 IN HEIGHT · WIDTH SCHEMATIC · MD');
     tx(920,449,'W = 2·S1 + I1 + S2 + MAX(LABEL STATES)','dts',{'text-anchor':'middle'});
-    at(3.85,.03,.45);detailRef(X(22),Y(17),45,'DETAIL A',752,384);
+    at(3.85,.03,.45);detailRef(X(76),Y(17),43,'DETAIL A',X(87),Y(41));
 
     const sc=2.8,TX=290,TY=650,gap=62,ia=.94*sc,ib=.17*sc,ic=-.34*sc,id=.47*sc;
     const P=(x,y,z)=>[TX+ia*x+ic*y,TY+ib*x+id*y-z];
@@ -147,23 +170,35 @@ kit.scene('drawing', {
     noreg=0;this.flat=[k,0,0,k,PX,PY];this.iso=[ia,ib,ic,id,TX,TY];
     at(6.55,.01,.5);[[0,0],[W,0],[W,H],[0,H]].forEach(([x,y])=>{const a=P(x,y,0),b=P(x,y,gap*3);mk('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],class:'ph'})});
     at(6.8,.025,.5);[[0,'PARENT','NO ADDED LAYOUT HEIGHT'],[gap,'SURFACE','B = 0 · SHADOW EDGE'],[gap*2,'HIDDEN SIZERS','WIDEST GLYPH + LABEL'],[gap*3,'VISIBLE STATE','INDEPENDENT MORPH SLOTS']].forEach(([z,t,s])=>{const p=P(0,H,z);mk('line',{x1:245,y1:p[1],x2:p[0],y2:p[1],class:'lead'});tx(235,p[1]-3,t,'vt',{'text-anchor':'end'});tx(235,p[1]+12,s,'dts',{'text-anchor':'end'})});
-    at(7.1,.06,.5);title(435,796,'EXPLODED · RESERVED STATE GEOMETRY','AXONOMETRIC · LAYER LIFT Z [TBD]');
+    at(7.1,.06,.5);title(435,796,'EXPLODED · RESERVED STATE GEOMETRY','AXONOMETRIC · SCHEMATIC LAYER SPACING Z');
 
     at(7.65,0,1);rr(20,20,1660,1020,16,'border');
-    at(8,.007,.4);notes([[1,'NO LABEL: SQUARE ICON SIZE MAPPING.'],[2,'WRAPPED LABEL: SYMMETRIC PAD S1.'],[3,'GLYPH AND LABEL SIZE IN SEPARATE GRIDS.'],[4,'DEFAULT PENDING DELAY D1 = 50 MS.'],[5,'OUTCOME REVERT D2 = 2000 MS.'],[6,'ASYNC VALUE RESOLVES BEFORE WRITING.']]);
-    at(8.25,.001,.35);let yy=table(1345,82,'MD GEOMETRY',[['H1','height / square','34'],['I1','glyph / loader','16'],['S1','label-pad-x','14'],['S2','label-gap','10'],['S3','glyph-inset','(H1−I1)÷2 = 9'],['R1','corner','8'],['R2','pill / circle','H1÷2 = 17'],['W','labelled width','HUG · [TBD]'],['B','layout-border','0']]);
-    yy=table(1345,yy,'INTERACTION',[['T1','compact target','40'],['S4','target outset','(T1−H1)÷2 = 3'],['F1','focus-ring','2'],['F2','ring-offset','2'],['D1','pending delay','50 ms'],['D2','outcome hold','2000 ms'],['Z','layer lift','[TBD]']]);
-    yy=table(1345,yy,'OUTLINE SHADOW · LIGHT',[['Y','ambient-y','2'],['BL','ambient-blur','4'],['SP','ambient-spread','0'],['E1','top-envelope','BL+SP−Y = 2'],['E2','side-envelope','BL+SP = 4'],['E3','bottom-envelope','BL+SP+Y = 6']]);
+    at(8,.007,.4);notes([[1,'NO LABEL: SQUARE ICON SIZE MAPPING.'],[2,'WRAPPED LABEL: SYMMETRIC PAD S1.'],[3,'GLYPH AND LABEL SIZE IN SEPARATE GRIDS.'],[4,'DEFAULT PENDING DELAY D1 = 50 ms.'],[5,'OUTCOME REVERT D2 = 2000 ms.'],[0,'ASYNC VALUE RESOLVES BEFORE WRITING.']]);
+    at(8.25,.001,.35);let yy=table(1345,82,'MD GEOMETRY',[['H1','height / square','34'],['I1','glyph / loader','16'],['S1','label-pad-x','14'],['S2','label-gap','10'],['S3','glyph-inset','(H1−I1)÷2 = 9'],['R1','corner','8'],['R2','pill / circle','H1÷2 = 17'],['W','labelled width','Content-sized (HUG)'],['B','layout-border','0']]);
+    yy=table(1345,yy,'INTERACTION',[['T1','Icon hit · XS/SM/MD','40 × 40'], ['T2','XS / SM text hit','max(W, 40) × 40'],['S4','target outset','(40−H1)÷2 = 3'],['F1','focus-ring','2'],['F2','ring-offset','2'],['D1','pending delay','50 ms'],['D2','outcome hold','2000 ms'],['Z','layer lift','Schematic']]);
+    yy=table(1345,yy,'Light outline · offset/blur/spread',[['SH0','Ring','0 / 0 / 1 · Y / BL / SP'],['SH1','Lift','1 / 2 / −1'],['SH2','Ambient','2 / 4 / 0'],['E1','top-envelope','max(BL+SP−Y) = 2'],['E2','side-envelope','max(BL+SP) = 4'],['E3','bottom-envelope','max(BL+SP+Y) = 6']]);
     tx(1345,yy,'RING + LIFT + AMBIENT; NO BORDER.','dts');tx(1345,yy+18,'DARK: 1 PX SHADOW RING ONLY.','dts');
 
     // Default square action: target, glyph, focus and radii are all source-grounded.
     at(8.45,.012,.4);title(1065,482,'COPY FLOW · ICON ONLY','SCALE 2:1 · D1 PENDING DELAY · D2 OUTCOME HOLD');
     {const B=70,S={idle:[800,612,'IDLE · COPY'],pending:[960,612,'PENDING · LOADER'],success:[1120,540,'SUCCESS · CHECK'],error:[1120,690,'ERROR · ALERT']};
-     // 24-unit icon paths, drawn at 32px in the 70px icon button (lucide Copy, check mark, lucide TriangleAlert; Classic Loader bars).
-     const icon=(k,x,y)=>{const g=mk('g',{transform:'translate('+(x+19)+','+(y+19)+') scale(1.3333)'});const p=d=>mk('path',{d,class:'thin',style:'fill:none;stroke-width:1.4'},g);
-      if(k==='idle'){mk('rect',{x:8,y:8,width:14,height:14,rx:2,class:'thin',style:'fill:none;stroke-width:1.4'},g);p('M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2');}
-      if(k==='pending')for(let i=0;i<12;i++){const a=i*Math.PI/6;mk('line',{x1:12+5*Math.sin(a),y1:12-5*Math.cos(a),x2:12+10*Math.sin(a),y2:12-10*Math.cos(a),class:'thin',style:'stroke-width:1.6;stroke-linecap:round;stroke-opacity:'+(1-i*.07).toFixed(2)},g);}
-      if(k==='success')p('M20 6 9 17l-5-5');
+     // CopyIcon fits its 17.46-unit viewBox into the 32px glyph box in this detail.
+     // Painting the front sheet over the back one reproduces the component's mask.
+     const copyGlyph=(x,y,copied)=>{
+       const unit=32/17.46, group=mk('g',{transform:'translate('+(x+B/2)+','+(y+B/2)+')'});
+       const position=v=>(v-12)*unit;
+       const ink=1.5*unit;
+       const sheet=(left,top,side,radius)=>mk('rect',{x:position(left),y:position(top),width:side*unit,height:side*unit,
+         rx:radius*unit,class:'obj',style:'stroke-width:'+ink},group);
+       if(!copied){sheet(8.75,4.75,10.5,2);sheet(4.75,8.75,10.5,2);return;}
+       sheet(4.75,4.75,14.5,7.25);
+       const points=[[9,12],[11,14.25],[15,9.75]].map(([cx,cy])=>position(cx)+','+position(cy)).join(' ');
+       mk('polyline',{points,class:'thin',style:'stroke-linecap:round;stroke-linejoin:round;stroke-width:'+ink},group);
+     };
+     const icon=(k,x,y)=>{
+      if(k==='idle'||k==='success'){copyGlyph(x,y,k==='success');return;}
+      const g=mk('g',{transform:'translate('+(x+19)+','+(y+19)+') scale(1.3333)'});const p=d=>mk('path',{d,class:'thin',style:'fill:none;stroke-width:1.4'},g);
+      if(k==='pending') classicLoader(g);
       if(k==='error'){p('m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3');p('M12 9v4');p('M12 17h.01');}};
      for(const [k,[x,y,name]] of Object.entries(S)){const _p=sv;if(k==='error')sv=mk('g',{opacity:.5},_p);rr(x,y,B,B,16,'obj');icon(k,x,y);tx(x+B/2,y+B+18,name,'dts',{'text-anchor':'middle'});sv=_p;}
      const arrow=d=>mk('path',{d,class:'dl','marker-end':A});
@@ -180,10 +215,10 @@ kit.scene('drawing', {
     tx(1040,70,'ICON END: SAME GAP, MIRRORED ORDER','dts',{'text-anchor':'middle'});tx(1040,91,'SIZING CURRENT: FITS ACTIVE STATE','dts',{'text-anchor':'middle'});
 
     // Four statuses share reserved glyph and label geometry. Glyphs shown as X slots.
-    at(9.1,.007,.4);title(625,830,'FEEDBACK STATES · RESERVED WIDTH','SCALE 2:1 HEIGHT · WIDTH SCHEMATIC');
+    at(9.1,.007,.4);title(625,830,'DETAIL A · FEEDBACK STATES','SCALE 2:1 HEIGHT · WIDTH SCHEMATIC');
     ['IDLE','PENDING','SUCCESS','ERROR'].forEach((name,i)=>{const x=70+i*302,y=865;rr(x,y,244,68,16,'obj');xbox(x+28,y+18,32,32);rr(x+80,y+14,136,40,0,'slot');slotLabel(x+80,y+14,136,40,'LABEL HUG');tx(x+122,y+91,name,'vt',{'text-anchor':'middle'});tx(x+122,y+111,['RESTING GLYPH','LOADER AFTER D1','SUCCESS GLYPH','ERROR GLYPH'][i],'dts',{'text-anchor':'middle'})});
     tx(670,1011,'SUCCESS MAY SWAP LABEL · swapLabel=false RETAINS LABEL · LIVE ANNOUNCEMENT OUTSIDE VISUAL BOX','dts',{'text-anchor':'middle'});
-    at(9.3,.001,.35);table(1345,852,'SIZE MAP · XS / SM / MD / LG',[['H1','height / square','24 / 30 / 34 / 38'],['S1','label-pad-x','10 / 12 / 14 / 20'],['S2','label-gap','8 / 8 / 10 / 12'],['I1','glyph','14 / 14 / 16 / 16'],['R1','corner','6 / 6 / 8 / 8']]);
+    at(9.3,.001,.35);table(1345,852,'SIZE MAP',[['H1','height / square','24','30','34','38'],['S1','label-pad-x','10','12','14','20'],['S2','label-gap','8','8','10','12'],['I1','glyph','14','14','16','16'],['R1','corner','6','6','8','8']]);
   },
   render(t) {
     t = t / 0.85;

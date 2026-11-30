@@ -69,13 +69,13 @@ const DW_CAM = [
  {t:9.4,cx:950,cy:530,z:.998},{t:13,cx:950,cy:530,z:.988}];
 kit.scene('text-shimmer', {
   init(kit) {
-    kit.css('.dw-svg .dt{font-size:11px;fill:var(--main);paint-order:stroke;stroke:var(--ground);stroke-width:4px;stroke-linejoin:round}' +
+    kit.css('.dw-svg .dt{text-transform:none;font-size:11px;fill:var(--main);paint-order:stroke;stroke:var(--ground);stroke-width:4px;stroke-linejoin:round}' +
       '.dw-svg .dts{font-size:9.5px;fill:color-mix(in srgb,var(--second) 75%,var(--ground));letter-spacing:.06em;paint-order:stroke;stroke:var(--ground);stroke-width:3px}' +
       '.dw-svg .sl{font-size:9px;fill:color-mix(in srgb,var(--second) 75%,var(--ground));letter-spacing:.08em}' +
-      '.dw-svg .nt{font-size:11.5px;fill:var(--main);letter-spacing:.06em}.dw-svg .nth{font-size:13px;font-weight:700;fill:var(--main);letter-spacing:.06em}' +
+      '.dw-svg .nt{font-size:10.5px;fill:var(--main);letter-spacing:.06em}.dw-svg .nth{font-size:13px;font-weight:700;fill:var(--main);letter-spacing:.06em}' +
       '.dw-svg .vt{font-size:12px;fill:var(--main);letter-spacing:.1em}.dw-svg .nbt{font-size:9.5px;fill:var(--main)}' +
-      '.dw-svg .th{font-size:10.5px;fill:var(--main);letter-spacing:.05em}.dw-svg .tc{font-size:10.5px;fill:var(--main);text-transform:none}');
-    kit.css('.dw-svg{--sheet:#fff;--ink:#111;--ink2:#444;--ink3:#7a7a7a;--fill:#f3f3f3;--fill2:#e6e6e6;--f:Helvetica,Arial,sans-serif}.dw-svg .tc{font-size:10px}.dw-svg .nt{font-size:10.5px;letter-spacing:.035em}.dw-svg .source{font-size:10px;fill:#444;text-transform:none}.dw-svg .accent-free{fill:#555;stroke:#111;stroke-width:1}.dw-svg .faint{fill:#fafafa;stroke:#aaa;stroke-width:.55}');
+      '.dw-svg .th{font-size:9.5px;fill:var(--main);letter-spacing:.05em;font-weight:600;text-transform:uppercase}.dw-svg .tc{font-size:10px;fill:var(--main);text-transform:none}');
+    kit.css('.dw-svg{--sheet:#fff;--ink:#111;--ink2:#444;--ink3:#7a7a7a;--fill:#f3f3f3;--fill2:#e6e6e6;--f:Helvetica,Arial,sans-serif}.dw-svg .nt{font-size:10.5px;letter-spacing:.035em}.dw-svg .source{font-size:10px;fill:#444;text-transform:none}.dw-svg .accent-free{fill:#555;stroke:#111;stroke-width:1}.dw-svg .faint{fill:#fafafa;stroke:#aaa;stroke-width:.55}');
     const root = kit.h('<div class="ground"><div class="dw-cam"></div></div>');
     kit.stage.append(root);
     const camEl = root.querySelector('.dw-cam');
@@ -109,7 +109,7 @@ kit.scene('text-shimmer', {
     function title(x, y, t, s) { tx(x, y, t, 'vt', { 'text-anchor': 'middle' }); if (s) tx(x, y + 14, s, 'dts', { 'text-anchor': 'middle' }); }
     function xbox(x, y, w, h, p) { mk('rect', { x: x, y: y, width: w, height: h, class: 'thin' }, p); mk('path', { d: 'M' + x + ',' + y + ' l' + w + ',' + h + ' M' + (x + w) + ',' + y + ' l' + (-w) + ',' + h, class: 'thin' }, p); }
     function detailRef(cx, cy, r, lbl, lx, ly) { mk('circle', { cx: cx, cy: cy, r: r, class: 'ph' }); const a = Math.atan2(ly - cy, lx - cx); mk('line', { x1: cx + r * Math.cos(a), y1: cy + r * Math.sin(a), x2: lx, y2: ly, class: 'lead' }); tx(lx + (lx < cx ? -4 : 4), ly + 4, lbl, 'dts', { 'text-anchor': lx < cx ? 'end' : 'start' }); }
-    function table(x, y, ttl, rows) { const ws = [40, 88, 96], rh = 17; tx(x, y - 8, ttl, 'vt'); [['Code', 'Variable', 'Value']].concat(rows).forEach((r, i) => { let c2 = x; r.forEach((c, j) => { mk('rect', { x: c2, y: y + i * rh, width: ws[j], height: rh, class: 'thin' }); tx(c2 + (j ? ws[j] / 2 : 6), y + i * rh + 12, c, i ? 'tc' : 'th', { 'text-anchor': j ? 'middle' : 'start' }); c2 += ws[j]; }); }); return y + (rows.length + 1) * rh + 36; }
+    function table(x, y, ttl, rows) { const ws = [40, 88, 96], rh = 16; tx(x, y - 8, ttl, 'vt'); [['Code', 'Variable', 'Value']].concat(rows).forEach((r, i) => { let c2 = x; r.forEach((c, j) => { mk('rect', { x: c2, y: y + i * rh, width: ws[j], height: rh, class: 'thin' }); tx(c2 + (j ? ws[j] / 2 : 6), y + i * rh + 11.5, c, i ? 'tc' : 'th', { 'text-anchor': j ? 'middle' : 'start' }); c2 += ws[j]; }); }); return y + (rows.length + 1) * rh + 36; }
     function notes(list) { tx(50, 58, 'Notes:', 'nth'); tx(112, 58, '(unless otherwise specified)', 'nt'); list.forEach(([n, t], i) => { const y = 88 + i * 24; nb(56, y - 4, n); tx(72, y, t, 'nt'); }); }
 // Slightly wider tables accommodate the source formulas without abbreviating them.
 table=function(x,y,ttl,rows){const ws=[43,120,217],rh=16;tx(x,y-9,ttl,'vt');const all=[['Code','Variable','Value / formula']].concat(rows);all.forEach((r,i)=>{let xx=x;r.forEach((c,j)=>{mk('rect',{x:xx,y:y+i*rh,width:ws[j],height:rh,class:'thin'});tx(xx+6,y+i*rh+11.5,c,i?'tc':'th');xx+=ws[j]})});return y+all.length*rh+29};
@@ -123,7 +123,7 @@ sv=mk('g',{transform:'translate(100,0)'},svg);at(8.1,0,.7);rr(20,20,1660,1020,16
 at(8.2,.002,.4);
 tx(50,58,'NOTES:','nth');tx(112,58,'(UNLESS OTHERWISE SPECIFIED)','nt');
 const noteRows=[['ONE ACCESSIBLE COPY OF THE LABEL.','EMPTY ::AFTER ADDS LIGHT, NEVER TEXT.'],['TYPE METRICS COME FROM THE CALLER.','FONT, WEIGHT, TRACKING AND COLOR INHERIT.'],['ROOT MASK CLIPS TO THE GLYPHS.','THE OVERLAY TRANSLATES; GLYPHS STAY STILL.'],['OVERFLOW HIDDEN + NOWRAP + ELLIPSIS.','MAX-WIDTH CAPS THE INLINE-BLOCK AT P.'],['NO SURFACE, PADDING OR SHADOW.','BOX LINES ARE CONSTRUCTION GUIDES.'],['REDUCED MOTION REMOVES THE EFFECT.','UNSUPPORTED TEXT MASKS SHOW BASE TEXT.']];
-noteRows.forEach((ls,i)=>{nb(56,84+i*34,i+1);lines(74,88+i*34,ls,'nt',13)});
+noteRows.forEach((ls,i)=>{const n=[1, 2, 3, 4, 0, 0][i];if(n)nb(56,84+i*34,n);lines(n?74:50,88+i*34,ls,'nt',13)});
 const sheetRoot=sv;sv=mk('g',{},sheetRoot);this.plan=sv;
 at(3.4,.012,.4);title(868,65,'PLAN · SINGLE TEXT ELEMENT','PROPORTIONAL SCHEMATIC · HUG WIDTH AND GLYPHS ARE NOT DIMENSIONS');
 at(-.45,.07,1.1);rr(555,185,610,110,0,'slot');
@@ -132,12 +132,12 @@ at(-.45,.07,1.1);rr(555,185,610,110,0,'slot');
 at(.35,.08,.65);for(let i=0;i<8;i++){const r=rr(572+i*71,207,49,65,0,'thin');const lit=Math.max(0,1-Math.abs(596.5+i*71-860)/153);if(lit>0)r.setAttribute('style','fill:color-mix(in srgb,var(--ink3) '+Math.round(45*lit)+'%,transparent)');line(572+i*71,207,621+i*71,272);line(621+i*71,207,572+i*71,272)}
 at(1.35,.025,.5);line(540,272,1180,272,'cl');at(2.7,0,.4);tx(860,242,'GLYPH SLOTS · INHERITED TYPOGRAPHY','dt',{'text-anchor':'middle'});
 at(3.55,.03,.5);dimH(555,1165,140,185,185,'W · HUG ≤ P');dimV(185,295,1200,1165,1165,'H · LH');nb(540,184,2);nb(1183,294,3);
-callout(1165,295,1120,340,'OVERFLOW CLIP',-1);callout(555,185,594,108,'RELATIVE ROOT',1);
+callout(1165,295,1120,340,'OVERFLOW CLIP',-1);nb(1178,324,4);detailRef(860,242,23,'DETAIL A',930,320);callout(555,185,594,108,'RELATIVE ROOT',1);
 at(3.65,.025,.45);dimH(707,1013,315,295,295,'2·S1 = 8ch');line(860,167,860,306,'ph');tx(860,359,'::AFTER INSET = 0 · W × H · POINTER-EVENTS NONE','dts',{'text-anchor':'middle'});
 lines(555,387,['DEFAULT SPAN · INLINE-BLOCK · ALIGN-TOP · MAX-WIDTH 100%', 'SINGLE LINE; LONG LABELS ELLIPSIZE AT THE AVAILABLE WIDTH.'],'dts',17);
 sv=sheetRoot;
 // EXPLODED_START
-at(6.65,.015,.45);title(265,358,'EXPLODED PAINT ORDER','SCHEMATIC · ALL PLANES SHARE THE ROOT BOX');
+at(6.65,.015,.45);nb(443,430,1);title(265,358,'EXPLODED PAINT ORDER','SCHEMATIC · ALL PLANES SHARE THE ROOT BOX');
 const layers=[['BASE TEXT / CURRENT COLOR',0],['TRANSLATING ::AFTER',85],['GLYPH MASK / ROOT',170]];
 function layerBody(g,z){
  mk('rect',{x:0,y:0,width:470,height:90,class:'slot'},g);
@@ -147,7 +147,7 @@ function layerBody(g,z){
 }
 noreg=1;this.morph=[];this.flat=[610/470,0,0,110/90,555,185];this.iso=[.8,.145,-.29,.4,145,730];
 for(const [label,z] of layers){const g=mk('g',{});this.morph.push({g,z,a:5.05+z/700});layerBody(g,z)}noreg=0;
-at(7.0,.025,.4);for(const [name,z] of layers){let yy=730-z;line(122,yy,145,yy);let ls=z===0?['BASE TEXT','CURRENT COLOR']:z===85?['::AFTER','TRANSLATE']:['ROOT MASK','GLYPH CLIP'];ls.forEach((s,i)=>tx(115,yy-8+i*15,s,'dts',{'text-anchor':'end'}))}
+at(7.0,.025,.4);for(const [name,z] of layers){let yy=730-z;line(128,yy,145,yy);let ls=z===0?['BASE TEXT','CURRENT COLOR']:z===85?['::AFTER','TRANSLATE']:['ROOT MASK','GLYPH CLIP'];ls.forEach((s,i)=>tx(121,yy-8+i*15,s,'dts',{'text-anchor':'end'}))}
 line(145,560,145,780,'ph');at(8.15,.008,.4);lines(60,825,['LOGICAL PAINT PLANES, NOT THREE DOM NODES.', 'THE MASK APPLIES TO THE ROOT AND ITS OVERLAY.', 'GLYPH CROSS-BOXES REPRESENT THE TEXT SILHOUETTE.', 'THE COMPONENT ADDS NO RADIUS OR SHADOW.'],'dts',19);
 // EXPLODED_END
 at(8.1,.005,.4);title(865,463,'DETAIL A · HIGHLIGHT PROFILE','HORIZONTAL LINEAR GRADIENT · 90° · ALPHA PROFILE SHOWN');
@@ -155,18 +155,18 @@ line(565,595,1160,595);line(565,510,565,602);mk('path',{d:'M565,595 L707,595 L86
 line(860,500,860,615,'cl');line(707,575,707,630,'ext');line(1013,575,1013,630,'ext');dimH(707,860,641,595,515,'S1');dimH(860,1013,641,515,595,'S1');
 tx(572,527,'HIGHLIGHT','dts');tx(572,584,'TRANSPARENT','dts');tx(707,615,'W/2 − S1','dt',{'text-anchor':'middle'});tx(860,491,'W/2','dt',{'text-anchor':'middle'});tx(1013,615,'W/2 + S1','dt',{'text-anchor':'middle'});
 lines(555,679,['LIGHT: CURRENT COLOR 45% + WHITE 55%', 'DARK: CURRENT COLOR 20% + WHITE 80%', 'S1 USES THE FONT’S ch UNIT; IT IS NOT A PIXEL CONSTANT.'],'dts',17);
-at(8.3,.004,.4);title(865,765,'DETAIL B · ONE LINEAR SWEEP','TRANSLATE PERCENTAGES REFER TO THE OVERLAY’S OWN WIDTH W');
+at(8.3,.004,.4);title(865,765,'ONE LINEAR SWEEP','TRANSLATE PERCENTAGES REFER TO THE OVERLAY’S OWN WIDTH W');
 const trackX=580,trackY=820,trackW=560;line(trackX,trackY,trackX+trackW,trackY);for(let i=0;i<3;i++){let x=trackX+i*trackW/2;line(x,trackY-7,x,trackY+7);rr(x-34,trackY-36,68,18,0,'slot');tx(x,trackY-22,'OVERLAY','sl',{'text-anchor':'middle'});tx(x,trackY+28,['−W','0','+W'][i],'dt',{'text-anchor':'middle'});tx(x,trackY+50,['t = 0','t = T/2','t = T'][i],'dt',{'text-anchor':'middle'})}
 dimH(trackX,trackX+trackW,905,trackY,trackY,'TRAVEL = 2·W');lines(555,936,['X(t) = W·(2t/T − 1), 0 ≤ t ≤ T', 'LOOP: INFINITE · ONCE: ONE ITERATION; REST AT +W', 'OFF / REDUCED / NO MASK SUPPORT: ORDINARY TEXT.'],'dt',20);
-at(8.55,.002,.4);tx(50,942,'SOURCE + MEASUREMENT AUDIT','vt');lines(50,963,['text-shimmer.tsx / .variants.ts; globals.css; theme registry.', 'Three JSX consumers + shared usage reference surveyed.', 'Demo: font 18px; line-height ≈ 26px; 4ch ≈ 48.456px.', 'Demo values are observations, not component constraints.'],'source',15);
+at(8.55,.002,.4);tx(50,942,'SOURCE + MEASUREMENT AUDIT','vt');lines(50,963,['text-shimmer.tsx / .variants.ts; globals.css; theme registry.', 'Three JSX consumers + shared usage reference surveyed.', 'Demo: font 18px; line-height ≈ 26px; 4ch ≈ 48.46px.', 'Demo values are observations, not component constraints.'],'source',15);
 at(8.4,.001,.35);let yy=70;const xx=1260;
 yy=table(xx,yy,'LAYOUT / INHERITANCE',[
- ['W','root / overlay width','HUG ≤ P; content-dependent'],['P','parent width','Caller-defined · [TBD]'],['H','root / overlay height','LH · inherited · [TBD]'],['F','font-size','Inherited · [TBD]'],['LH','line-height','Inherited · [TBD]'],['LS','letter-spacing','Inherited · [TBD]'],['S0','padding / inset','0 / 0'],['B / R','border / radius','None supplied'],['MW','max-width','100% of parent P']]);
+ ['W','root / overlay width','HUG ≤ P; content-dependent'],['P','parent width','Caller-defined'],['H','root / overlay height','LH · inherited'],['F','font-size','Inherited'],['LH','line-height','Inherited'],['LS','letter-spacing','Inherited'],['S0','padding / inset','0 / 0'],['B / R','border / radius','None supplied'],['MW','max-width','100% of parent P']]);
 yy=table(xx,yy,'GRADIENT / CLIP',[
  ['S1','half-spread','4ch (CSS variable override)'],['S2','full highlight span','2·S1 = 8ch'],['A','gradient angle','90deg'],['C','highlight center','50% of overlay width = W/2'],['G1','transparent start','C − S1'],['G2','opaque highlight','C'],['G3','transparent end','C + S1'],['M','root mask','linear-gradient(white, white)'],['MC','mask clip','text; gated by @supports']]);
 yy=table(xx,yy,'TIMING / PLAYBACK',[
- ['T','sweep duration','2.5s; positive finite override'],['Q','easing','linear'],['X0','start translate','−100% = −W'],['X1','end / rest translate','100% = +W'],['D','travel distance','X1 − X0 = 2·W'],['N','iteration count','infinite; once = 1'],['RM','reduced motion','No overlay; no root mask'],['AX','accessible label','One original text copy']]);
-at(8.8,.002,.4);lines(xx,yy+7,['DURATION IS INDEPENDENT OF MOTION TOKENS.', 'INVALID DURATION FALLS BACK TO T = 2.5s.', 'STYLE OVERRIDES MAY REPLACE CSS VARIABLES.', 'OFF AND REDUCED MOTION OVERRIDE UTILITIES.', 'FONT FAMILY / WEIGHT REMAIN CALLER-DEFINED.'],'dts',18);
+ ['T','sweep duration','2.5 s; positive finite override'],['Q','easing','linear'],['X0','start translate','−100% = −W'],['X1','end / rest translate','100% = +W'],['D','travel distance','X1 − X0 = 2·W'],['N','iteration count','infinite; once = 1'],['RM','reduced motion','No overlay; no root mask'],['AX','accessible label','One original text copy']]);
+at(8.8,.002,.4);lines(xx,yy+7,['DURATION IS INDEPENDENT OF MOTION TOKENS.', 'INVALID DURATION FALLS BACK TO T = 2.5 s.', 'STYLE OVERRIDES MAY REPLACE CSS VARIABLES.', 'OFF AND REDUCED MOTION OVERRIDE UTILITIES.', 'FONT FAMILY / WEIGHT REMAIN CALLER-DEFINED.'],'dts',18);
 at(8.85,.004,.4);tx(1260,830,'CSS VARIABLE HOOKS','vt');lines(1260,852,['--text-shimmer-duration → T', '--text-shimmer-spread → S1', '--text-shimmer-highlight → highlight color', '--text-shimmer-base → inherited color fallback', '--text-shimmer-mask → M', '--text-shimmer-display → overlay visibility'],'source',18);
 
   },

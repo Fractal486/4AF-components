@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type MouseEvent } from "react";
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import { InlineLink } from "@/components/inline-link";
-import type { ComponentDrawing as Drawing, FilmCrop } from "@/lib/drawings";
+import type { ComponentDrawing as Drawing, FilmBorder } from "@/lib/drawings";
 import { cn } from "@/registry/lib/cn";
 import { prefersReducedMotion, subscribeReducedMotion } from "@/registry/lib/reduced-motion";
 import { Dialog, DialogBackdrop, DialogPortal, DialogTitle, DialogTrigger } from "@/registry/ui/dialog/dialog";
@@ -12,22 +12,16 @@ interface ComponentDrawingProps extends Drawing {
   title: string;
 }
 
-/**
- * The dimensional drawing above a component's docs. With a film, the film plays there once the
- * docs come into view; either way, opening it shows the vector drawing at full size.
- */
-/** Where the film frames the sheet when no measurement exists: border ~138–1782 of 1920. */
-const DEFAULT_CROP: FilmCrop = [132, 28, 1656, 1024];
-/** The sheet's drawn border spans 1660 of its 1700 units. */
+const DEFAULT_FILM_BORDER: FilmBorder = [138, 34, 1644, 1012];
 const SHEET_BORDER = 1660 / 1700;
+// Leave room for the camera to settle before the border reaches its final position.
+const PREVIEW_BORDER = 0.95;
 
-export function ComponentDrawing({ title, svg, sheetUrl, filmUrl, filmCrop }: ComponentDrawingProps) {
-  const crop = filmCrop ?? DEFAULT_CROP;
+export function ComponentDrawing({ title, svg, sheetUrl, filmUrl, filmBorder }: ComponentDrawingProps) {
   // Keep the server and hydration markup identical, then follow the device preference.
   // This also swaps the film for its sheet when reduced motion changes while open.
   const reduceMotion = useSyncExternalStore(subscribeReducedMotion, prefersReducedMotion, () => false);
   const [from, setFrom] = useState<CSSProperties>();
-  const showsFilm = Boolean(filmUrl) && !reduceMotion;
 
   // Measured on the click, before the popup renders: its starting style places it over the
   // image on the page, so the transition enlarges it from there. The popup's width is the
@@ -38,11 +32,8 @@ export function ComponentDrawing({ title, svg, sheetUrl, filmUrl, filmCrop }: Co
     const width = Math.min(window.innerWidth - 2 * rem, 110 * rem, ((window.innerHeight - 2 * rem) * 1700) / 1060);
     setFrom({
       "--from-x": `${image.left + image.width / 2 - window.innerWidth / 2}px`,
-      // A little below the image, to line up with the sheet as the film frames it.
-      "--from-y": `${image.top + image.height / 2 - window.innerHeight / 2 + 24}px`,
-      // Scaled so the border on the page and the dialog's border coincide. The film's crop keeps
-      // 6 film pixels of paper each side (scripts/measure-films.mjs); the sheet keeps 3 of 1666 units.
-      "--from-scale": (image.width * (showsFilm ? (crop[2] - 12) / crop[2] : 1660 / 1666)) / (width * SHEET_BORDER),
+      "--from-y": `${image.top + image.height / 2 - window.innerHeight / 2}px`,
+      "--from-scale": (image.width * PREVIEW_BORDER) / (width * SHEET_BORDER),
     } as CSSProperties);
   };
 
@@ -51,33 +42,20 @@ export function ComponentDrawing({ title, svg, sheetUrl, filmUrl, filmCrop }: Co
       <DialogTrigger
         onClick={measure}
         aria-label={`Open the ${title} drawing`}
-        // Crops the empty paper around the sheet so its drawn border meets the docs column's
-        // edges. Each film ends with the sheet framed differently, so it is cropped to the box
-        // measured from its own last frame; the SVG has a fixed 20-unit inset.
-        className="not-prose mb-10 block w-full cursor-pointer overflow-hidden rounded-[3px] outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="not-prose isolate mb-10 grid aspect-[1700/1060] w-full cursor-pointer place-items-center overflow-hidden rounded-[3px] bg-background outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
-        {filmUrl && showsFilm ? (
-          <span className="block overflow-hidden" style={{ aspectRatio: `${crop[2]} / ${crop[3]}` }}>
-            <span
-              className="block"
-              style={{
-                width: `${(1920 / crop[2]) * 100}%`,
-                // Percentage margins resolve against the container's width, vertical ones included.
-                marginLeft: `${(-crop[0] / crop[2]) * 100}%`,
-                marginTop: `${(-crop[1] / crop[2]) * 100}%`,
-              }}
-            >
-              <Film src={filmUrl} />
+        <span className="relative block aspect-[1660/1020]" style={{ width: `${PREVIEW_BORDER * 100}%` }}>
+          {filmUrl && !reduceMotion ? (
+            <Film src={filmUrl} border={filmBorder ?? DEFAULT_FILM_BORDER} />
+          ) : (
+            <span className="absolute top-1/2 left-1/2 block -translate-1/2" style={{ width: `${100 / SHEET_BORDER}%` }}>
+              <Sheet svg={svg} />
             </span>
-          </span>
-        ) : (
-          <span className="-m-[1%] block w-[102%]"><Sheet svg={svg} /></span>
-        )}
+          )}
+        </span>
       </DialogTrigger>
       <DialogPortal>
         <DialogBackdrop />
-        {/* The sheet alone, without the dialog's frame: Base UI's popup with only the
-            dialog's entrance and exit. The backdrop or Escape dismisses it. */}
         <BaseDialog.Popup
           style={from}
           className={cn(
@@ -101,11 +79,7 @@ export function ComponentDrawing({ title, svg, sheetUrl, filmUrl, filmCrop }: Co
           <DialogTitle className="sr-only">{title} · dimensional drawing</DialogTitle>
           {/* A second copy on the page: its marker and pattern ids get their own prefix. */}
           <Sheet svg={svg.replace(/(id="|url\(#)/g, "$1dialog-")} />
-          <span className="absolute end-[3%] bottom-[2.5%] rounded-full bg-background/75 px-2.5 py-0.5 backdrop-blur-md">
-            <InlineLink href={sheetUrl} target="_blank" rel="noopener noreferrer" className="text-xs">
-              Open sheet ↗
-            </InlineLink>
-          </span>
+          <SheetLink href={sheetUrl} />
         </BaseDialog.Popup>
       </DialogPortal>
     </Dialog>
@@ -122,8 +96,59 @@ function Sheet({ svg }: { svg: string }) {
   );
 }
 
+function SheetLink({ href }: { href: string }) {
+  const ref = useRef<HTMLAnchorElement>(null);
+
+  useEffect(() => {
+    const link = ref.current;
+    const sheet = link?.parentElement?.querySelector("svg");
+    if (!link || !sheet) return;
+
+    // Keep the link on the bottom frame line. Slide it left only when a drawing
+    // annotation occupies that part of the frame at the current zoom.
+    const place = () => {
+      const frame = sheet.getBoundingClientRect();
+      if (!frame.width) return;
+      link.removeAttribute("data-compact");
+      const label = link.getBoundingClientRect();
+      const notes = Array.from(sheet.querySelectorAll("text"), (text) => text.getBoundingClientRect())
+        .filter((box) => box.bottom > label.top && box.top < label.bottom)
+        .sort((a, b) => b.right - a.right);
+      const rightEdge = (width: number) => {
+        let edge = frame.right - frame.width * 0.03;
+        for (const note of notes) {
+          if (note.right > edge - width && note.left < edge) edge = note.left;
+        }
+        return edge;
+      };
+      let right = rightEdge(label.width);
+      if (right - label.width < frame.left + frame.width * 0.03) {
+        link.setAttribute("data-compact", "");
+        right = rightEdge(link.getBoundingClientRect().width);
+      }
+      link.style.right = `${((frame.right - right) / frame.width) * 100}%`;
+    };
+    const observer = new ResizeObserver(place);
+    observer.observe(sheet);
+    return () => observer.disconnect();
+  }, [href]);
+
+  return (
+    <InlineLink
+      ref={ref}
+      href={href}
+      aria-label="Open sheet"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="absolute right-[3%] bottom-[max(1px,calc(var(--w)*20/1700-0.5lh))] bg-background px-1 text-xs leading-none whitespace-nowrap text-muted-foreground no-underline hover:underline data-compact:[&>span]:hidden"
+    >
+      <span>Open sheet </span>↗
+    </InlineLink>
+  );
+}
+
 /** Plays once, the first time it is visible: the docs sit behind a tab, or below the demo. */
-function Film({ src }: { src: string }) {
+function Film({ src, border: [x, y, width, height] }: { src: string; border: FilmBorder }) {
   const ref = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -134,25 +159,26 @@ function Film({ src }: { src: string }) {
       observer.disconnect();
       void video.play().catch(() => {});
     }, { threshold: 0.5 });
-    observer.observe(video);
+    observer.observe(video.closest("button") ?? video);
     return () => observer.disconnect();
   }, []);
 
-  // The film is monochrome on white. Blended onto its own isolated page-coloured ground,
-  // multiply turns the white into the app background; in dark mode, inverting first makes the
-  // white black, which screen turns into the background too. The ground is local because an
-  // ancestor's stacking context would otherwise leave nothing beneath the film to blend with.
+  // Scale and position the complete video so its measured closing border fills the parent.
   return (
-    <span className="isolate block bg-background">
-      <video
-        ref={ref}
-        src={src}
-        aria-hidden
-        muted
-        playsInline
-        preload="auto"
-        className="block aspect-video w-full mix-blend-multiply dark:mix-blend-screen dark:invert"
-      />
-    </span>
+    <video
+      ref={ref}
+      src={src}
+      aria-hidden
+      muted
+      playsInline
+      preload="auto"
+      className="absolute block max-w-none object-fill mix-blend-multiply dark:mix-blend-screen dark:invert"
+      style={{
+        left: `${(-x / width) * 100}%`,
+        top: `${(-y / height) * 100}%`,
+        width: `${(1920 / width) * 100}%`,
+        height: `${(1080 / height) * 100}%`,
+      }}
+    />
   );
 }

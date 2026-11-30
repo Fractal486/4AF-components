@@ -12,7 +12,7 @@
 </style>
 <style id="scene-css">#stage { --ground:#ffffff; --main:#111111; --second:#111111; --accent:#767676; color:var(--second); font-family:var(--sans, system-ui, sans-serif) }
 .ground { position:absolute; inset:0; background:var(--ground) }
-.dw-cam { position:absolute; left:0; top:0; width:1900px; height:1060px; transform-origin:0 0 }
+.dw-cam { position:absolute; left:0; top:0; width:1700px; height:1060px; transform-origin:0 0 }
 .dw-svg { position:absolute; left:0; top:0; overflow:visible; --u:1 }
 .dw-svg text { font-family:var(--sans, system-ui, sans-serif); text-transform:uppercase }
 .dw-svg .border { fill:none; stroke:var(--main); stroke-width:1.2 }
@@ -63,32 +63,32 @@
 <script id="scene-js">const { seg, lerp, eo, eio, clamp01 } = kit;
 const DW_NS = 'http://www.w3.org/2000/svg';
 const DW_CAM=[
-{t:0,cx:785,cy:160,z:4.4},{t:2.3,cx:795,cy:162,z:4.2},
-{t:4.2,cx:1000,cy:195,z:2.05},{t:4.8,cx:1002,cy:200,z:2.02},
-{t:6.7,cx:370,cy:632,z:2.35},{t:7.5,cx:373,cy:634,z:2.32},
-{t:9.4,cx:950,cy:530,z:.998},{t:13,cx:950,cy:530,z:.988}];
+{t:0,cx:685,cy:160,z:4.4},{t:2.3,cx:695,cy:162,z:4.2},
+{t:4.2,cx:900,cy:195,z:2.05},{t:4.8,cx:902,cy:200,z:2.02},
+{t:6.7,cx:270,cy:632,z:2.35},{t:7.5,cx:273,cy:634,z:2.32},
+{t:9.4,cx:850,cy:530,z:.998},{t:13,cx:850,cy:530,z:.988}];
 kit.scene('progress', {
   init(kit) {
     kit.css('.dw-svg .dt{font-size:11px;fill:var(--main);paint-order:stroke;stroke:var(--ground);stroke-width:4px;stroke-linejoin:round}' +
       '.dw-svg .dts{font-size:9.5px;fill:color-mix(in srgb,var(--second) 75%,var(--ground));letter-spacing:.06em;paint-order:stroke;stroke:var(--ground);stroke-width:3px}' +
       '.dw-svg .sl{font-size:9px;fill:color-mix(in srgb,var(--second) 75%,var(--ground));letter-spacing:.08em}' +
-      '.dw-svg .nt{font-size:11.5px;fill:var(--main);letter-spacing:.06em}.dw-svg .nth{font-size:13px;font-weight:700;fill:var(--main);letter-spacing:.06em}' +
+      '.dw-svg .nt{font-size:10.5px;fill:var(--main);letter-spacing:.06em}.dw-svg .nth{font-size:13px;font-weight:700;fill:var(--main);letter-spacing:.06em}' +
       '.dw-svg .vt{font-size:12px;fill:var(--main);letter-spacing:.1em}.dw-svg .nbt{font-size:9.5px;fill:var(--main)}' +
-      '.dw-svg .th{font-size:10.5px;fill:var(--main);letter-spacing:.05em}.dw-svg .tc{font-size:10.5px;fill:var(--main);text-transform:none}');
-    kit.css('.dw-svg{--sheet:#fff;--ink:#111;--ink2:#444;--ink3:#7a7a7a;--fill:#f3f3f3;--fill2:#e6e6e6;--f:Helvetica,Arial,sans-serif}.dw-svg .tc{font-size:10px}.dw-svg .nt{font-size:10.5px;letter-spacing:.035em}.dw-svg .source{font-size:10px;fill:#444;text-transform:none}.dw-svg .faint{fill:#fafafa;stroke:#aaa;stroke-width:.55}');
+      '.dw-svg .th{font-size:9.5px;fill:var(--main);letter-spacing:.05em;font-weight:600;text-transform:uppercase}.dw-svg .tc{font-size:10px;fill:var(--main);text-transform:none}');
+    kit.css('.dw-svg{--sheet:#fff;--ink:#111;--ink2:#444;--ink3:#7a7a7a;--fill:#f3f3f3;--fill2:#e6e6e6;--f:Helvetica,Arial,sans-serif}.dw-svg .nt{font-size:10.5px;letter-spacing:.035em}.dw-svg .source{font-size:10px;fill:#444;text-transform:none}.dw-svg .faint{fill:#fafafa;stroke:#aaa;stroke-width:.55}');
     const root = kit.h('<div class="ground"><div class="dw-cam"></div></div>');
     kit.stage.append(root);
     const camEl = root.querySelector('.dw-cam');
     this.cam = camEl.style;
     const svg = document.createElementNS(DW_NS, 'svg');
-    svg.setAttribute('viewBox', '0 0 1900 1060'); svg.setAttribute('width', '1900'); svg.setAttribute('height', '1060'); svg.setAttribute('class', 'dw-svg');
+    svg.setAttribute('viewBox', '0 0 1700 1060'); svg.setAttribute('width', '1700'); svg.setAttribute('height', '1060'); svg.setAttribute('class', 'dw-svg');
     camEl.appendChild(svg);
     const REG = this.reg = []; let sv = svg, CUR = { a: 0, s: 0, d: .6, i: 0 }, noreg = 0;
     const at = (a, s, d) => { CUR = { a: a, s: s || 0, d: d || .6, i: 0 }; };
     const kind = (e, t) => { if (t === 'text') return 'f'; const c = ' ' + (e.getAttribute('class') || '') + ' ';
       if (/ (slot|ph|cl|env|hs|ringfill) /.test(c) || (e.getAttribute('fill') || '').indexOf('url') === 0) return 'f'; return 'd'; };
-    function mk(t, a, p) { const e = document.createElementNS(DW_NS, t); for (const k in a) if (a[k] != null) e.setAttribute(k, a[k]); (p || sv).appendChild(e);
-      if (!noreg && t !== 'g') { const s = CUR.a + CUR.i * CUR.s; CUR.i++; const k = kind(e, t); if (k === 'd') e.setAttribute('pathLength', '1'); e.style.opacity = 0; REG.push({ e: e, a: s, b: s + CUR.d, k: k, last: -1 }); }
+    function mk(t, a, p, sameTimeAsPrevious = false) { const e = document.createElementNS(DW_NS, t); for (const k in a) if (a[k] != null) e.setAttribute(k, a[k]); (p || sv).appendChild(e);
+      if (!noreg && t !== 'g') { const index = sameTimeAsPrevious ? CUR.i - 1 : CUR.i++; const s = CUR.a + index * CUR.s; const k = kind(e, t); if (k === 'd') e.setAttribute('pathLength', '1'); e.style.opacity = 0; REG.push({ e: e, a: s, b: s + CUR.d, k: k, last: -1 }); }
       return e; }
     function tx(x, y, s, c, a, p) { const t = mk('text', Object.assign({ x: x, y: y, class: c || 'dt' }, a || {}), p); t.textContent = s; return t; }
     noreg = 1; const d = mk('defs', {}); const m = mk('marker', { id: 'dwar', viewBox: '0 0 10 10', refX: 10, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse', markerUnits: 'userSpaceOnUse' }, d);
@@ -96,10 +96,14 @@ kit.scene('progress', {
     const pt = mk('pattern', { id: 'dwhat', width: 5, height: 5, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, d); mk('line', { x1: 0, y1: 0, x2: 0, y2: 5, class: 'hl' }, pt); noreg = 0;
     const A = 'url(#dwar)', HAT = 'url(#dwhat)';
     function dimH(x1, x2, y, e1, e2, l, o) { o = o || {}; [[x1, e1], [x2, e2]].forEach(([x, e]) => { if (e == null) return; const s = Math.sign(y - e) || 1; mk('line', { x1: x, y1: e + s * 3, x2: x, y2: y + s * 5, class: 'ext' }); });
-      if (x2 - x1 >= 28) mk('line', { x1: x1, y1: y, x2: x2, y2: y, class: 'dl', 'marker-start': A, 'marker-end': A }); else { mk('line', { x1: x1 - 13, y1: y, x2: x1, y2: y, class: 'dl', 'marker-end': A }); mk('line', { x1: x2 + 13, y1: y, x2: x2, y2: y, class: 'dl', 'marker-end': A }); }
+      if (x2 - x1 >= 28) mk('line', { x1: x1, y1: y, x2: x2, y2: y, class: 'dl', 'marker-start': A, 'marker-end': A }); else { mk('line', { x1: x1 - 13, y1: y, x2: x1, y2: y, class: 'dl', 'marker-end': A }); mk('line', { x1: x2 + 13, y1: y, x2: x2, y2: y, class: 'dl', 'marker-end': A });
+        mk('line', { x1, y1: y, x2, y2: y, class: 'dl' }, undefined, true);
+      }
       tx((x1 + x2) / 2 + (o.dx || 0), (o.below ? y + 13 : y - 4) + (o.dy || 0), l, o.c || 'dt', { 'text-anchor': 'middle' }); }
     function dimV(y1, y2, x, e1, e2, l, o) { o = o || {}; [[y1, e1], [y2, e2]].forEach(([y, e]) => { if (e == null) return; const s = Math.sign(x - e) || 1; mk('line', { x1: e + s * 3, y1: y, x2: x + s * 5, y2: y, class: 'ext' }); });
-      if (y2 - y1 >= 28) mk('line', { x1: x, y1: y1, x2: x, y2: y2, class: 'dl', 'marker-start': A, 'marker-end': A }); else { mk('line', { x1: x, y1: y1 - 13, x2: x, y2: y1, class: 'dl', 'marker-end': A }); mk('line', { x1: x, y1: y2 + 13, x2: x, y2: y2, class: 'dl', 'marker-end': A }); }
+      if (y2 - y1 >= 28) mk('line', { x1: x, y1: y1, x2: x, y2: y2, class: 'dl', 'marker-start': A, 'marker-end': A }); else { mk('line', { x1: x, y1: y1 - 13, x2: x, y2: y1, class: 'dl', 'marker-end': A }); mk('line', { x1: x, y1: y2 + 13, x2: x, y2: y2, class: 'dl', 'marker-end': A });
+        mk('line', { x1: x, y1, x2: x, y2, class: 'dl' }, undefined, true);
+      }
       const c = (y1 + y2) / 2; if (o.side) { const r = o.side === 'r'; tx(r ? x + 6 : x - 6, c + 4, l, o.c || 'dt', { 'text-anchor': r ? 'start' : 'end' }); } else tx(x - 5, c, l, o.c || 'dt', { 'text-anchor': 'middle', transform: 'rotate(-90 ' + (x - 5) + ' ' + c + ')' }); }
     function callout(px, py, ex, ey, l, dir, c) { const s = dir || (ex >= px ? 1 : -1); mk('circle', { cx: px, cy: py, r: 1.8, class: 'dot' }); mk('polyline', { points: px + ',' + py + ' ' + ex + ',' + ey + ' ' + (ex + s * 10) + ',' + ey, class: 'lead' }); tx(ex + s * 14, ey + 4, l, c || 'dt', { 'text-anchor': s > 0 ? 'start' : 'end' }); }
     function rad(cx, cy, r, c, l, L) { const sx = c.indexOf('l') > -1 ? -1 : 1, sy = c.indexOf('t') > -1 ? -1 : 1; const ox = cx - sx * r, oy = cy - sy * r; callout(ox + sx * r * Math.SQRT1_2, oy + sy * r * Math.SQRT1_2, ox + sx * r * Math.SQRT1_2 + sx * L, oy + sy * r * Math.SQRT1_2 + sy * L, l, sx); }
@@ -109,11 +113,11 @@ kit.scene('progress', {
     function title(x, y, t, s) { tx(x, y, t, 'vt', { 'text-anchor': 'middle' }); if (s) tx(x, y + 14, s, 'dts', { 'text-anchor': 'middle' }); }
     function xbox(x, y, w, h, p) { mk('rect', { x: x, y: y, width: w, height: h, class: 'thin' }, p); mk('path', { d: 'M' + x + ',' + y + ' l' + w + ',' + h + ' M' + (x + w) + ',' + y + ' l' + (-w) + ',' + h, class: 'thin' }, p); }
     function detailRef(cx, cy, r, lbl, lx, ly) { mk('circle', { cx: cx, cy: cy, r: r, class: 'ph' }); const a = Math.atan2(ly - cy, lx - cx); mk('line', { x1: cx + r * Math.cos(a), y1: cy + r * Math.sin(a), x2: lx, y2: ly, class: 'lead' }); tx(lx + (lx < cx ? -4 : 4), ly + 4, lbl, 'dts', { 'text-anchor': lx < cx ? 'end' : 'start' }); }
-    function table(x, y, ttl, rows) { const ws = [40, 88, 96], rh = 17; tx(x, y - 8, ttl, 'vt'); [['Code', 'Variable', 'Value']].concat(rows).forEach((r, i) => { let c2 = x; r.forEach((c, j) => { mk('rect', { x: c2, y: y + i * rh, width: ws[j], height: rh, class: 'thin' }); tx(c2 + (j ? ws[j] / 2 : 6), y + i * rh + 12, c, i ? 'tc' : 'th', { 'text-anchor': j ? 'middle' : 'start' }); c2 += ws[j]; }); }); return y + (rows.length + 1) * rh + 36; }
+    function table(x, y, ttl, rows) { const ws = [40, 88, 96], rh = 16; tx(x, y - 8, ttl, 'vt'); [['Code', 'Variable', 'Value']].concat(rows).forEach((r, i) => { let c2 = x; r.forEach((c, j) => { mk('rect', { x: c2, y: y + i * rh, width: ws[j], height: rh, class: 'thin' }); tx(c2 + (j ? ws[j] / 2 : 6), y + i * rh + 11.5, c, i ? 'tc' : 'th', { 'text-anchor': j ? 'middle' : 'start' }); c2 += ws[j]; }); }); return y + (rows.length + 1) * rh + 36; }
     function notes(list) { tx(50, 58, 'Notes:', 'nth'); tx(112, 58, '(unless otherwise specified)', 'nt'); list.forEach(([n, t], i) => { const y = 88 + i * 24; nb(56, y - 4, n); tx(72, y, t, 'nt'); }); }
 kit.css('.dw-svg .ringtrack{fill:none;stroke:#ddd}.dw-svg .ringfill{fill:none;stroke:#111;stroke-linecap:round}');
 // Slightly wider tables accommodate the source formulas without abbreviating them.
-table=function(x,y,ttl,rows){const ws=[43,116,221],rh=19;tx(x,y-9,ttl,'vt');const all=[['Code','Variable','Value / formula']].concat(rows);all.forEach((r,i)=>{let xx=x;r.forEach((c,j)=>{mk('rect',{x:xx,y:y+i*rh,width:ws[j],height:rh,class:'thin'});tx(xx+6,y+i*rh+11.5,c,i?'tc':'th');xx+=ws[j]})});return y+all.length*rh+29};
+table=function(x,y,ttl,rows){const ws=[54,112,214],rh=20;tx(x,y-9,ttl,'vt');const all=[['Code','Variable','Value / formula']].concat(rows);all.forEach((r,i)=>{let xx=x;r.forEach((c,j)=>{mk('rect',{x:xx,y:y+i*rh,width:ws[j],height:rh,class:'thin'});tx(xx+(j===0?5:6),y+i*rh+13.5,c,i?'tc':'th');xx+=ws[j]})});return y+all.length*rh+29};
 function line(x1,y1,x2,y2,c='thin',p){return mk('line',{x1,y1,x2,y2,class:c},p)}
 function cross(x,y,w,h,p){mk('rect',{x,y,width:w,height:h,class:'thin'},p);line(x,y,x+w,y+h,'thin',p);line(x+w,y,x,y+h,'thin',p)}
 function lines(x,y,items,c='dts',step=15){items.forEach((s,i)=>tx(x,y+i*step,s,c))}
@@ -126,7 +130,6 @@ function ring(x,y,z,stroke,p=.6){
  mk('circle',{cx:x,cy:y,r:rad,class:'ringfill',pathLength:100,'stroke-dasharray':'100 100','stroke-dashoffset':100-p*100,transform:'rotate(-90 '+x+' '+y+')',style:'stroke-width:'+stroke*z/24});
 }
 
-sv=mk('g',{transform:'translate(100,0)'},svg); const main=sv;
 mk('title',{id:'drawing-title'}).textContent='Progress dimensional drawing';
 mk('desc',{id:'drawing-desc'}).textContent='Linear and circular progress anatomy with variable geometry, indeterminate travel, segment clipping, stroke and radius details, layer stack and source tables.';
 // NOTES
@@ -139,9 +142,9 @@ tx(50,58,'NOTES:','nth');tx(112,58,'(UNLESS OTHERWISE SPECIFIED)','nt');
 ['CIRCLE USES A 24 × 24 SVG VIEWBOX.', 'PATH STARTS AT TWELVE; ROUND CAPS EXTEND IT.'],
 ['INDETERMINATE: NO NUMERIC VALUE.', 'REDUCED MOTION STOPS BOTH LOOP TYPES.'],
 ['NO BORDER, SHADOW, POPUP OR HIT AREA.', 'LAYER LIFT IS AN EXPLANATORY SEPARATION.']
-].forEach((v,i)=>{nb(56,84+i*39,i+1);lines(72,88+i*39,v,'nt',14)});
+].forEach((v,i)=>{const n=[1, 2, 3, 4, 5, 0][i];if(n)nb(56,84+i*39,n);lines(n?72:50,88+i*39,v,'nt',14)});
 // PLAN
-sv=mk('g',{},main);this.plan=sv;
+sv=mk('g',{},svg);this.plan=sv;
 at(2.55,.02,.4);
 title(765,58,'PLAN · LINEAR PROGRESS','SCALE 1:1 · MD · W = 384 DEMO REFERENCE');
 at(.05,.1,.85);rr(560,158,384,8,4,'well');
@@ -152,16 +155,16 @@ at(2.65,.025,.4);rr(560,123,205,20,0,'slot');slotLabel(560,123,205,20,'LABEL SLO
 dimV(143,158,1020,944,944,'S1',{side:'r'});nb(1049,150,2);
 dimH(560,790.4,205,166,166,'L1 = P·W');dimH(790.4,944,205,166,166,'W − L1');nb(548,195,3);
 at(2.9,.025,.5);lines(560,241,['P = 0.6 SHOWN AS A GEOMETRY EXAMPLE.', 'INDICATOR BOX IS W WIDE; TRANSLATE X = (P − 1)·W.', 'RTL MIRRORS TRANSLATION; THE TRACK STILL CLIPS BOTH ENDS.']);
-detailRef(564,162,16,'DETAIL A',511,123);
+detailRef(564,162,16,'DETAIL A',511,123);nb(969,205,1);
 // CIRCLE PLAN
 at(3.0,.015,.55);
 title(1110,58,'PLAN · CIRCULAR','SCALE 6:1 · MD · P = 0.6');
 rr(1038,100,144,144,0,'slot');ring(1110,172,144,2.5);line(1018,172,1203,172,'cl');line(1110,80,1110,263,'cl');
 rr(1070,162,80,20,0,'slot');slotLabel(1070,162,80,20,'VALUE SLOT');
-dimH(1038,1182,284,244,244,'Z1');callout(1165,146,1220,123,'B1',1);callout(1110,112,1218,85,'R2',1);nb(1021,250,4);
-lines(1030,316,['VALUE IS CENTERED IN THE GRID.', 'SLOT WIDTH / FIT: CALLER [TBD].']);
+dimH(1038,1182,284,244,244,'Z1');callout(1165,146,1220,123,'B1',1);callout(1110,112,1218,85,'R2',1);nb(1021,250,4);detailRef(1178,172,14,'DETAIL B',1202,195);
+lines(1030,316,['VALUE IS CENTERED IN THE GRID.', 'THE CALLER SETS SLOT WIDTH AND FIT.']);
 // DETAIL A CAP
-sv=main;
+sv=svg;
 at(8.3,.009,.45);
 title(729,325,'DETAIL A · CLIPPED CAPSULE','SCALE 8:1 · MD · LEFT EDGE + TRANSLATED FILL END');
 rr(550,385,322,64,32,'well');rr(550,385,198,64,32,'hug');
@@ -187,7 +190,7 @@ for(let j=0;j<3;j++){
  tx(521,y+10,['START','MID','END'][j],'dts',{'text-anchor':'end'});
 }
 dimH(678,782,735,721,721,'L2 = 0.4·W');
-lines(550,805,['X START = −L2; X END = 2.5·L2 = W.', 'RAIL CLIPS OFF-TRACK PHANTOM GEOMETRY.', 'TRAVEL: 1.6 S LINEAR LOOP · RTL REVERSES X.']);nb(966,711,5);
+lines(550,805,['X START = −L2; X END = 2.5·L2 = W.', 'RAIL CLIPS OFF-TRACK PHANTOM GEOMETRY.', 'TRAVEL: 1.6 s LINEAR LOOP · RTL REVERSES X.']);nb(966,711,5);
 // STACK
 at(6.5,.03,.4);
 title(256,414,'EXPLODED AXONOMETRIC','PROPORTIONAL · VERTICAL LIFT NOT A SOURCE DIMENSION');
@@ -201,7 +204,7 @@ for(const [label,z] of layerSpecs){at(5+z/600,.03,.7);
  [...g.querySelectorAll('*')].forEach(e=>e.setAttribute('vector-effect','non-scaling-stroke'));
  at(6.7+z/1800,.025,.4);const y=700-z;line(95,y,135,y,'lead');tx(80,y-8,label,'dts');
 }
-at(7.0,.03,.4);lines(65,804,['ROOT CONTEXT OWNS RANGE + ACCESSIBLE VALUE.', 'TRACK CLIPS MOVING OR SEGMENTED FILLS.', 'CHILDREN ARE OPTIONAL; NO DEFAULT ROW GAP.']);nb(442,803,6);
+at(7.0,.03,.4);lines(65,804,['ROOT CONTEXT OWNS RANGE + ACCESSIBLE VALUE.', 'TRACK CLIPS MOVING OR SEGMENTED FILLS.', 'CHILDREN ARE OPTIONAL; NO DEFAULT ROW GAP.']);
 // SIZE FAMILY AND SEGMENTS
 at(8.7,.005,.4);
 title(270,888,'LINEAR HEIGHT FAMILY','SCALE 3:1 · SAME CALLER WIDTH');
@@ -214,24 +217,24 @@ lines(550,1017,['CLIP: INSET(0, (1−END)·100%, 0, START·100%).']);
 at(8.75,.005,.45);
 title(1110,705,'CIRCULAR SIZE FAMILY','SCALE 1:1 · EACH WITH ITS OWN STROKE');
 [['SM',16,3],['MD',24,2.5],['LG',40,2],['XL',64,1.5]].forEach(([s,z,b],i)=>{let x=1020+i*62;ring(x,773,z,b);tx(x,826,s,'dts',{'text-anchor':'middle'})});
-lines(1005,872,['OFFSET = 100·(1−P); PATHLENGTH = 100.', 'INDETERMINATE: DASHES 25 / 75.', 'QUARTER PATH + ROUND CAPS · LOOP 1 S.', 'P = 0 HIDES THE INDICATOR.']);
+lines(1005,872,['OFFSET = 100·(1−P); PATHLENGTH = 100.', 'INDETERMINATE: DASHES 25 / 75.', 'QUARTER PATH + ROUND CAPS · LOOP 1 s.', 'P = 0 HIDES THE INDICATOR.']);
 tx(1005,960,'SOURCE AUDIT','vt');lines(1005,980,['progress.tsx + progress.variants.ts', 'globals.css · NumberAnimation dependency', '7 root JSX uses / 3 consumer files; all branches audited.'],'source',16);
 // TABLES
 at(8.25,.001,.35);
 let yy=70,xx=1270;
 yy=table(xx,yy,'LINEAR / LAYOUT',[
- ['W','rail width','100% parent; caller [TBD]'],['H1','rail height','2 / 4 / 8 / 12 · xs/sm/md/lg'],['R1','rail / fill radius','H1 ÷ 2 = 1 / 2 / 4 / 6'],['B','border width','0'],['S1','label → rail gap','caller [TBD]; demo: 8'],['min / max','range defaults','0 / 100; normalized if invalid'],['v','clamped value','min ≤ v ≤ max'],['P','normalized value','(v − min) ÷ (max − min)'],['L1','visible fill extent','P·W'],['L2','indeterminate fill','0.4·W'],['A1…An','segment fraction','clamped amount ÷ capacity']]);
+ ['W','rail width','100% of parent'],['H1','rail height','2 / 4 / 8 / 12 · xs/sm/md/lg'],['R1','rail / fill radius','H1 ÷ 2 = 1 / 2 / 4 / 6'],['B','border width','0'],['S1','label → rail gap','Caller-defined; demo: 8'],['min / max','range defaults','0 / 100; normalized if invalid'],['v','clamped value','min ≤ v ≤ max'],['P','normalized value','(v − min) ÷ (max − min)'],['L1','visible fill extent','P·W'],['L2','indeterminate fill','0.4·W'],['A1…An','segment fraction','clamped amount ÷ capacity']]);
 yy=table(xx,yy,'CIRCLE / SOURCE UNITS',[
  ['Z1','circle box','16 / 24 / 40 / 64 · sm/md/lg/xl'],['U','SVG viewBox','24 × 24'],['R2','path radius','10·Z1 ÷ 24'],['B1','stroke in CSS px','(3 / 2.5 / 2 / 1.5)·Z1 ÷ 24'],['RI','inner edge','R2 − B1/2'],['RO','outer edge','R2 + B1/2'],['S2','edge inset','Z1/2 − RO'],['R3','round cap radius','B1/2'],['F1','value font size','8 / 8 / 10 / 13; caller can override']]);
 yy=table(xx,yy,'CIRCLE / RESOLVED CSS PX',[
  ['SM','R2 / B1','6.667 / 2'],['MD','R2 / B1','10 / 2.5'],['LG','R2 / B1','16.667 / 3.333'],['XL','R2 / B1','26.667 / 4'],['SM…XL','S2 (edge inset)','0.333 / 0.75 / 1.667 / 3.333']]);
 yy=table(xx,yy,'MOTION / STATE',[
- ['D1','determinate transition','--duration-slow = 300 ms'],['D2','bar loop','1600 ms · linear'],['D3','circle loop','1000 ms · linear'],['E','determinate easing','cubic-bezier(.16,1,.3,1)'],['RM','reduced motion','loops stop; transition = 1 ms']]);
+ ['D1','determinate transition','--duration-slow = 300 ms'],['D2','bar loop','1.6 s · linear'],['D3','circle loop','1 s · linear'],['E','determinate easing','cubic-bezier(.16,1,.3,1)'],['RM','reduced motion','loops stop; transition = 1 ms']]);
 yy=table(xx,yy,'OWNERSHIP / CONSTRAINTS',[
- ['WREF','measured demo width','384; not component minimum'],['T1','interaction target','none · status display'],['V1','viewport keep-out','caller [TBD]'],['SH','shadow','none'],['FIT','value slot fitting','caller [TBD]']]);
+ ['WREF','measured demo width','384; not component minimum'],['T1','interaction target','none · status display'],['V1','viewport keep-out','Caller-defined'],['SH','shadow','none'],['FIT','value slot fitting','Caller-defined']]);
 this.audit={width:'caller',demoWidth:384,heights:[2,4,8,12],circleSizes:[16,24,40,64],sourceUses:7,tableBottom:yy-29};
 
-sv=svg;at(8.05,0,1.0);rr(20,20,1860,1020,16,'border');at(8.5,.03,.4);
+sv=svg;at(8.05,0,1.0);rr(20,20,1660,1020,16,'border');at(8.5,.03,.4);
   },
   render(t) {
     t = t / 0.85;

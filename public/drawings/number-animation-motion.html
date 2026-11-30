@@ -69,13 +69,13 @@ const DW_CAM = [
  {t:9.4,cx:950,cy:530,z:.998},{t:13,cx:950,cy:530,z:.988}];
 kit.scene('number-animation', {
   init(kit) {
-    kit.css('.dw-svg .dt{font-size:11px;fill:var(--main);paint-order:stroke;stroke:var(--ground);stroke-width:4px;stroke-linejoin:round}' +
+    kit.css('.dw-svg .dt{text-transform:none;font-size:11px;fill:var(--main);paint-order:stroke;stroke:var(--ground);stroke-width:4px;stroke-linejoin:round}' +
       '.dw-svg .dts{font-size:9.5px;fill:color-mix(in srgb,var(--second) 75%,var(--ground));letter-spacing:.06em;paint-order:stroke;stroke:var(--ground);stroke-width:3px}' +
       '.dw-svg .sl{font-size:9px;fill:color-mix(in srgb,var(--second) 75%,var(--ground));letter-spacing:.08em}' +
-      '.dw-svg .nt{font-size:11.5px;fill:var(--main);letter-spacing:.06em}.dw-svg .nth{font-size:13px;font-weight:700;fill:var(--main);letter-spacing:.06em}' +
+      '.dw-svg .nt{font-size:10.5px;fill:var(--main);letter-spacing:.06em}.dw-svg .nth{font-size:13px;font-weight:700;fill:var(--main);letter-spacing:.06em}' +
       '.dw-svg .vt{font-size:12px;fill:var(--main);letter-spacing:.1em}.dw-svg .nbt{font-size:9.5px;fill:var(--main)}' +
-      '.dw-svg .th{font-size:10.5px;fill:var(--main);letter-spacing:.05em}.dw-svg .tc{font-size:10.5px;fill:var(--main);text-transform:none}');
-    kit.css('.dw-svg{--sheet:#fff;--ink:#111;--ink2:#444;--ink3:#7a7a7a;--fill:#f3f3f3;--fill2:#e6e6e6;--f:Helvetica,Arial,sans-serif}.dw-svg .tc{font-size:10px}.dw-svg .nt{font-size:10.5px;letter-spacing:.035em}.dw-svg .source{font-size:10px;fill:#444;text-transform:none}.dw-svg .faint{fill:#fafafa;stroke:#aaa;stroke-width:.55}');
+      '.dw-svg .th{font-size:9.5px;fill:var(--main);letter-spacing:.05em;font-weight:600;text-transform:uppercase}.dw-svg .tc{font-size:10px;fill:var(--main);text-transform:none}');
+    kit.css('.dw-svg{--sheet:#fff;--ink:#111;--ink2:#444;--ink3:#7a7a7a;--fill:#f3f3f3;--fill2:#e6e6e6;--f:Helvetica,Arial,sans-serif}.dw-svg .nt{font-size:10.5px;letter-spacing:.035em}.dw-svg .source{font-size:10px;fill:#444;text-transform:none}.dw-svg .faint{fill:#fafafa;stroke:#aaa;stroke-width:.55}');
     const root = kit.h('<div class="ground"><div class="dw-cam"></div></div>');
     kit.stage.append(root);
     const camEl = root.querySelector('.dw-cam');
@@ -109,7 +109,7 @@ kit.scene('number-animation', {
     function title(x, y, t, s) { tx(x, y, t, 'vt', { 'text-anchor': 'middle' }); if (s) tx(x, y + 14, s, 'dts', { 'text-anchor': 'middle' }); }
     function xbox(x, y, w, h, p) { mk('rect', { x: x, y: y, width: w, height: h, class: 'thin' }, p); mk('path', { d: 'M' + x + ',' + y + ' l' + w + ',' + h + ' M' + (x + w) + ',' + y + ' l' + (-w) + ',' + h, class: 'thin' }, p); }
     function detailRef(cx, cy, r, lbl, lx, ly) { mk('circle', { cx: cx, cy: cy, r: r, class: 'ph' }); const a = Math.atan2(ly - cy, lx - cx); mk('line', { x1: cx + r * Math.cos(a), y1: cy + r * Math.sin(a), x2: lx, y2: ly, class: 'lead' }); tx(lx + (lx < cx ? -4 : 4), ly + 4, lbl, 'dts', { 'text-anchor': lx < cx ? 'end' : 'start' }); }
-    function table(x, y, ttl, rows) { const ws = [40, 88, 96], rh = 17; tx(x, y - 8, ttl, 'vt'); [['Code', 'Variable', 'Value']].concat(rows).forEach((r, i) => { let c2 = x; r.forEach((c, j) => { mk('rect', { x: c2, y: y + i * rh, width: ws[j], height: rh, class: 'thin' }); tx(c2 + (j ? ws[j] / 2 : 6), y + i * rh + 12, c, i ? 'tc' : 'th', { 'text-anchor': j ? 'middle' : 'start' }); c2 += ws[j]; }); }); return y + (rows.length + 1) * rh + 36; }
+    function table(x, y, ttl, rows) { const ws = [40, 88, 96], rh = 16; tx(x, y - 8, ttl, 'vt'); [['Code', 'Variable', 'Value']].concat(rows).forEach((r, i) => { let c2 = x; r.forEach((c, j) => { mk('rect', { x: c2, y: y + i * rh, width: ws[j], height: rh, class: 'thin' }); tx(c2 + (j ? ws[j] / 2 : 6), y + i * rh + 11.5, c, i ? 'tc' : 'th', { 'text-anchor': j ? 'middle' : 'start' }); c2 += ws[j]; }); }); return y + (rows.length + 1) * rh + 36; }
     function notes(list) { tx(50, 58, 'Notes:', 'nth'); tx(112, 58, '(unless otherwise specified)', 'nt'); list.forEach(([n, t], i) => { const y = 88 + i * 24; nb(56, y - 4, n); tx(72, y, t, 'nt'); }); }
 // Slightly wider tables accommodate the source formulas without abbreviating them.
 table=function(x,y,ttl,rows){const ws=[43,120,217],rh=16;tx(x,y-9,ttl,'vt');const all=[['Code','Variable','Value / formula']].concat(rows);all.forEach((r,i)=>{let xx=x;r.forEach((c,j)=>{mk('rect',{x:xx,y:y+i*rh,width:ws[j],height:rh,class:'thin'});tx(xx+6,y+i*rh+11.5,c,i?'tc':'th');xx+=ws[j]})});return y+all.length*rh+29};
@@ -129,7 +129,7 @@ const noteRows=[
  ['FORMATTING PRECEDES THE ANIMATION.', 'SYMBOLS NEVER ROLL; DIGIT POSITIONS PERSIST.'],
  ['CHANGED DIGITS ROLL; ADDED COLUMNS GROW.', 'REDUCED MOTION SETTLES THE VALUE AT ONCE.'],
  ['NO FRAME, SHADOW OR RADIUS IS ADDED.', 'LINES ON THIS SHEET EXPLAIN BOXES ONLY.']];
-noteRows.forEach((ls,i)=>{nb(56,84+i*34,i+1);lines(74,88+i*34,ls,'nt',13)});
+noteRows.forEach((ls,i)=>{const n=[0, 1, 2, 3, 4, 0][i];if(n)nb(56,84+i*34,n);lines(n?74:50,88+i*34,ls,'nt',13)});
 
 const sheetRoot=sv;sv=mk('g',{},sheetRoot);this.plan=sv;
 // PLAN: dimensions in em; horizontal intervals are placeholder proportions.
@@ -146,7 +146,7 @@ dimH(525,1185,135,py,py,'W · HUG = DIGIT ADVANCES + SYMBOL ADVANCES');
 dimH(735,825,165,py,py,'WD · HUG');
 dimV(py-27,py,498,525,525,'S1',{side:'l'});
 dimV(py+140,py+167,498,525,525,'S1',{side:'l'});
-nb(749,py-60,2);detailRef(780,280,45,'DETAIL A',1010,410);
+nb(718,py-45,1);detailRef(780,280,45,'DETAIL A',1010,410);
 at(3.7,.035,.4);lines(550,412,['INLINE-FLEX · BASELINE · NOWRAP · TABULAR NUMERALS · DIR = LTR', 'NO INTERNAL GAP; INHERITED LETTER-SPACING MAY CHANGE ADVANCES.'],'dts',18);
 
 sv=sheetRoot;
@@ -175,7 +175,7 @@ line(ax-12,ay+51.3,ax+aw+12,ay+51.3,'ph');line(ax-12,ay+142.7,ax+aw+12,ay+142.7,
 dimV(ay,ay+194,ax-43,ax,ax,'H2');dimV(ay+27,ay+167,ax+aw+35,ax+aw,ax+aw,'H1');
 dimV(ay,ay+27,ax+aw+73,ax+aw,ax+aw,'S1',{side:'r'});
 callout(ax+30,ay+51.3,576,594,'V2',-1);callout(ax+aw/2,ay+14,569,529,'V1',-1);
-nb(ax-62,ay+160,2);lines(539,791,['H2 = H1 + 2·S1 = 1.94em', 'V1: REST FADE DEPTH = 0.27em', 'V2: DEEPEST FADE = 0.513em AT 32%', 'DASH-DOT = DEEPEST FADE BOUNDARIES.'],'dt',19);
+nb(ax-62,ay+160,1);lines(539,791,['H2 = H1 + 2·S1 = 1.94em', 'V1: REST FADE DEPTH = 0.27em', 'V2: DEEPEST FADE = 0.513em AT 32%', 'DASH-DOT = DEEPEST FADE BOUNDARIES.'],'dt',19);detailRef(ax+aw/2,ay+95,18,'DETAIL B',901,581);
 
 // DETAIL B: expanded thirty-row strip, broken to preserve readable sheet scale.
 at(8.3,.008,.4);title(1081,482,'DETAIL B · STRIP POSITION','COMPRESSED REPEATS · EACH CYCLE HAS TEN GLYPHS');
@@ -188,22 +188,22 @@ for(let cycle=0;cycle<3;cycle++){
  mk('path',{d:'M'+(bx-5)+','+(yy+58)+' l25,-8 l25,16 l25,-16 l30,8',class:'obj',style:'fill:none'});
 }
 rr(bx,by+125,bw,25,0,'hug');slotLabel(bx,by+125,bw,25,'TARGET SLOT');
-dimV(by,by+300,bx-40,bx,bx,'H3 = N·H1');callout(bx+100,by+137.5,1150,690,'P',1);nb(bx-23,by+225,3);
+dimV(by,by+300,bx-40,bx,bx,'H3 = N·H1');callout(bx+100,by+137.5,1150,690,'P',1);nb(bx-23,by+225,2);
 lines(957,866,['P = D + 10; D IS THE TARGET DIGIT.', 'Y1 = −P·100% / N = −P·H1', 'GLYPH AT ROW J = GLYPHS[J MOD 10].'],'dt',18);
 
 // Ordered formatting skeleton and intentionally animated presence.
-at(8.6,.008,.4);title(848,938,'FORMATTING + COLUMN PRESENCE','SYMBOLS KEEP FORMATTED ORDER · INTEGERS KEY BY PLACE; FRACTIONS BY INDEX');
+at(8.6,.008,.4);nb(1190,943,3);nb(1208,1010,4);title(848,938,'FORMATTING + COLUMN PRESENCE','SYMBOLS KEEP FORMATTED ORDER · INTEGERS KEY BY PLACE; FRACTIONS BY INDEX');
 const segments=[['PREFIX',95],['SIGN',70],['INTEGER',130],['DECIMAL',85],['FRACTION',115],['SUFFIX',95]];let fx=550;
 for(const [name,w] of segments){rr(fx,961,w,30,0,'slot');slotLabel(fx,961,w,30,name);fx+=w;}
-lines(550,1018,['ENTER / EXIT: WIDTH 0 ↔ HUG, OPACITY 0 ↔ 1 OVER T2. GROUP SEPARATORS RETAIN THEIR PLACE.'],'dts');
+lines(550,1018,['ENTER / EXIT: WIDTH 0 ↔ HUG, OPACITY 0% ↔ 100% OVER T2. GROUP SEPARATORS RETAIN THEIR PLACE.'],'dts');
 
 at(8.6,.003,.35);tx(50,935,'SOURCE + MEASUREMENT AUDIT','vt');
-lines(50,955,['number-animation.tsx / .css / .variants.ts; reduced-motion.ts', 'globals.css duration tokens; six JSX uses across four files.', 'Browser F = 36: H1 = 50.391; H2 = 69.828 CSS px.', 'Subpixel layout rounds nominal H1 = 50.4; H2 = 69.84.', 'Glyph advance measured, never promoted to a fixed width.'],'source',15);
+lines(50,955,['number-animation.tsx / .css / .variants.ts; reduced-motion.ts', 'globals.css duration tokens; six JSX uses across four files.', 'Browser F = 36: H1 ≈ 50.39; H2 ≈ 69.83 CSS px.', 'Subpixel layout rounds nominal H1 = 50.4; H2 = 69.84.', 'Glyph advance measured, never promoted to a fixed width.'],'source',15);
 
 // Every dimensional code belongs to the source or a closed derived formula.
 at(8.4,.001,.35);let yy=70;const xx=1270;
 yy=table(xx,yy,'LAYOUT / TYPOGRAPHY',[
- ['F','font-size','Inherited · [TBD] per caller'],['WD','digit advance','HUG · hidden localized zero glyph'],['W','root width','HUG · sum of formatted advances'],
+ ['F','font-size','Inherited'],['WD','digit advance','HUG · hidden localized zero glyph'],['W','root width','HUG · sum of formatted advances'],
  ['H1','cell / flow height','1.4em = 1.4·F'],['S1','bleed','(H1 − .86em) / 2 = .27em'],['H2','window height','H1 + 2·S1 = 1.94em'],
  ['N','strip rows','30 = 3 cycles × 10 glyphs'],['H3','strip height','N·H1 = 42em'],['S2','inter-column gap','0; tracking inherits'],
  ['B / R','border / radius','0 / 0 · no component chrome'],['MW','root max-width','100% of parent; no root clip']]);
@@ -212,11 +212,11 @@ at(8.55,.001,.35);yy=table(xx,yy,'POSITION / FADE',[
  ['V1','rest veil depth','S1 × fade = .27em; fade = 1'],['V2','peak veil depth','V1 × 1.9 = .513em'],['K','softness','0 by default; mask alpha profile'],
  ['BL','peak motion blur','.09·F × min(1, |Δ| / 4)'],['Δ','roll distance','Trend-adjusted digit difference']]);
 at(8.65,.001,.35);yy=table(xx,yy,'TIMING / PRESENCE',[
- ['T1','roll duration','450ms × 1.15555556 ≈ 520ms'],['T2','width settle','min(240ms, T1)'],['T3','arrival stagger','min(arrival index, 4) × 18ms'],
+ ['T1','roll duration','450 ms × 1.15555556 ≈ 520 ms'],['T2','width settle','min(240 ms, T1)'],['T3','arrival stagger','min(arrival index, 4) × 18 ms'],
  ['Q','easing','cubic-bezier(.32, .72, 0, 1)'],['Y2','entry offset-y','−S1 / 2 = −.135em'],['X1','entry scale-x','.55 → 1'],
  ['A1','blur offsets','0 / .15 / .62 / 1'],['A2','veil offsets','0 / .32 / 1']]);
 at(8.8,.001,.35);yy=table(xx,yy,'CALLER CONTRACT / LIMITS',[
- ['LH','surrounding line-height','Inherited · [TBD]'],['LS','letter spacing','Inherited · [TBD]'],['WM','outer width policy','[TBD] · may exceed max-width'],
+ ['LH','surrounding line-height','Inherited'],['LS','letter spacing','Inherited'],['WM','outer width policy','Caller-defined; may overflow'],
  ['RM','reduced motion','No roll / blur / mask; value snaps'],['AX','accessible value','One sr-only string; slots aria-hidden'],['LF','locale / format','Caller / runtime; Intl formatToParts']]);
 at(8.9,.003,.4);lines(xx,yy+5,['CSS GAP / BLUR / EXIT VARIABLES ARE DECLARED;', 'THE JS PRESENCE PATH USES T2 AND BL ABOVE.', 'DURATION PROP OVERRIDES T1; TOKEN SCALE APPLIES.'],'dts',17);
 

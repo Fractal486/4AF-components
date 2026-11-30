@@ -8,7 +8,7 @@
 
 <style>
   html, body { margin: 0; background: var(--bg, #fff); }
-  #stage { position: absolute; left: 0; top: 0; overflow: hidden; --sans: Arimo, Helvetica, Arial, sans-serif; }
+  #stage { position: absolute; left: 0; top: 0; overflow: hidden; --sans: Helvetica, Arial, sans-serif; }
 </style>
 <style id="scene-css">#stage { --ground:#ffffff; --main:#111111; --second:#111112; --accent:#767676; color:var(--second); font-family:var(--sans, system-ui, sans-serif) }
 .ground { position:absolute; inset:0; background:var(--ground) }
@@ -68,10 +68,10 @@ kit.scene('drawing', {
     kit.css('.dw-svg .dt{font-size:11px;fill:var(--main);paint-order:stroke;stroke:var(--ground);stroke-width:4px;stroke-linejoin:round}' +
       '.dw-svg .dts{font-size:9.5px;fill:color-mix(in srgb,var(--second) 75%,var(--ground));letter-spacing:.06em;paint-order:stroke;stroke:var(--ground);stroke-width:3px}' +
       '.dw-svg .sl{font-size:9px;fill:color-mix(in srgb,var(--second) 75%,var(--ground));letter-spacing:.08em}' +
-      '.dw-svg .nt{font-size:11.5px;fill:var(--main);letter-spacing:.06em}.dw-svg .nth{font-size:13px;font-weight:700;fill:var(--main);letter-spacing:.06em}' +
+      '.dw-svg .nt{font-size:10.5px;fill:var(--main);letter-spacing:.06em}.dw-svg .nth{font-size:13px;font-weight:700;fill:var(--main);letter-spacing:.06em}' +
       '.dw-svg .vt{font-size:12px;fill:var(--main);letter-spacing:.1em}.dw-svg .nbt{font-size:9.5px;fill:var(--main)}' +
-      '.dw-svg .th{font-size:10.5px;fill:var(--main);letter-spacing:.05em}.dw-svg .tc{font-size:10.5px;fill:var(--main);text-transform:none}');
-    kit.css('.dw-svg .nt{font-size:10.5px;letter-spacing:.035em}.dw-svg .tc{font-size:10px}');const root = kit.h('<div class="ground"><div class="dw-cam"></div></div>');
+      '.dw-svg .th{font-size:9.5px;fill:var(--main);letter-spacing:.05em;font-weight:600;text-transform:uppercase}.dw-svg .tc{font-size:10px;fill:var(--main);text-transform:none}');
+    kit.css('.dw-svg .nt{font-size:10.5px;letter-spacing:.035em}');const root = kit.h('<div class="ground"><div class="dw-cam"></div></div>');
     kit.stage.append(root);
     const camEl = root.querySelector('.dw-cam');
     this.cam = camEl.style;
@@ -99,24 +99,36 @@ kit.scene('drawing', {
     function callout(px, py, ex, ey, l, dir, c) { const s = dir || (ex >= px ? 1 : -1); mk('circle', { cx: px, cy: py, r: 1.8, class: 'dot' }); mk('polyline', { points: px + ',' + py + ' ' + ex + ',' + ey + ' ' + (ex + s * 10) + ',' + ey, class: 'lead' }); tx(ex + s * 14, ey + 4, l, c || 'dt', { 'text-anchor': s > 0 ? 'start' : 'end' }); }
     function rad(cx, cy, r, c, l, L) { const sx = c.indexOf('l') > -1 ? -1 : 1, sy = c.indexOf('t') > -1 ? -1 : 1; const ox = cx - sx * r, oy = cy - sy * r; callout(ox + sx * r * Math.SQRT1_2, oy + sy * r * Math.SQRT1_2, ox + sx * r * Math.SQRT1_2 + sx * L, oy + sy * r * Math.SQRT1_2 + sy * L, l, sx); }
     function nb(x, y, n) { mk('rect', { x: x - 6, y: y - 6, width: 12, height: 12, class: 'nb' }); tx(x, y + 3.5, String(n), 'nbt', { 'text-anchor': 'middle' }); }
+    function classicLoader(parent) {
+      const bars=mk('g',{transform:'scale(.24)',class:'dot'},parent);
+      for(let i=0;i<12;i++){
+        const phase=((12-i)%12)/12;
+        const bar=mk('g',{opacity:1-.85*phase},bars);
+        mk('rect',{x:73,y:46,width:24,height:8,rx:4,transform:`rotate(${i*30} 50 50)`},bar);
+      }
+    }
     function rr(x, y, w, h, r, c, p) { return mk('rect', { x: x, y: y, width: w, height: h, rx: r, class: c }, p); }
     function slotLabel(x, y, w, h, l, al, p) { tx(al === 'l' ? x + 6 : x + w / 2, y + h / 2 + 3.2, l, 'sl', { 'text-anchor': al === 'l' ? 'start' : 'middle' }, p); }
     function title(x, y, t, s) { tx(x, y, t, 'vt', { 'text-anchor': 'middle' }); if (s) tx(x, y + 14, s, 'dts', { 'text-anchor': 'middle' }); }
     function xbox(x, y, w, h, p) { mk('rect', { x: x, y: y, width: w, height: h, class: 'thin' }, p); mk('path', { d: 'M' + x + ',' + y + ' l' + w + ',' + h + ' M' + (x + w) + ',' + y + ' l' + (-w) + ',' + h, class: 'thin' }, p); }
     function detailRef(cx, cy, r, lbl, lx, ly) { mk('circle', { cx: cx, cy: cy, r: r, class: 'ph' }); const a = Math.atan2(ly - cy, lx - cx); mk('line', { x1: cx + r * Math.cos(a), y1: cy + r * Math.sin(a), x2: lx, y2: ly, class: 'lead' }); tx(lx + (lx < cx ? -4 : 4), ly + 4, lbl, 'dts', { 'text-anchor': lx < cx ? 'end' : 'start' }); }
-    function table(x, y, ttl, rows) { const ws = [40, 88, 96], rh = 17; tx(x, y - 8, ttl, 'vt'); [['Code', 'Variable', 'Value']].concat(rows).forEach((r, i) => { let c2 = x; r.forEach((c, j) => { mk('rect', { x: c2, y: y + i * rh, width: ws[j], height: rh, class: 'thin' }); tx(c2 + (j ? ws[j] / 2 : 6), y + i * rh + 12, c, i ? 'tc' : 'th', { 'text-anchor': j ? 'middle' : 'start' }); c2 += ws[j]; }); }); return y + (rows.length + 1) * rh + 36; }
+    function table(x, y, ttl, rows) { const ws = [40, 88, 96], rh = 16; tx(x, y - 8, ttl, 'vt'); [['Code', 'Variable', 'Value']].concat(rows).forEach((r, i) => { let c2 = x; r.forEach((c, j) => { mk('rect', { x: c2, y: y + i * rh, width: ws[j], height: rh, class: 'thin' }); tx(c2 + (j ? ws[j] / 2 : 6), y + i * rh + 11.5, c, i ? 'tc' : 'th', { 'text-anchor': j ? 'middle' : 'start' }); c2 += ws[j]; }); }); return y + (rows.length + 1) * rh + 36; }
     function notes(list) { tx(50, 58, 'Notes:', 'nth'); tx(112, 58, '(unless otherwise specified)', 'nt'); list.forEach(([n, t], i) => { const y = 88 + i * 24; nb(56, y - 4, n); tx(72, y, t, 'nt'); }); }
 
 function line(x1,y1,x2,y2,c='thin',p){return mk('line',{x1,y1,x2,y2,class:c},p)}
 function cross(x,y,w,h,p){rr(x,y,w,h,0,'thin',p);line(x,y,x+w,y+h,'thin',p);line(x+w,y,x,y+h,'thin',p)}
+function closeIcon(x,y,size,parent){
+  const transform=`translate(${x} ${y}) scale(${size/24})`;
+  mk('path',{d:'M18 6 6 18 M6 6l12 12',transform,class:'thin close-icon',style:'fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round'},parent);
+}
 function lines(x,y,a,c='dts',step=17){a.forEach((t,i)=>tx(x,y+i*step,t,c))}
-table=function(x,y,ttl,rows){const ws=[38,123,204],rh=22;tx(x,y-12,ttl,'vt');[['Code','Variable','Value / formula'],...rows].forEach((r,i)=>{let xx=x;r.forEach((c,j)=>{rr(xx,y+i*rh,ws[j],rh,0,'thin');tx(xx+7,y+i*rh+15,c,i?'tc':'th');xx+=ws[j]})});return y+(rows.length+1)*rh+43};
+table=function(x,y,ttl,rows){const ws=[47,119,199],rh=20;tx(x,y-12,ttl,'vt');[['Code','Variable','Value / formula'],...rows].forEach((r,i)=>{let xx=x;r.forEach((c,j)=>{rr(xx,y+i*rh,ws[j],rh,0,'thin');tx(xx+7,y+i*rh+13.5,c,i?'tc':'th');xx+=ws[j]})});return y+(rows.length+1)*rh+43};
 function plan(x,y,k,w=320,{titleSlot=true,close=true,icon=true,descLines=1,label=true}={}){
  const X=v=>x+v*k,Y=v=>y+v*k;const R=(a,b,c,d,cl)=>rr(X(a),Y(b),c*k,d*k,0,cl);
  let row=titleSlot||close?20:0,h=row+20*descLines,cx=icon?20:0,cw=w-cx;
  R(0,0,w,h,'ph');if(icon){const yy=!titleSlot&&close?20:0;R(0,yy,14,20,'slot');cross(X(0),Y(yy+3),14*k,14*k)}
  if(titleSlot){R(cx,0,cw-(close?26:0),20,'slot');if(label)slotLabel(X(cx),Y(0),(cw-(close?26:0))*k,20*k,'TITLE SLOT · FLEX')}
- if(close){R(w-14,0,14,20,'hug');cross(X(w-14),Y(3),14*k,14*k)}
+ if(close){R(w-14,0,14,20,'hug');closeIcon(X(w-14),Y(3),14*k)}
  R(cx,row,cw,20*descLines,'slot');if(label)slotLabel(X(cx),Y(row),cw*k,20*descLines*k,'DESCRIPTION SLOT · FILL · WRAPS');return{X,Y,h};
 }
 // Plan geometry: fixed values at 2:1; caller-dependent width schematic.
@@ -124,10 +136,10 @@ at(0,.02,.7);const px=510,py=195,k=2;const X=v=>px+v*k,Y=v=>py+v*k;
 rr(X(0),Y(0),640,80,0,'ph');
 at(.25,.04,.7);rr(X(0),Y(0),28,40,0,'slot');cross(X(0),Y(3),28,28);
 at(.9,.07,.55);rr(X(20),Y(0),548,40,0,'slot');slotLabel(X(20),Y(0),548,40,'TITLE SLOT · FLEX');
-at(1.6,.04,.6);rr(X(306),Y(0),28,40,0,'hug');cross(X(306),Y(3),28,28);
+at(1.6,.04,.6);rr(X(306),Y(0),28,40,0,'hug');closeIcon(X(306),Y(3),28);
 at(2.1,.03,.6);rr(X(20),Y(20),600,40,0,'slot');slotLabel(X(20),Y(20),600,40,'DESCRIPTION SLOT · FILL · WRAPS');
 at(3.3,.008,.45);title(830,72,'PLAN · TITLE + DESCRIPTION + DISMISS','FIXED GEOMETRY 2:1 · WIDTH PROPORTIONAL / CALLER DEFINED');
-dimH(X(0),X(320),125,Y(0),Y(0),'W · FILL [TBD]');
+dimH(X(0),X(320),125,Y(0),Y(0),'W · FILLS PARENT');
 dimH(X(0),X(14),158,Y(0),Y(0),'I1');dimH(X(14),X(20),158,Y(0),Y(0),'S2',{dx:8,dy:-15});
 dimH(X(20),X(294),158,Y(0),Y(0),'FLEX');dimH(X(294),X(306),158,Y(0),Y(0),'S3',{dy:-15});dimH(X(306),X(320),158,Y(0),Y(0),'I1');
 dimV(Y(0),Y(20),472,X(0),X(0),'H1',{side:'l'});dimV(Y(20),Y(40),472,X(0),X(0),'H1',{side:'l'});
@@ -143,8 +155,8 @@ lines(520,675,['DESCRIPTION ONLY: HEIGHT = n · H1; NO EXTRA HEADER.', 'ICON = n
 // Notes and semantic absence of a surface.
 at(7.5,.008,.4);tx(50,58,'NOTES:','nth');tx(112,58,'(UNLESS OTHERWISE SPECIFIED)','nt');
 const nn=[['INLINE STATUS; THE DASHED BOUNDARY', 'IS A BOX REFERENCE, NOT A VISIBLE BORDER.'],['WITHOUT TITLE, DISMISS GETS THE FIRST ROW.', 'GLYPH TOP OFFSET TRACKS ONE LINE HEIGHT.'],['HEIGHT FOLLOWS CONTENT AND WRAPPING.', 'TITLE AND DESCRIPTION HAVE min-width: 0.'],['THE DISMISS HIT AREA EXTENDS OUTWARD.', 'CALLER MUST ALLOW NEIGHBOUR CLEARANCE.'],['NO SURFACE, SHADOW, CORNER OR SCRIM.', 'EXPLOSION SHOWS LOGICAL DOM LAYERS.'],['ERROR ANNOUNCES ALERT; OTHERS STATUS.', 'CLOSED CONTENT IS INERT DURING THE EXIT.']];
-nn.forEach((a,i)=>{nb(56,88+i*43,i+1);lines(72,88+i*43,a,'nt',15)});
-title(240,392,'SURFACE / FOOTPRINT','SOURCE GEOMETRY · ALL TONES SHARE THE SAME BOX');
+nn.forEach((a,i)=>{const n=[1, 2, 3, 4, 0, 0][i];if(n)nb(56,84+i*43,n);lines(n?72:50,88+i*43,a,'nt',15)});
+nb(423,434,4);title(240,392,'SURFACE / FOOTPRINT','SOURCE GEOMETRY · ALL TONES SHARE THE SAME BOX');
 rr(80,426,320,70,0,'ph');rr(100,451,14,20,0,'slot');cross(100,454,14,14);rr(120,451,260,20,0,'slot');slotLabel(120,451,260,20,'CONTENT SLOT · FLEX');
 lines(80,527,['P1 = 0 · B = 0 · R1 = 0 · SHADOW = NONE', 'S1 SITS ABOVE THE ROOT; NO CONTAINER PADDING.']);
 // Exploded logical flow. Flat source maps to axonometric destination.
@@ -156,9 +168,9 @@ this.flat=flat;this.iso=iso;this.morph=[];
 noreg=1;for(let j=0;j<layers.length;j++){const[z,label]=layers[j];let g=mk('g',{});this.morph.push({g,z,a:5.15+j*.13});
  if(j===0){rr(20,0,300,40,0,'slot',g);line(294,0,294,20,'thin',g);line(20,20,320,20,'thin',g)}
  if(j===1){cross(0,3,14,14,g);rr(20,0,274,20,0,'slot',g);rr(20,20,300,20,0,'slot',g)}
- if(j===2){rr(300,-6,26,32,0,'ph',g);rr(306,0,14,20,0,'hug',g);cross(306,3,14,14,g)}
+ if(j===2){rr(300,-6,26,32,0,'ph',g);rr(306,0,14,20,0,'hug',g);closeIcon(306,3,14,g)}
  if(typeof STATIC!=='undefined'){g.setAttribute('transform','matrix('+[...iso.slice(0,5),iso[5]-z].join(',')+')')}
- [...g.querySelectorAll('*')].forEach(e=>e.setAttribute('vector-effect','non-scaling-stroke'));
+ [...g.querySelectorAll(':not(.close-icon)')].forEach(e=>e.setAttribute('vector-effect','non-scaling-stroke'));
 }
 noreg=0;at(6.8,.01,.4);[['ROOT = PANEL',0],...layers.map(([z,s])=>[s,z])].forEach(([label,z],i)=>{const ax=i===3?457.6:170,ay=i===3?742:860-z;mk('polyline',{points:ax+','+ay+' 155,'+(860-z)+' 90,'+(860-z),class:'lead'});tx(88,849-z,label,'dts');});
 lines(72,930,['NO PAINTED CONTAINER IS ADDED.', 'ROOT AND COLLAPSIBLE PANEL SHARE ONE DOM NODE.', 'POSITIONAL LAYER GAPS ARE DRAWING CONVENTIONS.']);
@@ -169,7 +181,7 @@ at(8.1,.005,.45);title(900,745,'VARIANTS · GLYPH + ROLE','SCALE 1.5:1 · TONE C
   warning:{p:['m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3','M12 9v4','M12 17h.01']},
   success:{p:['M20 6 9 17l-5-5']},info:{p:['M12 16v-4','M12 8h.01'],c:[[12,12,10]]},loading:{bars:true}};
  const glyph=(k,x,y)=>{const g=mk('g',{transform:'translate('+x+','+y+') scale(.875)'});const d=G[k];
-  if(d.bars){for(let i=0;i<12;i++){const a=i*Math.PI/6;mk('line',{x1:12+5*Math.sin(a),y1:12-5*Math.cos(a),x2:12+10*Math.sin(a),y2:12-10*Math.cos(a),class:'thin',style:'stroke-width:2;stroke-linecap:round;stroke-opacity:'+(1-i*.07).toFixed(2)},g)}return}
+  if(d.bars){classicLoader(g);return;}
   for(const p of d.p)mk('path',{d:p,class:'thin',style:'fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round'},g);
   for(const [cx,cy,r] of d.c||[])mk('circle',{cx,cy,r,class:'thin',style:'fill:none;stroke-width:2'},g);};
  [['error','ERROR · ROLE ALERT'],['warning','WARNING · STATUS'],['success','SUCCESS · STATUS'],['info','INFO · STATUS'],['loading','LOADING · STATUS']].forEach(([k,tag],i)=>{
@@ -177,10 +189,10 @@ at(8.1,.005,.45);title(900,745,'VARIANTS · GLYPH + ROLE','SCALE 1.5:1 · TONE C
 // Tables.
 at(8.3,.001,.45);let ty=78;
 ty=table(1265,ty,'SPACING',[['S1','margin-top','6 · mt-1.5'],['S2','glyph → content','6 · gap-1.5'],['S3','close margin','12 · ms-3'],['S4','hit extension','6 · after:-inset-1.5'],['S5','glyph shift','H1 = 20'],['S6','glyph centering','(H1 − I1) ÷ 2 = 3'],['P1','root padding','0']]);
-ty=table(1265,ty,'SIZE / FLOW',[['W','root width','FILL · caller [TBD]'],['I1','glyph / close w','14 · size-3.5 / w-3.5'],['H1','one line / close h','1lh = 20*'],['H2','two-row sample','2 · H1 = 40*'],['T1','hit width','I1 + 2·S4 = 26'],['T2','hit height','H1 + 2·S4 = 32*'],['F1','focus ring','2 · focus-visible:ring-2']]);
+ty=table(1265,ty,'SIZE / FLOW',[['W','root width','Fills parent'],['I1','glyph / close w','14 · size-3.5 / w-3.5'],['H1','one line / close h','1lh = 20*'],['H2','two-row sample','2 · H1 = 40*'],['T1 × T2','Close hit (sample)','26 × 32*'],['T1 / T2','Width / height','I1+2·S4 / H1+2·S4'],['F1','focus ring','2 · focus-visible:ring-2']]);
 ty=table(1265,ty,'SURFACE / TYPOGRAPHY',[['B','border','0'],['R1','root / close radius','0'],['SH','shadow terms','none / not applicable'],['FS','font size','13 · --text-sm'],['LH','line ratio','1.5385'],['FW','title weight','500 · font-medium']]);
-ty=table(1265,ty,'LIFECYCLE',[['D1','opacity duration','200ms · duration-base'],['D2','close color','150ms · duration-fast'],['DR','reduced motion','1ms · CSS tokens']]);
-lines(1265,ty-9,['* 13 × 1.5385 = 20.0005 CSS PX;', 'BROWSER BOX MEASURES 20 PX.', 'WIDTH / WRAP COUNT / OUTER CLEARANCE: [TBD].']);
+ty=table(1265,ty,'LIFECYCLE',[['D1','opacity duration','200 ms · duration-base'],['D2','close color','150 ms · duration-fast'],['RM','reduced motion','1 ms · CSS tokens']]);
+lines(1265,ty-9,['* 13 × 1.5385 = 20.0005 CSS PX;', 'BROWSER BOX MEASURES 20 PX.', 'HOST SETS WIDTH AND CLEARANCE; TEXT WRAPS TO FIT.']);
 at(8.7,.002,.4);rr(20,20,1660,1020,16,'border');
   },
   render(t) {
