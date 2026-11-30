@@ -6,7 +6,8 @@ import { bool, defineEntry, num, select, withIcons } from "../schema";
 import { ASCII_CHARACTER_ICONS, ASCII_PALETTE_ICONS } from "../setting-icons";
 
 // The arcs scale with the box, but characters are a fixed pixel size, so a phone-sized box
-// looks zoomed in. Below the playground's 768px breakpoint the demo draws smaller characters.
+// looks zoomed in. Below the playground's 768px breakpoint the demo (and the landing sky) draws
+// smaller characters.
 const PHONE = "(max-width: 767px)";
 const PHONE_SCALE = 0.75;
 
@@ -16,7 +17,7 @@ function subscribePhone(change: () => void) {
   return () => media.removeEventListener("change", change);
 }
 
-function AsciiDemo({ fontSize = 15, ...props }: ComponentProps<typeof AsciiHorizon>) {
+export function AsciiDemo({ fontSize = 15, ...props }: ComponentProps<typeof AsciiHorizon>) {
   const phone = useSyncExternalStore(subscribePhone, () => window.matchMedia(PHONE).matches, () => false);
   return <AsciiHorizon {...props} fontSize={phone ? fontSize * PHONE_SCALE : fontSize} />;
 }

@@ -6,7 +6,8 @@ import { bool, defineEntry, num, select, withIcons } from "../schema";
 import { PIXEL_PALETTE_ICONS } from "../setting-icons";
 
 // The arch scales with the box, but tiles are a fixed pixel size, so a phone-sized box looks
-// zoomed in. Below the playground's 768px breakpoint the demo draws smaller tiles to match.
+// zoomed in. Below the playground's 768px breakpoint the demo (and the landing sky) draws
+// smaller tiles to match.
 const PHONE = "(max-width: 767px)";
 const PHONE_SCALE = 0.7;
 
@@ -16,7 +17,7 @@ function subscribePhone(change: () => void) {
   return () => media.removeEventListener("change", change);
 }
 
-function PixelDemo({ cellSize = 14, ...props }: ComponentProps<typeof PixelHorizon>) {
+export function PixelDemo({ cellSize = 14, ...props }: ComponentProps<typeof PixelHorizon>) {
   const phone = useSyncExternalStore(subscribePhone, () => window.matchMedia(PHONE).matches, () => false);
   return <PixelHorizon {...props} cellSize={phone ? cellSize * PHONE_SCALE : cellSize} />;
 }

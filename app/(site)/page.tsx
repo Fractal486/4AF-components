@@ -36,7 +36,9 @@ export default function IndexPage() {
           The sky is dark in both themes, so the hero takes the dark theme's tokens (`dark`). */}
       <div data-hero>
         <HeroSky className="dark flex min-h-dvh flex-col bg-background text-foreground">
-          <header className="flex flex-col items-center px-5 pt-[clamp(3.5rem,14vh,9rem)] pb-16 text-center sm:px-10 sm:pb-24 lg:pt-[clamp(2.5rem,9vh,6rem)]">
+          <header data-hero-copy="" className="flex flex-col items-center px-5 pt-[calc(3.5rem_+_clamp(0.75rem,6.5vh,5rem))] pb-16 text-center sm:px-10 sm:pb-24 lg:pt-[clamp(0.5rem,6vh,4.25rem)]">
+            {/* A short top padding keeps the copy high, clear of the arch (which HeroSky lowers
+                under it when the window is short). */}
             {/* Three fixed lines at every width, so phones break it as desktop does. BlurText keeps
                 the newlines; a no-break space keeps the name "Base UI" together. The runs share one
                 stagger, offset so the letters and logos enter in reading order. */}

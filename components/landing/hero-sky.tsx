@@ -1,14 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
-import { asciiHorizonEntry, CHARACTER_SETS } from "@/inspector/entries/ascii-horizon";
-import { pixelHorizonEntry } from "@/inspector/entries/pixel-horizon";
+import { AsciiDemo, asciiHorizonEntry, CHARACTER_SETS } from "@/inspector/entries/ascii-horizon";
+import { PixelDemo, pixelHorizonEntry } from "@/inspector/entries/pixel-horizon";
 import { initialValues, type ControlValues } from "@/inspector/schema";
 import { ASCII_CHARACTER_ICONS, ASCII_PALETTE_ICONS, PIXEL_PALETTE_ICONS } from "@/inspector/setting-icons";
 import { NavIcon } from "@/components/site/nav-icons";
 import { cn } from "@/registry/lib/cn";
 import { prefersReducedMotion } from "@/registry/lib/reduced-motion";
-import { AsciiHorizon } from "@/registry/ui/ascii-horizon/ascii-horizon";
 import {
   ContextMenu,
   ContextMenuContent,
@@ -21,7 +20,6 @@ import {
   ContextMenuSubTrigger,
   ContextMenuTrigger,
 } from "@/registry/ui/context-menu/context-menu";
-import { PixelHorizon } from "@/registry/ui/pixel-horizon/pixel-horizon";
 
 type Sky = "pixel" | "ascii";
 
@@ -32,7 +30,7 @@ type AsciiValues = ControlValues<typeof asciiHorizonEntry.controls>;
 
 /**
  * The demos' settings, starting from the hero's own look: both skies sit low, under the copy.
- * The arch's tiles are finer than the demo's, and twinkle more and faster.
+ * The arch's tiles are finer than the demo's (smaller still on phones), and twinkle more and faster.
  */
 const PIXEL_START: PixelValues = {
   ...initialValues(pixelHorizonEntry.controls),
@@ -64,6 +62,40 @@ function milliseconds(time: string) {
   return time.trim().endsWith("ms") ? value : value * 1000;
 }
 
+/**
+ * How far the arch's top keeps below the copy: room for the glow above the rim, so the last
+ * line never sits on light. The glow grows with the arch, whose radius follows
+ * `max(width, 1.3 × height)`; at a 1440px-wide window it reaches about 110px above the rim.
+ * The arch drops no lower than `MAX_HORIZON` of the height, so a very short window still shows it.
+ */
+const clearance = (width: number, height: number) => Math.min(140, Math.max(48, 0.08 * Math.max(width, 1.3 * height)));
+const MAX_HORIZON = 0.85;
+
+/**
+ * The lowest horizon that keeps the copy (`[data-hero-copy]`) above the arch, as a share of the
+ * sky's height. Measured with offsets, so the entrance's transforms don't move it.
+ */
+function useCopyHorizon(root: HTMLElement | null) {
+  const [horizon, setHorizon] = useState(0);
+  useEffect(() => {
+    const copy = root?.querySelector<HTMLElement>("[data-hero-copy]");
+    const last = copy?.lastElementChild;
+    if (!root || !copy || !(last instanceof HTMLElement)) return;
+    const measure = () => {
+      // The copy's offset parent is the sky's root, which is positioned.
+      const bottom = last.offsetParent === root ? last.offsetTop + last.offsetHeight : copy.offsetTop + copy.offsetHeight;
+      const height = root.clientHeight;
+      if (height > 0) setHorizon(Math.min(MAX_HORIZON, (bottom + clearance(root.clientWidth, height)) / height));
+    };
+    const resize = new ResizeObserver(measure);
+    resize.observe(root);
+    resize.observe(copy);
+    measure();
+    return () => resize.disconnect();
+  }, [root]);
+  return horizon;
+}
+
 /** Each background's sidebar icon. */
 const SKY_ICONS = {
   pixel: <NavIcon href="/docs/pixel-horizon" />,
@@ -87,6 +119,9 @@ export function HeroSky({ className, children }: { className?: string; children:
   // The menu portals into the hero's dark scope, so it keeps the hero's theme.
   const [portal, setPortal] = useState<HTMLDivElement | null>(null);
   const layers = useRef<Partial<Record<Sky, HTMLDivElement | null>>>({});
+  // A short window lowers the arch under the copy, rather than drawing it behind the text.
+  const [root, setRoot] = useState<HTMLElement | null>(null);
+  const copyHorizon = useCopyHorizon(root);
   const crossfade = useRef<Animation[]>([]);
 
   // Once the new sky's styles have committed, they take over from the finished crossfade.
@@ -134,6 +169,7 @@ export function HeroSky({ className, children }: { className?: string; children:
         key={name}
         ref={(node) => {
           layers.current[name] = node;
+          if (node?.parentElement) setRoot(node.parentElement);
         }}
         aria-hidden
         className={cn("pointer-events-none absolute inset-0", revealing ? "-z-[5]" : "-z-10")}
@@ -141,17 +177,19 @@ export function HeroSky({ className, children }: { className?: string; children:
       >
         {/* Live while shown or arriving, so the arriving sky's intro runs; the other is paused. */}
         {name === "pixel" ? (
-          <PixelHorizon
+          <PixelDemo
             key={mounts.pixel}
             {...pixel}
+            horizon={Math.max(pixel.horizon, copyHorizon)}
             animate={(shown || revealing) && pixel.animate}
             hover={shown && pixel.hover}
             className="size-full"
           />
         ) : (
-          <AsciiHorizon
+          <AsciiDemo
             key={mounts.ascii}
             {...ascii}
+            horizon={Math.max(ascii.horizon, copyHorizon)}
             characters={CHARACTER_SETS[ascii.characters]}
             animate={(shown || revealing) && ascii.animate}
             hover={shown && ascii.hover}

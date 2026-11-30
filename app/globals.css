@@ -511,12 +511,17 @@
 
   /* From `lg` the playground fits the viewport and never scrolls the window (its docs scroll
      inside the frame), so the reserved gutter would only widen the frame's right margin past
-     its top and bottom ones. Let the landing sky reach the edge whenever its content fits. */
+     its top and bottom ones. */
   @media (width >= 64rem) {
-    html:has([data-view]),
-    html:has([data-hero]) {
+    html:has([data-view]) {
       scrollbar-gutter: auto;
     }
+  }
+
+  /* The landing sky reaches the edge at every width whenever its content fits; an empty
+     gutter would show as a strip beside it. */
+  html:has([data-hero]) {
+    scrollbar-gutter: auto;
   }
 
   /* Fumadocs' search dialog is Radix, whose scroll lock (react-remove-scroll-bar) adds the

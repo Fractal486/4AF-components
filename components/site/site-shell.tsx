@@ -64,6 +64,8 @@ export function SiteShell({
           !overlay && docsRailHidden && "lg:hidden",
           // Over the hero the column takes no input of its own; the rail opts its parts back in.
           overlay && "lg:pointer-events-none lg:fixed lg:inset-0 lg:bg-transparent",
+          // Below lg the bar floats over the hero, which runs up behind it.
+          overlay && "max-lg:fixed max-lg:inset-x-0 max-lg:border-b-0 max-lg:bg-transparent",
         )}
       >
         <SiteRail nav={nav} repository={repository} overlay={overlay} />

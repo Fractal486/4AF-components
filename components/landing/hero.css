@@ -18,6 +18,30 @@
   max-width: 100%;
 }
 
+/* The icon flows inline, right before the text, so a line that wraps keeps it beside its
+   first word rather than out at the block's edge. */
+.hero-copy-line [data-slot="action-button-group"] {
+  display: block;
+}
+
+.hero-copy-line [data-slot="action-button-group"] > [data-slot="morph"]:first-child {
+  display: inline-grid;
+  vertical-align: middle;
+  margin-inline-end: 0.5rem;
+}
+
+/* The text's morph stacks invisible sizing copies under the shown one (its last child);
+   flowed inline they would sit side by side, so only the shown copy stays. */
+.hero-copy-line [data-slot="action-button-group"] > [data-slot="morph"]:last-child,
+.hero-copy-line [data-slot="action-button-group"] > [data-slot="morph"]:last-child > :last-child,
+.hero-copy-line [data-slot="action-button-group"] > [data-slot="morph"]:last-child > :last-child * {
+  display: inline;
+}
+
+.hero-copy-line [data-slot="action-button-group"] > [data-slot="morph"]:last-child > :not(:last-child) {
+  display: none;
+}
+
 .hero-copy-line [data-slot="copy-icon"] {
   transition: opacity var(--duration-slower) var(--ease-out), filter var(--duration-slower) var(--ease-out);
 }
