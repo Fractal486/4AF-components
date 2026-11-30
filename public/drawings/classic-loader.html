@@ -58,16 +58,27 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
 .ringtrack{fill:none;stroke:#ddd;stroke-width:2.5}.ringfill{fill:none;stroke:#111;stroke-width:2.5;stroke-linecap:round}.source{font-size:10px;fill:#444;text-transform:none}
 
 .bar{fill:var(--ink);stroke:var(--ink);stroke-width:.3;vector-effect:non-scaling-stroke}.source{font:10px Helvetica,Arial,sans-serif;fill:var(--ink2)}.nt{font-size:10.5px}.dw-svg *{vector-effect:non-scaling-stroke}
-</style></head><body><main class="wrap"><header class="tb">
+</style><style>
+@media print {
+  @page { size: A3 landscape; margin: 8mm }
+  body { margin: 0; background: white }
+  .wrap { box-sizing: border-box; display: flex; flex-direction: column; height: 279mm; max-width: none; padding: 0 }
+  .wrap > .tb, .wrap > .foot { flex: none }
+  .wrap > .scroll { flex: 1; min-height: 0; width: 100% !important; height: auto !important; overflow: visible; box-shadow: none }
+  .scroll .ground, .scroll .dw-cam { height: 100% }
+  .wrap #sheet { display: block; width: 100%; min-width: 0; height: 100% }
+}
+</style>
+</head><body><main class="wrap"><header class="tb">
  <div class="big"><div><div class="lbl">UI component · dimensional drawing</div><h1>Classic Loader</h1></div><div class="v scope">Twelve radial SVG pills, capsule geometry and CSS opacity phases.<br>Source dimensions, size family and loading-state structure.</div></div>
  <div><div class="lbl">Dwg no.</div><div class="v">UI-CLASSIC-001</div></div>
- <div><div class="lbl">Rev</div><div class="v">A · 2026-11-14</div></div>
+ <div><div class="lbl">Rev</div><div class="v">D · 2026-12-01</div></div>
  <div><div class="lbl">Sheets</div><div class="v">1 of 1</div></div>
  <div><div class="lbl">Units</div><div class="v">CSS px + SVG units · root 16 px</div></div>
  <div><div class="lbl">Scale</div><div class="v">As noted · do not scale</div></div>
  <div><div class="lbl">Source</div><div class="v">Local component source<br>+ measured browser layout</div></div>
- <div class="notes"><div><strong>Notes: <span>(unless otherwise specified)</span></strong><ol><li>Use variable tables; screen and printed sizes are not authoritative.</li><li>Dimensions use border-box geometry. Slots replace all real content.</li><li>HUG widths are schematic; FLEX takes remaining space; FILL spans its parent.</li></ol></div><div><strong aria-hidden="true">&nbsp;</strong><ol start="4"><li>Baseline: light theme, root 16 px, default size and settled motion.</li><li>Nominal dimensions round browser subpixels. Formulas describe the source.</li><li>Grayscale distinguishes structural layers.</li></ol></div></div>
- <div class="figs"><div><div class="lbl">Z1 · square</div><div class="v">16 / 20 / 32</div></div><div><div class="lbl">N · bars</div><div class="v">12</div></div><div><div class="lbl">L1 · length</div><div class="v">.24·z1</div></div><div><div class="lbl">H1 · thickness</div><div class="v">.08·z1</div></div><div><div class="lbl">R1 · corner</div><div class="v">h1 ÷ 2</div></div><div><div class="lbl">A1 · pitch</div><div class="v">360° ÷ n</div></div><div><div class="lbl">T · period</div><div class="v">1.2 s ÷ v</div></div></div></header><div class="scroll"><svg id="sheet" viewBox="0 0 1700 1060" role="img" aria-label="Classic Loader source geometry, phase cycle and size family"></svg></div><footer class="foot"><span>2026-11-14 | UI component reference</span><span>Classic Loader, architecture | 1</span></footer></main><div id="stage" hidden></div><script>
+ <div class="notes"><div><strong>Notes: <span>(unless otherwise specified)</span></strong><ol><li>Use variable tables; screen and printed sizes are not authoritative.</li><li>Dimensions use border-box geometry. Slots replace all real content.</li><li>HUG widths are schematic; FLEX takes remaining space; FILL spans its parent.</li></ol></div><div><strong aria-hidden="true">&nbsp;</strong><ol start="4"><li>Baseline: light theme, root 16 px, md size, initial opacity trail (t = 0).</li><li>Nominal dimensions round browser subpixels. Formulas describe the source.</li><li>Grayscale distinguishes structural layers.</li></ol></div></div>
+ <div class="figs"><div><div class="lbl">Z1 · square</div><div class="v">16 / 20 / 32</div></div><div><div class="lbl">N · bars</div><div class="v">12</div></div><div><div class="lbl">L1 · length</div><div class="v">.24·z1</div></div><div><div class="lbl">H1 · thickness</div><div class="v">.08·z1</div></div><div><div class="lbl">R1 · corner</div><div class="v">h1 ÷ 2</div></div><div><div class="lbl">A1 · pitch</div><div class="v">360° ÷ n</div></div><div><div class="lbl">T · period</div><div class="v">1.2 s ÷ v</div></div></div></header><div class="scroll"><svg id="sheet" viewBox="0 0 1700 1060" role="img" aria-label="Classic Loader source geometry, phase cycle and size family"></svg></div><footer class="foot"><span>2026-12-01 | UI component reference</span><span>Classic Loader, architecture | 1</span></footer></main><div id="stage" hidden></div><script>
   const cfg = window.__CFG__ || { w: 1920, h: 1080, bg: '#ffffff' };
   const stage = document.getElementById('stage');
   stage.style.width = cfg.w + 'px';
@@ -157,7 +168,7 @@ at(2.4,.045,.4);dimH(X(0),X(100),122,Y(0),Y(0),'U / Z1');dimV(Y(0),Y(100),515,X(
 at(2.65,.025,.4);dimH(X(50),X(73),Y(50)+50,Y(50),Y(54),'R2');dimH(X(73),X(97),Y(50)+50,Y(54),Y(54),'L1');dimH(X(97),X(100),Y(50)+50,Y(54),Y(50),'S1',{dx:17,dy:18});
 at(2.9,.03,.45);mk('path',{d:'M'+X(82)+','+Y(50)+' A'+(32*k)+','+(32*k)+' 0 0 1 '+X(50+32*Math.cos(Math.PI/6))+','+Y(66),class:'dl','marker-start':A,'marker-end':A});tx(X(81),Y(71),'A1','dt');
 at(3.3,.03,.45);callout(X(50),Y(50),616,300,'C',-1);detailRef(X(85),Y(50),54,'DETAIL A',978,337);nb(936,170,1);nb(936,512,2);
-at(3.5,.06,.5);title(735,68,'PLAN · RADIAL CONSTRUCTION','SCALE 18:1 AT MD · ENLARGED SOURCE VIEWBOX');lines(575,565,['AXES AND CIRCLES ARE CONSTRUCTION GUIDES.', 'ONLY THE TWELVE PILLS ARE PAINTED.','Z1 IS THE CSS BOX; U IS THE SVG VIEWBOX.']);
+at(3.5,.06,.5);title(735,68,'PLAN · RADIAL CONSTRUCTION','SCALE 18:1 AT MD · FIRST FRAME · t = 0');lines(575,565,['AXES AND CIRCLES ARE CONSTRUCTION GUIDES.', 'ONLY THE TWELVE PILLS ARE PAINTED.','Z1 IS THE CSS BOX; U IS THE SVG VIEWBOX.']);
 sv=svg;
 at(8.1,.012,.45);tx(50,58,'NOTES:','nth');tx(112,58,'(UNLESS OTHERWISE SPECIFIED)','nt');
 const ns=[['TWELVE IDENTICAL SVG PILLS; ROTATE ABOUT C.','THE ROOT AND INNER SVG HAVE NO PAINTED FRAME.'],['ONLY OPACITY ANIMATES; THE GEOMETRY IS FIXED.','NEGATIVE DELAYS SHOW A COMPLETE TRAIL AT MOUNT.'],['SIZE UTILITIES MAY OVERRIDE THE SIZE FAMILY.','BAR INK INHERITS CURRENTCOLOR FROM THE CALLER.'],['LOADING = FALSE REMOVES THE ENTIRE ROOT.','NO RESERVED BOX OR STATUS REMAINS.'],['LABEL SUPPLIES THE ACCESSIBLE STATUS NAME.','WITHOUT LABEL, THE ROOT IS DECORATIVE.'],['REDUCED MOTION KEEPS THE LOOP DURATION.','THE INDICATOR DOES NOT COLLAPSE TO A STROBE.']];
@@ -183,7 +194,11 @@ at(6.1,.035,.5);rr(0,0,100,100,0,'slot',G(0));
 noreg=1;this.morph=[];const mg=(z,a)=>{let g=mk('g',{});this.morph.push({g,z,a});return g};
 let q=mg(70,4.9);rr(0,0,100,100,0,'slot',q);line(0,50,100,50,'cl',q);line(50,0,50,100,'cl',q);
 q=mg(140,5.05);bars(0,0,100,q);noreg=0;this.flat=[k,0,0,k,PX,PY];this.iso=[ia,ib,ic,id,TX,TY];
-at(6.7,.055,.4);for(const [label,z]of [['ROOT BOX',0],['SVG VIEWBOX',70],['TWELVE PILL BARS',140]]){let xx=TX+ic*100,yy=TY+id*100-z;line(215,yy,xx,yy,'lead');tx(205,yy+3,label,'dts',{'text-anchor':'end'})}
+function project(x,y,z){return [TX+ia*x+ic*y,TY+ib*x+id*y-z]}
+at(6.7,.055,.4);
+for(const [label,x,y,z] of [['ROOT BOX',0,100,0],['SVG VIEWBOX',0,100,70],['TWELVE PILL BARS',15,50,140]]){
+ const [xx,yy]=project(x,y,z);line(215,yy,xx,yy,'lead');tx(205,yy+3,label,'dts',{'text-anchor':'end'});
+}
 at(7.05,.06,.4);title(279,697,'EXPLODED AXONOMETRIC','SCHEMATIC · SEPARATION IS ILLUSTRATIVE');
 at(8.6,.04,.4);lines(70,1000,['ROOT: INLINE-BLOCK · SHRINK 0 · ALIGN-MIDDLE.', 'INNER SVG: BLOCK · WIDTH / HEIGHT 100%.'],'dts');
 // Linear opacity cycle graph and time strip.
@@ -196,9 +211,9 @@ at(8.8,.018,.4);nb(1170,989,3);title(878,938,'SIZE FAMILY','SCALE 2:1 · UTILITY
 for(const [i,z,name]of [[0,16,'SM'],[1,20,'MD'],[2,32,'LG']]){let x=650+i*190,y=994-z;rr(x,y,z*2,z*2,0,'slot');bars(x,y,z*2,sv);tx(x+z+48,y+z+4,name+' · Z1','dts')}
 // All dimension codes are defined here, including unspecified integration constraints.
 at(8.25,.001,.35);let yy=70;yy=table(1280,yy,'SIZE / RADIAL GEOMETRY',[
-['U','SVG viewbox','100 × 100 SVG units'],['Z1','CSS square','16 / 20 / 32 px (sm / md / lg)'],['C','rotation centre','(U/2, U/2) = (50, 50)'],['N','bar count','12'],['A1','angular pitch','360° / N = 30°'],['X1','bar local x','73 SVG units'],['Y1','bar local y','46 SVG units'],['L1','bar length','24 units = .24·Z1'],['H1','bar thickness','8 units = .08·Z1'],['R1','bar corner','H1 / 2 = 4 units = .04·Z1'],['R2','inner reach','X1 − U/2 = 23 = .23·Z1'],['R3','outer reach','R2 + L1 = 47 = .47·Z1'],['D1','painted extent','2·R3 = 94 units = .94·Z1'],['S1','box clearance','(U−D1)/2 = 3 = .03·Z1']]);
+['U','SVG viewbox','100 × 100 SVG units'],['Z1','CSS square','16 / 20 / 32 px (sm / md / lg)'],['C','rotation centre','(U/2, U/2) = (50, 50)'],['N','bar count','12'],['A1','angular pitch','360° / N = 30°'],['X1','bar local x','73 SVG units'],['Y1','bar local y','46 SVG units'],['L1','bar length','24 units = .24·Z1'],['H1','bar thickness','8 units = .08·Z1'],['R1','bar corner','H1 / 2 = 4 units = .04·Z1'],['R2','inner reach','X1 − U/2 = 23 SVG units → .23·Z1'],['R3','outer reach','R2 + L1 = 47 SVG units → .47·Z1'],['D1','painted extent','2·R3 = 94 SVG units → .94·Z1'],['S1','box clearance','(U−D1)/2 = 3 SVG units → .03·Z1']]);
 at(8.45,.001,.35);yy=table(1280,yy,'TIME / OPACITY',[
-['v','valid speed','finite and > 0; otherwise 1'],['T','cycle period','1.2 s / v (default v = 1)'],['Δ','phase step','T / N = 100 ms at v = 1'],['Δi','bar delay','T·(i−N)/N; i = 0…11'],['α0','peak opacity','100%'],['α1','minimum opacity','15%'],['t','elapsed time','seconds; frac = fractional part']]);
+['v','speed input','Multiplier ×; positive finite; default 1'],['T','period (s)','1.2 / v; 1.2 s by default'],['Δ','phase step','T / N = 100 ms at v = 1'],['Δi','bar delay','T·(i−N)/N; i = 0…11'],['α0','peak opacity','100%'],['α1','minimum opacity','15%'],['t','elapsed time','seconds; frac = fractional part'],['RM','reduced motion','Same cycle period T']]);
 at(8.6,.001,.35);yy=table(1280,yy,'MD SIZE · DERIVED CSS PX',[
 ['L1 / H1','length / thick','4.8 / 1.6'],['R1','capsule radius','0.8'],['R2 / R3','inner / outer','4.6 / 9.4'],['D1 / S1','extent / inset','18.8 / 0.6']]);
 at(8.75,.001,.35);yy=table(1280,yy,'CALLER / INTEGRATION',[
@@ -225,11 +240,12 @@ at(8.05,0,1.1);rr(20,20,1660,1020,16,'border');
     this.morph.forEach((m, j) => {
       const v = eio(seg(t, m.a, m.a + 1.5)), M = F.map((f, n) => lerp(f, I[n], v));
       M[5] -= m.z * v;
-      m.g.style.opacity = eo(seg(t, m.a + 0.05, m.a + 0.5));
+      // The pills transfer from the finished plan with their phase paint already visible.
+      m.g.style.opacity = m.z === 140 ? eo(seg(t, m.a - .16, m.a + .12)) : eo(seg(t, m.a + .05, m.a + .5));
       const progress=eio(seg(t,m.a,m.a+.7));
-      m.strokes=m.strokes||[...m.g.querySelectorAll('.obj,.thin,.hug,.bar')];
+      m.strokes=m.strokes||[...m.g.querySelectorAll('.obj,.thin,.hug')];
       for(const el of m.strokes){el.setAttribute('pathLength','1');el.style.strokeDasharray=progress>=1?'':'1 2';el.style.strokeDashoffset=progress>=1?'':String(1-progress)}
-      const fo = eo(seg(t, m.a + 0.55, m.a + 1.25)); if (fo !== m.fo) { m.fo = fo; m.fills = m.fills || m.g.querySelectorAll('.obj,.well,.hug,.bar'); m.fills.forEach(e => { e.style.fillOpacity = fo; }); }
+      const fo = eo(seg(t, m.a + 0.55, m.a + 1.25)); if (fo !== m.fo) { m.fo = fo; m.fills = m.fills || m.g.querySelectorAll('.obj,.well,.hug'); m.fills.forEach(e => { e.style.fillOpacity = fo; }); }
       m.g.setAttribute('transform', 'matrix(' + M.join(',') + ')');
       m.g.style.setProperty('--u', 1 / Math.sqrt(Math.abs(M[0] * M[3] - M[1] * M[2])));
     });

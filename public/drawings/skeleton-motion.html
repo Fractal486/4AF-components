@@ -71,6 +71,8 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
 
 .dw-cam{position:absolute;left:0;top:0;width:1700px;height:1060px}.dw-svg{width:1700px;height:1060px;min-width:0}.ground{position:absolute;inset:0}
 </style>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="motion-player.css">
 </head>
 <body>
 <div id="stage"></div>
@@ -103,8 +105,8 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
 <script id="scene-js">const { seg, lerp, eo, eio, clamp01 } = kit;
 const DW_NS = 'http://www.w3.org/2000/svg';
 const DW_CAM = [
-{t:0,cx:764,cy:224,z:4.4},{t:2.3,cx:769,cy:226,z:4.2},
-{t:4.2,cx:854,cy:390,z:1.75},{t:5,cx:850,cy:400,z:1.72},
+{t:0,cx:745,cy:802,z:4.4},{t:2.3,cx:755,cy:802,z:4.2},
+{t:4.2,cx:875,cy:810,z:2.25},{t:5,cx:865,cy:810,z:2.20},
 {t:7.2,cx:350,cy:820,z:2.4},{t:7.8,cx:350,cy:820,z:2.35},
 {t:9.5,cx:850,cy:530,z:.998},{t:13,cx:850,cy:530,z:.988}];
 kit.scene('drawing', {
@@ -153,26 +155,30 @@ kit.scene('drawing', {
     const line=(x1,y1,x2,y2,c='thin',p)=>mk('line',{x1,y1,x2,y2,class:c},p);
     const lines=(x,y,a,c='dts',step=17)=>a.forEach((s,i)=>tx(x,y+i*step,s,c));
     const tableWide=(x,y,ttl,rows)=>{const ws=[41,131,202],rh=20;tx(x,y-12,ttl,'vt');[['CODE','VARIABLE','VALUE / FORMULA'],...rows].forEach((r,i)=>{let xx=x;r.forEach((v,j)=>{rr(xx,y+i*rh,ws[j],rh,0,'thin');tx(xx+7,y+i*rh+13.5,v,i?'tc':'th');xx+=ws[j]})});return y+(rows.length+1)*rh+42};
+    this.assembly=mk('g',{},svg);sv=this.assembly;
     at(-.4,.08,1.1);rr(X(0),Y(0),384*k,48*k,0,'ph');
     at(0,.1,.8);mk('circle',{cx:X(24),cy:Y(24),r:24*k,class:'hug'});
     at(.7,.1,.6);rr(X(64),Y(3),320*2/3*k,16*k,0,'hug');
     at(1,.1,.6);rr(X(64),Y(29),320*k,16*k,0,'hug');
     at(1.5,.025,.45);dimH(X(0),X(48),Y(-25),Y(0),Y(0),'Z1');dimH(X(48),X(64),Y(-25),Y(0),Y(3),'S1',{dx:9});dimH(X(64),X(384),Y(-25),Y(0),Y(0),'W1 · FLEX');
-    at(2.5,.02,.5);dimH(X(0),X(384),Y(-56),Y(-30),Y(-30),'W0 · CALLER MAX');dimH(X(64),X(64+320*2/3),Y(75),Y(19),Y(19),'W2',{below:true});
-    dimV(Y(3),Y(19),X(414),X(384),X(384),'H1',{side:'r'});dimV(Y(19),Y(29),X(414),null,X(384),'S2',{side:'r'});dimV(Y(29),Y(45),X(414),null,X(384),'H1',{side:'r'});
+    at(2.5,.02,.5);dimH(X(0),X(384),Y(-56),Y(-30),Y(-30),'W0 · USED WIDTH');dimH(X(64),X(64+320*2/3),Y(75),Y(19),Y(19),'W2',{below:true});
+    dimV(Y(3),Y(19),X(414),X(64+320*2/3),X(64+320*2/3),'H1',{side:'r'});dimV(Y(19),Y(29),X(414),null,X(384),'S2',{side:'r'});dimV(Y(29),Y(45),X(414),null,X(384),'H1',{side:'r'});
     at(3.1,.04,.5);callout(X(4),Y(11),X(-22),Y(55),'R1',-1);callout(X(64),Y(29),X(78),Y(112),'R0 = 0',1);title(860,365,'Caller-sized assembly','Scale 1.25:1 · default playground · no enclosing card');nb(1115,208,1);
     at(3.5,.02,.5);title(855,432,'Typography-driven text','Scale 2:1 · F=13 and L≈20 are caller typography');
     [0,1,2].forEach((i)=>{rr(620,472+i*40,400,40,0,'ph');rr(620,481.6+i*40,i===2?240:400,20.8,0,'hug')});
     at(3.9,.02,.4);dimV(472,512,584,620,620,'L',{side:'l'});dimV(512,552,584,620,620,'L',{side:'l'});dimV(552,592,584,620,620,'L',{side:'l'});dimV(481.6,502.4,1055,1020,1020,'H2',{side:'r'});dimV(472,481.6,1104,1020,1020,'S3',{side:'r'});dimH(620,1020,623,592,552,'W3 · FILL');dimH(620,860,652,592,592,'W4 = 0.6 · W3');nb(1070,577,2);
+    sv=svg;
     // Conceptual layers for wrapper. Contents remains in flow; no invented surfaces.
-    const W=240,H=56,sc=1,TX=295,TY=872,ia=.94,ib=.17,ic=-.34,id=.47;
-    this.morph=[];this.iso=[ia,ib,ic,id,TX,TY];this.flat=[k,0,0,k,PX,PY];
+    const W=240,H=56,TX=295,TY=872,ia=.94,ib=.17,ic=-.34,id=.47;
+    const wrapped={x:655,y:773,width:180,height:58};
+    this.morph=[];this.iso=[ia,ib,ic,id,TX,TY];this.flat=[wrapped.width/W,0,0,wrapped.height/H,wrapped.x,wrapped.y];
     const P=(x,y,z)=>[TX+ia*x+ic*y,TY+ib*x+id*y-z];
     noreg=1;
     const mg=(z,a)=>{const g=mk('g',{});this.morph.push({g,z,a});return g};
     let q=mg(0,5.1);rr(0,0,W,H,0,'ph',q);slotLabel(0,0,W,H,'Flow footprint · retained',null,q);
     q=mg(64,5.25);rr(0,0,W,H,0,'hug',q);slotLabel(0,0,W,H,'Root · muted fill + pulse',null,q);
     q=mg(128,5.4);rr(0,0,W,H,0,'slot',q);xbox(12,14,28,28,q);slotLabel(50,0,180,H,'Content slot · hidden',null,q);
+    this.layerLabels=this.morph.flatMap(({g})=>Array.from(g.querySelectorAll('text')));
     noreg=0;
     at(6.7,.025,.5);for(const [x,y]of[[0,0],[W,0],[W,H],[0,H]]){const a=P(x,y,0),b=P(x,y,128);line(a[0],a[1],b[0],b[1],'ph')}
     at(6.9,.08,.5);[[128,'CHILD CONTENT','display: contents · invisible'],[64,'LOADING ROOT','child-sized · clipped'],[0,'NORMAL FLOW','same mounted children']].forEach(([z,a,b])=>{const p=P(0,H,z);line(210,p[1],p[0],p[1],'lead');tx(200,p[1]-3,a,'vt',{'text-anchor':'end'});tx(200,p[1]+12,b,'dts',{'text-anchor':'end'})});title(350,971,'Wrapped loading anatomy','Axonometric · conceptual separation, not CSS z-index');
@@ -181,24 +187,28 @@ kit.scene('drawing', {
     lines(50,208,['Square corners by default; no border or shadow.','Muted fill pulses as a whole: no sheen layer.','Decorative placeholders are aria-hidden + inert.','Wrapped loading content is invisible + inert.','Root marks aria-busy while loading.']);
     title(240,348,'Shape is a caller choice','Scale 2:1 · schematic width, not a size preset');
     rr(65,390,155,42,0,'hug');rr(320,373,96,96,48,'hug');callout(65,390,80,368,'R0',1);callout(330,390,285,370,'R1',-1);lines(65,490,['DEFAULT · SQUARE','CALLER-SIZED']);lines(300,490,['DEMO · CIRCLE','R1 = Z1 ÷ 2']);
-    lines(50,562,['No intrinsic height on a bare empty div.','Wrapped root: width fit-content, max-width 100%.','An inline span aligns to the text bottom.','Children must already have stable dimensions.'], 'nt',21);
+    lines(50,562,['No intrinsic height on a bare empty div.','Wrapped root: width fit-content, max-width 100%.','Inline spans align to the bottom of the line box.','Children must already have stable dimensions.'], 'nt',21);
     at(8.4,.001,.5);let ty=75;
-    ty=tableWide(1255,ty,'Caller geometry · Caller-sized assembly',[
-      ['W0','assembly max','384 = 24rem'],['Z1','avatar size','48 = 3rem'],['S1','horizontal gap','16 = 1rem'],['S2','bar stack gap','10 = 0.625rem'],['H1','bar height','16 = 1rem'],['W1','remaining width','W0 − Z1 − S1 = 320'],['W2','short bar width','(2/3) · W1 ≈ 213.33'],['R1','circle radius','Z1 ÷ 2 = 24']]);
+    ty=tableWide(1255,ty,'Caller geometry · 384 px specimen',[
+      ['W0','used width','min(parent width, 384)'],['Z1','avatar size','48 = 3rem'],['S1','horizontal gap','16 = 1rem'],['S2','bar stack gap','10 = 0.625rem'],['H1','bar height','16 = 1rem'],['W1','remaining width','W0 − Z1 − S1 = 320'],['W2','short bar width','(2/3) · W1 ≈ 213.33'],['R1','circle radius','Z1 ÷ 2 = 24']]);
     ty=tableWide(1255,ty,'Intrinsic rules · Typography-driven text',[
       ['R0','default radius','0'],['F','font size','inherited · example 13'],['L','row height','1lh · example ≈20'],['H2','text bar height','0.8em = 0.8 · F = 10.4'],['S3','vertical inset','(L − H2) ÷ 2 ≈4.8'],['W3','text width','Fills parent'],['W4','last line width','0.6 · W3 (N > 1)'],['N','line count','floor + clamp 1–50; default 3'],['H3','text stack height','N · L; default example ≈60']]);
     ty=tableWide(1255,ty,'Animation · Whole-root pulse',[
       ['T1','pulse cycle','2 s · infinite'],['A1','pulse opacity','100% → 50% → 100%'],['T2','reveal time','--duration-base = 200 ms'],['A2','reveal opacity','0% → 100%'],['E1','pulse easing','cubic-bezier(.4,0,.6,1)'],['E2','reveal easing','--ease-out: (.16,1,.3,1)']]);
-    at(8.8,.004,.5);title(870,724,'Size-preserving wrapper','Proportional · width and height follow the children');
-    rr(655,773,180,58,0,'hug');slotLabel(655,773,180,58,'Content hidden');rr(941,773,180,58,0,'slot');slotLabel(941,773,180,58,'Content visible');line(855,802,920,802,'dl');mk('path',{d:'M913,797 L920,802 L913,807',class:'thin'});tx(888,786,'T2','dt',{'text-anchor':'middle'});
-    lines(655,855,['LOADING = TRUE','aria-busy · children inert'], 'dts');lines(941,855,['LOADING = FALSE','same child nodes exposed'],'dts');
-    lines(655,910,['Only true → false reveals with A2 over T2 / E2.','Initially ready: immediate. Loading again resets reveal.','Preserves layout only while the child geometry stays stable.'],'nt',20);nb(1137,802,3);
+    this.wrapper=mk('g',{},svg);sv=this.wrapper;
+    at(2.6,.02,.5);title(870,724,'Size-preserving wrapper','Proportional · width and height follow the children');
+    at(-.4,0,1.1);rr(wrapped.x,wrapped.y,wrapped.width,wrapped.height,0,'hug');
+    at(.6,0,.5);slotLabel(wrapped.x,wrapped.y,wrapped.width,wrapped.height,'Content hidden');
+    at(1.7,.05,.6);rr(941,773,180,58,0,'slot');slotLabel(941,773,180,58,'Content visible');line(855,802,920,802,'dl');mk('path',{d:'M913,797 L920,802 L913,807',class:'thin'});tx(888,786,'T2','dt',{'text-anchor':'middle'});
+    at(2.45,.05,.45);lines(655,855,['LOADING = TRUE','aria-busy · children inert'], 'dts');lines(941,855,['LOADING = FALSE','same child nodes exposed'],'dts');
+    at(3.2,.03,.45);lines(655,910,['Only true → false reveals with A2 over T2 / E2.','Initially ready: immediate. Loading again resets reveal.','Preserves layout only while the child geometry stays stable.'],'nt',20);nb(1137,802,3);
+    sv=svg;
     at(9.2,.001,.5);title(1440,840,'Whole-root pulse','Opacity schematic · T1 and E1');
     line(1292,960,1618,960,'thin');line(1292,874,1292,960,'thin');
     mk('path',{d:'M1292,882 C1360,882 1358,940 1445,940 C1532,940 1530,882 1618,882',class:'thin'});
     tx(1275,886,'100%','dt',{'text-anchor':'end'});tx(1275,944,'50%','dt',{'text-anchor':'end'});tx(1292,981,'0','dt');tx(1445,981,'T1 / 2','dt',{'text-anchor':'middle'});tx(1618,981,'T1','dt',{'text-anchor':'end'});nb(1640,874,4);
     tx(50,1010,'SOURCE · skeleton.tsx / skeleton.variants.ts · globals.css · tailwind theme · inspector usages','dts');
-    tx(50,1026,'UI-SKL-001 · 2026-11-14 · source + browser verified · grayscale geometry; fills are illustrative','dts');
+    tx(50,1026,'UI-SKL-001 · specimen measured 2026-11-14 · source + browser verified · grayscale geometry; fills are illustrative','dts');
   },
   render(t) {
     t = t / 0.85;
@@ -206,6 +216,9 @@ kit.scene('drawing', {
     const c0 = DW_CAM[i], c1 = DW_CAM[i + 1], p = eio(seg(t, c0.t, c1.t));
     const z = Math.exp(lerp(Math.log(c0.z), Math.log(c1.z), p)), cx = lerp(c0.cx, c1.cx, p), cy = lerp(c0.cy, c1.cy, p);
     this.cam.transform = 'translate(' + (960 - cx * z) + 'px,' + (540 - cy * z) + 'px) scale(' + z + ')';
+    const pullback=eo(seg(t,8.25,9.10));
+    this.assembly.style.opacity=pullback;
+    this.wrapper.style.opacity=1-eio(seg(t,5.25,5.55))*(1-pullback);
     for (const it of this.reg) {
       let v = clamp01((t - it.a) / (it.b - it.a)); v = Math.round(v * 400) / 400;
       if (v === it.last) continue; it.last = v; const s = it.e.style;
@@ -214,11 +227,12 @@ kit.scene('drawing', {
       if (v >= 1) { s.strokeDasharray = ''; s.strokeDashoffset = ''; } else { s.strokeDasharray = '1 2'; s.strokeDashoffset = 1 - e; }
       s.fillOpacity = eo(seg(v, .55, 1));
     }
+    for(const label of this.layerLabels)label.style.opacity=eo(seg(t,6.6,7.10));
     const F = this.flat, I = this.iso;
     this.morph.forEach((m, j) => {
       const v = eio(seg(t, m.a, m.a + 1.5)), M = F.map((f, n) => lerp(f, I[n], v));
       M[5] -= m.z * v;
-      m.g.style.opacity = eo(seg(t, m.a + 0.05, m.a + 0.5));
+      m.g.style.opacity = eio(seg(t, m.a - 0.28, m.a));
       const fo = eo(seg(t, m.a + 0.55, m.a + 1.25)); if (fo !== m.fo) { m.fo = fo; m.fills = m.fills || m.g.querySelectorAll('.obj,.well,.hug'); m.fills.forEach(e => { e.style.fillOpacity = fo; }); }
       m.g.setAttribute('transform', 'matrix(' + M.join(',') + ')');
       m.g.style.setProperty('--u', 1 / Math.sqrt(Math.abs(M[0] * M[3] - M[1] * M[2])));
@@ -231,12 +245,7 @@ kit.scene('drawing', {
   const SC = SCENES[cfg.scene] || SCENES[ids[0]];
   SC.init(kit);
   window.R = t => SC.render(t, kit);
-  window.R(0);
-  window.__READY__ = true;
-  const seek=new URLSearchParams(location.search).get('t');
-  if(seek!==null)window.R(Number(seek));
-  else if(!matchMedia('(prefers-reduced-motion: reduce)').matches){let start;function tick(now){start??=now;window.R(((now-start)/1000)%11);requestAnimationFrame(tick)}requestAnimationFrame(tick)}
-  else window.R(11);
 </script>
+<script src="motion-player.js"></script>
 </body>
 </html>

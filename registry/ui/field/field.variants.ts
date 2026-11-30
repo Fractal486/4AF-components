@@ -2,8 +2,8 @@ import { cva, type VariantProps } from "class-variance-authority";
 
 /**
  * A label, its control, and the lines under it. `vertical` stacks them; `horizontal` puts
- * the control first, beside a `FieldContent`, nudging a 16px Checkbox or Radio down 2px to
- * centre on the label's 20px first line (a 20px Switch already does).
+ * the control first, beside a `FieldContent`. Direct Checkbox and Radio children have a
+ * 2px top margin, which centers a 16px control on the label's 20px first line.
  */
 export const fieldVariants = cva("group/field flex data-[disabled]:opacity-50", {
   variants: {

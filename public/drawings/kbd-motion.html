@@ -31,6 +31,7 @@
 .dw-svg .env { fill:none; stroke:var(--main); stroke-width:.8; stroke-dasharray:10 3 2 3 }
 .dw-svg .nb { fill:var(--ground); stroke:var(--main); stroke-width:.9 }
 </style>
+<link rel="stylesheet" href="motion-player.css">
 </head>
 <body>
 <div id="stage"></div>
@@ -64,7 +65,7 @@
 const DW_NS = 'http://www.w3.org/2000/svg';
 const DW_CAM = [
 {t:0,cx:680,cy:268,z:4.3},{t:2.3,cx:688,cy:268,z:4.1},
-{t:4.2,cx:890,cy:265,z:2.1},{t:5,cx:890,cy:265,z:2.06},
+{t:4.2,cx:890,cy:265,z:2.1},{t:5,cx:890,cy:265,z:2.06},{t:5.86,cx:640,cy:532,z:1.65},
 {t:7.2,cx:440,cy:640,z:1.85},{t:7.8,cx:440,cy:640,z:1.8},
 {t:9.2,cx:850,cy:530,z:.998},{t:13,cx:850,cy:530,z:.988}];
 kit.scene('drawing', {
@@ -126,7 +127,7 @@ kit.scene('drawing', {
     at(3.3,0,.4);slotLabel(X(17),Y(2),79*k,12*k,'LABEL SLOT · HUG');
     at(2.8,.025,.45);dimH(X(17),X(96),Y(-7),null,Y(2),'HUG');dimH(X(96),X(100),Y(-7),null,Y(0),'S1',{dx:6});
     at(3.1,.02,.45);dimH(X(0),X(100),Y(-16),Y(-10),Y(-10),'W · INTRINSIC / CONTENT DEPENDENT');dimV(Y(0),Y(16),X(-8),X(0),X(0),'H1');dimV(Y(2),Y(14),X(108),X(100),X(100),'L1',{side:'r'});dimV(Y(0),Y(2),X(108),null,X(100),'S2',{side:'r'});dimV(Y(14),Y(16),X(108),null,X(100),'S2',{side:'r'});
-    at(3.4,.03,.5);line(X(-4),Y(8),X(104),Y(8),'cl');rad(X(100),Y(16),3*k,'br','R1',20);detailRef(X(9.5),Y(8),45,'DETAIL A',715,380);nb(585,345,1);nb(1190,345,2);
+    at(3.4,.03,.5);line(X(-4),Y(8),X(44),Y(8),'cl');line(X(70),Y(8),X(104),Y(8),'cl');rad(X(100),Y(16),3*k,'br','R1',20);detailRef(X(9.5),Y(8),45,'DETAIL A',715,380);nb(585,345,1);nb(1190,345,2);
     at(3.9,.02,.4);title(890,88,'PLAN · COMPOSED KEYCAP','SCALE 5.5:1 IN HEIGHT · SM · GLYPH + LABEL · WIDTH SCHEMATIC');
     lines(615,408,['W = MAX(W0, 2·S1 + C + (N−1)·S3)', 'H1 = 2·S2 + L1 = 16 NOMINAL WITH TEXT; CONTENT MAY INCREASE HEIGHT.']);
     sv=svg;
@@ -139,7 +140,7 @@ kit.scene('drawing', {
     q=mg(110,5.12);rr(0,0,W,H,3,'well',q);
     q=mg(165,5.24);xbox(4,2.5,11,11,q);rr(17,2,79,12,0,'slot',q);
     noreg=0;this.flat=[k,0,0,k,PX,PY];this.iso=[ia,ib,ic,id,TX,TY];
-    at(6.7,.02,.5);[[0,'PARENT FLOW'],[55,'ROUNDED BOX'],[110,'TRANSLUCENT FILL'],[165,'GLYPH / LABEL']].forEach(([z,l])=>{const p=P(0,H,z);line(226,p[1],p[0],p[1],'lead');tx(215,p[1]+4,l,'dts',{'text-anchor':'end'})});
+    at(6.7,.02,.5);[[0,-3,19,'PARENT FLOW'],[55,0,13,'ROUNDED BOX'],[110,0,13,'TRANSLUCENT FILL'],[165,4,13.5,'GLYPH / LABEL']].forEach(([z,x,y,l])=>{const p=P(x,y,z);line(226,p[1],p[0],p[1],'lead');tx(215,p[1]+4,l,'dts',{'text-anchor':'end'})});
     at(7.1,.02,.5);title(365,815,'EXPLODED · PAINT ANATOMY','PROPORTIONAL AXONOMETRIC · SCHEMATIC LIFT Z1');
     lines(70,846,['ONE DOM BOX: OUTLINE AND FILL ARE SEPARATED FOR STUDY.', 'NO DEFAULT BORDER, SHADOW, PORTAL OR PRESS ANIMATION.']);
     at(7.8,0,1.0);rr(20,20,1660,1020,16,'border');
@@ -166,7 +167,7 @@ kit.scene('drawing', {
     tx(727.5,672,'SM','dts',{'text-anchor':'middle'});tx(1025,672,'MD','dts',{'text-anchor':'middle'});
     lines(615,704,['EXPLICIT SVG SIZE / WIDTH / HEIGHT CLASSES OVERRIDE THE 1em RULE.', 'TEXT + GLYPH USES THE TALLER CHILD; CUSTOM CONTENT CAN GROW H1.']);
     // A group has no perimeter: phantom line is the layout boundary, never a visual border.
-    at(8.55,.01,.4);title(900,768,'GROUP / SEQUENCE ANATOMY','SCALE 3:1 IN HEIGHT · SM · ALL CONTENT WIDTHS SCHEMATIC');
+    at(8.55,.01,.4);title(900,751,'GROUP / SEQUENCE ANATOMY','SCALE 3:1 IN HEIGHT · SM · ALL CONTENT WIDTHS SCHEMATIC');
     const gx=650,gy=830;rr(gx-6,gy-6,528,60,0,'ph');
     [[0,96],[108,96],[360,156]].forEach(([x,w])=>{rr(gx+x,gy,w,48,9,'well');rr(gx+x+12,gy+6,w-24,36,0,'slot');slotLabel(gx+x+12,gy+6,w-24,36,'KEY SLOT')});
     rr(gx+216,gy+6,132,36,0,'slot');line(gx+222,gy+3,gx+222,gy+45,'ph');line(gx+342,gy+3,gx+342,gy+45,'ph');slotLabel(gx+222,gy+6,120,36,'SEPARATOR · HUG');
@@ -218,21 +219,7 @@ kit.scene('drawing', {
   const SC = SCENES[cfg.scene] || SCENES[ids[0]];
   SC.init(kit);
   window.R = t => SC.render(t, kit);
-  window.R(0);
-  window.__READY__ = true;
 </script>
-<style>
-html,body{width:100%;height:100%;overflow:hidden;background:#fff;color:#111;font-family:Helvetica,Arial,sans-serif;color-scheme:light}
-#stage{transform-origin:0 0}#controls{position:fixed;bottom:0;left:0;right:0;display:flex;align-items:center;gap:16px;padding:12px 24px;background:#fff;border-top:1px solid #ddd;font-size:11px;letter-spacing:.06em}
-#controls button{background:#fff;color:#111;border:1px solid #999;border-radius:4px;padding:7px 12px;font:inherit;cursor:pointer}#controls input{flex:1;accent-color:#111}#time{font-variant-numeric:tabular-nums;min-width:68px}
-@media(prefers-reduced-motion:reduce){#controls button{transition:none}}
-</style><div id="controls"><button id="play" aria-label="Play or pause animation">PLAY</button><button id="replay">REPLAY</button><input id="seek" type="range" aria-label="Animation time" min="0" max="11" step="0.01" value="0"><output id="time">0.00 / 11 s</output></div>
-<script>
-const resize=()=>{const scale=Math.min(innerWidth/1920,(innerHeight-58)/1080);stage.style.transform='translate('+((innerWidth-1920*scale)/2)+'px,'+((innerHeight-58-1080*scale)/2)+'px) scale('+scale+')'};addEventListener('resize',resize);resize();
-let clock=0,playing=false,last=0;const seek=document.getElementById('seek'),play=document.getElementById('play'),time=document.getElementById('time');
-function show(){R(clock);seek.value=clock;time.textContent=clock.toFixed(2)+' / 11 s';play.textContent=playing?'PAUSE':'PLAY'}
-play.onclick=()=>{if(clock>=11)clock=0;playing=!playing;last=performance.now();show()};document.getElementById('replay').onclick=()=>{clock=0;playing=true;last=performance.now();show()};seek.oninput=()=>{clock=Number(seek.value);playing=false;show()};
-function tick(now){if(playing){clock=Math.min(11,clock+(now-last)/1000);if(clock>=11)playing=false;show()}last=now;requestAnimationFrame(tick)}
-if(matchMedia('(prefers-reduced-motion:reduce)').matches)clock=11;show();requestAnimationFrame(tick);
-</script></body>
+<script src="motion-player.js"></script>
+</body>
 </html>

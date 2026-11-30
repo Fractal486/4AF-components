@@ -61,20 +61,40 @@ svg g[transform]:not(.search-icon)>*{vector-effect:non-scaling-stroke}
 .accent-free{fill:#555;stroke:var(--ink);stroke-width:1}.faint{fill:#fafafa;stroke:#aaa;stroke-width:.55}
 .rule{stroke:#ccc;stroke-width:.55}.white-label{font:400 9px var(--f);fill:#fff;letter-spacing:.08em}
 @media(max-width:760px){.wrap{padding:12px}.tb{grid-template-columns:1fr 1fr}.tb .big{grid-column:1/-1;grid-row:auto}.tb .notes{grid-template-columns:1fr;gap:0}.tb .figs{grid-template-columns:repeat(2,1fr);gap:16px}.figs>div:nth-child(odd){border-left:0;padding-left:0}h1{font-size:32px}.foot{flex-wrap:wrap}}
+
+@media screen and (min-width:761px) and (max-width:1000px) {
+  .tb .figs { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 12px }
+  .figs > div:nth-child(4n+1) { border-left: 0; padding-left: 0 }
+}
+@media screen and (max-width:1000px) {
+  .figs > div { min-width: 0 }
+  .figs .v { white-space: normal; overflow-wrap: anywhere }
+}
 @media print{@page{size:A3 landscape;margin:8mm}body{background:#fff}.wrap{max-width:none;padding:0}.tb{margin-bottom:8px}.scroll{overflow:visible}svg{min-width:0}.foot{padding-top:6px}.tb>div{padding:8px 12px}.tb .figs{padding:8px 12px}.tb .notes{line-height:1.6}h1{font-size:32px}}
+</style>
+<style>
+@media print {
+  @page { size: A3 landscape; margin: 8mm }
+  body { margin: 0; background: white }
+  .wrap { box-sizing: border-box; display: flex; flex-direction: column; height: 279mm; max-width: none; padding: 0 }
+  .wrap > .tb, .wrap > .foot { flex: none }
+  .wrap > .scroll { flex: 1; min-height: 0; width: 100% !important; height: auto !important; overflow: visible; box-shadow: none }
+  .scroll .ground, .scroll .dw-cam { height: 100% }
+  .wrap #sheet { display: block; width: 100%; min-width: 0; height: 100% }
+}
 </style>
 </head>
 <body><main class="wrap">
 <header class="tb">
  <div class="big"><div><div class="lbl">UI component · dimensional drawing</div><h1>Command palette</h1></div><div class="v scope">Search shell, grouped rows, nested panels, tab strips and layers.<br>Fixed frame with caller-defined content and preview slots.</div></div>
  <div><div class="lbl">Dwg no.</div><div class="v">UI-CMD-001</div></div>
- <div><div class="lbl">Rev</div><div class="v">A · 2026-11-14</div></div>
+ <div><div class="lbl">Rev</div><div class="v">D · 2026-12-01</div></div>
  <div><div class="lbl">Sheets</div><div class="v">1 of 1</div></div>
  <div><div class="lbl">Units</div><div class="v">CSS px · root 16 px</div></div>
  <div><div class="lbl">Scale</div><div class="v">As noted · do not scale</div></div>
  <div><div class="lbl">Source</div><div class="v">Local component source<br>+ measured browser layout</div></div>
  <div class="notes"><div><strong>Notes: <span>(unless otherwise specified)</span></strong><ol><li>Use variable tables; screen and printed sizes are not authoritative.</li><li>Dimensions use border-box geometry. Slots replace all real content.</li><li>HUG widths are schematic; FLEX takes remaining space; FILL spans its parent.</li></ol></div><div><strong aria-hidden="true">&nbsp;</strong><ol start="4"><li>Baseline: light theme, default spacing, settled motion and default shell.</li><li>Nominal dimensions round browser subpixels. Formulas describe the source.</li><li>Grayscale distinguishes structural layers.</li></ol></div></div>
- <div class="figs"><div><div class="lbl">W · shell width</div><div class="v">min(800, vw−32)</div></div><div><div class="lbl">H · shell height</div><div class="v">min(544, dvh−16vh)</div></div><div><div class="lbl">H1 · header</div><div class="v">48</div></div><div><div class="lbl">H4 / H5 · rows</div><div class="v">36 / 52</div></div><div><div class="lbl">H3 · footer</div><div class="v">b+2·s8+h6</div></div><div><div class="lbl">I1 · icons</div><div class="v">16</div></div><div><div class="lbl">R1 · shell</div><div class="v">7</div></div></div></header><div class="scroll" id="static-sheet"></div><div id="stage" style="display:none"></div><footer class="foot"><span>2026-11-14 | UI component reference</span><span>Command palette, architecture | 1</span></footer></main><script>
+ <div class="figs"><div><div class="lbl">W · shell width</div><div class="v">min(800, vw−32)</div></div><div><div class="lbl">H · shell height</div><div class="v">min(544, dvh−16vh)</div></div><div><div class="lbl">H1 · header</div><div class="v">48</div></div><div><div class="lbl">H4 / H5 · rows</div><div class="v">36 / 52</div></div><div><div class="lbl">H3 · footer</div><div class="v">b+2·s8+h6</div></div><div><div class="lbl">I1 · icons</div><div class="v">16</div></div><div><div class="lbl">R1 · shell</div><div class="v">7</div></div></div></header><div class="scroll" id="static-sheet"></div><div id="stage" style="display:none"></div><footer class="foot"><span>2026-12-01 | UI component reference</span><span>Command palette, architecture | 1</span></footer></main><script>
   const cfg = window.__CFG__ || { w: 1920, h: 1080, bg: '#ffffff' };
   const stage = document.getElementById('stage');
   stage.style.width = cfg.w + 'px';
@@ -103,10 +123,15 @@ svg g[transform]:not(.search-icon)>*{vector-effect:non-scaling-stroke}
 <script id="scene-js">const { seg, lerp, eo, eio, clamp01 } = kit;
 const DW_NS = 'http://www.w3.org/2000/svg';
 const DW_CAM = [
-{t:0,cx:650,cy:175,z:4.4},{t:2.3,cx:660,cy:178,z:4.2},
-{t:4.2,cx:870,cy:380,z:1.66},{t:5.2,cx:872,cy:382,z:1.65},
-{t:7.2,cx:320,cy:800,z:2.2},{t:7.8,cx:322,cy:802,z:2.18},
-{t:9.2,cx:850,cy:530,z:.998},{t:13,cx:850,cy:530,z:.988}];
+  {t:0,cx:650,cy:175,z:4.4},
+  {t:2.3,cx:660,cy:178,z:4.2},
+  {t:4.2,cx:870,cy:380,z:1.66},
+  {t:5.12,cx:870,cy:384,z:1.53},
+  {t:6.8,cx:349,cy:812,z:1.75},
+  {t:7.8,cx:342,cy:814,z:2},
+  {t:9.2,cx:850,cy:530,z:0.998},
+  {t:13,cx:850,cy:530,z:0.988}
+];
 kit.scene('drawing', {
   init(kit) {
     kit.css('.dw-svg .dt{font-size:11px;fill:var(--main);paint-order:stroke;stroke:var(--ground);stroke-width:4px;stroke-linejoin:round}' +
@@ -143,8 +168,8 @@ kit.scene('drawing', {
     function callout(px, py, ex, ey, l, dir, c) { const s = dir || (ex >= px ? 1 : -1); mk('circle', { cx: px, cy: py, r: 1.8, class: 'dot' }); mk('polyline', { points: px + ',' + py + ' ' + ex + ',' + ey + ' ' + (ex + s * 10) + ',' + ey, class: 'lead' }); tx(ex + s * 14, ey + 4, l, c || 'dt', { 'text-anchor': s > 0 ? 'start' : 'end' }); }
     function rad(cx, cy, r, c, l, L) { const sx = c.indexOf('l') > -1 ? -1 : 1, sy = c.indexOf('t') > -1 ? -1 : 1; const ox = cx - sx * r, oy = cy - sy * r; callout(ox + sx * r * Math.SQRT1_2, oy + sy * r * Math.SQRT1_2, ox + sx * r * Math.SQRT1_2 + sx * L, oy + sy * r * Math.SQRT1_2 + sy * L, l, sx); }
     function nb(x, y, n) { mk('rect', { x: x - 6, y: y - 6, width: 12, height: 12, class: 'nb' }); tx(x, y + 3.5, String(n), 'nbt', { 'text-anchor': 'middle' }); }
-    function searchIcon(x,y,size){
-      const icon=mk('g',{class:'search-icon',transform:'translate('+x+' '+y+') scale('+(size/24)+')'});
+    function searchIcon(x,y,size,parent){
+      const icon=mk('g',{class:'search-icon',transform:'translate('+x+' '+y+') scale('+(size/24)+')'},parent);
       const style='fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round';
       mk('path',{d:'m21 21-4.34-4.34',class:'thin',style},icon);
       mk('circle',{cx:11,cy:11,r:8,class:'thin',style},icon);
@@ -163,26 +188,43 @@ function lines(x,y,a,c='dts',step=15){a.forEach((s,i)=>tx(x,y+i*step,s,c))}
 function hatch(x,y,w,h,r=0,p){return mk('rect',{x,y,width:w,height:h,rx:r,class:'hs',fill:HAT},p)}
 table=function(x,y,ttl,rows){const ws=[67,103,200],rh=16;tx(x,y-9,ttl,'vt');[['Code','Variable','Value / formula']].concat(rows).forEach((r,i)=>{let xx=x;r.forEach((c,j)=>{rr(xx,y+i*rh,ws[j],rh,0,'thin');tx(xx+5,y+i*rh+11.5,c,i?'tc':'th');xx+=ws[j]})});return y+(rows.length+1)*rh+29};
 const W=800,H=544,k=.85,PX=530,PY=150,X=v=>PX+v*k,Y=v=>PY+v*k;
+const slotGap=10, rowPad=10, rowX=5, rowWidth=W-2*rowX;
+const trailWidth=101, trailX=rowX+rowWidth-rowPad-trailWidth;
+const rowLabelX=rowX+rowPad+16+slotGap, rowLabelWidth=trailX-slotGap-rowLabelX;
+const keyWidth=42, keyX=W-1-12-keyWidth, searchX=43, searchWidth=keyX-slotGap-searchX;
 const r=(x,y,w,h,rad,c,label)=>{rr(X(x),Y(y),w*k,h*k,rad*k,c);if(label)slotLabel(X(x),Y(y),w*k,h*k,label)};
 sv=mk('g',{},svg);this.plan=sv;
 at(-.6,0,2);r(0,0,W,H,7,'obj');
-at(.1,.12,.55);searchIcon(X(17),Y(17),16*k);r(43,17,620,16,0,'slot','SEARCH SLOT · FLEX');
+at(.1,.12,.55);searchIcon(X(17),Y(17),16*k);r(searchX,17,searchWidth,16,0,'slot');slotLabel(X(searchX),Y(17),searchWidth*k,16*k,'SEARCH SLOT · FLEX','l');
 at(.75,.1,.55);line(X(1),Y(49),X(799),Y(49));
 at(1.35,.055,.5);dimH(X(1),X(17),Y(-22),Y(0),Y(17),'S1',{dx:-10});dimH(X(17),X(33),Y(-22),Y(17),Y(17),'I1');dimH(X(33),X(43),Y(-22),Y(17),Y(17),'S3',{dx:14});dimV(Y(1),Y(49),PX-35,PX,PX,'H1');
-at(2.4,.08,.5);r(745,17,42,16,3,'hug','KEY');
+at(2.4,.08,.5);r(keyX,17,keyWidth,16,3,'hug','KEY');
 at(2.65,.05,.5);r(5,53,790,453,3,'well');
-let rowY=81;for(let i=0;i<8;i++){const h=i===0||i===4?52:36;at(2.7+i*.12,.018,.5);r(5,rowY,790,h,3,i===0?'hug':'slot');xbox(X(15),Y(rowY+(h-16)/2),16*k,16*k);r(41,rowY+8,570,20,0,'slot',i===0||i===4?'LABEL SLOT · FLEX':'LABEL SLOT · FLEX');if(h===52)r(41,rowY+28,570,16,0,'slot','DESCRIPTION SLOT · FLEX');r(674,rowY+(h-16)/2,101,16,3,'hug','TRAIL · HUG');rowY+=h;}
-at(2.7,.05,.5);r(15,61,300,16,0,'slot','GROUP LABEL · FILL');
+const resultRows = [];
+let nextRowTop = 81;
+for (const height of [52, 36, 36, 36, 52, 36, 36, 36]) {
+  resultRows.push({top: nextRowTop, height});
+  nextRowTop += height;
+}
+for(const [i,{top:rowY,height:h}] of resultRows.entries()){at(2.7+i*.12,.018,.5);r(5,rowY,790,h,3,i===0?'hug':'slot');xbox(X(15),Y(rowY+(h-16)/2),16*k,16*k);r(rowLabelX,rowY+8,rowLabelWidth,20,0,'slot','LABEL SLOT · FLEX');if(h===52)r(rowLabelX,rowY+28,rowLabelWidth,16,0,'slot','DESCRIPTION SLOT · FLEX');r(trailX,rowY+(h-16)/2,trailWidth,16,3,'hug','TRAIL · HUG');}
+at(2.7,.05,.5);r(15,61,rowWidth-2*rowPad,16,0,'slot','GROUP LABEL · FILL');
 at(3.65,.05,.5);line(X(1),Y(510),X(799),Y(510));r(13,519,90,16,3,'hug','HINT · HUG');r(120,519,130,16,3,'slot','NAVIGATION · HUG');r(675,519,112,16,3,'hug','ACTION · HUG');
-at(3.9,.018,.5);title(870,58,'PLAN · ROOT SEARCH','SCALE 0.85:1 · MAXIMUM WIDTH · SLOT LENGTHS SCHEMATIC');dimH(PX,X(W),96,PY,PY,'W');dimV(PY,Y(H),PX-75,PX,PX,'H');dimV(Y(49),Y(510),PX-35,PX,PX,'H2 · FILL');dimV(Y(510),Y(543),PX-35,PX,PX,'H3');line(X(400),125,X(400),Y(553),'cl');
-dimV(Y(81),Y(133),1240,X(795),X(795),'H5',{side:'r'});dimV(Y(133),Y(169),1240,X(795),X(795),'H4',{side:'r'});dimH(X(5),X(15),Y(570),Y(544),Y(544),'S5',{dx:-15});dimH(X(15),X(31),Y(570),Y(544),Y(544),'I1');dimH(X(31),X(41),Y(570),Y(544),Y(544),'S3',{dx:15});dimH(X(41),X(611),Y(570),Y(544),Y(544),'FLEX');dimH(X(674),X(775),Y(570),Y(544),Y(544),'HUG');rad(X(800),Y(0),7*k,'tr','R1',22);nb(1225,195,1);nb(1225,530,2);detailRef(X(20),Y(104),19,'DETAIL A',647,282);
+at(3.9,.018,.5);title(870,58,'PLAN · ROOT SEARCH','SCALE 0.85:1 · MAXIMUM WIDTH · SLOT LENGTHS SCHEMATIC');dimH(PX,X(W),96,PY,PY,'W');dimV(PY,Y(H),PX-75,PX,PX,'H');dimV(Y(49),Y(510),PX-35,PX,PX,'H2 · FILL');dimV(Y(510),Y(543),PX-35,PX,PX,'H3');
+const labelCenters=[69,...resultRows.flatMap(({top,height})=>height===52?[top+18,top+36]:[top+18])];
+let guideStart=125;
+for(const center of labelCenters){
+  line(X(400),guideStart,X(400),Y(center)-5,'cl');
+  guideStart=Y(center)+5;
+}
+line(X(400),guideStart,X(400),Y(553),'cl');
+dimV(Y(81),Y(133),1240,X(795),X(795),'H5',{side:'r'});dimV(Y(133),Y(169),1240,X(795),X(795),'H4',{side:'r'});dimH(X(5),X(15),Y(570),Y(544),Y(544),'S5',{dx:-15});dimH(X(15),X(31),Y(570),Y(544),Y(544),'I1');dimH(X(31),X(41),Y(570),Y(544),Y(544),'S3',{dx:15});dimH(X(rowLabelX),X(rowLabelX+rowLabelWidth),Y(570),Y(544),Y(544),'FLEX');dimH(X(trailX),X(trailX+trailWidth),Y(570),Y(544),Y(544),'HUG');rad(X(800),Y(0),7*k,'tr','R1',22);nb(1225,195,1);nb(1225,530,2);detailRef(X(20),Y(104),19,'DETAIL A',647,282);
 sv=svg;at(8.1,.006,.4);tx(50,58,'NOTES:','nth');tx(112,58,'(UNLESS OTHERWISE SPECIFIED)','nt');[
 ['TOP-ANCHORED DIALOG; FIXED SHELL HEIGHT.','RESULTS SCROLL INSIDE, FOOTER STAYS PUT.'],
 ['ROOT LIST AND CUSTOM PANEL SHARE CHROME.','FIRST ENABLED ROW OPENS ACTIVE.'],
 ['TEXT IS FLEX; BADGES / KEYCAPS ARE HUG.','ALL LABELS ARE ANATOMY PLACEHOLDERS.'],
 ['CUSTOM PANEL TABS: FILL OR UNDERLINE.','INDICATOR MEASURES THE ACTIVE TAB.'],
 ['PREVIEW CONTENT IS CALLER-DEFINED.','NO BUILT-IN PREVIEW WIDTH OR SPLIT.'],
-['LAYER GAP AND DEPTH ARE SCHEMATIC.','SHADOW ENVELOPE IS A NOMINAL CONVENTION.']].forEach((a,i)=>{const n=[1, 2, 3, 4, 5, 0][i];if(n)nb(56,84+i*34,n);lines(n?72:50,88+i*34,a,'nt',13)});
+['DRILLED HEADER ADDS BREADCRUMBS; KEY HIDES BELOW SM.', 'EMPTY / LOADING / ERROR OCCUPY THE RESULTS BODY.']].forEach((a,i)=>{const n=[1, 2, 3, 4, 5, 0][i];if(n)nb(56,84+i*34,n);lines(n?72:50,88+i*34,a,'nt',13)});
 at(8.35,.012,.4);title(245,324,'SHADOW ENVELOPE','SCALE 0.7:1 · SHELL SHORTENED');hatch(90,355,308,106,9);rr(90,355,308,106,9,'env');rr(107,361,274,72,5,'obj');slotLabel(107,361,274,72,'SHELL FOOTPRINT');dimH(90,107,488,461,433,'E2',{dx:-9});dimV(355,361,430,398,381,'E1',{side:'r'});dimV(433,461,430,381,398,'E3',{side:'r'});lines(69,518,['LIGHT THEME · TWO DROP SHADOWS.','BLUR HAS NO HARD PHYSICAL EDGE.']);
 // Six physical/rendering layers. Three upper groups lift from exactly the plan matrix.
 sv=svg;const ia=.94*.31,ib=.17*.31,ic=-.34*.31,id=.47*.31,TX=260,TY=870;
@@ -191,9 +233,23 @@ at(6.1,.07,.7);rr(-20,-20,840,584,0,'slot',G(0));hatch(-20,-20,840,584,0,G(32));
 noreg=1;const MG=this.morph=[];const mg=(z,a)=>{const g=mk('g',{});MG.push({g,z,a});return g};
 let q=mg(96,5.05);rr(0,0,W,H,7,'obj',q);line(1,49,799,49,'thin',q);line(1,510,799,510,'thin',q);
 q=mg(136,5.15);rr(5,53,790,453,3,'well',q);rr(5,81,790,52,3,'hug',q);
-q=mg(176,5.25);rr(43,17,620,16,0,'slot',q);for(let i=0;i<8;i++){rr(41,89+i*48,570,20,0,'slot',q);xbox(15,91+i*48,16,16,q)}rr(13,519,90,16,3,'hug',q);rr(675,519,112,16,3,'hug',q);
+q=mg(176,5.25);searchIcon(17,17,16,q);rr(15,61,rowWidth-2*rowPad,16,0,'slot',q);rr(searchX,17,searchWidth,16,0,'slot',q);rr(keyX,17,keyWidth,16,3,'hug',q);for (const {top, height} of resultRows) {
+  rr(rowLabelX,top+8,rowLabelWidth,20,0,'slot',q);
+  if (height === 52) rr(rowLabelX,top+28,rowLabelWidth,16,0,'slot',q);
+  xbox(15,top+(height-16)/2,16,16,q);
+  rr(trailX,top+(height-16)/2,trailWidth,16,3,'hug',q);
+}
+rr(13,519,90,16,3,'hug',q);rr(120,519,130,16,3,'slot',q);rr(675,519,112,16,3,'hug',q);
 noreg=0;this.flat=[k,0,0,k,PX,PY];this.iso=[ia,ib,ic,id,TX,TY];
-for(const [i,z,label] of [[0,0,'CANVAS'],[1,32,'SCRIM'],[2,64,'DROP SHADOW'],[3,96,'BORDER + GLASS'],[4,136,'SCROLL + ACTIVE ROW'],[5,176,'SLOTS + CONTROLS']]){at(6.7+i*.08,.04,.4);const yy=TY+id*544-z;line(175,yy,TX+ic*544,yy,'lead');tx(50,yy+4,label,'dts');}
+for(const [i,z,label,x,y] of [
+  [0,0,'CANVAS',-20,H+20],[1,32,'SCRIM',-20,H+20],[2,64,'DROP SHADOW',0,H-7],
+  [3,96,'BORDER + GLASS',0,H-7],[4,136,'SCROLL + ACTIVE ROW',5,503],
+  [5,176,'SLOTS + CONTROLS',13,527]
+]){
+  at(6.7+i*.08,.04,.4);
+  const x1=TX+ia*x+ic*y,y1=TY+ib*x+id*y-z;
+  line(175,y1,x1,y1,'lead');tx(50,y1+4,label,'dts');
+}
 at(7,.04,.5);title(260,580,'EXPLODED AXONOMETRIC','PROPORTIONAL SCHEMATIC · NO PHYSICAL DEPTH');
 // Detail A: row structure at 1:1, generous symbolic text widths.
 at(8.45,.005,.4);nb(944,775,3);title(730,705,'DETAIL A · ROW / PREVIEW','SCALE 1:1 · SECOND LINE IS OPTIONAL');rr(530,736,400,52,3,'obj');xbox(540,754,16,16);rr(566,744,245,20,0,'slot');slotLabel(566,744,245,20,'LABEL SLOT · FLEX');rr(566,764,245,16,0,'slot');slotLabel(566,764,245,16,'DESCRIPTION · FLEX');rr(821,754,99,16,3,'hug');slotLabel(821,754,99,16,'TRAIL · HUG');dimV(736,788,506,530,530,'H5');dimH(530,540,810,788,788,'S5',{dx:-10});dimH(540,556,810,788,788,'I1');dimH(556,566,810,788,788,'S3',{dx:13});lines(534,846,['H4 = MAX(36, 2·S6 + CONTENT HEIGHT).','H5 = 2·S6 + L1 + L2 = 52 WITHOUT TALLER TRAIL.','CUSTOM PREVIEW / FORM BODY: PAD S9; CALLER LAYS OUT CONTENT.']);
@@ -206,7 +262,7 @@ at(8.75,.005,.4);title(1112,989,'VIEWPORT PLACEMENT','TOP-ANCHORED · CENTERED O
 sv=svg;at(8.45,.001,.35);let yy=70,xx=1290;yy=table(xx,yy,'SPACING',[
 ['B','shell / divider','1'],['S1 / S2','header left / right','16 / 12'],['S3','row / header gap','10'],['S4 / S5','list inset / row x','4 / 10'],['S6','row padding-y','8; badge-only row: 6'],['S7 / S8','footer x / y','6 / 8'],['S9','custom body pad','16'],['S10 / S11','tab row pad / gap','6 / 2'],['S12','tab label pad-x','10'],['S13','footer action gap','8 (root hints: 12)']]);
 yy=table(xx,yy,'SIZE / DERIVED GEOMETRY',[
-['W','shell width','min(800, 100% − 32)'],['H','shell height','min(544, 100dvh − 16vh)'],['H1','header region','48 (includes bottom B)'],['H2','body region','H − 2·B − H1 − H3 = 461'],['H3','footer region','B + 2·S8 + H6 = 33 nominal'],['H4 / H5','plain / described row','36 minimum / 52 nominal'],['H6','keycap nominal','16 (glyph-only may be 14)'],['H7 / H8','fill / underline tab','L2+8 = 24 / L2+12 = 28'],['H9 / H10','fill / underline strip','2·S10+H7+B=37 / S10+H8+B=35'],['I1 / I2','icon / return icon','16 / 10'],['L1 / L2','label / meta line','20 / 16 nominal'],['MW','action menu width','≥ 280; otherwise HUG']]);
+['W','shell width','min(800, 100% − 32)'],['H','shell height','min(544, 100dvh − 16vh)'],['H1','header region','48 (includes bottom B)'],['H2','body region','H − 2·B − H1 − H3 = 461 shown'],['H3','footer region','B + 2·S8 + H6 ≈ 33; hidden = 0'],['H4 / H5','plain / described row','36 minimum / 52 nominal'],['H6','keycap nominal','16 (glyph-only may be 14)'],['H7 / H8','fill / underline tab','L2+8 = 24 / L2+12 = 28'],['H9 / H10','fill / underline strip','2·S10+H7+B=37 / S10+H8+B=35'],['I1 / I2','icon / return icon','16 / 10'],['L1 / L2','label / meta line','20 / 16 nominal'],['MW','action menu width','≥ 280; otherwise HUG']]);
 yy=table(xx,yy,'RADII / HIT AREAS',[
 ['R1','shell','7'],['R2','row / keycap / footer','3'],['R3','concentric reference','R1 − B − S4 = 2'],['R4','tab / back highlight','6'],['T1','back hit box','36 × 32 (16 + 2·8)'],['T2','Result hit area','Row width × row height (≥ H4)']]);
 yy=table(xx,yy,'SHADOW / PLACEMENT',[

@@ -1,11 +1,11 @@
 <!doctype html>
-<html>
+<html lang="en">
 <head>
+<title>Hover card · Motion drawing</title>
 <meta charset="utf-8">
 <!-- Headless player for dimensional-drawing motion scenes.
      render.mjs injects: STAGE_W, STAGE_H, BG, the scene CSS and the scene JS.
      The scene API matches Claude Motion's kit: kit.scene(id, { init(kit), render(t) }). -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&display=swap">
 <style>
   html, body { margin: 0; background: var(--bg, #fff); }
   #stage { position: absolute; left: 0; top: 0; overflow: hidden; --sans: Helvetica, Arial, sans-serif; }
@@ -31,6 +31,8 @@
 .dw-svg .env { fill:none; stroke:var(--main); stroke-width:.8; stroke-dasharray:10 3 2 3 }
 .dw-svg .nb { fill:var(--ground); stroke:var(--main); stroke-width:.9 }
 </style>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="motion-player.css">
 </head>
 <body>
 <div id="stage"></div>
@@ -64,8 +66,8 @@
 const DW_NS = 'http://www.w3.org/2000/svg';
 const DW_CAM = [
 {t:0,cx:718,cy:205,z:4.4},{t:2.3,cx:724,cy:208,z:4.2},
-{t:4.2,cx:853,cy:278,z:1.9},{t:4.9,cx:853,cy:280,z:1.86},
-{t:7.2,cx:335,cy:788,z:2.05},{t:7.8,cx:335,cy:791,z:2.02},
+{t:4.2,cx:853,cy:278,z:1.9},{t:4.7,cx:853,cy:280,z:1.86},
+{t:6.95,cx:335,cy:788,z:2.05},{t:7.8,cx:335,cy:791,z:2.02},
 {t:9.2,cx:850,cy:530,z:.998},{t:13,cx:850,cy:530,z:.988}];
 kit.scene('drawing', {
   init(kit) {
@@ -114,20 +116,40 @@ kit.scene('drawing', {
     function line(x1,y1,x2,y2,c='thin',p){return mk('line',{x1,y1,x2,y2,class:c},p)}
     function lines(x,y,ss,c='dts',dy=16){ss.forEach((s,i)=>tx(x,y+i*dy,s,c))}
     function hatch(x,y,w,h,r=0,p){return mk('rect',{x,y,width:w,height:h,rx:r,fill:HAT,class:'hs'},p)}
-    table=function(x,y,ttl,rows){const ws=[40,124,235],rh=18;tx(x,y-9,ttl,'vt');[['Code','Variable','Value / formula']].concat(rows).forEach((r,i)=>{let xx=x;r.forEach((c,j)=>{mk('rect',{x:xx,y:y+i*rh,width:ws[j],height:rh,class:'thin'});tx(xx+6,y+i*rh+12.5,c,i?'tc':'th');xx+=ws[j]})});return y+(rows.length+1)*rh+30};
+    table=function(x,y,ttl,rows){const ws=[40,124,235],rh=18;tx(x,y-9,ttl,'vt');[['Code','Variable','Value / formula']].concat(rows).forEach((r,i)=>{let xx=x;r.forEach((c,j)=>{mk('rect',{x:xx,y:y+i*rh,width:ws[j],height:rh,class:'thin'});tx(xx+6,y+i*rh+12.5,c,i?'tc':'th');xx+=ws[j]})});return y+(rows.length+1)*rh+26};
+    // CSS --elevation-overlay-drop (app/globals.css), embedded for offline drawings.
+    const overlayShadowLayers = [
+      ['SH1', 'Light lift', 8, 16, -6, 10],
+      ['SH2', 'Light ambient', 16, 32, -8, 12],
+      ['SH3', 'Dark drop', 16, 32, -12, 70],
+    ];
+    const shadowEnvelope = (layers, direction) =>
+      Math.max(...layers.map(([, , y, blur, spread]) => blur + spread + direction * y));
+    const lightShadows = overlayShadowLayers.slice(0, 2), darkShadows = overlayShadowLayers.slice(2);
+    const [shadowTop, shadowSide, shadowBottom] = [-1, 0, 1].map(direction => shadowEnvelope(lightShadows, direction));
+    const shadowRows = [
+      ['Key', 'Y / BL / SP / α', 'Offset / blur / spread / opacity'],
+      ...overlayShadowLayers.map(([code, name, y, blur, spread, opacity]) =>
+        [code, name, `${y} / ${blur} / −${Math.abs(spread)} / ${opacity}%`]),
+      ...[['E1', 'top envelope', '−Y', -1], ['E2', 'side envelope', '', 0], ['E3', 'bottom envelope', '+Y', 1]]
+        .map(([code, name, term, direction]) => [code, name,
+          `max(BL+SP${term}) = ${shadowEnvelope(lightShadows, direction)} / ${shadowEnvelope(darkShadows, direction)}`]),
+    ];
+    const shadowFootprint = (x, y, w, h) =>
+      [x-shadowSide, y-shadowTop, w+2*shadowSide, h+shadowTop+shadowBottom];
     const W=288,H=184,k=1.35,PX=658,PY=176,X=v=>PX+v*k,Y=v=>PY+v*k;
     this.plan=mk('g',{});sv=this.plan;
     at(-.5,0,1.8);rr(PX,PY,W*k,H*k,7*k,'obj');
     at(.55,.1,.7);rr(X(11),Y(11),266*k,(H-22)*k,0,'well');
     at(.95,.1,.6);rr(X(17),Y(17),254*k,(H-34)*k,0,'slot');
     at(2.8,.1,.5);slotLabel(X(17),Y(17),254*k,(H-34)*k,'CONTENT SLOT · FILL / HUG HEIGHT');
-    at(1.65,.03,.45);dimH(X(0),X(17),PY-57,PY,Y(17),'B + S1');dimH(X(17),X(271),PY-57,Y(17),Y(17),'C · FILL');dimH(X(271),X(288),PY-57,Y(17),PY,'S1 + B');
+    at(1.65,.03,.45);dimH(X(0),X(17),PY-57,PY,Y(17),'B + S1',{dx:13,dy:-11});dimH(X(17),X(271),PY-57,Y(17),Y(17),'C · FILL');dimH(X(271),X(288),PY-57,Y(17),PY,'S1 + B');
     at(2.4,.04,.5);rr(X(94),PY-28.1,100*k,20,0,'slot');slotLabel(X(94),PY-28.1,100*k,20,'TRIGGER · HUG');
-    at(2.7,.03,.45);line(X(144),PY-70,X(144),Y(H)+32,'cl');dimV(PY-8.1,PY,1120,X(194),X(288),'S3',{side:'r'});
+    at(2.7,.03,.45);[[PY-47,PY-25],[PY-10,Y(H/2)-9],[Y(H/2)+7,Y(H)+32]].forEach(([a,b])=>line(X(144),a,X(144),b,'cl'));dimV(PY-8.1,PY,1120,X(194),X(288),'S3',{side:'r'});
     at(2.95,.02,.45);dimH(X(0),X(W),PY-86,PY-60,PY-60,'W ≤ MW');dimV(PY,Y(H),610,PX,PX,'H1 · HUG ≤ MH');
     dimV(Y(1),Y(17),1090,X(288),X(271),'S1',{side:'r'});dimV(Y(17),Y(H-17),1090,X(271),X(271),'H2',{side:'r'});dimV(Y(H-17),Y(H-1),1090,X(271),X(288),'S1',{side:'r'});
     at(3.25,.025,.45);rad(X(W),Y(H),7*k,'br','R1',24);detailRef(X(11),Y(11),16,'DETAIL A',605,130);nb(638,230,1);nb(1119,260,2);nb(1171,176,3);
-    title(853,58,'PLAN · HOVER CARD / BOTTOM CENTER','SCALE 1.35:1 · DEFAULT WIDTH · CONTENT HEIGHT SCHEMATIC');
+    title(853,58,'PLAN · HOVER CARD / BOTTOM CENTER','SCALE 1.35:1 · UNCLAMPED HEIGHT · DEFAULT WIDTH');
     dimH(X(11),X(277),Y(H)+32,Y(H-11),Y(H-11),'W2 = C + 2·S2 · SCROLL AREA');
     lines(658,489,['PORTAL → POSITIONER → POPUP → SCROLL AREA → BODY', 'BODY IS FLOW-ROOT / MIN-W-0 / WRAP-ANYWHERE.']);
     sv=svg;
@@ -135,22 +157,26 @@ kit.scene('drawing', {
     const sc=.92,TX=300,TY=858,ia=.94*sc,ib=.17*sc,ic=-.34*sc,id=.47*sc;
     const P=(x,y,z)=>[TX+ia*x+ic*y,TY+ib*x+id*y-z];
     const G=z=>{const g=mk('g',{transform:'matrix('+[ia,ib,ic,id,TX,TY-z].join(',')+')'});g.style.setProperty('--u',1/Math.sqrt(ia*id-ib*ic));return g};
-    at(5.9,.02,.65);rr(-20,-15,W+40,H+30,0,'ph',G(0));
-    at(6,.02,.65);hatch(-24,-8,W+48,H+48,10,G(40));
+    at(6.29,.02,.65);rr(-20,-15,W+40,H+30,0,'ph',G(0));
+    at(6.36,.02,.65);hatch(...shadowFootprint(0,0,W,H),7,G(40));
     noreg=1;this.morph=[];const mg=(z,a)=>{const g=mk('g',{});g.style.opacity=0;this.morph.push({g,z,a});return g};
     let q=mg(80,5);rr(0,0,W,H,7,'obj',q);rr(1,1,W-2,H-2,6,'thin',q);
     q=mg(123,5.12);rr(11,11,266,H-22,0,'well',q);
     q=mg(166,5.24);rr(17,17,254,H-34,0,'slot',q);
     noreg=0;this.flat=[k,0,0,k,PX,PY];this.iso=[ia,ib,ic,id,TX,TY];
-    at(6.7,.018,.45);[[0,'CANVAS / ANCHOR'],[40,'DROP SHADOW'],[80,'BORDER + GLASS'],[123,'SCROLL VIEWPORT'],[166,'CONTENT SLOT']].forEach(([z,l])=>{const p=P(0,H,z);line(218,p[1],p[0],p[1],'lead');tx(210,p[1]+4,l,'dts',{'text-anchor':'end'})});
+    at(6.7,.018,.45);[[0,-20,H+15,'CANVAS / ANCHOR'],[40,-shadowSide,H,'DROP SHADOW'],[80,0,H-7,'BORDER + GLASS'],[123,11,H-11,'SCROLL VIEWPORT'],[166,17,H-17,'CONTENT SLOT']].forEach(([z,x,y,l])=>{const p=P(x,y,z);line(218,p[1],p[0],p[1],'lead');tx(210,p[1]+4,l,'dts',{'text-anchor':'end'})});
     at(7.1,.02,.45);title(310,605,'EXPLODED · PREVIEW STACK','AXONOMETRIC · SCHEMATIC LAYER SPACING Z2');
     at(7.8,0,1);rr(20,20,1660,1020,16,'border');
     at(8,.003,.4);tx(50,58,'NOTES:','nth');tx(112,58,'(UNLESS OTHERWISE SPECIFIED)','nt');
-    const ns=[['DEFAULT WIDTH W0; CALLERS MAY OVERRIDE W.','HEIGHT FOLLOWS CONTENT AND CLAMPS TO MH.'],['SCROLL AREA BLEEDS S2 INTO PANEL PADDING.','VIEWPORT RESTORES S2; BODY INSET STAYS B + S1.'],['BOTTOM / CENTER IS THE DEFAULT ANCHOR.','INITIAL COLLISION SIDE LOCKS UNTIL CLOSE.'],['LOADING REPLACES CONTENT WITH A SKELETON.','OPTIONAL AVATAR; CUSTOM PLACEHOLDER SUPPORTED.'],['RESIZE HIDES SCROLLBARS UNTIL SETTLED.','CONTINUOUS CONTENT CHANGES TRACK DIRECTLY.'],['SUPPLEMENTAL PREVIEW, WITHOUT A SCRIM.','TRIGGER / TOUCH SIZE / BODY LAYOUT ARE CALLER-OWNED.']];
+    const ns=[['DEFAULT WIDTH W0; CALLERS MAY OVERRIDE W.','AUTOSIZE MEASURES CONTENT BY DEFAULT.'],['SCROLL AREA BLEEDS S2 INTO PANEL PADDING.','VIEWPORT RESTORES S2; BODY INSET STAYS B + S1.'],['BOTTOM / CENTER IS THE DEFAULT ANCHOR.','LOCKSIDE DEFAULTS ON; OFF ALLOWS LATER FLIPS.'],['LOADING REPLACES CONTENT WITH A SKELETON.','OPTIONAL AVATAR; CUSTOM PLACEHOLDER SUPPORTED.'],['AUTOSIZE ON: SCROLLBARS HIDE DURING RESIZE.','AUTOSIZE OFF: CALLER CONTROLS HEIGHT.'],['SUPPLEMENTAL PREVIEW, WITHOUT A SCRIM.','TRIGGER / TOUCH SIZE / BODY LAYOUT ARE CALLER-OWNED.']];
     ns.forEach((ss,i)=>{const n=[1, 2, 3, 4, 5, 0][i];if(n)nb(56,88+i*36-4,n);lines(n?72:50,88+i*36,ss,'nt',14)});
+    lines(50,307,['INLINE-START / INLINE-END: LEFT / RIGHT IN LTR; RIGHT / LEFT IN RTL.'],'dts');
     at(8.15,.012,.4);title(280,342,'SHADOW ENVELOPE','LIGHT THEME · NOMINAL BLUR EXTENTS');
-    const sx=150,sy=385;hatch(sx-24,sy-8,250,124,10);rr(sx-24,sy-8,250,124,10,'env');rr(sx,sy,202,76,7,'obj');slotLabel(sx,sy,202,76,'PANEL FOOTPRINT · SHORTENED');
-    dimH(sx-24,sx,529,sy+116,sy+76,'E2');dimV(sy-8,sy,409,sx+226,sx+202,'E1',{side:'r'});dimV(sy+76,sy+116,409,sx+202,sx+226,'E3',{side:'r'});
+    const sx=150,sy=385,sw=202,sh=76;
+    const [ex,ey,ew,eh]=shadowFootprint(sx,sy,sw,sh);
+    hatch(ex,ey,ew,eh,7);rr(ex,ey,ew,eh,7,'env');rr(sx,sy,sw,sh,7,'obj');
+    slotLabel(sx,sy,sw,sh,'PANEL FOOTPRINT · SHORTENED');
+    dimH(ex,sx,529,ey+eh,sy+sh,'E2');dimV(ey,sy,409,ex+ew,sx+sw,'E1',{side:'r'});dimV(sy+sh,ey+eh,409,sx+sw,ex+ew,'E3',{side:'r'});
     lines(70,564,['BL + SP ± Y IS A NOMINAL CONSTRUCTION; NO HARD BLUR EDGE.']);
     // Exact stock skeleton geometry, distinct from arbitrary loaded content.
     at(8.3,.008,.4);title(810,530,'DEFAULT LOADING','SCALE 1:1 · DEFAULT WIDTH · AVATAR SHOWN');
@@ -158,20 +184,40 @@ kit.scene('drawing', {
     [[0,96,16],[24,64,12],[48,202,12],[66,161.6,12],[86,112,12]].forEach(([dy,w,h])=>rr(lx+69,ly+17+dy,w,h,0,'hug'));
     dimH(lx+17,lx+57,ly-16,ly+17,ly+17,'Z1');dimH(lx+57,lx+69,ly-16,ly+17,ly+17,'S4',{dx:6});
     dimV(ly+17,ly+115,lx+310,lx+271,lx+271,'H3',{side:'r'});dimH(lx+69,lx+271,ly+156,ly+115,ly+115,'C2 · FLEX');
-    lines(1005,582,['H3 = 98', 'H1 = H3 + 2·S1 + 2·B', '= 132 (UNCLAMPED)', 'C2 = C − Z1 − S4', '= 202 AT W0', 'AVATAR OFF: C2 = C'], 'dt',20);
+    lines(995,567,['H3 = 98; UNCLAMPED H1 = 132','C2 WITH AVATAR = 202 AT W0'], 'dt',15);
+    const altX=1000,altY=611,altScale=.65;
+    tx(altX,altY-9,'AVATAR OMITTED · C2 = C = 254','dts');
+    rr(altX,altY,W*altScale,132*altScale,7*altScale,'obj');
+    [[0,96,16],[24,64,12],[48,254,12],[66,203.2,12],[86,112,12]].forEach(([dy,w,h])=>rr(altX+17*altScale,altY+(17+dy)*altScale,w*altScale,h*altScale,0,'hug'));
     // Border radius is concentric; padding exceeds R1, so no rounded body well exists.
     at(8.45,.014,.4);title(1090,744,'DETAIL A · CORNER','SCALE 4:1 · BORDER EDGE');
     const cx=1055,cy=780;mk('path',{d:`M${cx},${cy+78} V${cy+28} A28,28 0 0 1 ${cx+28},${cy} H${cx+104}`,class:'thin'});mk('path',{d:`M${cx+4},${cy+78} V${cy+28} A24,24 0 0 1 ${cx+28},${cy+4} H${cx+104}`,class:'thin'});
     line(cx+22,cy+28,cx+34,cy+28,'cl');line(cx+28,cy+22,cx+28,cy+34,'cl');callout(cx+8.2,cy+8.2,cx+57,cy-15,'R1',1);callout(cx+11,cy+11,cx+62,cy+31,'R2',1);dimH(cx,cx+4,cy+98,cy+78,cy+78,'B',{dx:-10});
-    lines(1016,909,['R2 = R1 − B = 6', 'BODY CORNER: SQUARE', 'NO NESTED CORNER TOKEN', 'GLASS BLUR G1 = 12'], 'dts',17);
-    // Available-height clamp and initial side lock: proportionate viewport, not fixture dimensions.
-    at(8.55,.008,.4);title(807,800,'PLACEMENT / HEIGHT CLAMP','SCHEMATIC · INITIAL SIDE LOCKED');
-    rr(635,832,325,148,0,'thin');hatch(635,832,10,148);hatch(950,832,10,148);rr(749,843,90,15,0,'slot');rr(706,868,176,99,7,'obj');rr(716,878,156,79,0,'slot');
-    line(794,833,794,976,'cl');dimV(858,868,904,839,882,'S3',{side:'r'});dimV(868,972,985,882,882,'MH',{side:'r'});callout(640,951,654,1004,'V1',1);nb(928,895,5);
+    lines(1016,909,['R2 = R1 − B = 6', 'BODY CORNER: SQUARE', 'GLASS BLUR G1 = 12'], 'dts',17);
+    // Capped specimen: the clip includes the bleed; its padding restores the content inset.
+    at(8.55,.008,.4);title(807,800,'PLACEMENT / HEIGHT CLAMP','SCHEMATIC · LOCKSIDE ENABLED');
+    const capX=706,capY=868,capWidth=176,capHeight=150,naturalHeight=450,capScale=.66;
+    const viewportInset=1+16-6,contentInset=1+16;
+    const capBottom=capY+capHeight*capScale,capRight=capX+capWidth;
+    const clipY=capY+viewportInset*capScale,clipHeight=(capHeight-2*viewportInset)*capScale;
+    const contentY=capY+contentInset*capScale,contentHeight=(capHeight-2*contentInset)*capScale;
+    rr(635,832,325,148,0,'thin');hatch(635,832,10,148);hatch(950,832,10,148);rr(749,843,90,15,0,'slot');
+    rr(capX,capY,capWidth,capHeight*capScale,7,'obj');
+    rr(capX+viewportInset,clipY,capWidth-2*viewportInset,clipHeight,0,'well');
+    rr(capX+contentInset,contentY,capWidth-2*contentInset,contentHeight,0,'slot');
+    line(794,833,794,976,'cl');dimV(858,capY,904,839,capRight,'S3',{side:'r'});
+    dimV(clipY,clipY+clipHeight,902,capRight-viewportInset,capRight-viewportInset,'CLIP',{side:'r',c:'dts'});
+    dimV(capY,capBottom,982,capRight,capRight,'MH',{side:'r'});
+    callout(640,951,655,965,'V1',1);nb(928,896,5);
+    lines(685,992,[
+      `CAPPED SPECIMEN: H1 = MH = ${capHeight}; NATURAL H2 = ${naturalHeight}.`,
+      `SCROLLPORT CLIP: H1 − 2·(B + S1 − S2) = ${capHeight-2*viewportInset}.`,
+      `INSIDE SCROLLPORT PADDING: H1 − 2·(B + S1) = ${capHeight-2*contentInset}.`
+    ],'dts',14);
     at(8.65,.001,.35);let yy=table(1227,63,'Spacing / sizing',[['S1','popup-padding','16'],['S2','bleed / viewport-pad','6 / 6'],['S3','anchor-gap','6 (default)'],['S4','skeleton-gap','12'],['S5','column-stack-gap','8'],['S6','paragraph-gap','6'],['S7','paragraph-top','4'],['B','layout-border','1'],['W0','default-width','288'],['W','popup-width','caller override or W0; ≤ MW'],['C','body-width','W − 2·S1 − 2·B'],['W2','scroll-width','C + 2·S2 = 266 at W0'],['H2','body-height','HUG · caller content'],['H1','popup-height','min(H2 + 2·S1 + 2·B, MH)']]);
     yy=table(1227,yy,'Skeleton / radii',[['Z1','avatar-diameter','40; optional'],['C2','column-width','C − Z1 − S4; or C'],['H3','skeleton-height','16+4·12+3·S5+S6+S7 = 98'],['L1','bar-widths','96 / 64 / 100% / 80% / 112'],['H4','bar-heights','16 / 12 / 12 / 12 / 12'],['R1','popup-radius','7'],['R2','inner-border-radius','R1 − B = 6'],['R3','avatar-radius','Z1 ÷ 2 = 20']]);
     yy=table(1227,yy,'Placement / material',[['AW','available-width','positioner measurement'],['AH','available-height','positioner measurement'],['MW','width-cap','min(AW or 100vw, 100vw − 32)'],['MH','height-cap','AH or (100dvh − 32)'],['V1','collision-padding','8 (default)'],['T1','trigger / touch size','Caller-defined'],['Z2','layer-lift','Schematic'],['Z3','stacking-index','50'],['G1','backdrop-blur','12']]);
-    yy=table(1227,yy,'Shadow · light / nominal envelope',[['Key','Y / BL / SP','Offset / blur / spread'],['SH1','Lift','8 / 16 / −6'],['SH2','Ambient','16 / 32 / −8'],['E1','top-envelope','max(BL + SP − Y) = 8'],['E2','side-envelope','max(BL + SP) = 24'],['E3','bottom-envelope','max(BL + SP + Y) = 40']]);
+    yy=table(1227,yy,'Shadow · light / dark nominal envelope',shadowRows);
     at(8.9,.002,.4);yy=table(1227,yy,'Hover / popup timing',[
       ['D1','hover delay','600 ms'],['D2','close delay','0 ms standalone / 300 ms shared trigger'],
       ['D3','animation duration','300 ms enter / 200 ms exit / 150 ms resize']]);
@@ -211,8 +257,7 @@ kit.scene('drawing', {
   const SC = SCENES[cfg.scene] || SCENES[ids[0]];
   SC.init(kit);
   window.R = t => SC.render(t, kit);
-  window.R(0);
-  window.__READY__ = true;
 </script>
+<script src="motion-player.js"></script>
 </body>
 </html>

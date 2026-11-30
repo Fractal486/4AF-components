@@ -31,6 +31,7 @@
 .dw-svg .env { fill:none; stroke:var(--main); stroke-width:.8; stroke-dasharray:10 3 2 3 }
 .dw-svg .nb { fill:var(--ground); stroke:var(--main); stroke-width:.9 }
 </style>
+<link rel="stylesheet" href="motion-player.css">
 </head>
 <body>
 <div id="stage"></div>
@@ -136,7 +137,7 @@ function table(x, y, ttl, rows) {
 }
 function button(x,y,w,h,r,i,g,p,labelText='LABEL SLOT · HUG',glyph=true){rr(x,y,w,h,r,'obj');if(glyph){cross(x+p,y+(h-i)/2,i,i);rr(x+p+i+g,y+(h-16)/2,w-2*p-i-g,16,0,'slot');label(x+p+i+g+(w-2*p-i-g)/2,y+h/2+3,labelText)}else{rr(x+p,y+(h-16)/2,w-2*p,16,0,'slot');label(x+w/2,y+h/2+3,labelText)}}
 at(8.2,.003,.4);tx(50,58,'NOTES:','nth');tx(112,58,'(UNLESS OTHERWISE SPECIFIED)','nt');
-const ns=[['DEFAULT: MD, RECTANGULAR, WIDEST.', 'ALL WIDTHS ARE CONTENT-DEPENDENT.'],['TWO MORPH BOXES RESERVE THEIR OWN MAXIMA.', 'HIDDEN SIZERS DO NOT MOUNT ANIMATED LOADERS.'],['ICON-ONLY PENDING RETAINS THE LABEL GROUP.', 'OVERLAY IS CENTERED; ACCESSIBLE NAME REMAINS.'],['PENDING BLOCKS REPEAT ACTIVATION.', 'KEYBOARD FOCUS REMAINS ON THE CONTROL.'],['ERROR REVERT CLOCK PAUSES ON HOVER', 'OR VISIBLE KEYBOARD FOCUS.'],['MD / LG LABELLED: HIT AREA MATCHES THE BUTTON.', 'MD ICON: 34 × 34 PX BUTTON, 40 × 40 PX TARGET.']];
+const ns=[['DEFAULT: MD, RECTANGULAR, WIDEST.', 'TEXT WIDTH HUGS; ICON SIZES ARE FIXED SQUARES.'],['TWO MORPH BOXES RESERVE THEIR OWN MAXIMA.', 'ERROR LABEL FUNCTIONS ARE MEASURED ON FAILURE.'],['ICON-ONLY PENDING RETAINS THE LABEL GROUP.', 'OVERLAY IS CENTERED; ACCESSIBLE NAME REMAINS.'],['PENDING BLOCKS REPEAT ACTIVATION.', 'KEYBOARD FOCUS REMAINS ON THE CONTROL.'],['ERROR REVERT CLOCK PAUSES ON HOVER', 'OR VISIBLE KEYBOARD FOCUS.'],['MD / LG LABELLED: HIT AREA MATCHES THE BUTTON.', 'MD ICON: 34 × 34 PX BUTTON, 40 × 40 PX TARGET.']];
 ns.forEach((a,i)=>{let y=88+i*37;const n=[1, 2, 3, 4, 5, 0][i];if(n)nb(56,y-4,n);lines(n?72:50,y,a,'nt',14)});
 sv=mk('g',{},rootSvg);this.plan=sv;
 const W=180,H=34,k=4,PX=470,PY=170,X=v=>PX+v*k,Y=v=>PY+v*k;
@@ -146,44 +147,52 @@ at(1.4,.05,.4);dimH(X(0),X(14),141,Y(0),Y(9),'S1');dimH(X(14),X(30),141,Y(9),Y(9
 at(2.35,.035,.45);dimH(X(40),X(166),141,Y(7),Y(7),'WL · MAX(LABEL STATES)');dimH(X(166),X(W),141,Y(7),Y(0),'S1');
 at(2.7,.025,.5);dimH(X(0),X(W),100,Y(0),Y(0),'W = 2·S1 + WG + S2 + WL');dimV(Y(0),Y(H),X(-10),X(0),X(0),'H1');dimV(Y(9),Y(25),X(W+10),X(W),X(W),'I1',{side:'r'});
 at(3.0,.025,.4);line(X(-5),Y(17),X(88),Y(17),'cl');line(X(118),Y(17),X(W+5),Y(17),'cl');line(X(W/2),PY-17,X(W/2),Y(17)-10,'cl');line(X(W/2),Y(17)+10,X(W/2),Y(H)+20,'cl');rad(X(W),PY,8*k,'tr','R1',22);nb(X(W)+18,Y(H)-8,1);detailRef(X(22),Y(17),46,'DETAIL A',520,326);
-at(3.55,.045,.45);title(X(W/2),58,'PLAN · TWO INDEPENDENT MORPH BOXES','SCALE 4:1 IN HEIGHT · WIDTH SCHEMATIC · MD');lines(578,329,['GLYPH AND LABEL EACH HAVE A SIZING CELL.','WIDEST: EACH BOX TAKES THE MAXIMUM OF ITS STATES.'],'dts');
+at(3.55,.045,.45);title(X(W/2),58,'PLAN · TWO INDEPENDENT MORPH BOXES','SCALE 4:1 IN HEIGHT · WIDTH SCHEMATIC · MD');lines(578,329,['GLYPH AND LABEL EACH HAVE A SIZING CELL.','WIDEST RESERVES EACH SLOT’S KNOWN MAXIMUM.'],'dts');
 sv=rootSvg;
 at(8.4,.015,.45);title(255,365,'SHADOW / FOCUS ENVELOPE','SCALE 2:1 · OUTLINE VARIANT · LIGHT THEME');
 rr(100,399,292,84,20,'env');rr(100,403,292,84,20,'ph');rr(108,407,276,68,16,'obj');label(246,445,'SURFACE · NO LAYOUT BORDER');dimH(100,108,512,483,475,'F1 + F2',{dx:17});callout(387,487,414,501,'E3',1);lines(70,541,['SHADOW BLUR HAS NO HARD EDGE; EXTENTS ARE NOMINAL.','FOCUS RING: OFFSET F2, STROKE F1.'],'dts');
-sv=mk('g',{transform:'translate(-25,-12)'},rootSvg);this.states=sv;at(3.8,.008,.45);title(850,390,'STATE FLOW','ALL STATES SHARE W (WIDEST) · D4 PENDING DELAY · D5 OUTCOME HOLD');
+sv=mk('g',{transform:'translate(-25,-12)'},rootSvg);this.states=sv;at(3.8,.008,.45);title(850,390,'STATE FLOW','UNCONTROLLED · DEFAULT D4 = 0 MS · D5 OUTCOME HOLD');
 {const W=160,H=40,S={idle:[575,500],pending:[820,500],success:[1060,445],error:[1060,555]};
  const glyph={
   idle:(x,y)=>cross(x,y,16,16),
-  pending:(x,y)=>{mk('circle',{cx:x+8,cy:y+8,r:7,class:'ph'});mk('path',{d:'M'+(x+8)+','+(y+1)+' A7,7 0 0 1 '+(x+15)+','+(y+8),class:'thin'})},
+  pending:(x,y)=>{
+    const bars=mk('g',{transform:'translate('+x+','+y+') scale(.16)',class:'dot'});
+    for(let i=0;i<12;i++){
+      const bar=mk('g',{opacity:1-.85*((12-i)%12)/12},bars);
+      mk('rect',{x:73,y:46,width:24,height:8,rx:4,transform:'rotate('+(i*30)+' 50 50)'},bar);
+    }
+  },
   success:(x,y)=>mk('path',{d:'M'+(x+2)+','+(y+8)+' l4,4 l8,-9',class:'thin'}),
-  error:(x,y)=>{mk('circle',{cx:x+8,cy:y+8,r:7,class:'thin'});line(x+8,y+4,x+8,y+9);mk('circle',{cx:x+8,cy:y+12,r:.9,class:'dot'})}};
- for(const [k,[x,y]] of Object.entries(S)){const _p=sv;if(k==='error')sv=mk('g',{opacity:.5},_p);rr(x,y,W,H,10,'obj');glyph[k](x+14,y+12);rr(x+40,y+13,106,14,0,'slot');label(x+93,y+23.5,k.toUpperCase()+' LABEL');label(x+W/2,y+H+16,k.toUpperCase(),'dts');sv=_p;}
+  error:(x,y)=>{mk('path',{d:'M'+(x+8)+','+(y+1)+' l7,13 h-14 Z',class:'thin'});line(x+8,y+5,x+8,y+9);mk('circle',{cx:x+8,cy:y+11.5,r:.65,class:'dot'})}};
+ for(const [k,[x,y]] of Object.entries(S)){const _p=sv;if(k==='pending')sv=mk('g',{opacity:.5},_p);rr(x,y,W,H,10,'obj');glyph[k](x+14,y+12);rr(x+40,y+13,106,14,0,'slot');sv=_p;label(x+93,y+23.5,k.toUpperCase()+' LABEL');label(x+W/2,y+H+16,k.toUpperCase(),'dts');}
  const arrow=(d)=>mk('path',{d,class:'dl','marker-end':A});
  arrow('M735,520 H820');label(777,513,'PRESS','dts');
  arrow('M980,510 L1060,470');
  tx(1044,451,'RESOLVE · DEFAULT GLYPH SWAPS TO CHECK','dts',{'text-anchor':'end'});
  tx(1044,467,'ICON FUNCTION · SAME GLYPH ANIMATES IN PLACE','dts',{'text-anchor':'end'});
- {const _p=sv;sv=mk('g',{opacity:.5},_p);arrow('M980,530 L1060,570');label(1012,570,'REJECT','dts');sv=_p;}
+ arrow('M980,530 L1060,570');label(1043,545,'REJECT','dts');
+ arrow('M1060,483 L980,522');label(1032,520,'PRESS AGAIN','dts');
+ arrow('M1060,585 L980,539');label(1016,592,'RETRY PRESS','dts');
  arrow('M1140,445 V425 H655 V500');label(900,420,'REVERT AFTER D5','dts');
- {const _p=sv;sv=mk('g',{opacity:.5},_p);arrow('M1080,595 V619 H600 V540');label(840,633,'REVERT AFTER D5 · HELD WHILE HOVERED OR KEYBOARD-FOCUSED','dts');sv=_p;}
- nb(900,488,4);{const _p=sv;sv=mk('g',{opacity:.5},_p);nb(1236,575,5);sv=_p;}}
+ arrow('M1080,595 V619 H600 V540');label(840,633,'D5 PAUSES ON HOVER OR VISIBLE FOCUS; RETRY STILL WORKS','dts');
+ nb(900,488,4);nb(1236,575,5);}
 sv=mk('g',{transform:'translate(30,0)'},rootSvg);at(8.6,.015,.45);title(880,650,'DETAIL A · WIDEST / CURRENT','PROPORTIONAL SCHEMATIC · SAME TWO-BOX STRUCTURE');
 rr(595,682,100,42,0,'well');rr(715,682,394,42,0,'well');cross(629,690,26,26);label(912,708,'VISIBLE LABEL SLOT');
 for(let j=0;j<3;j++){rr(595+6*j,737+6*j,88,26,0,'slot');rr(715+6*j,737+6*j,370-42*j,26,0,'slot');}
 label(645,800,'GLYPH SIZERS','dts');label(905,800,'LABEL SIZERS · INVISIBLE / INERT','dts');
-lines(593,831,['WIDEST: GRID OVERLAYS ALL SIZERS → WG + WL.', 'CURRENT: ABSOLUTE SIZERS; MEASURE THE SHOWING WIDTH.', 'CURRENT WIDTH + GAP TRANSITION ON D2; REDUCED: 1 ms.', 'UNCHANGED LABEL KEY DOES NOT PLAY A REDUNDANT SWAP.'],'dts',17);
+lines(593,831,['WIDEST: KNOWN SIZERS SHARE EACH GRID → WG + WL.', 'CURRENT: ABSOLUTE SIZERS; MEASURE THE SHOWING WIDTH.', 'CURRENT WIDTH + GAP TRANSITION ON D2; REDUCED: 1 ms.', 'TEXT LABELS MORPH CHARACTERS BY DEFAULT. JSX LABELS SWAP.'],'dts',17);
 nb(1128,751,2);sv=rootSvg;
 at(8.75,.02,.45);title(878,917,'CENTERED PENDING OVERLAY','SCALE 1.6:1 · HIDDEN GROUP RETAINS ITS INTRINSIC BOX');
 rr(704.5,952,277,54,13,'obj');rr(727,969.5,232,19,0,'slot');cross(830,966,26,26);line(843,943,843,1015,'cl');callout(953,979,1040,970,'SLOT HELD',1);nb(684,979,3);
 at(8.65,.01,.45);title(255,934,'SOURCE / SCOPE','AUDITED LOCAL IMPLEMENTATION + LIVE GEOMETRY');
-lines(50,965,['action-button.tsx · button.tsx / button.variants.ts', 'morph.tsx · use-action.ts · loader.tsx · motion.ts', 'globals.css · /docs/action-button after fonts / hydration', '5 production JSX uses in 5 files; tests excluded.', 'Measured md: 34 high · 14 pad · 10 gap · 8 radius.'],'source',14);
+lines(50,965,['action-button.tsx · button.tsx / button.variants.ts', 'morph.tsx · use-action.ts · loader.tsx · motion.ts', 'globals.css · /docs/action-button after fonts / hydration', 'Consumer references and inspector demo checked.', 'Measured md: 34 high · 14 pad · 10 gap · 8 radius.'],'source',14);
 at(8.55,.002,.4);let yy=70;const xx=1260;
 yy=table(xx,yy,'SIZE / SPACING',[
- ['H1','control height','24','30','34','38'],['S1','padding-inline','10','12','14','20'],['S2','glyph → label gap','8','8','10','12'],['I1','glyph / loader box','14','14','16','16'],['R1','rectangular radius','6','6','8','8'],['R2','pill radius','H1 ÷ 2'],['B','layout border','0'],['F1 / F2','focus ring / offset','2 / 2'],['WG','glyph box','max(glyph states); baseline I1'],['WL','label box','max(label states); HUG'],['W','widest width','2·S1 + WG + S2 + WL'],['Wc','current width','2·S1 + glyph + gap + label']]);
+ ['H1','control height','24','30','34','38'],['S1','padding-inline','10','12','14','20'],['S2','glyph → label gap','8','8','10','12'],['I1','glyph / loader box','14','14','16','16'],['R1','rectangular radius','6','6','8','8'],['R2','pill radius','H1 ÷ 2'],['B','layout border','0'],['F1 / F2','focus ring / offset','2 / 2'],['WG','glyph box','max(glyph states); baseline I1'],['WL','label box','max(known label states); HUG'],['W','widest width','2·S1 + WG + S2 + WL'],['Wc','current width','2·S1 + glyph + gap + label']]);
 yy=table(xx,yy,'COMPENSATION / TARGET',[
  ['S5','idle group translate','10 / 10 / 12 / 12; icon sizes: 8'],['S6','glyph centering','(WG − current glyph width) ÷ 2'],['T1','Icon hit · XS/SM/MD','40 × 40'],['T2','XS / SM text hit','max(W, 40) × 40'],['T3','Text MD/LG · icon LG','Drawn width × height'],['Z1','icon button side','H1']]);
 yy=table(xx,yy,'MOTION / FEEDBACK',[
- ['D1','translate / colors','--duration-fast = 150 ms'],['D2','width / gap','--duration-base = 200 ms'],['D3','swap spring','visual duration 180 ms · bounce 0'],['D4','pending delay','0 ms default'],['D5','outcome hold','2000 ms default; configurable'],['D6','check delay','50 ms'],['K1','press scale / spring','0.95 · stiffness 500 · damping 30 · mass 0.6'],['K2','swap scale / blur','0.25 → 1 / 4 px → 0'],['RM','reduced motion','JS 0 ms; CSS D1 / D2 = 1 ms']]);
+ ['D1','translate / colors','--duration-fast = 150 ms'],['D2','width / gap','--duration-base = 200 ms'],['D3','swap spring','visual duration 180 ms · bounce 0'],['D7','character labels','450 ms · shared letters move in place'],['D4','pending delay','0 ms default'],['D5','outcome hold','2000 ms default; configurable'],['D6','check delay','50 ms'],['K1','press scale / spring','0.95 · stiffness 500 · damping 30 · mass 0.6'],['K2','swap scale / blur','0.25 → 1 / 4 px → 0'],['RM','reduced motion','JS 0 ms; CSS D1 / D2 = 1 ms']]);
 yy=table(xx,yy,'Outline shadow · offset / blur / spread',[
  ['SH0','Ring','0 / 0 / 1 · Y / BL / SP'],['SH1','Lift','1 / 2 / −1'],['SH2','Ambient','2 / 4 / 0'],['E1','nominal top','max(BL + SP − Y) = 2'],['E2','nominal side','max(BL + SP) = 4'],['E3','nominal bottom','max(BL + SP + Y) = 6']]);
 
@@ -191,14 +200,21 @@ yy=table(xx,yy,'Outline shadow · offset / blur / spread',[
 sv=rootSvg;
 const ia=2.05,ib=.38,ic=-.72,id=1.02,TX=211,TY=821;
 const G=z=>{const g=mk('g',{transform:'matrix('+[ia,ib,ic,id,TX,TY-z].join(',')+')'});g.style.setProperty('--u',1/Math.sqrt(ia*id-ib*ic));return g};
-at(6.22,.07,.65);rr(-4,-4,188,42,0,'slot',G(0));
-at(6.12,.07,.65);rr(-2,-2,184,38,9,'env',G(30));
+at(6.4,.07,.48);rr(0,0,W,H,0,'slot',G(0));
+at(6.26,.07,.52);rr(-2,-2,184,38,9,'env',G(30));
 noreg=1;const MG=this.morph=[];const mg=(z,a)=>{const g=mk('g',{});g.style.opacity=0;MG.push({g,z,a});return g};
 let q=mg(68,5.03);rr(0,0,180,34,8,'obj',q);
-q=mg(110,5.14);rr(0,0,180,34,8,'obj',q);rr(14,7,16,20,0,'slot',q);rr(40,7,126,20,0,'slot',q);
-q=mg(154,5.25);rr(0,0,180,34,8,'obj',q);cross(14,9,16,16,q);rr(40,7,126,20,0,'slot',q);
+q=mg(110,5.14);rr(14,9,16,16,0,'slot',q);rr(40,7,126,20,0,'slot',q);
+q=mg(154,5.25);cross(14,9,16,16,q);rr(40,7,126,20,0,'slot',q);
 noreg=0;this.iso=[ia,ib,ic,id,TX,TY];this.flat=[k,0,0,k,PX,PY];
-for(const [idx,name,z] of [[0,'CANVAS / HIT',0],[1,'FOCUS / SHADOW',30],[2,'BUTTON SURFACE',68],[3,'HIDDEN SIZERS',110],[4,'VISIBLE SLOTS',154]]){at(6.8+idx*.045,.035,.4);const ly=TY+id*34-z;line(70,ly,TX+ic*34,ly,'lead');tx(67,ly-7,name,'dts');}
+for(const [idx,name,z,x,y] of [
+ [0,'MD TEXT HIT BOX',0,0,H],[1,'FOCUS / SHADOW',30,-2,18],[2,'BUTTON SURFACE',68,0,18],
+ [3,'HIDDEN SIZERS',110,14,17],[4,'VISIBLE SLOTS',154,14,17]
+]){
+ at(6.8+idx*.045,.035,.4);
+ const endX=TX+ia*x+ic*y,endY=TY-z+ib*x+id*y;
+ line(70,endY,endX,endY,'lead');tx(67,endY-7,name,'dts');
+}
 at(7.12,.06,.45);title(278,609,'EXPLODED ARCHITECTURE','PROPORTIONAL · LAYER SEPARATION NOT TO SCALE');
 at(8.3,.025,.4);lines(70,901,['SIZERS OVERLAY IN ONE GRID CELL; NO STACK HEIGHT.'],'dts');
 at(8.1,0,1.1);rr(20,20,1660,1020,16,'border');
@@ -240,21 +256,7 @@ at(8.6,.04,.4);
   const SC = SCENES[cfg.scene] || SCENES[ids[0]];
   SC.init(kit);
   window.R = t => SC.render(t, kit);
-  window.R(0);
-  window.__READY__ = true;
 </script>
-<style>
-html,body{width:100%;height:100%;overflow:hidden;background:#fff;color:#111;font-family:Helvetica,Arial,sans-serif;color-scheme:light}
-#stage{transform-origin:0 0}#controls{position:fixed;bottom:0;left:0;right:0;display:flex;align-items:center;gap:16px;padding:12px 24px;background:#fff;border-top:1px solid #ddd;font-size:11px;letter-spacing:.06em}
-#controls button{background:#fff;color:#111;border:1px solid #999;border-radius:4px;padding:7px 12px;font:inherit;cursor:pointer}#controls input{flex:1;accent-color:#111}#time{font-variant-numeric:tabular-nums;min-width:68px}
-@media(prefers-reduced-motion:reduce){#controls button{transition:none}}
-</style><div id="controls"><button id="play" aria-label="Play or pause animation">PLAY</button><button id="replay">REPLAY</button><input id="seek" type="range" aria-label="Animation time" min="0" max="11" step="0.01" value="0"><output id="time">0.00 / 11 s</output></div>
-<script>
-const resize=()=>{const scale=Math.min(innerWidth/1920,(innerHeight-58)/1080);stage.style.transform='translate('+((innerWidth-1920*scale)/2)+'px,'+((innerHeight-58-1080*scale)/2)+'px) scale('+scale+')'};addEventListener('resize',resize);resize();
-let clock=0,playing=false,last=0;const seek=document.getElementById('seek'),play=document.getElementById('play'),time=document.getElementById('time');
-function show(){R(clock);seek.value=clock;time.textContent=clock.toFixed(2)+' / 11 s';play.textContent=playing?'PAUSE':'PLAY'}
-play.onclick=()=>{if(clock>=11)clock=0;playing=!playing;last=performance.now();show()};document.getElementById('replay').onclick=()=>{clock=0;playing=true;last=performance.now();show()};seek.oninput=()=>{clock=Number(seek.value);playing=false;show()};
-function tick(now){if(playing){clock=Math.min(11,clock+(now-last)/1000);if(clock>=11)playing=false;show()}last=now;requestAnimationFrame(tick)}
-if(matchMedia('(prefers-reduced-motion:reduce)').matches)clock=11;show();requestAnimationFrame(tick);
-</script></body>
+<script src="motion-player.js"></script>
+</body>
 </html>

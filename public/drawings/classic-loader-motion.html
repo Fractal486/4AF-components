@@ -1,6 +1,7 @@
 <!doctype html>
-<html>
+<html lang="en">
 <head>
+<title>Classic Loader · Motion drawing</title>
 <meta charset="utf-8">
 <!-- Headless player for dimensional-drawing motion scenes.
      render.mjs injects: STAGE_W, STAGE_H, BG, the scene CSS and the scene JS.
@@ -31,8 +32,10 @@
 .dw-svg .env { fill:none; stroke:var(--main); stroke-width:.8; stroke-dasharray:10 3 2 3 }
 .dw-svg .nb { fill:var(--ground); stroke:var(--main); stroke-width:.9 }
 
-#stage{--ink:#111;--ink2:#444;--sheet:#fff}.dw-svg .bar{fill:var(--main);stroke:var(--main);stroke-width:.3;vector-effect:non-scaling-stroke}.dw-svg .dt{text-transform:none}.dw-svg .nt{font-size:10.5px;letter-spacing:.035em}.dw-svg .source{font-size:10px;fill:#444;text-transform:none}.dw-svg *{vector-effect:non-scaling-stroke}
+#stage{--ink:#111;--ink2:#444;--sheet:#fff}.dw-svg .bar{fill:var(--main);stroke:var(--main);stroke-width:.3;vector-effect:non-scaling-stroke}.dw-svg .dt{text-transform:none}.dw-svg .nt{font-size:10.5px;letter-spacing:.035em}.dw-svg .source{font-size:10px;fill:#444;text-transform:none}.dw-svg *{vector-effect:non-scaling-stroke;--u:1}
 </style>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="motion-player.css">
 </head>
 <body>
 <div id="stage"></div>
@@ -66,8 +69,8 @@
 const DW_NS = 'http://www.w3.org/2000/svg';
 const DW_CAM = [
 {t:0,cx:859,cy:340,z:5},{t:2.3,cx:844,cy:340,z:4.6},
-{t:4.2,cx:745,cy:355,z:1.65},{t:5.1,cx:745,cy:355,z:1.65},
-{t:7.2,cx:370,cy:811,z:1.7},{t:7.8,cx:370,cy:811,z:1.68},
+{t:4.2,cx:745,cy:355,z:1.65},{t:4.92,cx:745,cy:355,z:1.65},
+{t:6.45,cx:370,cy:811,z:1.7},{t:7.8,cx:370,cy:811,z:1.68},
 {t:9.2,cx:850,cy:530,z:1.0},{t:13,cx:850,cy:530,z:.99}];
 kit.scene('classic-loader', {
   init(kit) {
@@ -126,7 +129,7 @@ at(2.4,.045,.4);dimH(X(0),X(100),122,Y(0),Y(0),'U / Z1');dimV(Y(0),Y(100),515,X(
 at(2.65,.025,.4);dimH(X(50),X(73),Y(50)+50,Y(50),Y(54),'R2');dimH(X(73),X(97),Y(50)+50,Y(54),Y(54),'L1');dimH(X(97),X(100),Y(50)+50,Y(54),Y(50),'S1',{dx:17,dy:18});
 at(2.9,.03,.45);mk('path',{d:'M'+X(82)+','+Y(50)+' A'+(32*k)+','+(32*k)+' 0 0 1 '+X(50+32*Math.cos(Math.PI/6))+','+Y(66),class:'dl','marker-start':A,'marker-end':A});tx(X(81),Y(71),'A1','dt');
 at(3.3,.03,.45);callout(X(50),Y(50),616,300,'C',-1);detailRef(X(85),Y(50),54,'DETAIL A',978,337);nb(936,170,1);nb(936,512,2);
-at(3.5,.06,.5);title(735,68,'PLAN · RADIAL CONSTRUCTION','SCALE 18:1 AT MD · ENLARGED SOURCE VIEWBOX');lines(575,565,['AXES AND CIRCLES ARE CONSTRUCTION GUIDES.', 'ONLY THE TWELVE PILLS ARE PAINTED.','Z1 IS THE CSS BOX; U IS THE SVG VIEWBOX.']);
+at(3.5,.06,.5);title(735,68,'PLAN · RADIAL CONSTRUCTION','SCALE 18:1 AT MD · FIRST FRAME · t = 0');lines(575,565,['AXES AND CIRCLES ARE CONSTRUCTION GUIDES.', 'ONLY THE TWELVE PILLS ARE PAINTED.','Z1 IS THE CSS BOX; U IS THE SVG VIEWBOX.']);
 sv=svg;
 at(8.1,.012,.45);tx(50,58,'NOTES:','nth');tx(112,58,'(UNLESS OTHERWISE SPECIFIED)','nt');
 const ns=[['TWELVE IDENTICAL SVG PILLS; ROTATE ABOUT C.','THE ROOT AND INNER SVG HAVE NO PAINTED FRAME.'],['ONLY OPACITY ANIMATES; THE GEOMETRY IS FIXED.','NEGATIVE DELAYS SHOW A COMPLETE TRAIL AT MOUNT.'],['SIZE UTILITIES MAY OVERRIDE THE SIZE FAMILY.','BAR INK INHERITS CURRENTCOLOR FROM THE CALLER.'],['LOADING = FALSE REMOVES THE ENTIRE ROOT.','NO RESERVED BOX OR STATUS REMAINS.'],['LABEL SUPPLIES THE ACCESSIBLE STATUS NAME.','WITHOUT LABEL, THE ROOT IS DECORATIVE.'],['REDUCED MOTION KEEPS THE LOOP DURATION.','THE INDICATOR DOES NOT COLLAPSE TO A STROBE.']];
@@ -152,7 +155,11 @@ at(6.1,.035,.5);rr(0,0,100,100,0,'slot',G(0));
 noreg=1;this.morph=[];const mg=(z,a)=>{let g=mk('g',{});this.morph.push({g,z,a});return g};
 let q=mg(70,4.9);rr(0,0,100,100,0,'slot',q);line(0,50,100,50,'cl',q);line(50,0,50,100,'cl',q);
 q=mg(140,5.05);bars(0,0,100,q);noreg=0;this.flat=[k,0,0,k,PX,PY];this.iso=[ia,ib,ic,id,TX,TY];
-at(6.7,.055,.4);for(const [label,z]of [['ROOT BOX',0],['SVG VIEWBOX',70],['TWELVE PILL BARS',140]]){let xx=TX+ic*100,yy=TY+id*100-z;line(215,yy,xx,yy,'lead');tx(205,yy+3,label,'dts',{'text-anchor':'end'})}
+function project(x,y,z){return [TX+ia*x+ic*y,TY+ib*x+id*y-z]}
+at(6.7,.055,.4);
+for(const [label,x,y,z] of [['ROOT BOX',0,100,0],['SVG VIEWBOX',0,100,70],['TWELVE PILL BARS',15,50,140]]){
+ const [xx,yy]=project(x,y,z);line(215,yy,xx,yy,'lead');tx(205,yy+3,label,'dts',{'text-anchor':'end'});
+}
 at(7.05,.06,.4);title(279,697,'EXPLODED AXONOMETRIC','SCHEMATIC · SEPARATION IS ILLUSTRATIVE');
 at(8.6,.04,.4);lines(70,1000,['ROOT: INLINE-BLOCK · SHRINK 0 · ALIGN-MIDDLE.', 'INNER SVG: BLOCK · WIDTH / HEIGHT 100%.'],'dts');
 // Linear opacity cycle graph and time strip.
@@ -165,9 +172,9 @@ at(8.8,.018,.4);nb(1170,989,3);title(878,938,'SIZE FAMILY','SCALE 2:1 · UTILITY
 for(const [i,z,name]of [[0,16,'SM'],[1,20,'MD'],[2,32,'LG']]){let x=650+i*190,y=994-z;rr(x,y,z*2,z*2,0,'slot');bars(x,y,z*2,sv);tx(x+z+48,y+z+4,name+' · Z1','dts')}
 // All dimension codes are defined here, including unspecified integration constraints.
 at(8.25,.001,.35);let yy=70;yy=table(1280,yy,'SIZE / RADIAL GEOMETRY',[
-['U','SVG viewbox','100 × 100 SVG units'],['Z1','CSS square','16 / 20 / 32 px (sm / md / lg)'],['C','rotation centre','(U/2, U/2) = (50, 50)'],['N','bar count','12'],['A1','angular pitch','360° / N = 30°'],['X1','bar local x','73 SVG units'],['Y1','bar local y','46 SVG units'],['L1','bar length','24 units = .24·Z1'],['H1','bar thickness','8 units = .08·Z1'],['R1','bar corner','H1 / 2 = 4 units = .04·Z1'],['R2','inner reach','X1 − U/2 = 23 = .23·Z1'],['R3','outer reach','R2 + L1 = 47 = .47·Z1'],['D1','painted extent','2·R3 = 94 units = .94·Z1'],['S1','box clearance','(U−D1)/2 = 3 = .03·Z1']]);
+['U','SVG viewbox','100 × 100 SVG units'],['Z1','CSS square','16 / 20 / 32 px (sm / md / lg)'],['C','rotation centre','(U/2, U/2) = (50, 50)'],['N','bar count','12'],['A1','angular pitch','360° / N = 30°'],['X1','bar local x','73 SVG units'],['Y1','bar local y','46 SVG units'],['L1','bar length','24 units = .24·Z1'],['H1','bar thickness','8 units = .08·Z1'],['R1','bar corner','H1 / 2 = 4 units = .04·Z1'],['R2','inner reach','X1 − U/2 = 23 SVG units → .23·Z1'],['R3','outer reach','R2 + L1 = 47 SVG units → .47·Z1'],['D1','painted extent','2·R3 = 94 SVG units → .94·Z1'],['S1','box clearance','(U−D1)/2 = 3 SVG units → .03·Z1']]);
 at(8.45,.001,.35);yy=table(1280,yy,'TIME / OPACITY',[
-['v','valid speed','finite and > 0; otherwise 1'],['T','cycle period','1.2 s / v (default v = 1)'],['Δ','phase step','T / N = 100 ms at v = 1'],['Δi','bar delay','T·(i−N)/N; i = 0…11'],['α0','peak opacity','100%'],['α1','minimum opacity','15%'],['t','elapsed time','seconds; frac = fractional part']]);
+['v','speed input','Multiplier ×; positive finite; default 1'],['T','period (s)','1.2 / v; 1.2 s by default'],['Δ','phase step','T / N = 100 ms at v = 1'],['Δi','bar delay','T·(i−N)/N; i = 0…11'],['α0','peak opacity','100%'],['α1','minimum opacity','15%'],['t','elapsed time','seconds; frac = fractional part'],['RM','reduced motion','Same cycle period T']]);
 at(8.6,.001,.35);yy=table(1280,yy,'MD SIZE · DERIVED CSS PX',[
 ['L1 / H1','length / thick','4.8 / 1.6'],['R1','capsule radius','0.8'],['R2 / R3','inner / outer','4.6 / 9.4'],['D1 / S1','extent / inset','18.8 / 0.6']]);
 at(8.75,.001,.35);yy=table(1280,yy,'CALLER / INTEGRATION',[
@@ -194,11 +201,12 @@ at(8.05,0,1.1);rr(20,20,1660,1020,16,'border');
     this.morph.forEach((m, j) => {
       const v = eio(seg(t, m.a, m.a + 1.5)), M = F.map((f, n) => lerp(f, I[n], v));
       M[5] -= m.z * v;
-      m.g.style.opacity = eo(seg(t, m.a + 0.05, m.a + 0.5));
+      // The pills transfer from the finished plan with their phase paint already visible.
+      m.g.style.opacity = m.z === 140 ? eo(seg(t, m.a - .16, m.a + .12)) : eo(seg(t, m.a + .05, m.a + .5));
       const progress=eio(seg(t,m.a,m.a+.7));
-      m.strokes=m.strokes||[...m.g.querySelectorAll('.obj,.thin,.hug,.bar')];
+      m.strokes=m.strokes||[...m.g.querySelectorAll('.obj,.thin,.hug')];
       for(const el of m.strokes){el.setAttribute('pathLength','1');el.style.strokeDasharray=progress>=1?'':'1 2';el.style.strokeDashoffset=progress>=1?'':String(1-progress)}
-      const fo = eo(seg(t, m.a + 0.55, m.a + 1.25)); if (fo !== m.fo) { m.fo = fo; m.fills = m.fills || m.g.querySelectorAll('.obj,.well,.hug,.bar'); m.fills.forEach(e => { e.style.fillOpacity = fo; }); }
+      const fo = eo(seg(t, m.a + 0.55, m.a + 1.25)); if (fo !== m.fo) { m.fo = fo; m.fills = m.fills || m.g.querySelectorAll('.obj,.well,.hug'); m.fills.forEach(e => { e.style.fillOpacity = fo; }); }
       m.g.setAttribute('transform', 'matrix(' + M.join(',') + ')');
       m.g.style.setProperty('--u', 1 / Math.sqrt(Math.abs(M[0] * M[3] - M[1] * M[2])));
     });
@@ -209,21 +217,7 @@ at(8.05,0,1.1);rr(20,20,1660,1020,16,'border');
   const SC = SCENES[cfg.scene] || SCENES[ids[0]];
   SC.init(kit);
   window.R = t => SC.render(t, kit);
-  window.R(0);
-  window.__READY__ = true;
 </script>
-<style>
-html,body{width:100%;height:100%;overflow:hidden;background:#fff;color:#111;font-family:Helvetica,Arial,sans-serif;color-scheme:light}
-#stage{transform-origin:0 0}#controls{position:fixed;bottom:0;left:0;right:0;display:flex;align-items:center;gap:16px;padding:12px 24px;background:#fff;border-top:1px solid #ddd;font-size:11px;letter-spacing:.06em}
-#controls button{background:#fff;color:#111;border:1px solid #999;border-radius:4px;padding:7px 12px;font:inherit;cursor:pointer}#controls input{flex:1;accent-color:#111}#time{font-variant-numeric:tabular-nums;min-width:68px}
-@media(prefers-reduced-motion:reduce){#controls button{transition:none}}
-</style><div id="controls"><button id="play" aria-label="Play or pause animation">PLAY</button><button id="replay">REPLAY</button><input id="seek" type="range" aria-label="Animation time" min="0" max="11" step="0.01" value="0"><output id="time">0.00 / 11 s</output></div>
-<script>
-const resize=()=>{const scale=Math.min(innerWidth/1920,(innerHeight-58)/1080);stage.style.transform='translate('+((innerWidth-1920*scale)/2)+'px,'+((innerHeight-58-1080*scale)/2)+'px) scale('+scale+')'};addEventListener('resize',resize);resize();
-let clock=0,playing=false,last=0;const seek=document.getElementById('seek'),play=document.getElementById('play'),time=document.getElementById('time');
-function show(){R(clock);seek.value=clock;time.textContent=clock.toFixed(2)+' / 11 s';play.textContent=playing?'PAUSE':'PLAY'}
-play.onclick=()=>{if(clock>=11)clock=0;playing=!playing;last=performance.now();show()};document.getElementById('replay').onclick=()=>{clock=0;playing=true;last=performance.now();show()};seek.oninput=()=>{clock=Number(seek.value);playing=false;show()};
-function tick(now){if(playing){clock=Math.min(11,clock+(now-last)/1000);if(clock>=11)playing=false;show()}last=now;requestAnimationFrame(tick)}
-if(matchMedia('(prefers-reduced-motion:reduce)').matches)clock=11;show();requestAnimationFrame(tick);
-</script></body>
+<script src="motion-player.js"></script>
+</body>
 </html>

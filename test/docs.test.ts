@@ -48,6 +48,20 @@ function objectEntries(file: string, name: string) {
 }
 
 describe("component documentation", () => {
+  it("gives standalone films a page title, language and offline stylesheets", () => {
+    const directory = resolve("public/drawings");
+    const parser = new DOMParser();
+    for (const file of readdirSync(directory).filter((name) => name.endsWith("-motion.html"))) {
+      const page = parser.parseFromString(readFileSync(resolve(directory, file), "utf8"), "text/html");
+      expect(page.title.trim(), file).not.toBe("");
+      expect(page.documentElement.lang, file).not.toBe("");
+      for (const link of page.querySelectorAll<HTMLLinkElement>('link[rel~="stylesheet"][href]')) {
+        const stylesheet = new URL(link.getAttribute("href")!, "file:///drawings/");
+        expect(["file:", "data:"], `${file} requests ${stylesheet.href}`).toContain(stylesheet.protocol);
+      }
+    }
+  });
+
   it("places every installable component in exactly one sidebar family", () => {
     const familyNames = COMPONENT_FAMILIES.flatMap((family) => [...family.slugs]);
     expect(familyNames.sort()).toEqual(installableNames);

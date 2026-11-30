@@ -39,7 +39,15 @@ closing when disabled. Repeated selection events and cancelled outside presses d
 again. Initial closed state, callback replacement, and unmount do not emit notifications.
 
 Items are 24px high with 4px corners inside the toolbar's 8px shell and 4px padding,
-including icon-only forms.
+including icon-only forms. Each item's pointer target extends to 40px vertically
+and follows the item's width. Adjacent icon controls keep their own hit areas.
+
+The toolbar caps its width at the viewport width minus 32px. Actions wrap to a new row when
+they run out of space, with a 16px row gap that preserves the vertical hit areas. Toggle groups
+wrap as a unit and allow their own controls to wrap when the group exceeds the available width.
+Keep individual custom actions within the available width. Arrow keys move through the items
+in toolbar order. To keep a separator with the item after it when wrapping, place both
+inside a flex wrapper with `className="flex items-center gap-0.5"`.
 
 ## Item kinds
 

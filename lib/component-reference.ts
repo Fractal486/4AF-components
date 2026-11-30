@@ -136,13 +136,14 @@ import {
   },
   badge: {
     usage: `import { CircleX } from "lucide-react";
-import { Badge, BadgeClose, BadgeCount } from "@/components/ui/badge";
+import { Badge, BadgeClose, BadgeCount, BadgeDot } from "@/components/ui/badge";
 
 <Badge variant="solid" shape="pill">Approved</Badge>
 <Badge render={<button type="button" />}>Follow</Badge>
 <Badge status="loading">Syncing</Badge>
 <Badge status="danger" icons={{ danger: <CircleX /> }}>Failed</Badge>
 <Badge variant="outline" neutralText dot pulse>Live</Badge>
+<Badge size="lg" wrap><BadgeDot />Available for a limited time</Badge>
 <Badge variant="filled" status="danger" showIcon={false}><BadgeCount animated value={unread} max={99} /></Badge>
 // Opening and removal follow the current --duration-base / slow / fast CSS tokens.
 <Badge open={open} onOpenChange={setOpen}>Design<BadgeClose id="remove-design" /></Badge>`,
@@ -537,12 +538,18 @@ import { Morph } from "@/components/ui/morph";
 </SearchSelect>`,
   },
   "selection-toolbar": {
-    usage: `import { SelectionToolbar, SelectionToolbarButton } from "@/components/ui/selection-toolbar";
+    usage: `import { SelectionToolbar, SelectionToolbarActionButton, SelectionToolbarButton } from "@/components/ui/selection-toolbar";
 
+// Actions wrap when the toolbar reaches its viewport-based width cap.
 <SelectionToolbar actions={
-  <SelectionToolbarButton onAction={(text, range) => annotateSelection(text, range)}>
-    Annotate
-  </SelectionToolbarButton>
+  <>
+    <SelectionToolbarActionButton action={(text) => navigator.clipboard.writeText(text)}>
+      Copy
+    </SelectionToolbarActionButton>
+    <SelectionToolbarButton onAction={(text, range) => annotateSelection(text, range)}>
+      Annotate
+    </SelectionToolbarButton>
+  </>
 }>
   Selectable content
 </SelectionToolbar>`,
@@ -604,6 +611,7 @@ import { Morph } from "@/components/ui/morph";
         <SidebarMenuItem>
           <SidebarMenuButton asChild><a href="/inbox">Inbox</a></SidebarMenuButton>
           <SidebarMenuBadge count={12} label="unread messages" />
+          {/* The drawer keeps this action's pointer target inside its row. */}
           <SidebarMenuAction replacesBadge aria-label="More inbox actions">…</SidebarMenuAction>
         </SidebarMenuItem>
         <SidebarMenuCollapsible defaultOpen>
@@ -788,6 +796,7 @@ function PeopleTable({ people }: { people: Person[] }) {
         <DataTableViewOptions className="ms-auto" />
       </DataTableToolbar>
       <DataTableContent<Person> getRowLabel={(person) => person.name} />
+      {/* Page buttons share the gap at the midpoint. */}
       <DataTablePagination />
     </DataTable>
   );
@@ -796,6 +805,7 @@ function PeopleTable({ people }: { people: Person[] }) {
   "table-of-contents": {
     usage: `import { TableOfContents } from "@/components/ui/table-of-contents";
 
+// Track the headings in the article's scroll viewport.
 <TableOfContents
   ref={tocRef}
   items={headings}
@@ -806,11 +816,12 @@ function PeopleTable({ people }: { people: Person[] }) {
   "table-of-contents-lines": {
     usage: `import { TableOfContentsLines } from "@/components/ui/table-of-contents-lines";
 
+// Long labels wrap within their link rows.
 <TableOfContentsLines
   ref={tocRef}
   items={headings}
   rootRef={articleRef}
-  className="max-h-80"
+  className="max-h-80 w-44"
 />`,
   },
   tabs: {

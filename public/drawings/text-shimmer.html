@@ -62,21 +62,32 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
 @media(max-width:760px){.wrap{padding:12px}.tb{grid-template-columns:1fr 1fr}.tb .big{grid-column:1/-1;grid-row:auto}.tb .notes{grid-template-columns:1fr;gap:0}.tb .figs{grid-template-columns:repeat(2,1fr);gap:16px}.figs>div:nth-child(odd){border-left:0;padding-left:0}h1{font-size:32px}.foot{flex-wrap:wrap}}
 @media print{@page{size:A3 landscape;margin:8mm}body{background:#fff}.wrap{max-width:none;padding:0}.tb{margin-bottom:8px}.scroll{overflow:visible}svg{min-width:0}.foot{padding-top:6px}.tb>div{padding:8px 12px}.tb .figs{padding:8px 12px}.tb .notes{line-height:1.6}h1{font-size:32px}}
 </style>
+<style>
+@media print {
+  @page { size: A3 landscape; margin: 8mm }
+  body { margin: 0; background: white }
+  .wrap { box-sizing: border-box; display: flex; flex-direction: column; height: 279mm; max-width: none; padding: 0 }
+  .wrap > .tb, .wrap > .foot { flex: none }
+  .wrap > .scroll { flex: 1; min-height: 0; width: 100% !important; height: auto !important; overflow: visible; box-shadow: none }
+  .scroll .ground, .scroll .dw-cam { height: 100% }
+  .wrap #sheet { display: block; width: 100%; min-width: 0; height: 100% }
+}
+</style>
 </head>
 <body><main class="wrap">
 <header class="tb">
  <div class="big"><div><div class="lbl">UI component · dimensional drawing</div><h1>Text shimmer</h1></div><div class="v scope">Inherited glyph geometry, root text mask and translating highlight.<br>One label, three logical paint planes and a linear sweep.</div></div>
  <div><div class="lbl">Dwg no.</div><div class="v">UI-SHIMMER-001</div></div>
- <div><div class="lbl">Rev</div><div class="v">A · 2026-11-14</div></div>
+ <div><div class="lbl">Rev</div><div class="v">D · 2026-12-01</div></div>
  <div><div class="lbl">Sheets</div><div class="v">1 of 1</div></div>
  <div><div class="lbl">Units</div><div class="v">CSS ch / px · timing s</div></div>
  <div><div class="lbl">Scale</div><div class="v">As noted · do not scale</div></div>
  <div><div class="lbl">Source</div><div class="v">Local component source<br>+ measured browser layout</div></div>
- <div class="notes"><div><strong>Notes: <span>(unless otherwise specified)</span></strong><ol><li>Use variable tables; screen and printed sizes are not authoritative.</li><li>Dimensions use border-box geometry. Slots replace all real content.</li><li>HUG widths are schematic; FLEX takes remaining space; FILL spans its parent.</li></ol></div><div><strong aria-hidden="true">&nbsp;</strong><ol start="4"><li>Baseline: light theme, inherited typography and settled motion.</li><li>Em values scale with the caller font. Browser geometry may round subpixels.</li><li>Grayscale distinguishes structural layers.</li></ol></div></div>
+ <div class="notes"><div><strong>Notes: <span>(unless otherwise specified)</span></strong><ol><li>Use variable tables; screen and printed sizes are not authoritative.</li><li>Dimensions use border-box geometry. Slots replace all real content.</li><li>HUG widths are schematic; FLEX takes remaining space; FILL spans its parent.</li></ol></div><div><strong aria-hidden="true">&nbsp;</strong><ol start="4"><li>Baseline: light theme, inherited typography, sweep centered at t = T/2.</li><li>Em values scale with the caller font. Browser geometry may round subpixels.</li><li>Grayscale distinguishes structural layers.</li></ol></div></div>
 <div class="figs"><div><div class="lbl">W · root</div><div class="v">HUG ≤ P</div></div><div><div class="lbl">H · line</div><div class="v">inherited</div></div><div><div class="lbl">S1 · spread</div><div class="v">4ch</div></div><div><div class="lbl">S2 · span</div><div class="v">8ch</div></div><div><div class="lbl">T · cycle</div><div class="v">2.5 s</div></div><div><div class="lbl">D · travel</div><div class="v">2·W</div></div><div><div class="lbl">Q · easing</div><div class="v">linear</div></div></div>
 </header>
 <div class="scroll"><svg id="sheet" viewBox="0 0 1700 1060" role="img" aria-labelledby="drawing-title drawing-desc"></svg></div>
-<footer class="foot"><span>2026-11-14 &nbsp;|&nbsp; UI component reference</span><span>Text shimmer, architecture &nbsp;|&nbsp; 1</span></footer>
+<footer class="foot"><span>2026-12-01 &nbsp;|&nbsp; UI component reference</span><span>Text shimmer, architecture &nbsp;|&nbsp; 1</span></footer>
 </main>
 <script>
 (()=>{
@@ -118,11 +129,22 @@ tx(50,58,'NOTES:','nth');tx(112,58,'(UNLESS OTHERWISE SPECIFIED)','nt');
 const noteRows=[['ONE ACCESSIBLE COPY OF THE LABEL.','EMPTY ::AFTER ADDS LIGHT, NEVER TEXT.'],['TYPE METRICS COME FROM THE CALLER.','FONT, WEIGHT, TRACKING AND COLOR INHERIT.'],['ROOT MASK CLIPS TO THE GLYPHS.','THE OVERLAY TRANSLATES; GLYPHS STAY STILL.'],['OVERFLOW HIDDEN + NOWRAP + ELLIPSIS.','MAX-WIDTH CAPS THE INLINE-BLOCK AT P.'],['NO SURFACE, PADDING OR SHADOW.','BOX LINES ARE CONSTRUCTION GUIDES.'],['REDUCED MOTION REMOVES THE EFFECT.','UNSUPPORTED TEXT MASKS SHOW BASE TEXT.']];
 noteRows.forEach((ls,i)=>{const n=[1, 2, 3, 4, 0, 0][i];if(n)nb(56,84+i*34,n);lines(n?74:50,88+i*34,ls,'nt',13)});
 // PLAN_START
-at(3.4,.012,.4);title(868,65,'PLAN · SINGLE TEXT ELEMENT','PROPORTIONAL SCHEMATIC · HUG WIDTH AND GLYPHS ARE NOT DIMENSIONS');
+at(3.4,.012,.4);title(868,65,'PLAN · SINGLE TEXT ELEMENT','SCHEMATIC · SWEEP AT t = T/2 · GLYPH WIDTHS FOLLOW THE FONT');
 at(-.45,.07,1.1);rr(555,185,610,110,0,'slot');
-// The shimmer at rest: each glyph under the band is lit by the highlight profile at its centre,
-// peaking at W/2 = 860 and falling to nothing at W/2 ± S1 (Detail A). The rest are empty.
-at(.35,.08,.65);for(let i=0;i<8;i++){const r=rr(572+i*71,207,49,65,0,'thin');const lit=Math.max(0,1-Math.abs(596.5+i*71-860)/153);if(lit>0)r.setAttribute('style','fill:color-mix(in srgb,var(--ink3) '+Math.round(45*lit)+'%,transparent)');line(572+i*71,207,621+i*71,272);line(621+i*71,207,572+i*71,272)}
+// All three views use the same normalized positions inside the text box.
+function drawGlyphSlots(left,top,width,height,plane,parent){
+ const sx=width/610,sy=height/110;
+ for(let i=0;i<8;i++){
+  const localX=17+i*71,x=left+localX*sx,y=top+22*sy,w=49*sx,h=65*sy;
+  const rect=rr(x,y,w,h,0,plane==='base'?'hug':'thin',parent);
+  if(plane==='plan'){
+   const intensity=Math.max(0,1-Math.abs(localX+24.5-305)/153);
+   if(intensity>0)rect.style.fill='color-mix(in srgb,var(--ink3) '+Math.round(45*intensity)+'%,transparent)';
+  }
+  line(x,y,x+w,y+h,'thin',parent);line(x+w,y,x,y+h,'thin',parent);
+ }
+}
+at(.35,.08,.65);drawGlyphSlots(555,185,610,110,'plan');
 at(1.35,.025,.5);line(540,272,1180,272,'cl');at(2.7,0,.4);tx(860,242,'GLYPH SLOTS · INHERITED TYPOGRAPHY','dt',{'text-anchor':'middle'});
 at(3.55,.03,.5);dimH(555,1165,140,185,185,'W · HUG ≤ P');dimV(185,295,1200,1165,1165,'H · LH');nb(540,184,2);nb(1183,294,3);
 callout(1165,295,1120,340,'OVERFLOW CLIP',-1);nb(1178,324,4);detailRef(860,242,23,'DETAIL A',930,320);callout(555,185,594,108,'RELATIVE ROOT',1);
@@ -134,8 +156,8 @@ at(6.65,.015,.45);nb(443,430,1);title(265,358,'EXPLODED PAINT ORDER','SCHEMATIC 
 const layers=[['BASE TEXT / CURRENT COLOR',0],['TRANSLATING ::AFTER',85],['GLYPH MASK / ROOT',170]];
 function layerBody(g,z){
  mk('rect',{x:0,y:0,width:470,height:90,class:'slot'},g);
- if(z===85){for(let i=0;i<7;i++)mk('rect',{x:155+i*23,y:0,width:23,height:90,class:i===3?'accent-free':'hug',style:'fill-opacity:'+((4-Math.abs(i-3))/4)},g)}
- else for(let i=0;i<7;i++){mk('rect',{x:15+i*65,y:18,width:40,height:54,class:z===170?'thin':'hug'},g);mk('path',{d:'M'+(15+i*65)+',18 l40,54 M'+(55+i*65)+',18 l-40,54',class:'thin'},g)}
+ if(z===85){const spread=153*470/610,step=2*spread/7;for(let i=0;i<7;i++)mk('rect',{x:235-spread+i*step,y:0,width:step,height:90,class:i===3?'accent-free':'hug',style:'fill-opacity:'+((4-Math.abs(i-3))/4)},g)}
+ else drawGlyphSlots(0,0,470,90,z===170?'mask':'base',g);
  [...g.querySelectorAll('*')].forEach(e=>e.setAttribute('vector-effect','non-scaling-stroke'));
 }
 for(const [name,z] of layers){const g=mk('g',{transform:'matrix(.8,.145,-.29,.4,145,'+(730-z)+')'});layerBody(g,z)}
@@ -146,16 +168,16 @@ at(8.1,.005,.4);title(865,463,'DETAIL A · HIGHLIGHT PROFILE','HORIZONTAL LINEAR
 line(565,595,1160,595);line(565,510,565,602);mk('path',{d:'M565,595 L707,595 L860,515 L1013,595 L1160,595',class:'thin'});
 line(860,500,860,615,'cl');line(707,575,707,630,'ext');line(1013,575,1013,630,'ext');dimH(707,860,641,595,515,'S1');dimH(860,1013,641,515,595,'S1');
 tx(572,527,'HIGHLIGHT','dts');tx(572,584,'TRANSPARENT','dts');tx(707,615,'W/2 − S1','dt',{'text-anchor':'middle'});tx(860,491,'W/2','dt',{'text-anchor':'middle'});tx(1013,615,'W/2 + S1','dt',{'text-anchor':'middle'});
-lines(555,679,['LIGHT: CURRENT COLOR 45% + WHITE 55%', 'DARK: CURRENT COLOR 20% + WHITE 80%', 'S1 USES THE FONT’S ch UNIT; IT IS NOT A PIXEL CONSTANT.'],'dts',17);
+lines(555,679,['LIGHT: CURRENT COLOR 45% + WHITE 55%', 'DARK: CURRENT COLOR 20% + WHITE 80%', 'AT INK ALPHA 0.2, G2 ALPHA IS 0.64 / 0.84 (LIGHT / DARK).'],'dts',17);
 at(8.3,.004,.4);title(865,765,'ONE LINEAR SWEEP','TRANSLATE PERCENTAGES REFER TO THE OVERLAY’S OWN WIDTH W');
 const trackX=580,trackY=820,trackW=560;line(trackX,trackY,trackX+trackW,trackY);for(let i=0;i<3;i++){let x=trackX+i*trackW/2;line(x,trackY-7,x,trackY+7);rr(x-34,trackY-36,68,18,0,'slot');tx(x,trackY-22,'OVERLAY','sl',{'text-anchor':'middle'});tx(x,trackY+28,['−W','0','+W'][i],'dt',{'text-anchor':'middle'});tx(x,trackY+50,['t = 0','t = T/2','t = T'][i],'dt',{'text-anchor':'middle'})}
 dimH(trackX,trackX+trackW,905,trackY,trackY,'TRAVEL = 2·W');lines(555,936,['X(t) = W·(2t/T − 1), 0 ≤ t ≤ T', 'LOOP: INFINITE · ONCE: ONE ITERATION; REST AT +W', 'OFF / REDUCED / NO MASK SUPPORT: ORDINARY TEXT.'],'dt',20);
-at(8.55,.002,.4);tx(50,942,'SOURCE + MEASUREMENT AUDIT','vt');lines(50,963,['text-shimmer.tsx / .variants.ts; globals.css; theme registry.', 'Three JSX consumers + shared usage reference surveyed.', 'Demo: font 18px; line-height ≈ 26px; 4ch ≈ 48.46px.', 'Demo values are observations, not component constraints.'],'source',15);
+at(8.55,.002,.4);tx(50,942,'SOURCE + MEASUREMENT AUDIT','vt');lines(50,963,['text-shimmer.tsx / .variants.ts; globals.css; theme registry.', 'Inspector demo and shared usage reference.', 'Demo: font 18px; line-height ≈ 26px; 4ch ≈ 48.46px.', 'Demo values are observations, not component constraints.'],'source',15);
 at(8.4,.001,.35);let yy=70;const xx=1260;
 yy=table(xx,yy,'LAYOUT / INHERITANCE',[
  ['W','root / overlay width','HUG ≤ P; content-dependent'],['P','parent width','Caller-defined'],['H','root / overlay height','LH · inherited'],['F','font-size','Inherited'],['LH','line-height','Inherited'],['LS','letter-spacing','Inherited'],['S0','padding / inset','0 / 0'],['B / R','border / radius','None supplied'],['MW','max-width','100% of parent P']]);
 yy=table(xx,yy,'GRADIENT / CLIP',[
- ['S1','half-spread','4ch (CSS variable override)'],['S2','full highlight span','2·S1 = 8ch'],['A','gradient angle','90deg'],['C','highlight center','50% of overlay width = W/2'],['G1','transparent start','C − S1'],['G2','opaque highlight','C'],['G3','transparent end','C + S1'],['M','root mask','linear-gradient(white, white)'],['MC','mask clip','text; gated by @supports']]);
+ ['S1','half-spread','4ch (CSS variable override)'],['S2','full highlight span','2·S1 = 8ch'],['A','gradient angle','90deg'],['C','highlight center','50% of overlay width = W/2'],['G1','transparent start','C − S1'],['G2','highlight stop','C · resolved highlight token alpha'],['G3','transparent end','C + S1'],['M','root mask','linear-gradient(white, white)'],['MC','mask clip','text; gated by @supports']]);
 yy=table(xx,yy,'TIMING / PLAYBACK',[
  ['T','sweep duration','2.5 s; positive finite override'],['Q','easing','linear'],['X0','start translate','−100% = −W'],['X1','end / rest translate','100% = +W'],['D','travel distance','X1 − X0 = 2·W'],['N','iteration count','infinite; once = 1'],['RM','reduced motion','No overlay; no root mask'],['AX','accessible label','One original text copy']]);
 at(8.8,.002,.4);lines(xx,yy+7,['DURATION IS INDEPENDENT OF MOTION TOKENS.', 'INVALID DURATION FALLS BACK TO T = 2.5 s.', 'STYLE OVERRIDES MAY REPLACE CSS VARIABLES.', 'OFF AND REDUCED MOTION OVERRIDE UTILITIES.', 'FONT FAMILY / WEIGHT REMAIN CALLER-DEFINED.'],'dts',18);

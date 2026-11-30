@@ -62,12 +62,23 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
 @media(max-width:760px){.wrap{padding:12px}.tb{grid-template-columns:1fr 1fr}.tb .big{grid-column:1/-1;grid-row:auto}.tb .notes{grid-template-columns:1fr;gap:0}.tb .figs{grid-template-columns:repeat(2,1fr);gap:16px}.figs>div:nth-child(odd){border-left:0;padding-left:0}h1{font-size:32px}.foot{flex-wrap:wrap}}
 @media print{@page{size:A3 landscape;margin:8mm}body{background:#fff}.wrap{max-width:none;padding:0}.tb{margin-bottom:8px}.scroll{overflow:visible}svg{min-width:0}.foot{padding-top:6px}.tb>div{padding:8px 12px}.tb .figs{padding:8px 12px}.tb .notes{line-height:1.6}h1{font-size:32px}}
 </style>
+<style>
+@media print {
+  @page { size: A3 landscape; margin: 8mm }
+  body { margin: 0; background: white }
+  .wrap { box-sizing: border-box; display: flex; flex-direction: column; height: 279mm; max-width: none; padding: 0 }
+  .wrap > .tb, .wrap > .foot { flex: none }
+  .wrap > .scroll { flex: 1; min-height: 0; width: 100% !important; height: auto !important; overflow: visible; box-shadow: none }
+  .scroll .ground, .scroll .dw-cam { height: 100% }
+  .wrap #sheet { display: block; width: 100%; min-width: 0; height: 100% }
+}
+</style>
 </head>
 <body><main class="wrap">
 <header class="tb">
  <div class="big"><div><div class="lbl">UI component · dimensional drawing</div><h1>Data table</h1></div><div class="v scope">Toolbar, native table, selection overlay and pagination.<br>Density, pinned edges, loading and optional outline.</div></div>
  <div><div class="lbl">Dwg no.</div><div class="v">UI-DATA-001</div></div>
- <div><div class="lbl">Rev</div><div class="v">A · 2026-11-14</div></div>
+ <div><div class="lbl">Rev</div><div class="v">D · 2026-12-01</div></div>
  <div><div class="lbl">Sheets</div><div class="v">1 of 1</div></div>
  <div><div class="lbl">Units</div><div class="v">CSS px · root 16 px</div></div>
  <div><div class="lbl">Scale</div><div class="v">As noted · do not scale</div></div>
@@ -76,7 +87,7 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
  <div class="figs"><div><div class="lbl">W · viewport</div><div class="v">caller / fill</div></div><div><div class="lbl">H1 · header min</div><div class="v">36</div></div><div><div class="lbl">H2 · row min</div><div class="v">36 / 44</div></div><div><div class="lbl">S1 · cell pad-x</div><div class="v">10 / 12</div></div><div><div class="lbl">S3 · stack gap</div><div class="v">12</div></div><div><div class="lbl">Z1 · checkbox</div><div class="v">16</div></div><div><div class="lbl">W1 · select gutter</div><div class="v">2·s1 + z1</div></div></div>
 </header>
 <div class="scroll"><svg id="sheet" viewBox="0 0 1700 1060" role="img" aria-labelledby="drawing-title drawing-desc"></svg></div>
-<footer class="foot"><span>2026-11-14 &nbsp;|&nbsp; UI component reference</span><span>Data table, architecture &nbsp;|&nbsp; 1</span></footer>
+<footer class="foot"><span>2026-12-01 &nbsp;|&nbsp; UI component reference</span><span>Data table, architecture &nbsp;|&nbsp; 1</span></footer>
 </main>
 <script>(()=>{const NS='http://www.w3.org/2000/svg';let sv,A,HAT,uid=0;
 function mk(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)if(a[k]!=null)e.setAttribute(k,a[k]);(p||sv).appendChild(e);return e}
@@ -110,7 +121,7 @@ function table(x,y,ttl,rows){const ws=[40,88,96],rh=16;tx(x,y-8,ttl,'vt');
 function detailRef(cx,cy,r,lbl,lx,ly){mk('circle',{cx:cx,cy:cy,r:r,class:'ph'});const a=Math.atan2(ly-cy,lx-cx);mk('line',{x1:cx+r*Math.cos(a),y1:cy+r*Math.sin(a),x2:lx,y2:ly,class:'lead'});tx(lx+(lx<cx?-4:4),ly+4,lbl,'dts',{'text-anchor':lx<cx?'end':'start'})}
 
 
-table=function(x,y,ttl,rows){const ws=[48,120,212],rh=16;tx(x,y-9,ttl,'vt');[['Code','Variable','Value / formula']].concat(rows).forEach((r,i)=>{let xx=x;r.forEach((c,j)=>{mk('rect',{x:xx,y:y+i*rh,width:ws[j],height:rh,class:'thin'});tx(xx+6,y+i*rh+11.5,c,i?'tc':'th');xx+=ws[j]})});return y+(rows.length+1)*rh+30};
+table=function(x,y,ttl,rows){const ws=[56,116,208],rh=15;tx(x,y-9,ttl,'vt');[['Code','Variable','Value / formula']].concat(rows).forEach((r,i)=>{let xx=x;r.forEach((c,j)=>{mk('rect',{x:xx,y:y+i*rh,width:ws[j],height:rh,class:'thin'});tx(xx+6,y+i*rh+11.5,c,i?'tc':'th');xx+=ws[j]})});return y+(rows.length+1)*rh+30};
 function line(x1,y1,x2,y2,c='thin',p){return mk('line',{x1,y1,x2,y2,class:c},p)}
 function cross(x,y,w,h,p){rr(x,y,w,h,0,'thin',p);line(x,y,x+w,y+h,'thin',p);line(x+w,y,x,y+h,'thin',p)}
 function sortIcon(x,y,size){
@@ -133,28 +144,68 @@ tx(50,58,'NOTES:','nth');tx(112,58,'(UNLESS OTHERWISE SPECIFIED)','nt');
  ['SELECTION BAR OVERLAYS THE EXISTING HEADER.', 'LABELS FADE; COLUMN WIDTHS DO NOT REFLOW.'],
  ['SELECT GUTTER ALWAYS PINS TO INLINE START.', 'ROW ACTIONS PIN IF THE LAST DATA COLUMN PINS END.'],
  ['OUTLINE, VERTICAL RULES AND CAPTION OPTIONAL.', 'HORIZONTAL RULES AND STICKY HEADER DEFAULT ON.'],
- ['TOOLBAR / PAGINATION WRAP; WIDTHS ARE HUG.', 'THE CALLER SETS THE SCROLL HEIGHT LIMIT.']
+ ['TOOLBAR / PAGINATION FILL AND WRAP.', 'SEARCH FLEXES FROM 12REM; FILTERS HUG.']
 ].forEach((a,i)=>{nb(56,84+i*34,i+1);lines(72,88+i*34,a,'nt',13)});
 
 // MAIN PLAN: characteristic sort header draws first; wider composition follows.
 const planRoot=sv;const planGroup=mk('g',{});sv=planGroup;if(MOTION)this.plan=planGroup;
 const PX=535,PY=170,W=650,H=216;
+const bodyColumns=[[46,130],[196,200],[416,180]];
+const otherHeadings=[[196,180],[416,150]];
+function sortHeading(x,y,labels){
+ rr(x+46,y+10,100,16,0,'slot');
+ if(labels)slotLabel(x+46,y+10,100,16,'LABEL · HUG');
+ sortIcon(x+152,y+11,14);
+}
+function headingSlots(x,y,labels){
+ for(const [a,w] of otherHeadings){
+  rr(x+a,y+10,w,16,0,'slot');
+  if(labels)slotLabel(x+a,y+10,w,16,'LABEL SLOT · HUG');
+ }
+}
+function bodyFills(x,y,row){
+ if(row===1)rr(x,y,W,36,0,'well');
+ if(row<4)line(x,y+36,x+W,y+36);
+}
+function bodyControls(x,y,row,labels){
+ rr(x+10,y+10,16,16,4,'hug');
+ for(const [a,w] of bodyColumns){
+  rr(x+a,y+9,w,18,0,'slot');
+  if(labels)slotLabel(x+a,y+9,w,18,'VALUE SLOT · FLEX');
+ }
+ rr(x+616,y+6,24,24,6,'slot');
+ if(row===1)rowMenuIcon(x+621,y+11,14);
+}
 at(-.35,0,1.9);rr(PX,PY,W,H,0,'thin');
 at(.15,.08,.65);line(PX,PY+36,PX+W,PY+36);rr(PX+10,PY+10,16,16,4,'hug');
-at(.5,.075,.55);rr(PX+46,PY+10,100,16,0,'slot');slotLabel(PX+46,PY+10,100,16,'LABEL · HUG');sortIcon(PX+152,PY+11,14);
+at(.5,.075,.55);sortHeading(PX,PY,true);
 at(1.12,.06,.55);dimV(PY,PY+36,PX-25,PX,PX,'H1',{side:'l'});dimH(PX,PX+36,480,PY+H,PY+H,'W1');
-at(2.35,.025,.5);for(const [a,w] of [[196,180],[416,150]]){rr(PX+a,PY+10,w,16,0,'slot');slotLabel(PX+a,PY+10,w,16,'LABEL SLOT · HUG')}
+at(2.35,.025,.5);headingSlots(PX,PY,true);
 for(let row=0;row<5;row++){
  at(2.5+row*.16,.012,.55);const yy=PY+36+row*36;
- if(row===1)rr(PX,yy,W,36,0,'well');
- if(row<4)line(PX,yy+36,PX+W,yy+36);
- rr(PX+10,yy+10,16,16,4,'hug');
- for(const [a,w] of [[46,130],[196,200],[416,180]]){rr(PX+a,yy+9,w,18,0,'slot');slotLabel(PX+a,yy+9,w,18,'VALUE SLOT · FLEX')}
- rr(PX+616,yy+6,24,24,6,'slot');rowMenuIcon(PX+621,yy+11,14);
+ bodyFills(PX,yy,row);bodyControls(PX,yy,row,true);
 }
 at(3.35,.03,.55);title(860,58,'PLAN · DATA MODE','HEIGHTS 1:1 · WIDTHS SCHEMATIC · SM · FIVE ROW SLOTS');
-rr(PX,124,436,34,8,'obj');searchIcon(PX+12,133,16);rr(PX+37,133,385,16,0,'slot');slotLabel(PX+37,133,385,16,'SEARCH VALUE · FLEX');
-rr(PX+444,126,94,30,6,'hug');slotLabel(PX+444,126,94,30,'FILTER · HUG');rr(PX+546,126,104,30,6,'hug');slotLabel(PX+546,126,104,30,'VIEW · HUG');
+const searchW=360,searchStartPad=36,searchEndPad=37;
+rr(PX,124,searchW,34,8,'obj');searchIcon(PX+12,133,16);
+rr(PX+searchStartPad,133,searchW-searchStartPad-searchEndPad,16,0,'slot');
+slotLabel(PX+searchStartPad,133,searchW-searchStartPad-searchEndPad,16,'SEARCH VALUE · FLEX');
+rr(PX+searchW-29,129,24,24,3,'hug');
+line(PX+searchW-21,137,PX+searchW-13,145);
+line(PX+searchW-13,137,PX+searchW-21,145);
+dimH(PX+searchW-searchEndPad,PX+searchW,111,124,124,'S12');
+function chipChevron(x,y){mk('path',{d:'M'+x+' '+y+' l4 4 4 -4',class:'thin'});}
+function filterChip(x,y,selected){
+ rr(x,y,166,30,6,selected?'hug':'slot');
+ slotLabel(x+7,y,48,30,'PREFIX');
+ slotLabel(x+54,y,86,30,selected?'VALUE':'PLACEHOLDER');
+ chipChevron(x+148,y+13);
+}
+filterChip(PX+368,126,true);
+rr(PX+542,126,108,30,6,'hug');
+const viewGlyph=mk('g',{transform:'translate('+(PX+552)+' 134) scale(.5833)'});
+for(const [y,cx] of [[5,8],[12,16],[19,8]]){line(2,y,cx-2,y,'thin',viewGlyph);line(cx+2,y,22,y,'thin',viewGlyph);mk('circle',{cx,cy:y,r:2,class:'thin'},viewGlyph);}
+slotLabel(PX+572,126,50,30,'VIEW');chipChevron(PX+630,139);
 rr(PX,394,W,16,0,'slot');slotLabel(PX,394,W,16,'CAPTION SLOT · FILL · OPTIONAL');
 rr(PX,426,165,16,0,'slot');slotLabel(PX,426,165,16,'COUNT · HUG');
 rr(PX+270,422,152,30,6,'slot');slotLabel(PX+270,422,152,30,'PAGE SIZE · HUG');
@@ -165,19 +216,20 @@ const pageArrows=[
   'm9 18 6-6-6-6',
   'M6 17l5-5-5-5 M13 17l5-5-5-5',
 ];
-pageArrows.forEach((d,i)=>{
-  const x=PX+542+i*28;
-  rr(x,425,24,24,6,'hug');
-  mk('path',{d,transform:'translate('+(x+5)+' 430) scale('+(14/24)+')',class:'thin',style:'stroke-width:2;stroke-linecap:round;stroke-linejoin:round'});
-});
+const navFace=24,navGap=4,navHitW=navFace+navGap,navHitH=40;
+function pageButton(x,y,s,d){
+ rr(x,y,navFace*s,navFace*s,6*s,'hug');
+ mk('path',{d,transform:'translate('+(x+5*s)+' '+(y+5*s)+') scale('+(s*14/24)+')',class:'thin',style:'stroke-width:2;stroke-linecap:round;stroke-linejoin:round'});
+}
+pageArrows.forEach((d,i)=>pageButton(PX+542+i*navHitW,425,1,d));
 at(3.9,.018,.45);dimH(PX,PX+W,91,124,124,'W · VIEWPORT FILL / WT · TABLE AUTO');
 dimH(PX+36,PX+606,480,386,386,'Σ CW · CONTENT / CALLER');dimH(PX+606,PX+650,480,386,386,'W2');
 dimV(124,158,1220,1185,1185,'H3',{side:'r'});dimV(158,170,1250,1185,1185,'S3',{side:'l'});
 dimV(206,242,1220,1185,1185,'H2',{side:'r'});dimV(170,386,484,535,535,'H4 = H1 + N·H2');
 dimV(386,394,1220,1185,1185,'S7',{side:'r'});dimV(410,422,1250,1185,1185,'S3',{side:'l'});
 nb(520,137,6);nb(1198,270,2);nb(520,182,4);nb(1198,403,5);
-detailRef(PX+101,PY+16,24,'DETAIL A',705,164);
-lines(550,513,['NO FIXED TABLE / COLUMN WIDTH. H4 ASSUMES UNWRAPPED ROWS.', 'TOOLBAR + S3 + TABLE / CAPTION + S3 + PAGINATION = CONTENT HEIGHT.']);
+detailRef(PX+48,PY+162,9,'DETAIL A',PX-22,PY+186);
+lines(550,513,['NO FIXED TABLE / COLUMN WIDTH. H4 HERE USES ONE HEADER AND FIVE SINGLE-LINE SM ROWS.', 'ROW MENU: HOVER, VISIBLE KEYBOARD FOCUS OR AN OPEN MENU.', 'HOVERLESS INPUT: ALL MENUS SHOW. THE GUTTERS ALWAYS KEEP THEIR WIDTH.']);
 
 sv=planRoot;
 // Exploded structure, same geometry as the plan. Z gaps are illustration only.
@@ -186,12 +238,22 @@ const layerSpecs=[['SCROLL VIEWPORT',0],['CELL FILLS + RULES',38],['PINNED HEADE
 for(let j=0;j<layerSpecs.length;j++){
  const [name,z]=layerSpecs[j];at(5.8+j*.12,.006,.65);
  const g=layerGroup(z,5.15+j*.12,j);
- if(j===0)rr(0,0,W,H,0,'slot',g);
- if(j===1){rr(0,0,W,H,0,'obj',g);for(let n=1;n<6;n++)line(0,n*36,W,n*36,'thin',g)}
- if(j===2){rr(0,0,W,36,0,'well',g);rr(0,36,36,H-36,0,'well',g)}
- if(j===3){for(let row=0;row<6;row++){rr(10,10+row*36,16,16,4,'hug',g);for(const [a,w] of [[46,130],[196,200],[416,180]])rr(a,10+row*36,w,16,0,'slot',g)}}
+ sv=g;
+ if(j===0)rr(0,0,W,H,0,'slot');
+ if(j===1){
+  rr(0,0,W,H,0,'obj');line(0,36,W,36);
+  for(let row=0;row<5;row++)bodyFills(0,36+row*36,row);
+ }
+ if(j===2){rr(0,0,W,36,0,'well');rr(0,36,36,H-36,0,'well')}
+ if(j===3){
+  rr(10,10,16,16,4,'hug');sortHeading(0,0,false);headingSlots(0,0,false);
+  for(let row=0;row<5;row++)bodyControls(0,36+row*36,row,false);
+ }
+ sv=planRoot;
  if(!MOTION)[...g.querySelectorAll('*')].forEach(e=>e.setAttribute('vector-effect','non-scaling-stroke'));
-at(7.05+j*.05,.03,.4);const ly=750-z;line(163,ly,205,ly,'lead');tx(154,ly+4,name,'dts',{'text-anchor':'end'});
+at(7.05+j*.05,.03,.4);const ly=750-z;
+ const ax=j===3?205+.47*10-.17*18:205, ay=j===3?ly+.085*10+.235*18:ly;
+ line(163,ly,ax,ay,'lead');tx(154,ly+4,name,'dts',{'text-anchor':'end'});
 }
 at(8.3,.01,.45);lines(65,872,['NO SCRIM OR DROP SHADOW ON THE TABLE.', 'STICKY CELL PAINT IS OPAQUE; CONTENT SCROLLS BELOW.', 'PINNED HEADER SEAM: 1 PX UPWARD FILL SHADOW.']);
 
@@ -207,14 +269,16 @@ lines(520,775,['H2 ≥ MAX(DENSITY MIN, CONTENT + 2·S2 + B).', 'HORIZONTAL RULE
 
 sv=planRoot;
 // Selection bar retains cells beneath; source does not paint a new surface.
-at(8.7,.012,.45);title(860,575,'PARTIAL SELECTION OVERLAY','SCALE 1:1 HEIGHT · SM · WIDTH SCHEMATIC');
+at(8.7,.012,.45);title(860,575,'PARTIAL SELECTION OVERLAY','HEIGHT 1:1 · SM · INDICATOR AT 1× CHROMIUM DISPLAY SCALE');
 const viewportEnd=1024, actionEnd=viewportEnd-10;
 rr(550,617,viewportEnd-550,36,0,'well');
 mk('path',{d:'M'+viewportEnd+' 617 H1170 V653 H'+viewportEnd,class:'ph'});
 tx((viewportEnd+1170)/2,639,'TABLE CONTINUES','dts',{'text-anchor':'middle'});
 rr(560,627,16,16,4,'hug');
-// The 16px checkbox centers a 9.1px indicator inside its 1.5px border.
-const mixedMark=mk('g',{transform:`translate(563.45 630.45) scale(${9.1/24})`});
+// This plan uses the 1× Chromium display-scale border and indicator.
+const mixedSize=.7*(16-2);
+const mixedInset=(16-mixedSize)/2;
+const mixedMark=mk('g',{transform:`translate(${560+mixedInset} ${627+mixedInset}) scale(${mixedSize/24})`});
 mk('line',{x1:5,y1:12,x2:19,y2:12,class:'thin',style:'stroke-width:3.5;stroke-linecap:round'},mixedMark);
 rr(586,627,100,16,0,'slot');slotLabel(586,627,100,16,'COUNT · HUG');
 rr(actionEnd-108,623,24,24,6,'hug');cross(actionEnd-103,628,14,14);
@@ -226,13 +290,27 @@ line(550,673,viewportEnd,673,'ph');tx(783,692,'LABELS RETAIN THEIR CELLS BELOW',
 callout(viewportEnd,653,viewportEnd+26,681,'VIEWPORT EDGE',1);
 lines(550,725,['BAR: TRANSLATE-Y −8 → 0 + OPACITY.', 'LABEL FADE: DURATION-SLOW = 300 ms.', 'REDUCED MOTION: JS 0; CSS 1 ms.', 'GAP S9 BETWEEN COUNT AND ACTIONS.', 'ACTIONS STAY AT THE VISIBLE EDGE WHILE SCROLLING.']);
 
+// At each shared edge, the next button starts at the midpoint of the face gap.
+at(8.7,.009,.42);title(1055,708,'PAGINATION · HIT OWNERSHIP','SCALE 2:1 · ADJACENT BUTTONS');
+{
+ const x=949,y=727,s=2,end=x+pageArrows.length*navHitW*s;
+ pageArrows.forEach((d,i)=>{
+  const l=x+i*navHitW*s;
+  hatch(l,y,navHitW*s,navHitH*s);
+  pageButton(l+navGap*s/2,y+(navHitH-navFace)*s/2,s,d);
+  if(i)line(l,y-4,l,y+navHitH*s,'ph');
+ });
+ rr(x,y,end-x,navHitH*s,0,'slot');
+ dimV(y,y+navHitH*s,x-20,x,x,'T3H',{side:'l'});
+ dimH(x,x+navHitW*s,y+navHitH*s+7,y+navHitH*s,y+navHitH*s,'T3W',{below:true});
+}
 // Pinning and overflow diagram.
-at(8.95,.015,.45);nb(1195,851,1);title(1045,831,'PINNING / SCROLL CONTRACT','PROPORTIONAL · CALLER SETS WIDTH AND MAX HEIGHT');
+at(8.95,.015,.45);nb(1195,851,1);title(1110,829,'PINNING / SCROLL CONTRACT','PROPORTIONAL · CALLER SETS WIDTH AND MAX HEIGHT');
 rr(906,865,295,116,0,'obj');rr(906,865,295,22,0,'well');rr(906,887,36,94,0,'hug');rr(1171,887,30,94,0,'hug');
 for(let y=909;y<979;y+=23)line(942,y,1171,y,'thin');
 hatch(942,887,14,94);hatch(1157,887,14,94);line(976,937,1140,937,'dl');
 mk('path',{d:'M976,937 l8,-4 v8 z M1140,937 l-8,-4 v8 z',class:'arrow'});
-callout(920,914,888,896,'START',-1);callout(1186,950,1223,975,'END',1);
+callout(920,914,956,906,'START',1);callout(1186,950,1223,975,'END',1);
 lines(913,1008,['HEADER PINS AT TOP 0; SCROLLBAR INSET = HEADER.', 'EDGE FADE EXCLUDES PINNED COLUMNS.']);
 
 // Optional outline corner, distinct from a fabricated nested surface.
@@ -252,17 +330,26 @@ for(let row=0;row<2;row++){const y=906+row*30;rr(1286,y,16,16,4,'hug');rr(1312,y
 rr(1485,919,140,20,0,'slot');slotLabel(1485,919,140,20,'EMPTY SLOT · FILL');
 lines(1280,972,['SKELETONS: H8 HIGH · W3 CYCLES BY COLUMN.', 'EMPTY ROW: H5 MIN; CONTENT MAY GROW.'],'dts',13);
 
+// A parent column spans its two sorted leaves. Each active leaf carries its priority.
+at(9.05,.006,.42);title(258,922,'GROUPED HEADERS · MULTI-SORT');
+rr(72,936,370,42,0,'thin');line(72,957,442,957);line(257,957,257,978);
+slotLabel(72,936,370,21,'GROUP LABEL · COLSPAN 2');
+for(const [i,x] of [72,257].entries()){
+ rr(x+10,962,109,12,0,'slot');slotLabel(x+10,962,109,12,'LEAF LABEL');
+ tx(x+132,971,String(i+1),'dt',{'text-anchor':'middle'});
+ mk('path',{d:'M'+(x+143)+' 970 l4 -4 4 4',class:'thin'});
+}
 // Compact provenance. Doc-link keep-out x1500–1650,y990–1035 remains clear.
-at(9.2,.01,.45);tx(50,996,'SOURCE AUDIT','vt');lines(50,1014,['Six data-table modules · table.tsx / variants · Input / Checkbox / Button', 'One production DataTable root (inspector demo); measured after fonts / hydration.'],'source',13);
+at(9.2,.01,.45);tx(50,996,'SOURCE AUDIT','vt');lines(50,1014,['Source: Data Table and Table modules, Input, Checkbox and Button.', 'Measurement context: hydrated Data Table playground with fonts loaded.'],'source',13);
 
 at(8.5,.001,.4);let yy=70;const xx=1270;
 yy=table(xx,yy,'SPACING · SM / MD',[
  ['S1','cell / gutter pad-x','10 / 12'],['S2','body cell pad-y','6 / 8'],['S3','root stack gap','12'],['S4','toolbar gap','8'],['S5','pagination gap-x / y','16 / 8'],['S6','sort label → icon','6'],['S7','caption gap','8 / 12'],['S8','selection bar start','36 / 40 (= 2·S1 + Z1)'],['S9','bar internal gap','12; action group: 4']]);
 yy=table(xx,yy,'SIZE / CONSTRAINTS',[
- ['W / WT','viewport / table','caller FILL / auto ≥ viewport'],['CW','data column width','Content or caller-sized'],['W1','select gutter min','2·S1 + Z1 = 36 / 40'],['W2','default action gutter','2·S1 + Z2 = 44 / 54'],['H1','header / footer min','36 / 36'],['H2','body row min','36 / 44; content may grow'],['H3','search height','34'],['H4','table, no footer','H1 + N·H2 (unwrapped)'],['N','visible body rows','caller / model; plan shows 5'],['Z1 / Z2','checkbox / action','16 / (24 sm, 30 md)'],['I1','sort / action icon','14'],['H5','empty row min','96; rich content may grow'],['MH','scroll max height','Caller-defined; unset by default']]);
+ ['W / WT','viewport / table','caller FILL / auto ≥ viewport'],['CW','data column width','Content or caller-sized'],['W1','select gutter min','2·S1 + Z1 = 36 / 40'],['W2','default action gutter','2·S1 + Z2 = 44 / 54'],['H1','header / footer min','36 / 36'],['H2','body row min','36 / 44; content may grow'],['H3','search height','34'],['H4','height, no footer','Σ header heights + Σ body heights'],['N','visible body rows','caller / model; plan shows 5'],['Z1 / Z2','checkbox / action','16 / (24 sm, 30 md)'],['I1','sort / action icon','14'],['H5','empty row min','96; rich content may grow'],['MH','scroll max height','Caller-defined; unset by default']]);
 yy=table(xx,yy,'RADII / RULES',[
- ['B','optional frame / rule','1; independent toggles'],['R1','outline wrapper','7'],['R2','wrapper inner edge','R1 − B = 6'],['R3','checkbox','4'],['R4','sort control','6'],['R5','search / action','8 / 6'],['E1–E3','shadow envelope','none; no table drop shadow']]);
+ ['B','optional frame / rule','1; independent toggles'],['R1','outline wrapper','7'],['R2','wrapper inner edge','R1 − B = 6'],['R3','checkbox','4'],['R4','sort control','6'],['R5','search / action','8 / 6; clear action: 3'],['E1–E3','shadow envelope','none; no table drop shadow'],['CB / CB′','checkbox border','specified 1.5; 1× Chromium uses 1'],['CI / CI′','checkbox indicator','0.7·(16−2·CB) = 9.1; used ≈9.8 at 1×']]);
 yy=table(xx,yy,'RESPONSIVE / STATE',[
- ['S10','search flex basis','12rem = 192; min=min(W,192)'],['S11','pagination nav gap','4'],['H6','caption line','16 nominal; content may wrap'],['H7','pagination height','HUG; controls may wrap'],['T1','Compact button hit','max(button width, 40) × 40'],['T2','Selection checkbox hit','Z1 × Z1; no table expansion'],['V1','outer margin','Caller-defined'],['H8 / W3','skeleton h / widths','16 / 96,64,112,80']]);
+ ['S10','search flex basis','12rem = 192; min=min(W,192)'],['S11','pagination nav gap','4; ownership splits in the middle'],['S12','search end pad · filled','Z2 (sm) + 5 inset + 8 gap = 37'],['H6','caption line','16 nominal; content may wrap'],['H7','pagination height','HUG; controls may wrap'],['T1','Compact row action hit','max(button width, 40) × 40'],['T2','Selection checkbox hit','Z1 × Z1; no table expansion'],['T3W / T3H','Pagination hit w / h','24 + S11 = 28 / 40'],['V1','outer margin','Caller-defined'],['H8 / W3','skeleton h / widths','16 / 96,64,112,80']]);
 window.drawingAudit={sourceDate:'2026-11-14',tableBottom:yy-30,header:36,rows:[36,44],cellPadding:[10,12],width:'caller/content',slots:5};
 })();</script></body></html>

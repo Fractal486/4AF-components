@@ -30,6 +30,9 @@ the component requests transitions through `onStatusChange` rather than overridi
 status blocks activation in both modes. A click handler that prevents the default also prevents
 the internal action from running.
 
+An activation during success or error starts a new run once the previous one has finished.
+The error countdown can stay paused while the user retries.
+
 The error reset countdown pauses while the button is hovered or has keyboard focus
 (`:focus-visible`), including when focus predates the failure. Mouse focus alone does not
 hold the error after the pointer leaves. The countdown resumes with its remaining time when

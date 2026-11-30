@@ -30,6 +30,8 @@
 .dw-svg .env { fill:none; stroke:var(--main); stroke-width:.8; stroke-dasharray:10 3 2 3 }
 .dw-svg .nb { fill:var(--ground); stroke:var(--main); stroke-width:.9 }
 </style>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="motion-player.css">
 </head>
 <body>
 <div id="stage"></div>
@@ -63,8 +65,8 @@
 const DW_NS = 'http://www.w3.org/2000/svg';
 const DW_CAM = [
 {t:0,cx:702,cy:289,z:4.4},{t:2.3,cx:704,cy:289,z:4.2},
-{t:4.2,cx:720,cy:290,z:2.05},{t:5.3,cx:720,cy:290,z:2.0},
-{t:7.2,cx:440,cy:708,z:1.65},{t:7.8,cx:440,cy:709,z:1.62},
+{t:4.2,cx:720,cy:290,z:2.05},{t:5.3,cx:720,cy:290,z:1.77},
+{t:7.2,cx:440,cy:708,z:1.55},{t:7.8,cx:440,cy:709,z:1.62},
 {t:9.2,cx:850,cy:530,z:.998},{t:13,cx:850,cy:530,z:.988}];
 kit.scene('drawing', {
   init(kit) {
@@ -124,22 +126,34 @@ function glyph(d,x,y,size,parent){
   const transform=`translate(${x} ${y}) scale(${size/24})`;
   mk('path',{d,transform,class:'thin',style:'stroke-width:2;stroke-linecap:round;stroke-linejoin:round'},parent);
 }
-function row(x,y,w,h=30,selected=false,label=true,k=1){
-  rr(x,y,w,h,3*k,selected?'hug':'slot');
-  rr(x+10*k,y+(h-16*k)/2,w-42*k,16*k,0,'slot');
-  if(selected) glyph(checkMark,x+w-24*k,y+(h-14*k)/2,14*k);
+function row(x,y,w,h=30,selected=false,label=true,k=1,parent){
+  rr(x,y,w,h,3*k,selected?'hug':'slot',parent);
+  rr(x+10*k,y+(h-16*k)/2,w-42*k,16*k,0,'slot',parent);
+  if(selected) glyph(checkMark,x+w-24*k,y+(h-14*k)/2,14*k,parent);
   if(label) slotLabel(x+10*k,y,w-42*k,h,'LABEL SLOT · FLEX');
 }
-function trigger(x,y,w,h=30,pad=14,r=6,icon=14,plain=false){rr(x,y,w,h,r,plain?'slot':'obj');rr(x+pad+(plain?0:1),y+(h-16)/2,w-2*pad-icon-10,16,0,'slot');glyph(triggerChevrons,x+w-pad-icon-(plain?0:1),y+(h-icon)/2,icon);slotLabel(x+pad,y,w-2*pad-icon-10,h,'VALUE · FLEX');}
-function popup(x,y,w=224,n=7){at(-.5,0,2.4);rr(x,y,w,10+30*n,7,'obj');at(.4,.08,.6);row(x+5,y+95,w-10,30,true);for(let i=0;i<n;i++){if(i===3)continue;at(2.5+i*.12,.02,.5);row(x+5,y+5+30*i,w-10,30,false);}at(3.4,.016,.45);}
+function trigger(x,y,w,h=30,pad=14,r=6,icon=14,plain=false){
+  const inset=plain?0:pad+1, gap=plain?6:8, labelWidth=w-2*inset-icon-gap;
+  rr(x,y,w,h,r,plain?'slot':'obj');
+  rr(x+inset,y+(h-16)/2,labelWidth,16,0,'slot');
+  glyph(triggerChevrons,x+w-inset-icon,y+(h-icon)/2,icon);
+  slotLabel(x+inset,y,labelWidth,h,'VALUE · FLEX');
+}
+const selectedRowIndex=3, optionHeight=30, listInset=5, rowCount=7, popupWidth=224;
+const popupHeight=2*listInset+optionHeight*rowCount;
+function popup(x,y,w=popupWidth,n=rowCount){at(-.5,0,2.4);rr(x,y,w,2*listInset+optionHeight*n,7,'obj');at(.4,.08,.6);row(x+listInset,y+listInset+selectedRowIndex*optionHeight,w-2*listInset,optionHeight,true);for(let i=0;i<n;i++){if(i===selectedRowIndex)continue;at(2.5+i*.12,.02,.5);row(x+listInset,y+listInset+optionHeight*i,w-2*listInset,optionHeight,false);}at(3.4,.016,.45);}
 // PLAN, characteristic alignment comes first in the motion drawing.
 at(2.7,.01,.45);
 const px=590,py=180;
+this.plan=mk('g',{},svg);sv=this.plan;
 title(710,58,'PLAN · ALIGNED OPENING','SCALE 1:1 · SM · N = 7 · WIDTH SCHEMATIC');
-popup(px,py);rr(px,py+94,224,30,6,'ph');
-line(px-36,py+110,px+310,py+110,'cl');
+const selectedTop=py+listInset+selectedRowIndex*optionHeight;
+const selectedCenter=selectedTop+optionHeight/2;
+popup(px,py);rr(px,selectedTop,224,optionHeight,6,'ph');
+line(px-36,selectedCenter,px+48,selectedCenter,'cl');
+line(px+154,selectedCenter,px+310,selectedCenter,'cl');
 line(px+15,py-35,px+15,py+245,'cl');
-nb(px-18,py+110,1);nb(px+238,py+110,2);
+nb(px-18,selectedCenter,1);nb(px+238,selectedCenter,2);
 dimH(px,px+224,130,py,py,'W');
 dimV(py,py+220,px-62,px,px,'H2 = 2·B + 2·S1 + N·H1');
 dimV(py+5,py+35,px+258,px+219,px+219,'H1',{side:'r'});
@@ -147,42 +161,81 @@ dimV(py,py+5,px+298,px+224,px+219,'B+S1',{side:'r'});
 dimH(px,px+15,440,py+220,py+215,'B+S1+S2',{dx:-30,dy:16});
 dimH(px+15,px+187,440,py+215,py+215,'FLEX');
 dimH(px+187,px+209,440,py+215,py+215,'S3+I2',{dx:32,dy:16});
-rad(px+224,py,7,'tr','R1',24);detailRef(px+7,py+8,13,'DETAIL C',px+60,py-27);detailRef(px+112,py+110,24,'DETAIL A',px+171,py+155);
+rad(px+224,py,7,'tr','R1',24);detailRef(px+7,py+8,13,'DETAIL C',px+60,py-27);detailRef(px+112,selectedCenter,24,'DETAIL A',px+171,py+155);
 lines(560,488,['PHANTOM = TRIGGER AT THE SELECTED ROW.', 'LABEL ORIGIN: B + S1 + S2 = B + S4 = 15.', 'TRAILING CHECK SLOT EXISTS ON EVERY ROW.']);
+sv=svg;
 at(8.4,.008,.4);
 notes([[1,'MOUSE / KEYBOARD: SELECTED VALUE STAYS ANCHORED.'],[2,'CHECK SLOT IS TRAILING; LABELS SHARE ONE ORIGIN.'],[3,'SEARCH HEADER IS PINNED ABOVE THE LIST.'],[4,'LIST IS THE SCROLL VIEWPORT, NOT A CHILD OF IT.'],[5,'TOUCH / EDGE / NO ROOM: DROPDOWN FALLBACK.'],[6,'PLAIN TRIGGER USES CONTENT-WIDTH BY DEFAULT.']]);
-lines(50,258,['TWO PRODUCTION ROOT USES IN TWO DEMO FILES.', 'ALL THREE SIZES AND FOUR VARIANTS REVIEWED.']);
+lines(50,258,['TRIGGER MODE USES TRIGGER WIDTH AS ITS FLOOR.', 'CONTENT MODE USES WC. THE FLOOR WINS IF WA IS SMALLER.']);
 at(8.6,.005,.4);
 title(255,312,'SHADOW ENVELOPE','SCALE 1:1 · LIGHT THEME · NOMINAL EXTENTS');
 hatch(130-24,350-8,224+48,70+48,12);rr(106,342,272,118,12,'env');rr(130,350,224,70,7,'obj');slotLabel(130,350,224,70,'PANEL FOOTPRINT · SHORTENED');
 dimH(106,130,490,460,420,'E2');dimV(342,350,404,378,354,'E1',{side:'r'});dimV(420,460,404,354,378,'E3',{side:'r'});
 lines(65,527,['ENVELOPE = MAXIMUM OF BOTH SHADOW LAYERS.', 'BLUR HAS NO HARD CUTOFF; THIS IS A CONVENTION.']);
 at(8.1,.003,.4);
-title(1090,58,'SEARCH + SCROLL OWNERSHIP','SCALE 0.9:1 · PROPORTIONAL HEIGHT');
-rr(980,110,202,302,6.3,'obj');rr(981,111,200,34.2,0,'well');slotLabel(990,111,180,34.2,'SEARCH SLOT · FILL');line(981,145,1181,145);nb(1204,128,3);
-rr(981,145,200,18,0,'hug');slotLabel(981,145,200,18,'UP ARROW');
-rr(985,167,192,219,0,'ph');for(let i=0;i<7;i++)row(985,167+27*i,192,27,i===3,false,.9);
-const scrollScale=.9, trackRight=1181, trackY=166, trackHeight=220;
-const trackX=trackRight-10*scrollScale, railX=trackX+2*scrollScale, railWidth=5*scrollScale;
-rr(trackX,trackY,10*scrollScale,trackHeight,0,'slot');
-rr(railX,trackY+2*scrollScale,railWidth,trackHeight-4*scrollScale,railWidth/2,'well');
-rr(railX,224,railWidth,74,railWidth/2,'hug');
-rr(981,393,200,18,0,'hug');slotLabel(981,393,200,18,'DOWN ARROW');nb(1204,270,4);
-dimV(111,145.2,951,980,980,'H3');dimV(145.2,163.2,1210,1182,1182,'H4',{side:'r'});
-lines(962,452,['SCROLL AREA ROOT → VIEWPORT RENDERS LIST.', 'ROOT MAX-HEIGHT: 100%; NO FIXED ROW CAP.', 'H4 OVERLAYS SHOWN SEPARATELY FOR CLARITY.', 'SEARCH ADDS H3; ARROWS ARE ABSOLUTE OVERLAYS.', 'FILTERED ROWS UNMOUNT; HEIGHT RECOMPUTES.']);
+title(1090,58,'SEARCH + SCROLL OWNERSHIP','SCALE 0.9:1 · TEN OPTIONS · SCROLLED TO MIDPOINT');
+{
+ const k=.9, x=980, y=110, border=k, w=popupWidth*k;
+ const searchHeight=38*k, arrowHeight=20*k, viewportHeight=219;
+ const left=x+border, right=x+w-border, top=y+border+searchHeight, bottom=top+viewportHeight;
+ const padding=4*k, rowHeight=optionHeight*k, count=10;
+ const fullHeight=2*padding+count*rowHeight, offset=(fullHeight-viewportHeight)/2;
+ rr(x,y,w,2*border+searchHeight+viewportHeight,7*k,'obj');
+ rr(left,y+border,right-left,searchHeight,0,'well');
+ slotLabel(left+14*k,y+border,right-left-28*k,searchHeight,'SEARCH SLOT · FILL');
+ nb(1204,128,3);
+ const clip=mk('clipPath',{id:'aligned-scroll-detail'});
+ rr(left,top,right-left,viewportHeight,0,null,clip);
+ const body=mk('g',{'clip-path':'url(#aligned-scroll-detail)'});
+ at(8.15,.001,.38);
+ for(let i=0;i<count;i++){
+   row(left+padding,top+padding+i*rowHeight-offset,right-left-2*padding,rowHeight,i===4,false,k,body);
+ }
+ const trackX=right-10*k, railX=trackX+2*k, railWidth=5*k;
+ const railTop=top+2*k, railHeight=viewportHeight-4*k;
+ const thumbHeight=railHeight*viewportHeight/fullHeight;
+ rr(trackX,top,10*k,viewportHeight,0,'slot');
+ rr(railX,railTop,railWidth,railHeight,railWidth/2,'well');
+ rr(railX,railTop+(railHeight-thumbHeight)/2,railWidth,thumbHeight,railWidth/2,'hug');
+ rr(left,top,right-left,arrowHeight,0,'hug');
+ rr(left,bottom-arrowHeight,right-left,arrowHeight,0,'hug');
+ glyph('m6 15 6-6 6 6',x+(w-14*k)/2,top+(arrowHeight-14*k)/2,14*k);
+ glyph('m6 9 6 6 6-6',x+(w-14*k)/2,bottom-(arrowHeight+14*k)/2,14*k);
+ nb(1204,270,4);
+ dimV(y+border,top,951,x,x,'H3');
+ dimV(top,top+arrowHeight,1210,right,right,'H4',{side:'r'});
+}
+lines(962,402,[
+ 'SCROLL AREA ROOT → VIEWPORT RENDERS LIST.',
+ 'ROWS CONTINUE ABOVE AND BELOW THE CLIPPED LIST.',
+ 'H4 ARROWS OVERLAY THE LIST AT BOTH ENDS.',
+ 'ROOT MAX-HEIGHT: 100%; NO FIXED ROW CAP.',
+ 'FILTERED ROWS UNMOUNT; HEIGHT RECOMPUTES.'
+]);
 at(6.1,.01,.5);
 title(255,595,'EXPLODED AXONOMETRIC','PROPORTIONAL SCHEMATIC · SEPARATION NOT TO SCALE');
-const layers=[['CANVAS',0],['SHADOW',34],['POPUP / BORDER',70],['LIST VIEWPORT',111],['ROWS + CHECK SLOTS',152]];
-for(const [label,z]of layers){const g=mk('g',{transform:'matrix(.752,.136,-.272,.376,290,'+(825-z)+')','data-layer-z':z});
-mk('rect',{x:0,y:0,width:224,height:220,rx:z===0?0:7,class:z===0?'slot':z===34?'hs':'obj',...(z===34?{fill:HAT}:{})},g);
-if(z===111)mk('rect',{x:5,y:5,width:214,height:210,class:'slot'},g);
-if(z===152)for(let i=0;i<7;i++){
-  mk('rect',{x:5,y:5+30*i,width:214,height:30,rx:3,class:i===3?'hug':'slot'},g);
-  if(i===3) glyph(checkMark,195,13+30*i,14,g);
+const iso=[.752,.136,-.272,.376,290,825];
+const layers=[
+  ['CANVAS',0,0,popupHeight],['SHADOW',34,-24,popupHeight+33],['POPUP / BORDER',70,0,popupHeight-7],
+  ['LIST VIEWPORT',111,listInset,popupHeight-listInset-3],['ROWS + CHECK SLOTS',152,listInset+10,popupHeight-listInset-15]
+];
+for(const [label,z,x,y] of layers){
+ const g=mk('g',{transform:'matrix('+[...iso.slice(0,5),iso[5]-z].join(',')+')','data-layer-z':z});
+ if(z===0)rr(0,0,popupWidth,popupHeight,0,'slot',g);
+ if(z===34)rr(-24,-8,popupWidth+48,popupHeight+48,7,'hs',g).setAttribute('fill',HAT);
+ if(z===70)rr(0,0,popupWidth,popupHeight,7,'obj',g);
+ if(z===111)rr(listInset,listInset,popupWidth-2*listInset,popupHeight-2*listInset,3,'well',g);
+ if(z===152)for(let i=0;i<rowCount;i++){
+   row(listInset,listInset+optionHeight*i,popupWidth-2*listInset,optionHeight,i===selectedRowIndex,false,1,g);
+ }
+ const lx=iso[4]+iso[0]*x+iso[2]*y,ly=iso[5]-z+iso[1]*x+iso[3]*y;
+ line(206,ly,lx,ly,'lead');tx(197,ly+4,label,'dts',{'text-anchor':'end'});
 }
-g.querySelectorAll('rect').forEach(e=>e.setAttribute('vector-effect','non-scaling-stroke'));
-line(206,822-z,290,825-z,'lead');tx(197,826-z,label,'dts',{'text-anchor':'end'});}
-lines(55,951,['PORTAL + POSITIONER PLACE THE POPUP.', 'NO SCRIM. ROW HEIGHT IS THE ACTUAL HIT HEIGHT.', 'SEARCH RETAINS ACTIVE ROW; ELSE EXIT GOES DORMANT.']);
+tx(55,944,'TRIGGER SURFACES · ALL SIZES','vt');
+lines(55,965,['DEFAULT · FILLED FIELD AND BORDER.',
+  'OUTLINE-GHOST · SHADOW EDGE; HOVER / OPEN WASH.',
+  'GHOST · TRANSPARENT EDGE; HOVER / OPEN FILL.',
+  'PLAIN · NO SURFACE, EDGE OR HORIZONTAL PADDING.'],'dts',16);
 at(8.9,.004,.4);
 title(700,598,'DETAIL C · NESTED CORNER','SCALE 4:1 · ACTUAL ROW AND CONCENTRIC REFERENCE');
 const cx=580,cy=660;
@@ -215,13 +268,13 @@ at(9.2,.005,.4);
 title(1090,894,'VIEWPORT FALLBACK','SCHEMATIC · PLACEMENT REMAINS ADAPTIVE');
 rr(945,927,130,76,0,'thin');rr(968,954,53,9,1,'ph');rr(968,940,53,48,2,'obj');line(945,958,1085,958,'cl');
 rr(1120,927,130,76,0,'thin');hatch(1120,927,130,8);rr(1144,936,53,9,1,'slot');rr(1144,949,53,47,2,'obj');
-nb(1235,1011,5);lines(945,1016,['OVERLAP WHEN FITS','TOUCH / EDGE → DROPDOWN'],'dts',13);
+nb(1234,948,5);tx(1010,1020,'OVERLAP WHEN FITS','dts',{'text-anchor':'middle'});tx(1185,1020,'TOUCH / EDGE → DROPDOWN','dts',{'text-anchor':'middle'});
 at(8.2,.0009,.3);
 let yy=70;const xx=1285;
 yy=table(xx,yy,'SPACING / ALIGNMENT',[
 ['B','panel / boxed field','1; plain field: 0'],['S1','list inset','4'],['S2','row pad-x','10'],['S3','row / trigger gap','8; plain trigger: 6'],['S4','boxed trigger pad-x','S1 + S2 = 14'],['S5','row pad-y','4 / 6 / 6 (xs / sm / md)'],['S6','search pad-x','14'],['S7','group top / bottom','8 / 4'],['S8','align offset','0 (dropdown; overrideable)']]);
 yy=table(xx,yy,'SIZES / CONSTRAINTS',[
-['H1','trigger / row min','24 / 30 / 34 (xs / sm / md)'],['H2','ungrouped popup','2·B + 2·S1 + N·H1 = 220 px (7 rows)'],['H3','search header','38 (includes divider)'],['H4','scroll arrow','20'],['I1','trigger glyph','14 / 14 / 16'],['I2','check slot / glyph','14'],['N','row count','Caller data; plan: 7'],['W','panel width','max(row fit, trigger width)'],['WC','content-width floor','200 (plain default)'],['WA','width ceiling','--available-width'],['MH','list / root cap','100% of popup; dynamic'],['T1','Option hit area','Row width × height (≥ H1)']]);
+['H1','trigger / option','24 / 30 / 34; rows: 24 / ≥30 / ≥34'],['H2','ungrouped popup','2·B + 2·S1 + N·H1 = 220 px (7 rows)'],['H3','search header','38 (includes divider)'],['H4','scroll arrow','20'],['I1','trigger glyph','14 / 14 / 16'],['I2','check slot / glyph','14'],['N','row count','Caller data; plan: 7'],['W','panel width','max(floor, min(row fit, WA))'],['WC','content-width floor','200; plain uses content by default'],['WA','width ceiling','--available-width'],['MH','list / root cap','100% of popup; dynamic'],['T1','Option hit area','Row width × height (≥ H1)']]);
 yy=table(xx,yy,'RADII',[
 ['R1','popup','7'],['R2','row','3'],['R3','trigger','6 / 6 / 8'],['R4','concentric reference','R1 − B − S1 = 2']]);
 yy=table(xx,yy,'SHADOW · LIGHT THEME',[
@@ -234,7 +287,7 @@ trigger(1340,943,135,30,0,6,14,true);rr(1325,938,200,40,7,'ph');dimH(1325,1525,9
 window.drawingAudit={sourceDate:'2026-11-14',measured:{width:224,height:310,rows:10,rowHeight:30},formula:'2*1+2*4+N*H1',tableBottom:yy-29,unknowns:['additional touch target policy']};
 
 at(7.9,0,1.1);rr(20,20,1660,1020,16,'border');
-this.flat=[1,0,0,1,590,180];this.iso=[.752,.136,-.272,.376,290,825];
+this.flat=[1,0,0,1,590,180];this.iso=iso;
 this.morph=[...svg.querySelectorAll('[data-layer-z]')].map((g,i)=>({g,z:Number(g.dataset.layerZ),a:5.4+i*.11}));
 this.reg=this.reg.filter(it=>{if(it.e.closest('[data-layer-z]')){it.e.style.opacity='1';return false}return true});
 },
@@ -244,6 +297,7 @@ this.reg=this.reg.filter(it=>{if(it.e.closest('[data-layer-z]')){it.e.style.opac
     const c0 = DW_CAM[i], c1 = DW_CAM[i + 1], p = eio(seg(t, c0.t, c1.t));
     const z = Math.exp(lerp(Math.log(c0.z), Math.log(c1.z), p)), cx = lerp(c0.cx, c1.cx, p), cy = lerp(c0.cy, c1.cy, p);
     this.cam.transform = 'translate(' + (960 - cx * z) + 'px,' + (540 - cy * z) + 'px) scale(' + z + ')';
+    this.plan.style.opacity=1-eo(seg(t,5.62,6.12))*(1-eo(seg(t,8.35,9.12)));
     for (const it of this.reg) {
       let v = clamp01((t - it.a) / (it.b - it.a)); v = Math.round(v * 400) / 400;
       if (v === it.last) continue; it.last = v; const s = it.e.style;
@@ -269,21 +323,7 @@ this.reg=this.reg.filter(it=>{if(it.e.closest('[data-layer-z]')){it.e.style.opac
   const SC = SCENES[cfg.scene] || SCENES[ids[0]];
   SC.init(kit);
   window.R = t => SC.render(t, kit);
-  window.R(0);
-  window.__READY__ = true;
 </script>
-<style>
-html,body{width:100%;height:100%;overflow:hidden;background:#fff;color:#111;font-family:Helvetica,Arial,sans-serif;color-scheme:light}
-#stage{transform-origin:0 0}#controls{position:fixed;bottom:0;left:0;right:0;display:flex;align-items:center;gap:16px;padding:12px 24px;background:#fff;border-top:1px solid #ddd;font-size:11px;letter-spacing:.06em}
-#controls button{background:#fff;color:#111;border:1px solid #999;border-radius:4px;padding:7px 12px;font:inherit;cursor:pointer}#controls input{flex:1;accent-color:#111}#time{font-variant-numeric:tabular-nums;min-width:68px}
-@media(prefers-reduced-motion:reduce){#controls button{transition:none}}
-</style><div id="controls"><button id="play" aria-label="Play or pause animation">PLAY</button><button id="replay">REPLAY</button><input id="seek" type="range" aria-label="Animation time" min="0" max="11" step="0.01" value="0"><output id="time">0.00 / 11 s</output></div>
-<script>
-const resize=()=>{const scale=Math.min(innerWidth/1920,(innerHeight-58)/1080);stage.style.transform='translate('+((innerWidth-1920*scale)/2)+'px,'+((innerHeight-58-1080*scale)/2)+'px) scale('+scale+')'};addEventListener('resize',resize);resize();
-let clock=0,playing=false,last=0;const seek=document.getElementById('seek'),play=document.getElementById('play'),time=document.getElementById('time');
-function show(){R(clock);seek.value=clock;time.textContent=clock.toFixed(2)+' / 11 s';play.textContent=playing?'PAUSE':'PLAY'}
-play.onclick=()=>{if(clock>=11)clock=0;playing=!playing;last=performance.now();show()};document.getElementById('replay').onclick=()=>{clock=0;playing=true;last=performance.now();show()};seek.oninput=()=>{clock=Number(seek.value);playing=false;show()};
-function tick(now){if(playing){clock=Math.min(11,clock+(now-last)/1000);if(clock>=11)playing=false;show()}last=now;requestAnimationFrame(tick)}
-if(matchMedia('(prefers-reduced-motion:reduce)').matches)clock=11;show();requestAnimationFrame(tick);
-</script></body>
+<script src="motion-player.js"></script>
+</body>
 </html>

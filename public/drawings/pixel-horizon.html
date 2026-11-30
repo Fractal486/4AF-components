@@ -79,13 +79,24 @@ svg{display:block;width:100%;min-width:1100px;height:auto}
 </style>
 
 <style>body{margin:0}</style>
+<style>
+@media print {
+  @page { size: A3 landscape; margin: 8mm }
+  body { margin: 0; background: white }
+  .wrap { box-sizing: border-box; display: flex; flex-direction: column; height: 279mm; max-width: none; padding: 0 }
+  .wrap > .tb, .wrap > .foot { flex: none }
+  .wrap > .scroll { flex: 1; min-height: 0; width: 100% !important; height: auto !important; overflow: visible; box-shadow: none }
+  .scroll .ground, .scroll .dw-cam { height: 100% }
+  .wrap #sheet { display: block; width: 100%; min-width: 0; height: 100% }
+}
+</style>
 </head>
 <body>
 <div class="wrap">
 <header class="tb">
 <div class="big"><div><div class="lbl">UI component · dimensional drawing</div><h1>Pixel Horizon</h1></div><div class="v">Tile lattice, circular rim and layer registration</div></div>
 <div><div class="lbl">Dwg no.</div><div class="v">UI-PH-001</div></div>
-<div><div class="lbl">Rev</div><div class="v">A</div></div>
+<div><div class="lbl">Rev</div><div class="v">D · 2026-12-01</div></div>
 <div><div class="lbl">Sheets</div><div class="v">1 of 1</div></div>
 <div><div class="lbl">Units</div><div class="v">CSS px unless noted</div></div>
 <div><div class="lbl">Scale</div><div class="v">Schematic</div></div>
@@ -102,7 +113,7 @@ svg{display:block;width:100%;min-width:1100px;height:auto}
 <div><div class="lbl">T1 · intro</div><div class="v">2400 ms</div></div>
 </div></header>
 <div class="scroll"><svg id="sheet" viewBox="0 0 1700 1060" role="img" aria-labelledby="drawing-title"></svg></div>
-<div class="foot"><span>2026-11-29 | UI component reference</span><span><b>Pixel Horizon, architecture</b> | 1</span></div></div>
+<div class="foot"><span>2026-12-01 | UI component reference</span><span><b>Pixel Horizon, architecture</b> | 1</span></div></div>
 <script>
 (function(){
 const NS='http://www.w3.org/2000/svg';let sv,A,HAT,uid=0;
@@ -126,7 +137,7 @@ function slotLabel(x,y,w,h,l,al){tx(al==='l'?x+6:x+w/2,y+h/2+3.2,l,'sl',{'text-a
 function title(x,y,t,s){tx(x,y,t,'vt',{'text-anchor':'middle'});if(s)tx(x,y+14,s,'dts',{'text-anchor':'middle'})}
 function notes(list,extra){const NX=50,NY=58;tx(NX,NY,'NOTES:','nth');tx(NX+62,NY,'(UNLESS OTHERWISE SPECIFIED)','nt');
  list.forEach(([n,t],i)=>{const y=NY+30+i*24;if(n){nb(NX+6,y-4,n);tx(NX+22,y,t,'nt')}else tx(NX,y,t,'nt')})}
-function table(x,y,ttl,rows){const ws=[42,113,225],rh=20;tx(x,y-8,ttl,'vt');
+function table(x,y,ttl,rows){const ws=[49,106,225],rh=20;tx(x,y-8,ttl,'vt');
  const all=[['Code','Variable','Value']].concat(rows);all.forEach((r,i)=>{let cx2=x;r.forEach((c,j)=>{mk('rect',{x:cx2,y:y+i*rh,width:ws[j],height:rh,class:'thin'});tx(cx2+6,y+i*rh+13.5,c,i?'tc':'th');cx2+=ws[j]})});return y+all.length*rh+36}
 function detailRef(cx,cy,r,lbl,lx,ly){mk('circle',{cx:cx,cy:cy,r:r,class:'ph'});const a=Math.atan2(ly-cy,lx-cx);mk('line',{x1:cx+r*Math.cos(a),y1:cy+r*Math.sin(a),x2:lx,y2:ly,class:'lead'});tx(lx+(lx<cx?-4:4),ly+4,lbl,'dts',{'text-anchor':lx<cx?'end':'start'})}
 begin('sheet');
@@ -152,7 +163,10 @@ section('reading',()=>{
 
 const x=505,y=156,w=672+6,h=346,pitch=14;
 const cx=x+w/2,apex=y+0.27*h,radius=0.68*Math.max(w,1.3*h),band=.26*radius;
-const left=x+(w%pitch)/2,top=y+(h%pitch)/2;
+const dpr=1,bufferWidth=Math.max(1,Math.round(w*dpr)),bufferHeight=Math.max(1,Math.round(h*dpr));
+const bufferPitch=pitch*dpr;
+const left=x+(bufferWidth%bufferPitch)*w/(2*bufferWidth);
+const top=y+(bufferHeight%bufferPitch)*h/(2*bufferHeight);
 function response(d){
   if(d<=0)return Math.max(0,1+.75*d)**1.6;
   const k=Math.min(1,2*d);
@@ -219,13 +233,14 @@ layers.forEach(({id,z,cls})=>section(id,()=>{
   }
 }));
 section('layer-labels',()=>{
-  heading(50,235,'Layer registration','Exploded view · all three planes share the same bounds');
+  heading(50,235,'Layer registration','Exploded view · root and canvas share bounds');
   line(143,339,143,477,'cl');line(360,448,360,586,'cl');
   callout(168,364,124,313,'Children',-1);
   callout(152,437,109,394,'Canvas',-1);
   callout(139,512,99,476,'Root',-1);
-  tx(258,394,'CONTENT SLOT','dts',mid);nb(315,395,4);
-  tx(50,615,'The isolated root clips the canvas. Its CSS gradient appears in fallback mode.','tc');
+  tx(258,394,'AVAILABLE CHILD SPACE','dts',mid);nb(340,398,4);
+  tx(50,601,'The dashed plane is available space. Children are caller-sized and optional.','tc');
+  tx(50,621,'The root clips the canvas. Its first paint is plain and fallback adds a CSS gradient.','tc');
 });
 
 section('cell-detail',()=>{
@@ -268,18 +283,22 @@ section('section-curve',()=>{
 });
 
 section('schedule',()=>{
-  let ty=table(1260,73,'Frame and tile   /   CSS px',[
+  let ty=table(1260,73,'Frame and tile · component defaults',[
     ['W','host width','Caller-defined'],['H','host height','Caller-defined'],
-    ['S1','cellSize','14 · range 3–96'],['S2','gap','1 · range 0–S1/2'],
+    ['S1','cellSize','14 CSS px · range 3–96'],['S2','gap','1 CSS px · range 0–S1/2'],
     ['Z1','tile face','S1 − S2 = 13'],['R1','tile corner','min(1.5, 0.2 × Z1) = 1.5'],
-    ['X0','grid inset, x','(W mod S1) / 2'],['Y0','grid inset, y','(H mod S1) / 2']]);
+    ['P','pixel ratio','min(device pixel ratio, 2)'],
+    ['BW / BH','buffer width / height','max(1, round(W × P)) / max(1, round(H × P))'],
+    ['SB','buffer pitch','S1 × P · backing pixels'],
+    ['X0','grid inset, x','(BW mod SB) / 2 × W / BW · CSS px'],
+    ['Y0','grid inset, y','(BH mod SB) / 2 × H / BH · CSS px']]);
   ty=table(1260,ty,'Arch construction',[
     ['K','radius multiplier','1 · range 0.2–3'],['R2','circle radius','0.68 × K × max(W, 1.3 × H)'],
     ['Q','horizon','0.27 · range −1 to 1.5'],['H1','apex depth','Q × H = 0.27 × H'],
     ['Y1','circle center depth','H1 + R2'],['F','thickness multiplier','1 · range 0.1–4'],
     ['B','radial band unit','0.26 × R2 × F'],['E1','inner fade span','4 × B / 3'],['E2','outer fade span','B / 2']]);
   ty=table(1260,ty,'Intro and pointer',[
-    ['T1','intro duration','2400 ms · 0 skips'],['L1','intro travel','0.45 × H'],['R3','hover falloff radius','130 px · mouse or pen']]);
+    ['T1','intro duration','intro = 2.4 s (2400 ms) · 0 skips'],['L1','intro travel','0.45 × H'],['R3','pointer falloff scale','85 CSS px · mouse or pen']]);
   heading(1260,ty+9,'Arch construction   /   centerline','Dimensions follow the settled position.');
   const ax=1335,topY=ty+67,restY=topY+29,introY=restY+46,centerY=topY+166;
   line(ax,topY-6,ax,centerY+8,'cl');
@@ -289,6 +308,18 @@ section('schedule',()=>{
   dimV(topY,restY,ax-19,ax-10,ax-10,'H1');
   dimV(restY,introY,ax-19,ax-10,ax-10,'L1');
   dimV(restY,centerY,ax-49,ax-10,ax-10,'R2');
+  const px=1500,py=topY+6,pw=72,ph=120;
+  const r=.68*Math.max(pw,1.3*ph),apex=py+.27*ph;
+  const edge=apex+r-Math.sqrt(r*r-(pw/2)**2);
+  rr(px,py,pw,ph,0,'border');
+  line(px+pw/2,py,px+pw/2,py+ph,'cl');
+  path(`M${px} ${edge} A${r} ${r} 0 0 1 ${px+pw} ${edge}`,'thin');
+  tx(px+pw/2,py+ph+20,'Portrait host','dts',mid);
+  tx(px+pw/2,py+ph+39,'1.3 × H > W','dt',mid);
+  tx(px+pw/2,py+ph+57,'R2 = 0.68 × 1.3 × H at K = 1','tc',mid);
+  tx(1260,982,'PLAYGROUND OVERRIDE','vt');
+  tx(1260,1003,'At viewport ≤ 767 CSS px, the demo passes 0.70 × the selected cellSize.', 'tc');
+  tx(1260,1020,'Example: W = 139.75, P = 1, S1 = 14 → BW = 140 and X0 = 0.', 'tc');
 });
 })();
 </script></body></html>

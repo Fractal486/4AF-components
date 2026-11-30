@@ -25,7 +25,7 @@ svg{display:block;width:100%;min-width:1100px;height:auto}
 .sheetwrap{margin-bottom:28px}
 .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--ink2);padding:10px 2px 0}
 .foot b{font-weight:600;color:var(--ink)}
-.glyph{font:400 14px monospace;fill:var(--ink2);fill-opacity:.45}
+.glyph{font:400 14px monospace;fill:var(--ink2);fill-opacity:.6}
 .specimen{font:400 20px monospace;fill:var(--ink)}
 /* drawing */
 .u{font-family:var(--f);text-transform:uppercase;letter-spacing:.07em}
@@ -81,12 +81,23 @@ svg{display:block;width:100%;min-width:1100px;height:auto}
 </style>
 
 <style>body{margin:0}</style>
+<style>
+@media print {
+  @page { size: A3 landscape; margin: 8mm }
+  body { margin: 0; background: white }
+  .wrap { box-sizing: border-box; display: flex; flex-direction: column; height: 279mm; max-width: none; padding: 0 }
+  .wrap > .tb, .wrap > .foot { flex: none }
+  .wrap > .scroll { flex: 1; min-height: 0; width: 100% !important; height: auto !important; overflow: visible; box-shadow: none }
+  .scroll .ground, .scroll .dw-cam { height: 100% }
+  .wrap #sheet { display: block; width: 100%; min-width: 0; height: 100% }
+}
+</style>
 </head>
 <body>
 <div class="wrap">
 <header class="tb"><div class="big"><div><div class="lbl">UI component · dimensional drawing</div><h1>ASCII Horizon</h1></div><div class="v">Arc construction, character sampling and canvas registration</div></div>
 <div><div class="lbl">Dwg no.</div><div class="v">UI-AH-001</div></div>
-<div><div class="lbl">Rev</div><div class="v">A</div></div>
+<div><div class="lbl">Rev</div><div class="v">D · 2026-12-01</div></div>
 <div><div class="lbl">Sheets</div><div class="v">1 of 1</div></div>
 <div><div class="lbl">Units</div><div class="v">CSS px unless noted</div></div>
 <div><div class="lbl">Scale</div><div class="v">Schematic</div></div>
@@ -99,7 +110,7 @@ svg{display:block;width:100%;min-width:1100px;height:auto}
 <div><div class="lbl">R2 · inner arc</div><div class="v">0.29 × u</div></div>
 <div><div class="lbl">S1 · center drop</div><div class="v">0.031 × u</div></div>
 <div><div class="lbl">F · character size</div><div class="v">15 px</div></div></div></header><div class="scroll"><svg id="sheet" viewBox="0 0 1700 1060" role="img" aria-labelledby="drawing-title"></svg></div>
-<div class="foot"><span>2026-11-29 | UI component reference</span><span><b>ASCII Horizon, architecture</b> | 1</span></div></div>
+<div class="foot"><span>2026-12-01 | UI component reference</span><span><b>ASCII Horizon, architecture</b> | 1</span></div></div>
 <script>
 (function(){
 const NS='http://www.w3.org/2000/svg';let sv,A,HAT,uid=0;
@@ -129,27 +140,38 @@ function detailRef(cx,cy,r,lbl,lx,ly){mk('circle',{cx:cx,cy:cy,r:r,class:'ph'});
 
 begin('sheet');
 mk('title',{id:'drawing-title'}).textContent='ASCII Horizon — arc construction, character sampling and layer registration';
-const mid={'text-anchor':'middle'};
+const mid={'text-anchor':'middle'}, defs=sv.querySelector('defs');
+const x=490,y=145,w=710,h=335,cx=x+w/2;
+const unit=1.15*Math.min(h,1.1*w),outer=.382*unit,inner=.29*unit;
+const crown=y+.275*h,cy=crown+outer,drop=.031*unit;
 function rule(x1,y1,x2,y2,c='thin'){return mk('line',{x1,y1,x2,y2,class:c})}
 function heading(x,y,s,sub){tx(x,y,s,'vt');tx(x,y+19,sub,'tc')}
 
 notes([[1,'The outer crown fixes the horizon height.'],[2,'Each cell samples light at its center.'],[3,'The atlas runs from sparse to dense.'],[4,'Children sit above the clipped canvas.']]);
 
-heading(50,230,'Layer registration','Exploded view · common bounds');
-const plane=(y,cls)=>mk('path',{d:'M148 '+y+' l254 34 -69 54 -254 -34 Z',class:cls});
-
-plane(419,'well');plane(352,'obj');plane(285,'slot');
-
+heading(50,230,'Layer registration','Exploded view · root and canvas share bounds');
+const planeBasis=top=>[254/w,34/w,-69/h,54/h,148,top];
+function plane(top,cls,fill) {
+  const basis=planeBasis(top);
+  const group=document.createElementNS(NS,'g');
+  group.setAttribute('transform','matrix('+basis.join(' ')+')');
+  sv.appendChild(group);
+  const outline=mk('rect',{x:0,y:0,width:w,height:h,class:cls,style:fill?'fill:'+fill:null,'vector-effect':'non-scaling-stroke'});
+  group.appendChild(outline);
+  return {group,outline,basis};
+}
+const layers=[plane(419,'well'),plane(352,'obj'),plane(285,'slot')];
 rule(148,285,148,419,'cl');rule(333,373,333,507,'cl');
-tx(237,330,'CONTENT SLOT','dt',mid);nb(312,338,4);
-tx(237,399,'WEBGL CANVAS · FILL','dt',mid);
-tx(237,466,'ROOT · BACKGROUND','dt',mid);
+for(const [top,label] of [[285,'CHILDREN'],[352,'CANVAS'],[419,'ROOT']]){
+  const anchorX=148-69/2,anchorY=top+54/2;
+  rule(98,anchorY,anchorX,anchorY,'lead');
+  tx(91,anchorY+4,label,'dt',{'text-anchor':'end'});
+}
+nb(312,338,4);
+tx(50,523,'The dashed plane is available child space.','tc');
 tx(50,543,'The host supplies the size and clips the field.','tc');
-tx(50,561,'A radial CSS glow appears when WebGL is unavailable.','tc');
+tx(50,561,'The root is plain before first paint. WebGL fallback adds a radial CSS glow.','tc');
 
-const x=490,y=145,w=710,h=335,cx=x+w/2;
-const unit=1.15*Math.min(h,.9*w),outer=.382*unit,inner=.29*unit;
-const crown=y+.275*h,cy=crown+outer,drop=.031*unit;
 function arcBranch(r,center,side,cls){
   return mk('path',{d:'M'+cx+' '+(center-r)+' A'+r+' '+r+' 0 0 '+(side>0?1:0)+' '+(cx+side*r)+' '+center,class:cls});
 }
@@ -160,13 +182,16 @@ for(const side of [-1,1])arcBranch(inner,cy+drop,side,'thin');
 
 // Snap a schematic exposure of the two cores to the default character grid.
 const chars=' .=+xX0S8#@';
+const clip=mk('clipPath',{id:'glyph-frame'},defs);
+mk('rect',{x,y,width:w,height:h},clip);
+const field=mk('g',{id:'glyph-field','clip-path':'url(#glyph-frame)'},defs);
 function arcSignal(dx,dy,r,width){
   const distance=Math.hypot(dx,dy);
   const top=Math.max(0,-dy/Math.max(1,distance));
   return Math.exp(-Math.abs(distance-r)/width)*top**1.4;
 }
 for(let row=0;row<Math.floor(h/16);row++){
-  const group=mk('g',{});
+  const group=mk('g',{id:'glyph-row-'+row},field);
   for(let col=0;col<Math.floor(w/9);col++){
     const gx=x+Math.floor(w%9/2)+9*(col+.5);
     const gy=y+h-Math.floor(h%16/2)-16*(row+.5);
@@ -180,6 +205,8 @@ for(let row=0;row<Math.floor(h/16);row++){
   }
 }
 
+mk('use',{href:'#glyph-field'});
+mk('use',{href:'#glyph-field',transform:'translate('+(-x)+' '+(-y)+')'},layers[1].group);
 rr(x,y,w,h,0,'border');
 rule(cx,y-10,cx,y+h+11,'cl');
 heading(x,61,'Field plan','Front elevation · default arc placement after the intro');
@@ -195,20 +222,51 @@ title(cx,524,'Outer and inner cores','Centerlines show the underlying arcs. Glyp
 
 let ty=table(1250,82,'Frame construction · CSS pixels',[
  ['W','host width','Caller-defined'],['H','host height','Caller-defined'],
- ['U','frame unit','1.15 × min(H, 0.9 × W)'],['H1','crown inset','horizon × H = 0.275 × H by default'],
+ ['U','frame unit','1.15 × min(H, 1.1 × W)'],['H1','crown inset','horizon × H = 0.275 × H by default'],
  ['R1','outer radius','0.382 × U'],['R2','inner radius','0.29 × U'],['S1','center drop','0.031 × U']]);
 
 ty=table(1250,ty,'Character grid · device pixels unless noted',[
- ['P','pixel ratio','min(device pixel ratio, 2)'],['F','font size','15 CSS px · range 4–64'],
+ ['P','pixel ratio','min(device pixel ratio, 2)'],['F','font size','15 CSS px default · range 4–64'],
  ['C1','cell width','max(2, round(0.6 × F × P))'],['C2','cell height','max(2, round(1.05 × F × P))'],
  ['N','atlas slots','11 by default · range 2–24'],['W1','atlas width','N × C1 = 99 at defaults, P = 1']]);
 
 ty=table(1250,ty,'Field response',[
- ['K','ripple count','4 by default · range 0–6'],['T','intro duration','2400 ms by default'],
+ ['K','ripple count','4 by default · range 0–6'],['T','intro duration','intro = 2.4 s (2400 ms)'],
  ['R3','pointer falloff','120 CSS px · Gaussian scale']]);
 heading(1250,ty+5,'Registration','The grid splits the leftover pixels between opposite edges.');
 tx(1250,ty+55,'At P = 1 and F = 15, each cell occupies 9 × 16 device pixels.','tc');
 tx(1250,ty+77,'The atlas uses the resolved monospace font at F × P.','tc');
+tx(1250,ty+98,'Playground ≤ 767 CSS px: 0.75 × the selected fontSize.','tc');
+heading(1250,ty+135,'Portrait host','H > 1.1 × W · centered core section');
+const portraitX=1260,portraitY=ty+177,portraitW=85,portraitH=136;
+const portraitUnit=1.15*Math.min(portraitH,1.1*portraitW);
+const portraitAxis=portraitX+portraitW/2,portraitCrown=portraitY+.275*portraitH;
+rr(portraitX,portraitY,portraitW,portraitH,0,'border');
+rule(portraitAxis,portraitY,portraitAxis,portraitY+portraitH,'cl');
+for(const [radius,center] of [[.382*portraitUnit,portraitCrown+.382*portraitUnit],
+                              [.29*portraitUnit,portraitCrown+(.382+.031)*portraitUnit]]){
+  mk('path',{d:`M${portraitAxis-radius} ${center} a${radius} ${radius} 0 0 1 ${2*radius} 0`,class:'thin'});
+}
+tx(1370,portraitY+46,'U = 1.15 × 1.1 × W','dt');
+tx(1370,portraitY+66,'Host width sets both core radii.','tc');
+tx(1370,portraitY+85,'H1 still follows host height.','tc');
+heading(1250,908,'Intro geometry','Both radii and the inner center drop scale together.');
+const introWidth=146,introHeight=59,introTop=938;
+const introUnit=1.15*introHeight,introOuter=.382*introUnit,introInner=.29*introUnit;
+for(const [left,scale,span,label] of [[1250,.55,.12,'START · CONSTRUCTION'],[1450,1,2,'SETTLED']]){
+  const axis=left+introWidth/2,center=introTop+.275*introHeight+introOuter;
+  const r1=introOuter*scale,r2=introInner*scale,dy=.031*introUnit*scale;
+  rr(left,introTop,introWidth,introHeight,0,'border');
+  rule(axis,introTop+4,axis,introTop+introHeight-4,'cl');
+  for(const [r,offset] of [[r1,0],[r2,dy]]){
+    const distance=-offset*Math.cos(span)+Math.sqrt(r*r-offset*offset*Math.sin(span)**2);
+    const dx=span>Math.PI/2?r:distance*Math.sin(span);
+    const end=span>Math.PI/2?center+offset:center-distance*Math.cos(span);
+    mk('path',{d:`M${axis-dx} ${end} A${r} ${r} 0 0 1 ${axis+dx} ${end}`,class:scale<1?'ph':'thin',style:scale<1?'stroke-dasharray:1.3 1;stroke:var(--ink2)':null});
+  }
+  tx(axis,1013,label,'dts',mid);
+  tx(axis,1030,scale===1?'100% · span ±2.00 rad':'55% · span ±0.12 rad','tc',mid);
+}
 
 rule(50,595,1200,595);
 heading(50,635,'Detail A   /   character cell','Enlarged raster · center sample and glyph placement');
@@ -218,7 +276,7 @@ dimH(gx+2*cw,gx+3*cw,693,gy,gy,'C1');
 dimV(gy,gy+ch,345,gx+5*cw,gx+5*cw,'C2',{side:'r'});
 const sx=gx+2.5*cw,sy=gy+ch/2;
 rule(sx-12,sy,sx+12,sy,'cl');rule(sx,sy-12,sx,sy+12,'cl');
-callout(sx,sy,102,782,'Sample',1);nb(301,876,2);
+callout(sx,sy,162,910,'Sample',-1);nb(301,876,2);
 tx(65,937,'Cell center selects a brightness level.','tc');
 tx(65,958,'Atlas glyphs are centered at 0.50 × C1, 0.54 × C2 from the top left.','tc');
 

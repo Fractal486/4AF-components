@@ -29,7 +29,11 @@ description and error, and shares the field's validity and disabled state.
 | `FieldContent` | — | — | Stacks the label, description, and error beside the control of a horizontal field. |
 | `FieldGroup` | `indicator` / `optionalText` | — | Stacks fields 20px apart and sets the marker convention for every field inside. |
 | `FieldSet` | `indicator` / `optionalText` / `disabled` | — | A `<fieldset>` (Base UI Fieldset) named by its `FieldLegend`; sets the marker convention and disables every field inside. For checkbox and radio groups and form sections. |
-| `FieldLegend` | `variant` | `"legend"` | `"legend"` titles a section (16px semibold); `"label"` matches a field label, for a group of options. Exposed as `data-variant`. |
+| `FieldLegend` | `variant` | `"legend"` | `"legend"` titles a section (15px semibold); `"label"` matches a field label, for a group of options. Exposed as `data-variant`. |
+
+In a horizontal field, a direct Checkbox or Radio receives a 2px top margin at every size.
+That centers a 16px control on the label's 20px first line. A direct Switch starts at the top
+without an extra margin.
 
 All parts forward props and refs. The Base UI parts (`Field`, `FieldLabel`, `FieldDescription`,
 `FieldError`, `FieldSet`, `FieldLegend`) take `className` as a string or `(state) => string`.

@@ -62,12 +62,23 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
 @media(max-width:760px){.wrap{padding:12px}.tb{grid-template-columns:1fr 1fr}.tb .big{grid-column:1/-1;grid-row:auto}.tb .notes{grid-template-columns:1fr;gap:0}.tb .figs{grid-template-columns:repeat(2,1fr);gap:16px}.figs>div:nth-child(odd){border-left:0;padding-left:0}h1{font-size:32px}.foot{flex-wrap:wrap}}
 @media print{@page{size:A3 landscape;margin:8mm}body{background:#fff}.wrap{max-width:none;padding:0}.tb{margin-bottom:8px}.scroll{overflow:visible}svg{min-width:0}.foot{padding-top:6px}.tb>div{padding:8px 12px}.tb .figs{padding:8px 12px}.tb .notes{line-height:1.6}h1{font-size:32px}}
 </style>
+<style>
+@media print {
+  @page { size: A3 landscape; margin: 8mm }
+  body { margin: 0; background: white }
+  .wrap { box-sizing: border-box; display: flex; flex-direction: column; height: 279mm; max-width: none; padding: 0 }
+  .wrap > .tb, .wrap > .foot { flex: none }
+  .wrap > .scroll { flex: 1; min-height: 0; width: 100% !important; height: auto !important; overflow: visible; box-shadow: none }
+  .scroll .ground, .scroll .dw-cam { height: 100% }
+  .wrap #sheet { display: block; width: 100%; min-width: 0; height: 100% }
+}
+</style>
 </head>
 <body><main class="wrap">
 <header class="tb">
  <div class="big"><div><div class="lbl">UI component · dimensional drawing</div><h1>Table</h1></div><div class="v scope">Native columns, row densities, pinned edges and scroll geometry.<br>Optional frame, caption and loading / empty slots.</div></div>
  <div><div class="lbl">Dwg no.</div><div class="v">UI-TABLE-001</div></div>
- <div><div class="lbl">Rev</div><div class="v">A · 2026-11-14</div></div>
+ <div><div class="lbl">Rev</div><div class="v">D · 2026-12-01</div></div>
  <div><div class="lbl">Sheets</div><div class="v">1 of 1</div></div>
  <div><div class="lbl">Units</div><div class="v">CSS px · root 16 px</div></div>
  <div><div class="lbl">Scale</div><div class="v">As noted · do not scale</div></div>
@@ -76,7 +87,7 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
  <div class="figs"><div><div class="lbl">W · scrollport</div><div class="v">Fills parent</div></div><div><div class="lbl">H1 · header min</div><div class="v">36</div></div><div><div class="lbl">H2 · body min</div><div class="v">36 / 44</div></div><div><div class="lbl">S1 · pad-inline</div><div class="v">10 / 12</div></div><div><div class="lbl">F0 · max fade</div><div class="v">28</div></div><div><div class="lbl">R1 · outline</div><div class="v">7</div></div><div><div class="lbl">B2 · cell rule</div><div class="v">1</div></div></div>
 </header>
 <div class="scroll"><svg id="sheet" viewBox="0 0 1700 1060" role="img" aria-labelledby="drawing-title drawing-desc"></svg></div>
-<footer class="foot"><span>2026-11-14 &nbsp;|&nbsp; UI component reference</span><span>Table, architecture &nbsp;|&nbsp; 1</span></footer>
+<footer class="foot"><span>2026-12-01 &nbsp;|&nbsp; UI component reference</span><span>Table, architecture &nbsp;|&nbsp; 1</span></footer>
 </main>
 <script>
 (()=>{
@@ -97,7 +108,7 @@ function callout(px,py,ex,ey,l,dir,c){const s=dir||(ex>=px?1:-1);mk('circle',{cx
 function rad(cx,cy,r,c,l,L){const sx=c.includes('l')?-1:1,sy=c.includes('t')?-1:1;const ox=cx-sx*r,oy=cy-sy*r;const px=ox+sx*r*Math.SQRT1_2,py=oy+sy*r*Math.SQRT1_2;callout(px,py,px+sx*L,py+sy*L,l,sx)}
 function nb(x,y,n){mk('rect',{x:x-6,y:y-6,width:12,height:12,class:'nb'});tx(x,y+3.5,String(n),'nbt',{'text-anchor':'middle'})}
 function rr(x,y,w,h,r,c,p){return mk('rect',{x:x,y:y,width:w,height:h,rx:r,class:c},p)}
-function slotLabel(x,y,w,h,l,al){tx(al==='l'?x+6:x+w/2,y+h/2+3.2,l,'sl',{'text-anchor':al==='l'?'start':'middle'})}
+function slotLabel(x,y,w,h,l,al,p){tx(al==='l'?x+6:x+w/2,y+h/2+3.2,l,'sl',{'text-anchor':al==='l'?'start':'middle'},p)}
 function title(x,y,t,s){tx(x,y,t,'vt',{'text-anchor':'middle'});if(s)tx(x,y+14,s,'dts',{'text-anchor':'middle'})}
 function notes(list,extra){const NX=50,NY=58;tx(NX,NY,'NOTES:','nth');tx(NX+62,NY,'(UNLESS OTHERWISE SPECIFIED)','nt');
  list.forEach(([n,t],i)=>{const y=NY+30+i*24;if(n){nb(NX+6,y-4,n);tx(NX+22,y,t,'nt')}else tx(NX,y,t,'nt')})}
@@ -110,15 +121,67 @@ table=function(x,y,ttl,rows){const ws=[44,125,211],rh=16;tx(x,y-9,ttl,'vt');cons
 function line(x1,y1,x2,y2,c='thin',p){return mk('line',{x1,y1,x2,y2,class:c},p)}
 function cross(x,y,w,h,p){mk('rect',{x,y,width:w,height:h,class:'thin'},p);line(x,y,x+w,y+h,'thin',p);line(x+w,y,x,y+h,'thin',p)}
 function lines(x,y,items,c='dts',step=15){items.forEach((s,i)=>tx(x,y+i*step,s,c))}
-function hatch(x,y,w,h,r=0){return mk('rect',{x,y,width:w,height:h,rx:r,fill:HAT,class:'hs'})}
+function hatch(x,y,w,h,parent){return mk('rect',{x,y,width:w,height:h,fill:HAT,class:'hs'},parent)}
 
 const MOTION=false;const at=()=>{};begin('sheet');mk('title',{id:'drawing-title'}).textContent='Table dimensional drawing';mk('desc',{id:'drawing-desc'}).textContent='Native table plan, body density, logical pinned groups, scrolling fade, outline corner, exploded layers and source-backed variables.';
-// Canonical table geometry shared by the static sheet and pure-time film.
-function slab(p,kind){
- rr(0,0,576,256,7,kind==='frame'?'obj':'thin',p);
- if(kind==='body'){for(let row=0;row<6;row++)line(0,36+row*36,576,36+row*36,'thin',p);}
- if(kind==='pinned'){rr(0,36,110,220,0,'well',p);rr(476,36,100,220,0,'well',p);}
- if(kind==='header'){rr(0,0,576,36,0,'hug',p);for(let i=0;i<5;i++)rr([10,120,220,386,486][i],10,[90,80,146,80,80][i],16,0,'slot',p);}
+// Measured playground specimen, relative to the outlined wrapper.
+const FW=576,FH=256,VW=574,VH=254,TW=768,TH=324,H1=36,H2=36;
+const xScroll=97,yScroll=36,pinStart=109.265625,pinEnd=92.3125;
+const leftPinEdge=1+pinStart,rightPinEdge=1+VW-pinEnd;
+const columns=[
+ [1,pinStart,1,leftPinEdge],
+ [13.265625,101.921875,leftPinEdge,rightPinEdge],
+ [115.1875,363.09375,leftPinEdge,rightPinEdge],
+ [478.28125,101.40625,leftPinEdge,rightPinEdge],
+ [rightPinEdge,pinEnd,rightPinEdge,FW-1],
+];
+const rules=[leftPinEdge,115.1875,478.28125,rightPinEdge];
+const fade={start:Math.min(xScroll,28),end:Math.min(TW-VW-xScroll,28),top:Math.min(yScroll,28),bottom:Math.min(TH-VH-yScroll,28)};
+const rails={v:[567,39,5,204],h:[3,247,560,5]};
+const thumbs={v:[567,60.053955078125,5,163.046875],h:[72.234375,247,421.53125,5]};
+function cellSlot(parent,x,y,col,header=false,caption){
+ const [left,w,min,max]=columns[col];
+ const start=Math.max(left+10,min),end=Math.min(left+w-10,max);
+ if(end<=start)return;
+ const dy=header?10:8,h=header?16:20;
+ rr(x+start,y+dy,end-start,h,0,'slot',parent);
+ if(caption)slotLabel(x+start,y+dy,end-start,h,caption,undefined,planLabels);
+}
+function headerSurface(parent,x,y){
+ mk('path',{d:`M${x+7},${y+1} H${x+569} A6,6 0 0 1 ${x+575},${y+7} V${y+1+H1} H${x+1} V${y+7} A6,6 0 0 1 ${x+7},${y+1} Z`,class:'well'},parent);
+}
+function addOverlay(parent,x,y){
+ const mask=mk('g',{opacity:.68},parent);
+ hatch(x+leftPinEdge,y+1,fade.start,VH,mask);
+ hatch(x+rightPinEdge-fade.end,y+1,fade.end,VH,mask);
+ hatch(x+1,y+1+H1,VW,fade.top,mask);
+ hatch(x+1,y+1+VH-fade.bottom,VW,fade.bottom,mask);
+ for(const axis of ['v','h']){
+  const [rx,ry,rw,rh]=rails[axis],[tx,ty,tw,th]=thumbs[axis];
+  rr(x+rx,y+ry,rw,rh,2.5,'well',parent);
+  rr(x+tx,y+ty,tw,th,2.5,'hug',parent);
+ }
+ rr(x+565,y+245,10,10,0,'slot',parent);
+}
+function slab(parent,kind){
+ if(kind==='frame'){rr(0,0,FW,FH,7,'obj',parent);return;}
+ if(kind==='overlay'){addOverlay(parent,0,0);return;}
+ if(kind==='header'){
+  headerSurface(parent,0,0);
+  for(let col=0;col<columns.length;col++)cellSlot(parent,0,1,col,true);
+  for(const x of rules)line(x,1,x,1+H1,'thin',parent);
+  return;
+ }
+ const pinned=kind==='pinned';
+ for(let row=0;row<7;row++){
+  const y=1+H1+row*H2,h=Math.min(H2,FH-1-y);
+  if(pinned){rr(1,y,pinStart,h,0,'well',parent);rr(rightPinEdge,y,pinEnd,h,0,'well',parent);}
+  else if(h===H2)line(1,y+h,FW-1,y+h,'thin',parent);
+  if(h===H2)for(let col=0;col<columns.length;col++){
+   if((col===0||col===4)===pinned)cellSlot(parent,0,y,col);
+  }
+ }
+ if(!pinned)for(const x of rules)line(x,1+H1,x,FH-1,'thin',parent);
 }
 at(8.2,.002,.45);tx(50,58,'NOTES:','nth');tx(112,58,'(UNLESS OTHERWISE SPECIFIED)','nt');
 const notesData=[
@@ -129,48 +192,79 @@ const notesData=[
  ['PIN OFFSETS SUM MEASURED LEAF-COLUMN WIDTHS.', 'LOGICAL START / END REVERSE WITH DIRECTION.'],
  ['CAPTION IS OUTSIDE THE SCROLL CONTAINER.', 'LOADING / EMPTY KEEP THE COLUMN STRUCTURE.']];
 notesData.forEach((ls,i)=>{const yy=88+i*34;nb(56,yy-4,i+1);lines(72,yy,ls,'nt',13)});
-at(8.4,.015,.4);nb(384,410,3);title(245,328,'EDGE MODEL','CELL-OWNED RULES · NO DROP SHADOW');
-rr(90,360,300,82,7,'obj');line(91,396,389,396);line(190,361,190,441);line(290,361,290,441);
-callout(90,410,64,462,'B1',-1);callout(190,410,227,474,'B2',1);callout(250,396,270,349,'B2',1);
-lines(70,507,['BORDER-SEPARATE · BORDER-SPACING ZERO.', 'NO BORDER ON TR / THEAD / TBODY.', 'LAST BODY ROW DROPS ITS BOTTOM RULE.']);
+at(8.4,.015,.4);title(134,327,'EDGE MODEL','CELL-OWNED RULES');
+rr(70,357,134,64,7,'obj');line(71,389,203,389);line(132,358,132,420);
+callout(70,394,54,436,'B1',-1);callout(132,372,157,349,'B2',1);
+nb(218,402,3);
+lines(48,473,['BORDER SPACING ZERO.', 'RULES BELONG TO CELLS.', 'LAST BODY ROW: NO BOTTOM RULE.']);
+// Native body compositions. Loading preserves the columns; an empty row spans them.
+at(8.55,.006,.42);title(373,318,'LOADING / EMPTY','SCHEMATIC · ONE LEAF-HEADER ROW');
+{
+ const x=263,y=356,w=220,colW=w/5;
+ tx(x,y-8,'LOADING: N ROWS · TWO SHOWN','dts');
+ rr(x,y,w,54,0,'thin');
+ for(let c=1;c<5;c++)line(x+c*colW,y,x+c*colW,y+54);
+ for(let row=0;row<3;row++){
+  if(row)line(x,y+row*18,x+w,y+row*18);
+  for(let col=0;col<5;col++){
+   const sk= row ? [24,16,28,20][col%4] : 26;
+   rr(x+col*colW+(colW-sk)/2,y+row*18+5,sk,8,2,row?'hug':'slot');
+  }
+ }
+ tx(x,y+70,'K WIDTH CYCLE · H7 HEIGHT','dts');
+ const emptyY=467,naturalX=x,wCell=210,wClip=154,clipX=naturalX+29;
+ tx(x,emptyY-15,'EMPTY: ONE NATIVE CELL · COLSPAN 5','dts');
+ rr(naturalX,emptyY,wCell,44,0,'ph');
+ rr(naturalX+1,emptyY+9,wClip,26,0,'ph');
+ rr(clipX,emptyY,wClip,44,0,'thin');
+ rr(clipX,emptyY+9,wClip,26,0,'well');
+ slotLabel(clipX,emptyY+9,wClip,26,'CONTENT · W');
+ dimH(naturalX+1,clipX,emptyY+56,emptyY+35,emptyY+35,'X');
+ dimV(emptyY,emptyY+44,x+wCell+13,x+wCell,x+wCell,'H6',{side:'r'});
+ lines(x,emptyY+74,['DASH: NATIVE CELL + CONTENT BEFORE SHIFT.', 'X ALIGNS CONTENT TO SCROLLPORT LEFT.', 'M = −W CANCELS WIDTH CONTRIBUTION.'],'dts',13);
+}
 // Plan view: wrapper dimensions are a measured demonstration, not defaults.
 const sheet=sv;const plan=mk('g',{});sv=plan;
 if(MOTION)this.plan=plan;
 const PX=570,PY=142;
-at(3.7,.025,.45);title(858,58,'PLAN · PINNED TABLE','SCALE 1:1 · SM · OPTIONAL OUTLINE / GRID · SCROLLED');
-at(-.5,0,1.7);rr(PX,PY,576,256,7,'obj');
-at(.1,.12,.6);mk('path',{d:`M${PX+7},${PY+1} H${PX+569} A6,6 0 0 1 ${PX+575},${PY+7} V${PY+36} H${PX+1} V${PY+7} A6,6 0 0 1 ${PX+7},${PY+1} Z`,class:'well'});line(PX+1,PY+36,PX+575,PY+36);
-const cols=[0,110,210,376,476,576];
-for(let c=0;c<5;c++){at(.35+c*.2,.09,.5);rr(PX+cols[c]+10,PY+10,cols[c+1]-cols[c]-20,16,0,'slot');slotLabel(PX+cols[c]+10,PY+10,cols[c+1]-cols[c]-20,16,'LABEL SLOT');}
-at(1.5,.025,.45);dimV(PY,PY+36,PX-30,PX,PX,'H1');dimH(PX,PX+10,PY-23,PY,PY+10,'S1',{dx:-14});
-for(let r=0;r<6;r++){
- at(2.25+r*.12,.014,.5);const yy=PY+36+r*36;rr(PX+1,yy,109,36,0,'well');rr(PX+476,yy,99,36,0,'well');
- for(let c=0;c<5;c++){rr(PX+cols[c]+10,yy+8,cols[c+1]-cols[c]-20,20,0,'slot');if(r<2)slotLabel(PX+cols[c]+10,yy+8,cols[c+1]-cols[c]-20,20,c===0?'ROW SLOT':c===4?'VALUE · END':'VALUE SLOT');}
- line(PX+1,yy+36,PX+575,yy+36);
+const planLabels=mk('g',{},plan);
+at(3.7,.025,.45);title(858,58,'PLAN · PINNED TABLE','SCALE 1:1 · SM · OUTLINE / GRID · SCROLLED AND HOVERED');
+at(-.5,0,1.7);rr(PX,PY,FW,FH,7,'obj');
+at(.1,.12,.6);headerSurface(sv,PX,PY);line(PX+1,PY+1+H1,PX+FW-1,PY+1+H1);
+for(let c=0;c<columns.length;c++){at(.35+c*.2,.09,.5);cellSlot(sv,PX,PY+1,c,true,'LABEL SLOT');}
+at(1.5,.025,.45);dimV(PY+1,PY+1+H1,PX-30,PX+1,PX+1,'H1');dimH(PX+1,PX+11,PY-23,PY+1,PY+11,'S1',{dx:-14});
+for(let row=0;row<7;row++){
+ at(2.25+row*.12,.014,.5);const yy=PY+1+H1+row*H2,h=Math.min(H2,PY+FH-1-yy);
+ rr(PX+1,yy,pinStart,h,0,'well');rr(PX+rightPinEdge,yy,pinEnd,h,0,'well');
+ if(h===H2){
+  for(let c=0;c<columns.length;c++)cellSlot(sv,PX,yy,c,false,row<2?(c===0?'ROW SLOT':c===4?'VALUE · END':'VALUE SLOT'):null);
+  line(PX+1,yy+h,PX+FW-1,yy+h);
+ }
 }
-at(3.05,.025,.45);for(const c of cols.slice(1,-1))line(PX+c,PY+1,PX+c,PY+253);
-hatch(PX+110,PY+36,28,216);hatch(PX+448,PY+36,28,216);hatch(PX+1,PY+36,574,28);
-rr(PX+568,PY+38,5,213,2.5,'well');rr(PX+568,PY+70,5,87,2.5,'hug');
+at(3.05,.025,.45);for(const x of rules)line(PX+x,PY+1,PX+x,PY+FH-1);
+addOverlay(sv,PX,PY);
+plan.appendChild(planLabels);
 at(3.55,.02,.5);line(PX+288,PY-10,PX+288,PY+271,'cl');
 rr(PX,PY+264,576,16,0,'slot');slotLabel(PX,PY+264,576,16,'CAPTION SLOT · FILL');
-dimH(PX,PX+576,PY-55,PY-25,PY,'W');
-dimV(PY,PY+256,PX-66,PX,PX,'VH (REF)');dimV(PY+36,PY+72,PX-30,PX,PX,'H2');
+dimH(PX+1,PX+FW-1,PY-55,PY+1,PY+1,'W');
+dimV(PY+1,PY+FH-1,PX-66,PX+1,PX+1,'VH');dimV(PY+1+H1,PY+1+H1+H2,PX-30,PX+1,PX+1,'H2');
 dimV(PY+256,PY+264,PX+606,PX+576,PX+576,'S3',{side:'r'});
 dimV(PY+264,PY+280,PX+640,PX+576,PX+576,'H4',{side:'r'});
-dimH(PX,PX+110,PY+316,PY+256,PY+256,'P1');dimH(PX+110,PX+476,PY+316,PY+256,PY+256,'W − P1 − P2');dimH(PX+476,PX+576,PY+316,PY+256,PY+256,'P2');
+dimH(PX+1,PX+leftPinEdge,PY+316,PY+FH-1,PY+FH-1,'P1');dimH(PX+leftPinEdge,PX+rightPinEdge,PY+316,PY+FH-1,PY+FH-1,'W − P1 − P2');dimH(PX+rightPinEdge,PX+FW-1,PY+316,PY+FH-1,PY+FH-1,'P2');
 rad(PX+576,PY,7,'tr','R1',25);nb(PX+590,PY+18,4);nb(PX-14,PY+124,5);nb(PX+590,PY+272,6);
-detailRef(PX+110,PY+102,18,'DETAIL B',PX+152,PY+75);detailRef(PX+2,PY+2,16,'DETAIL C',PX-58,PY-22);nb(1170,220,1);detailRef(PX+410,PY+184,17,'DETAIL A',PX+470,PY+212);
-lines(590,493,['COLUMN WIDTHS Cᵢ: AUTO OR CALLER-DEFINED.', 'WIDTH AND HEIGHT HERE ARE PROPORTIONAL TO THE DEMO.', 'HATCH = EDGE FADES; HORIZONTAL MASK PRESERVES PINS.']);
+detailRef(PX+leftPinEdge,PY+102,18,'DETAIL B',PX+152,PY+75);detailRef(PX+2,PY+2,16,'DETAIL C',PX-58,PY-22);nb(1170,220,1);detailRef(PX+410,PY+184,17,'DETAIL A',PX+470,PY+212);
+lines(590,493,['COLUMN WIDTHS Cᵢ: AUTO OR CALLER-DEFINED.', 'OUTLINED WRAPPER 576 × 256; SCROLLPORT W × VH = 574 × 254.', 'HATCH = EDGE FADES. HOVER REVEALS BOTH RAILS; CORNER IS UNPAINTED.']);
 sv=sheet;
 // Exploded view: lift the frame, body grid, pinned cells, then the sticky header.
 at(7.05,.025,.4);title(296,588,'EXPLODED AXONOMETRIC','PROPORTIONAL · SEPARATION IS DIAGRAMMATIC');
 const IA=.564,IB=.102,IC=-.204,ID=.282,TX=232,TY=800;
-const layers=[['SCROLL CLIP / FRAME',0,'frame'],['FLOWING BODY + RULES',46,'body'],['OPAQUE PINNED CELLS',92,'pinned'],['STICKY HEADER',138,'header']];
+const layers=[['SCROLL CLIP / FRAME',0,'frame'],['FLOWING BODY + RULES',46,'body'],['OPAQUE PINNED CELLS',92,'pinned'],['STICKY HEADER',138,'header'],['FADES + TRACKS',184,'overlay']];
 if(MOTION){
  noreg=1;this.morph=[];for(const [label,z,kind] of layers){const g=mk('g',{});slab(g,kind);this.morph.push({g,z,a:5.05+z/460});}
  noreg=0;this.flat=[1,0,0,1,PX,PY];this.iso=[IA,IB,IC,ID,TX,TY];
 }else{for(const [label,z,kind]of layers){const g=mk('g',{transform:`matrix(${IA},${IB},${IC},${ID},${TX},${TY-z})`});slab(g,kind);[...g.querySelectorAll('*')].forEach(e=>e.setAttribute('vector-effect','non-scaling-stroke'));}}
-at(6.8,.03,.45);for(const [label,z]of layers){line(215,TY-z,232,TY-z,'lead');line(70,TY-z,215,TY-z,'lead');tx(70,TY-z-7,label,'dts');}
+at(6.8,.03,.45);for(const [label,z,kind]of layers){const [x,y]=kind==='body'?[110,36]:kind==='pinned'?[1,37]:kind==='overlay'?[1,37]:[1,7];
+ line(215,TY-z,TX+IA*x+IC*y,TY-z+IB*x+ID*y,'lead');line(70,TY-z,215,TY-z,'lead');tx(70,TY-z-7,label,'dts');}
 lines(65,940,['NO SCRIM OR ELEVATION LAYER.', 'HEADER ABOVE BODY PINS; PINNED CELLS SCROLL WITH ROWS.', 'CAPTION REMAINS BELOW THE SCROLLPORT.']);
 // Detail A: body cell vertical minimum versus content-led height.
 at(8.55,.009,.42);nb(1135,626,2);title(858,565,'DETAIL A · CELL DENSITY','SCALE 2:1 · MINIMUM HEIGHTS, CONTENT CAN GROW');
@@ -190,9 +284,9 @@ at(8.35,.0015,.4);let yy=70;const xx=1270;
 yy=table(xx,yy,'SPACING / RULES',[
  ['S1','cell pad-inline','10 / 12 (sm / md)'],['S2','body pad-block','6 / 8 (sm / md)'],['S3','caption gap','8 / 12 (sm / md)'],['B1','optional outline','1 · full border token'],['B2','cell separator','1 · 60% border token'],['G','border spacing','0 · separate model']]);
 yy=table(xx,yy,'SIZE / CONTENT GEOMETRY',[
- ['W','viewport width','Fills parent'],['WT','table width','≥ W; intrinsic / caller'],['Cᵢ','column width','Auto or caller-defined'],['VH','viewport height','Caller-defined; demo max 256'],['H1','header row minimum','36 (both densities)'],['H2','body min-height','36 / 44 (sm / md)'],['H3','footer min-height','36 (both densities)'],['H4','caption line','16 nominal'],['H5','body line','20 nominal'],['H6','empty min-height','96; rich content can grow'],['H7','skeleton height','16'],['N','loading row count','5 default'],['K','skeleton widths','96 / 64 / 112 / 80 cycle']]);
+ ['W','scrollport width','Fills wrapper content box; plan 574'],['WT','table width','≥ W; plan 768'],['Cᵢ','column width','Auto or caller-defined'],['VH','scrollport height','Plan 254; wrapper max-height 256'],['H1','header row minimum','36 (both densities)'],['H2','body min-height','36 / 44 (sm / md)'],['H3','footer min-height','36 (both densities)'],['H4','caption line','16 nominal'],['H5','body line','20 nominal'],['H6','empty min-height','96; rich content can grow'],['H7','skeleton height','16'],['N','loading row count','5 default'],['K','skeleton widths','96 / 64 / 112 / 80 cycle'],['X','empty content shift','scrollport left − unshifted content left'],['M','empty content end margin','−W; content box width = W']]);
 yy=table(xx,yy,'PINNING / SCROLL EDGES',[
- ['Oᵢ','auto pin offset','sum of preceding pin widths'],['P1 / P2','pinned groups','measured visible inner edges'],['D1 / D2','hidden content','max(0, covered distance)'],['F0','maximum fade','1.75rem = 28'],['F1 / F2','horizontal fades','min(D1 / D2, F0)'],['F3','top fade','min(scrollTop, F0)'],['S4','top inset','measured header height'],['T1','Vertical scrollbar hit','10 × track length'],['T2','rail / thumb width','10 − 2 − 3 = 5'],['S5','rail outer inset','3'],['Z','header / pin / focus','30 / 20 / 25']]);
+ ['Oᵢ','auto pin offset','sum of preceding pin widths'],['P1 / P2','pinned groups','plan 109.27 / 92.31'],['D1 / D2','hidden content','plan 97 / 97 at scroll offset (97,36)'],['F0','maximum fade','1.75rem = 28'],['F1','start fade','min(D1, F0)'],['F2','end fade','min(D2, F0)'],['F3','top fade','min(scrollTop, F0)'],['F4','bottom fade','min(distance to bottom, F0); plan all fades 28'],['S4','top inset','measured header height'],['T1','track hit thickness','10; corner 10 × 10 if X and Y overflow'],['T2','rail / thumb width','10 − 2 − 3 = 5'],['S5','rail outer inset','3'],['LV / LH','painted rail lengths','plan 204 / 560'],['TV / TH','thumb lengths','plan 163.05 / 421.53'],['Z','header / pin / focus','30 / 20 / 25']]);
 yy=table(xx,yy,'RADIUS / SEAM',[
  ['R1','outline radius','7 (outline enabled)'],['R2','inner clip reference','R1 − B1 = 6'],['Key','Y / BL / SP','Offset / blur / spread'],['SH','Header seam','−1 / 0 / 0']]);
 at(8.9,.01,.4);title(1437,878,'DETAIL C · OUTLINED CORNER','SCALE 4:1 · SHARED CENTER REFERENCE');
@@ -201,8 +295,8 @@ mk('path',{d:`M${cx+4},${cy+65} V${cy+28} A24,24 0 0 1 ${cx+28},${cy+4} H${cx+10
 line(cx+13,cy+28,cx+43,cy+28,'cl');line(cx+28,cy+13,cx+28,cy+43,'cl');callout(cx+7,cy+9,cx+72,cy-14,'R1',1);callout(cx+13,cy+13,cx+72,cy+35,'R2',1);
 lines(1462,925,['R2 IS CLIP REFERENCE.', 'NO INSET SURFACE.', 'HEADER SEAM: Y = −1', 'BL = SP = 0.'],'dts',17);
 at(8.95,.003,.4);lines(50,1022,['SOURCE: table.tsx · table.variants.ts · table-scroll-fade.ts · scroll-area · globals.css'],'source');
-lines(610,1028,['AUDIT: FOUR PRODUCTION JSX CALL SITES; DEFAULT DEMO MEASURED AT 1800PX.'],'source');
-window.drawingAudit={component:'table',sourceDate:'2026-11-14',demo:{viewport:[576,256],tableWidth:656.640625,header:36,row:36},minimumRows:[36,44],columnPolicy:'Content or caller-sized',tableBottom:yy-29};
+lines(610,1028,['CHROMIUM · 1800 PX WINDOW · PINNED / OUTLINE / GRID · SCROLL X 97, Y 36.'],'source');
+window.drawingAudit={component:'table',sourceDate:'2026-11-14',planMeasured:'2026-11-30',demo:{viewport:[VW,VH],table:[TW,TH],wrapper:[FW,FH],scroll:[xScroll,yScroll],header:H1,row:H2,thumbs},minimumRows:[36,44],columnPolicy:'Content or caller-sized',tableBottom:yy-29};
 
 })();
 </script></body></html>

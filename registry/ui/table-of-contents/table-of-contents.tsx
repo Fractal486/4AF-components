@@ -131,7 +131,7 @@ export function TableOfContents({
           : undefined,
     });
 
-  // Measure the rail from the list layout: the straight track down the left edge and each
+  // Measure the rail from the list layout: the straight track at inline start and each
   // entry's slice of it. Re-measured on content or size changes, never on scroll — the
   // marker's position is a dash offset, so scrolling only swaps which slice is shown.
   useLayoutEffect(() => {
@@ -238,7 +238,7 @@ export function TableOfContents({
         {geometry && (
           <svg
             aria-hidden
-            className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
+            className="pointer-events-none absolute inset-y-0 start-0 h-full w-[2px] overflow-visible"
             fill="none"
           >
             {/* The static rail. A dashed stroke rather than a `border`, so the solid marker below
@@ -281,7 +281,7 @@ export function TableOfContents({
                 className={cn(
                   // The arrow cursor, like the library's other rows: the entry moves within
                   // the page rather than leaving it.
-                  "block cursor-default py-1.5 pr-2 leading-snug duration-(--duration-slow) ease-out",
+                  "block cursor-default py-1.5 pe-2 leading-snug duration-(--duration-slow) ease-out",
                   "outline-none focus-visible:text-foreground",
                   active ? "text-foreground" : "text-muted-foreground hover:text-foreground",
                   labels === "hover"
@@ -290,7 +290,7 @@ export function TableOfContents({
                         // and its marker — both measured from these rows — are drawn
                         // against the same geometry whether the headings are showing or
                         // not.
-                        "opacity-0 -translate-x-1",
+                        "opacity-0 translate-x-(--toc-label-rest) [--toc-label-rest:-0.25rem] rtl:[--toc-label-rest:0.25rem]",
                         "transition-[color,opacity,translate]",
                         "group-hover/toc:translate-x-0 group-hover/toc:opacity-100",
                         // `:has(:focus-visible)`, not `:focus-within`: clicking an entry

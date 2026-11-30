@@ -32,6 +32,8 @@
 .dw-svg .nb { fill:var(--ground); stroke:var(--main); stroke-width:.9 }
 
 .dw-svg .nt{font-size:10.5px;letter-spacing:.035em}.dw-svg .vt{font-family:Helvetica,Arial,sans-serif}</style>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="motion-player.css">
 </head>
 <body>
 <div id="stage"></div>
@@ -63,7 +65,7 @@
 </script>
 <script id="scene-js">const { seg, lerp, eo, eio, clamp01 } = kit;
 const DW_NS = 'http://www.w3.org/2000/svg';
-const DW_CAM=[{t:0,cx:830,cy:280,z:3.9},{t:2.1,cx:840,cy:280,z:3.7},{t:4.2,cx:870,cy:280,z:2.2},{t:4.8,cx:860,cy:290,z:2.15},{t:6.7,cx:355,cy:830,z:2.1},{t:7.3,cx:355,cy:830,z:2.05},{t:9.4,cx:850,cy:530,z:.99},{t:13,cx:850,cy:530,z:.98}];
+const DW_CAM=[{t:0,cx:830,cy:280,z:3.9},{t:2.1,cx:840,cy:280,z:3.7},{t:4.2,cx:870,cy:280,z:1.78},{t:4.4,cx:865,cy:282,z:1.75},{t:6.5,cx:390,cy:776,z:1.62},{t:7.3,cx:378,cy:819,z:1.61},{t:9.4,cx:850,cy:530,z:.99},{t:13,cx:850,cy:530,z:.98}];
 kit.scene('switch', {
   init(kit) {
     kit.css('.dw-svg .dt{font-size:11px;fill:var(--main);paint-order:stroke;stroke:var(--ground);stroke-width:4px;stroke-linejoin:round}' +
@@ -124,12 +126,14 @@ this.morph=[];function lift(z,a,I,F){noreg=1;const g=mk('g',{});noreg=0;g.style.
 // Source: switch.tsx, switch.variants.ts, switch-drag.ts, switch-state.ts; globals.css.
 const W=36,H=20,k=10,PX=690,PY=175,X=v=>PX+v*k,Y=v=>PY+v*k;
 const r=(x,y,w,h,rx,c,l)=>{rr(X(x),Y(y),w*k,h*k,rx*k,c);if(l)slotLabel(X(x),Y(y),w*k,h*k,l)};
+this.plan=sv=mk('g',{},svg);
 at(-.25,.04,1);r(0,0,W,H,10,'well');
 at(.5,.06,.7);r(2,2,16,16,8,'obj');
 at(1,.03,.5);dimH(X(2),X(18),Y(23),Y(18),Y(18),'Z1');dimV(Y(0),Y(2),X(-3),X(0),X(2),'S1',{side:'l'});
 at(1.6,.02,.5);line(X(-3),Y(10),X(39),Y(10),'cl');line(X(10),Y(-3),X(10),Y(23),'cl');
 at(2.25,.025,.5);r(18,2,16,16,8,'ph');dimH(X(10),X(26),Y(-4),Y(2),Y(2),'S2 · TRAVEL');dimH(X(0),X(36),Y(-8),Y(0),Y(0),'W');dimV(Y(0),Y(20),X(41),X(36),X(36),'H1');
 at(2.8,.025,.5);rad(X(0),Y(0),100,'tl','R1',26);callout(X(5),Y(4),X(8),Y(7),'R2',1);nb(X(35),Y(21),1);detailRef(X(10),Y(10),38,'DETAIL A',X(34),Y(25));title(870,460,'Plan · unchecked / checked ghost','Scale 10:1 · default LTR · RTL mirrors translation');
+sv=svg;
 // Shadow / focus extent, differentiated from real geometry.
 at(8.2,.013,.45);{
 const x=125,y=385,k=6,w=W*k,h=H*k,radius=h/2,midY=y+radius;
@@ -145,11 +149,17 @@ dimH(x+w,x+w+offset,y-38,midY,midY,'F2');
 dimH(x-outset,x,y+150,midY,midY,'E1');
 dimH(x+12,x+108,y+150,y+108,y+108,'Z1');
 callout(x+107,y+86,x+185,y+142,'SP1',1);nb(x+225,y+75,3);
-title(x+w/2,y+190,'Focus / thumb shadow envelope','Scale 6:1 · focus ring is outside the track');
-lines(62,608,['TRACK HAS NO BORDER OR SHADOW.','THUMB SHADOW: HAIRLINE + TWO SOFT LAYERS.','ENVELOPES ARE NOMINAL; BLUR HAS NO HARD EDGE.']);
+title(x+w/2,y+190,'Focus / thumb shadow envelope','Scale 6:1 · 2 px ring and 2 px offset');
+const ix=463,iy=430,scale=3,stroke=2*scale;
+rr(ix-stroke,iy-stroke,W*scale+2*stroke,H*scale+2*stroke,10*scale+stroke,'dot');
+rr(ix,iy,W*scale,H*scale,10*scale,'well');
+rr(ix+2*scale,iy+2*scale,16*scale,16*scale,8*scale,'obj');
+dimH(ix-stroke,ix,iy-21,iy+30,iy+30,'F1',{dx:-11});
+title(ix+W*scale/2,519,'Invalid at rest','Scale 3:1 · zero offset');
+lines(62,608,['RESTING TRACK: NO BORDER OR SHADOW.', 'INVALID RING TOUCHES TRACK; KEYBOARD FOCUS ADDS F2.', 'THUMB SHADOW: HAIRLINE + TWO SOFT LAYERS.', 'BLUR EXTENTS ARE NOMINAL.']);
 }
 // Thumb mechanics: fixed round endcaps, translated cap, scaled bridge.
-at(8.35,.012,.45);{const _p=sv;sv=mk('g',{transform:'translate(754,371) scale(.8)'},_p);const AX=690,AY=560,AK=8;rr(AX,AY,19.5*AK,16*AK,8*AK,'obj');line(AX+8*AK,AY,AX+8*AK,AY+16*AK,'thin');line(AX+11.5*AK,AY,AX+11.5*AK,AY+16*AK,'thin');mk('rect',{x:AX+7.5*AK,y:AY,width:4*AK,height:16*AK,fill:HAT,class:'hs'});line(AX+16*AK,AY-20,AX+16*AK,AY+16*AK+12,'ph');dimH(AX,AX+8*AK,AY-22,AY,AY,'C1');dimH(AX+16*AK,AX+19.5*AK,AY-22,AY,AY,'S4',{dx:5});dimH(AX+7.5*AK,AX+11.5*AK,AY+16*AK+25,AY+16*AK,AY+16*AK,'B2');callout(AX+7.5*AK,AY+24,AX+230,AY+5,'B1 · BRIDGE START',1);callout(AX+16*AK,AY+100,AX+230,AY+90,'FIXED ROUND CAP',1);nb(1010,720,2);title(870,750,'Detail A · pressed thumb','Scale 6.4:1 · unchecked stretches inward; checked reverses');lines(690,786,['HOVER EXTENSION S3; PRESS EXTENSION S4.','RELEASE LANDS CIRCULAR; DRAG DISABLES STRETCH.','BRIDGE SCALE READS BOTH LIVE CAP OFFSETS.']);sv=_p;}
+at(8.35,.012,.45);{const _p=sv;sv=mk('g',{transform:'translate(754,371) scale(.8)'},_p);const AX=690,AY=560,AK=8;rr(AX,AY,19.5*AK,16*AK,8*AK,'obj');line(AX+8*AK,AY,AX+8*AK,AY+16*AK,'thin');line(AX+11.5*AK,AY,AX+11.5*AK,AY+16*AK,'thin');mk('rect',{x:AX+7.5*AK,y:AY,width:4*AK,height:16*AK,fill:HAT,class:'hs'});line(AX+16*AK,AY-20,AX+16*AK,AY+16*AK+12,'ph');dimH(AX,AX+8*AK,AY-22,AY,AY,'C1');dimH(AX+16*AK,AX+19.5*AK,AY-22,AY,AY,'S4',{dx:5});dimH(AX+7.5*AK,AX+11.5*AK,AY+16*AK+25,AY+16*AK,AY+16*AK,'B2');callout(AX+7.5*AK,AY+24,AX+230,AY+5,'B1 · BRIDGE START',1);callout(AX+18*AK,AY+88,AX+230,AY+90,'MOVING ROUND CAP',1);nb(1010,720,2);title(870,750,'Detail A · pressed thumb','Scale 6.4:1 · unchecked stretches inward; checked reverses');lines(690,786,['HOVER EXTENSION S3; PRESS EXTENSION S4.','RELEASE LANDS CIRCULAR; DRAG DISABLES STRETCH.','BRIDGE SCALE READS BOTH LIVE CAP OFFSETS.']);sv=_p;}
 // Optional decoration and pending slot.
 at(8.5,.013,.45);
 const offX=604, onX=782, DY=905;
@@ -172,9 +182,9 @@ const LX=960;rr(LX,DY,144,80,40,'well');rr(LX+72,DY+8,64,64,32,'obj');rr(LX+80,D
 at(8.0,.009,.4);notes([[1,'The thumb travels between equal end insets.'],[2,'Cap halves retain circular outer edges.'],[3,'Fixed tone removes the unchecked shadow.'],[4,'Pending keeps focus and blocks repeated changes.'],[0,'Exploded spacing is schematic, not CSS z-index.'],[0,'No built-in label; compose with a label slot.'],[0,'Touch minimum and label gap: caller-defined.'],[0,'All widths are geometric; no content widths.']]);
 at(8.35,.002,.35);let ty=table(1240,72,'Size / spacing · root 16px',[['W','track-width','36'],['H1','track-height','20'],['Z1','thumb-size','16'],['S1','edge-inset','(H1−Z1)÷2 = 2'],['S2','thumb-travel','W−Z1−2·S1 = 16'],['S3','hover-extension','1.5'],['S4','press-extension','3.5'],['S5','mark-inset','6'],['C1','cap-half-width','Z1÷2 = 8'],['I1','on-mark-box','10'],['I2','off-mark-box','8; border 1'],['I3','loader-box','12'],['T1','Track hit area','36 × 20; label adds area'],['S6','label-gap','Caller-defined']]);
 ty=table(1240,ty,'Radius / transformed bridge',[['R1','track-radius','H1÷2 = 10'],['R2','thumb-radius','Z1÷2 = 8'],['B1','bridge-left','Z1÷2−0.5 = 7.5'],['B2','rendered-width','4·(Δ+1)÷4.5'],['Δ','cap-separation','endX−startX'],['B3','rest-width','4÷4.5 ≈ 0.889'],['B4','press-width','4·(S4+1)÷4.5 = 4']]);
-ty=table(1240,ty,'Light thumb shadow · offset / blur / spread',[['F1','focus ring width','2'],['F2','focus ring offset','2'],['E1','focus outset','F1+F2 = 4 (all sides)'],['SP1','Thumb ring','0 / 0 / 1'],['Y1','Thumb lift','1 / 2 / −1'],['Y2','Thumb ambient','2 / 4 / 0'],['E2','ambient t/side/b','2 / 4 / 6 nominal'],['B','track-border','0']]);
+ty=table(1240,ty,'Light thumb shadow · offset / blur / spread',[['F1','focus / invalid ring','2'],['F2','ring offset','0 invalid at rest / 2 focus-visible'],['E1','ring outset','F1+F2 = 2 at rest if invalid / 4 focused'],['SP1','Thumb ring','0 / 0 / 1'],['Y1','Thumb lift','1 / 2 / −1'],['Y2','Thumb ambient','2 / 4 / 0'],['E2','ambient t/side/b','2 / 4 / 6 nominal'],['B','track-border','0']]);
 ty=table(1240,ty,'Motion / state',[['D1','color-duration','200 ms; reduced 1 ms'],['D2','pending-delay','400 ms default'],['D3','snappy spring','visual duration 200 ms · bounce 0.05'],['S7','drag-capture','3 horizontal px'],['S8','commit-midpoint','S2÷2 = 8; strict >'],['O1','disabled-opacity','50%']]);
-at(8.9,.01,.4);{const _p=sv;sv=mk('g',{transform:'translate(-570,-320)'},_p);{title(1460,880,'STATES · REST / HOVER / HOLD','SCALE 2.5:1 · THUMB STRETCHES TOWARD THE CENTRE');
+at(8.9,.01,.4);{const _p=sv;sv=mk('g',{transform:'translate(-570,-320)'},_p);{title(1460,880,'STATES · REST / HOVER / HOLD','SCALE 2.5:1 · LIGHT THEME / ADAPTIVE THUMB');
  // 36 × 20 track, 16 thumb, 2 inset, at 2.5:1. Hover stretches S3 = 1.5, hold S4 = 3.5.
  const k=2.5,TW=36*k,TH=20*k,D=16*k,IN=2*k,cols=[[1300,0,'REST'],[1415,1.5*k,'HOVER · S3'],[1530,3.5*k,'HOLD · S4']];
  const dark=(op,draw)=>{const _p=sv;sv=mk('g',{opacity:op},_p);draw();sv=_p;};
@@ -187,7 +197,7 @@ at(8.9,.01,.4);{const _p=sv;sv=mk('g',{transform:'translate(-570,-320)'},_p);{ti
    const tw=D+ext,txx=on?x+TW-IN-tw:x+IN;
    if(on)rr(txx,ty+IN,tw,D,D/2,'obj');else dark(.9,()=>rr(txx,ty+IN,tw,D,D/2,'dot'));});}
  cols.forEach(([x,,name])=>tx(x+TW/2,1034,name,'dts',{'text-anchor':'middle'}));}sv=_p;}
-lines(700,748,['SOURCE: SWITCH.TSX / VARIANTS / STATE / DRAG','TOKENS: GLOBALS.CSS / REGISTRY/LIB/MOTION','B2: CSS WIDTH 4; NORMALIZER 4.5 IN SOURCE.','DARK THUMB: HAIRLINE ONLY; FIXED-OFF: NONE.','MEASURED /DOCS/SWITCH · 2026-11-14'], 'dts',14);
+lines(700,748,['SOURCE: SWITCH.TSX / VARIANTS / STATE / DRAG','TOKENS: GLOBALS.CSS / REGISTRY/LIB/MOTION','B2: CSS WIDTH 4; NORMALIZER 4.5 IN SOURCE.','DARK THEME: THUMB HAIRLINE ONLY.','FIXED-OFF: NO THUMB SHADOW IN EITHER THEME.','MEASURED /DOCS/SWITCH · 2026-11-14'], 'dts',14);
 // Lift copies from the plan to separated axonometric material planes.
 const sc=8.5,TX=280,TY=850,gap=50,ia=.94*sc,ib=.17*sc,ic=-.34*sc,id=.47*sc;
 const P=(x,y,z)=>[TX+ia*x+ic*y,TY+ib*x+id*y-z];
@@ -198,11 +208,19 @@ q=layer(gap*2,4.8);rr(1,1,18,18,9,'ph',q);
 q=layer(gap*3,4.9);rr(2,2,16,16,8,'obj',q);line(10,2,10,18,'thin',q);
 q=layer(gap*4,5);rr(4,4,12,12,0,'slot',q);
 noreg=0;at(6,.015,.4);[[0,0],[W,0],[W,H],[0,H]].forEach(([x,y])=>{let a=P(x,y,0),b=P(x,y,gap*4);line(...a,...b,'ph')});
-at(6.25,.02,.4);[[0,'HIT BOX'],[gap,'TRACK'],[gap*2,'THUMB SHADOW'],[gap*3,'CAPS + BRIDGE'],[gap*4,'LOADER SLOT']].forEach(([z,l])=>{let p=P(0,H,z);line(p[0],p[1],175,p[1],'lead');tx(167,p[1]+3,l,'dts',{'text-anchor':'end'})});title(348,1010,'Exploded construction','Axonometric · vertical separation schematic');
+at(6.25,.02,.4);[
+  [0,0,'HIT BOX'],[gap,0,'TRACK'],[gap*2,1,'THUMB SHADOW'],
+  [gap*3,2,'CAPS + BRIDGE'],[gap*4,4,'LOADER SLOT'],
+].forEach(([z,x,label])=>{
+  const [endX,endY]=P(x,10,z);
+  line(175,endY,endX,endY,'lead');
+  tx(167,endY+3,label,'dts',{'text-anchor':'end'});
+});title(348,1010,'Exploded construction','Axonometric · vertical separation schematic');
 at(7.8,0,1.3);rr(20,20,1660,1020,16,'border');
 },
   render(t) {
     t = t / 0.85;
+    this.plan.style.opacity=1-eo(seg(t,5.15,5.7))*(1-eo(seg(t,7.8,8.8)));
     let i = 0; while (i < DW_CAM.length - 2 && t > DW_CAM[i + 1].t) i++;
     const c0 = DW_CAM[i], c1 = DW_CAM[i + 1], p = eio(seg(t, c0.t, c1.t));
     const z = Math.exp(lerp(Math.log(c0.z), Math.log(c1.z), p)), cx = lerp(c0.cx, c1.cx, p), cy = lerp(c0.cy, c1.cy, p);
@@ -232,8 +250,7 @@ at(7.8,0,1.3);rr(20,20,1660,1020,16,'border');
   const SC = SCENES[cfg.scene] || SCENES[ids[0]];
   SC.init(kit);
   window.R = t => SC.render(t, kit);
-  window.R(0);
-  window.__READY__ = true;
 </script>
-<script>if(!new URLSearchParams(location.search).has('capture')){let start=null;function play(now){if(start===null)start=now;window.R(((now-start)/1000)%11);requestAnimationFrame(play)}requestAnimationFrame(play)}</script></body>
+<script src="motion-player.js"></script>
+</body>
 </html>

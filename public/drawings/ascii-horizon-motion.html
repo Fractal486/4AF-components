@@ -67,9 +67,11 @@
 
 .dw-cam{width:1700px}
 #sheet{width:1700px;height:1060px;--sheet:#fff;--ink:#111;--ink2:#444;--ink3:#7a7a7a;--fill:#f3f3f3;--fill2:#e6e6e6;--f:Helvetica,Arial,sans-serif}
-.glyph{font:400 14px monospace;fill:var(--ink2);fill-opacity:.45}
+.glyph{font:400 14px monospace;fill:var(--ink2);fill-opacity:.6}
 .specimen{font:400 20px monospace;fill:var(--ink)}
 </style>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="motion-player.css">
 </head>
 <body>
 <div id="stage"></div>
@@ -148,28 +150,41 @@ function detailRef(cx,cy,r,lbl,lx,ly){mk('circle',{cx:cx,cy:cy,r:r,class:'ph'});
 at(8,0,.85);
 begin('sheet');
 mk('title',{id:'drawing-title'}).textContent='ASCII Horizon — arc construction, character sampling and layer registration';
-const mid={'text-anchor':'middle'};
+const mid={'text-anchor':'middle'}, defs=sv.querySelector('defs');
+const x=490,y=145,w=710,h=335,cx=x+w/2;
+const unit=1.15*Math.min(h,1.1*w),outer=.382*unit,inner=.29*unit;
+const crown=y+.275*h,cy=crown+outer,drop=.031*unit;
 function rule(x1,y1,x2,y2,c='thin'){return mk('line',{x1,y1,x2,y2,class:c})}
 function heading(x,y,s,sub){tx(x,y,s,'vt');tx(x,y+19,sub,'tc')}
 at(8.2,.018,.5);
 notes([[1,'The outer crown fixes the horizon height.'],[2,'Each cell samples light at its center.'],[3,'The atlas runs from sparse to dense.'],[4,'Children sit above the clipped canvas.']]);
 at(6,.03,.55);
-heading(50,230,'Layer registration','Exploded view · common bounds');
-const plane=(y,cls)=>mk('path',{d:'M148 '+y+' l254 34 -69 54 -254 -34 Z',class:cls});
+heading(50,230,'Layer registration','Exploded view · root and canvas share bounds');
+const planeBasis=top=>[254/w,34/w,-69/h,54/h,148,top];
+function plane(top,cls,fill) {
+  const basis=planeBasis(top);
+  const group=document.createElementNS(NS,'g');
+  group.setAttribute('transform','matrix('+basis.join(' ')+')');
+  sv.appendChild(group);
+  const outline=mk('rect',{x:0,y:0,width:w,height:h,class:cls,style:fill?'fill:'+fill:null,'vector-effect':'non-scaling-stroke'});
+  group.appendChild(outline);
+  return {group,outline,basis};
+}
 at(4.45,.12,1);
 this.layers=[plane(419,'well'),plane(352,'obj'),plane(285,'slot')];
 at(6.2,.045,.5);
 rule(148,285,148,419,'cl');rule(333,373,333,507,'cl');
-tx(237,330,'CONTENT SLOT','dt',mid);nb(312,338,4);
-tx(237,399,'WEBGL CANVAS · FILL','dt',mid);
-tx(237,466,'ROOT · BACKGROUND','dt',mid);
+for(const [top,label] of [[285,'CHILDREN'],[352,'CANVAS'],[419,'ROOT']]){
+  const anchorX=148-69/2,anchorY=top+54/2;
+  rule(98,anchorY,anchorX,anchorY,'lead');
+  tx(91,anchorY+4,label,'dt',{'text-anchor':'end'});
+}
+nb(312,338,4);
+tx(50,523,'The dashed plane is available child space.','tc');
 tx(50,543,'The host supplies the size and clips the field.','tc');
-tx(50,561,'A radial CSS glow appears when WebGL is unavailable.','tc');
+tx(50,561,'The root is plain before first paint. WebGL fallback adds a radial CSS glow.','tc');
 
 const planStart=sv.lastElementChild;
-const x=490,y=145,w=710,h=335,cx=x+w/2;
-const unit=1.15*Math.min(h,.9*w),outer=.382*unit,inner=.29*unit;
-const crown=y+.275*h,cy=crown+outer,drop=.031*unit;
 function arcBranch(r,center,side,cls){
   return mk('path',{d:'M'+cx+' '+(center-r)+' A'+r+' '+r+' 0 0 '+(side>0?1:0)+' '+(cx+side*r)+' '+center,class:cls});
 }
@@ -180,14 +195,16 @@ for(const side of [-1,1])arcBranch(inner,cy+drop,side,'thin');
 
 // Snap a schematic exposure of the two cores to the default character grid.
 const chars=' .=+xX0S8#@';
+const clip=mk('clipPath',{id:'glyph-frame'},defs);
+mk('rect',{x,y,width:w,height:h},clip);
+const field=mk('g',{id:'glyph-field','clip-path':'url(#glyph-frame)'},defs);
 function arcSignal(dx,dy,r,width){
   const distance=Math.hypot(dx,dy);
   const top=Math.max(0,-dy/Math.max(1,distance));
   return Math.exp(-Math.abs(distance-r)/width)*top**1.4;
 }
 for(let row=0;row<Math.floor(h/16);row++){
-  at(.75+row*.038,0,.8);
-  const group=mk('g',{});
+  const group=mk('g',{id:'glyph-row-'+row},field);
   for(let col=0;col<Math.floor(w/9);col++){
     const gx=x+Math.floor(w%9/2)+9*(col+.5);
     const gy=y+h-Math.floor(h%16/2)-16*(row+.5);
@@ -200,6 +217,16 @@ for(let row=0;row<Math.floor(h/16);row++){
     if(index)tx(gx,gy+4,chars[index],'glyph',mid,group);
   }
 }
+const planField=document.createElementNS(NS,'g');
+planField.setAttribute('clip-path','url(#glyph-frame)');
+sv.appendChild(planField);
+for(let row=0;row<Math.floor(h/16);row++){
+  at(.75+row*.038,0,.8);
+  const reveal=mk('g',{});
+  mk('use',{href:'#glyph-row-'+row},reveal);
+  planField.appendChild(reveal);
+}
+this.canvasField=mk('use',{href:'#glyph-field',transform:'translate('+(-x)+' '+(-y)+')'},this.layers[1].group);
 at(1.65,.035,.7);
 rr(x,y,w,h,0,'border');
 rule(cx,y-10,cx,y+h+11,'cl');
@@ -219,20 +246,51 @@ sv.appendChild(this.plan);
 at(8.0,.009,.48);
 let ty=table(1250,82,'Frame construction · CSS pixels',[
  ['W','host width','Caller-defined'],['H','host height','Caller-defined'],
- ['U','frame unit','1.15 × min(H, 0.9 × W)'],['H1','crown inset','horizon × H = 0.275 × H by default'],
+ ['U','frame unit','1.15 × min(H, 1.1 × W)'],['H1','crown inset','horizon × H = 0.275 × H by default'],
  ['R1','outer radius','0.382 × U'],['R2','inner radius','0.29 × U'],['S1','center drop','0.031 × U']]);
 at(8.25,.009,.48);
 ty=table(1250,ty,'Character grid · device pixels unless noted',[
- ['P','pixel ratio','min(device pixel ratio, 2)'],['F','font size','15 CSS px · range 4–64'],
+ ['P','pixel ratio','min(device pixel ratio, 2)'],['F','font size','15 CSS px default · range 4–64'],
  ['C1','cell width','max(2, round(0.6 × F × P))'],['C2','cell height','max(2, round(1.05 × F × P))'],
  ['N','atlas slots','11 by default · range 2–24'],['W1','atlas width','N × C1 = 99 at defaults, P = 1']]);
 at(8.55,.01,.48);
 ty=table(1250,ty,'Field response',[
- ['K','ripple count','4 by default · range 0–6'],['T','intro duration','2400 ms by default'],
+ ['K','ripple count','4 by default · range 0–6'],['T','intro duration','intro = 2.4 s (2400 ms)'],
  ['R3','pointer falloff','120 CSS px · Gaussian scale']]);
 heading(1250,ty+5,'Registration','The grid splits the leftover pixels between opposite edges.');
 tx(1250,ty+55,'At P = 1 and F = 15, each cell occupies 9 × 16 device pixels.','tc');
 tx(1250,ty+77,'The atlas uses the resolved monospace font at F × P.','tc');
+tx(1250,ty+98,'Playground ≤ 767 CSS px: 0.75 × the selected fontSize.','tc');
+heading(1250,ty+135,'Portrait host','H > 1.1 × W · centered core section');
+const portraitX=1260,portraitY=ty+177,portraitW=85,portraitH=136;
+const portraitUnit=1.15*Math.min(portraitH,1.1*portraitW);
+const portraitAxis=portraitX+portraitW/2,portraitCrown=portraitY+.275*portraitH;
+rr(portraitX,portraitY,portraitW,portraitH,0,'border');
+rule(portraitAxis,portraitY,portraitAxis,portraitY+portraitH,'cl');
+for(const [radius,center] of [[.382*portraitUnit,portraitCrown+.382*portraitUnit],
+                              [.29*portraitUnit,portraitCrown+(.382+.031)*portraitUnit]]){
+  mk('path',{d:`M${portraitAxis-radius} ${center} a${radius} ${radius} 0 0 1 ${2*radius} 0`,class:'thin'});
+}
+tx(1370,portraitY+46,'U = 1.15 × 1.1 × W','dt');
+tx(1370,portraitY+66,'Host width sets both core radii.','tc');
+tx(1370,portraitY+85,'H1 still follows host height.','tc');
+heading(1250,908,'Intro geometry','Both radii and the inner center drop scale together.');
+const introWidth=146,introHeight=59,introTop=938;
+const introUnit=1.15*introHeight,introOuter=.382*introUnit,introInner=.29*introUnit;
+for(const [left,scale,span,label] of [[1250,.55,.12,'START · CONSTRUCTION'],[1450,1,2,'SETTLED']]){
+  const axis=left+introWidth/2,center=introTop+.275*introHeight+introOuter;
+  const r1=introOuter*scale,r2=introInner*scale,dy=.031*introUnit*scale;
+  rr(left,introTop,introWidth,introHeight,0,'border');
+  rule(axis,introTop+4,axis,introTop+introHeight-4,'cl');
+  for(const [r,offset] of [[r1,0],[r2,dy]]){
+    const distance=-offset*Math.cos(span)+Math.sqrt(r*r-offset*offset*Math.sin(span)**2);
+    const dx=span>Math.PI/2?r:distance*Math.sin(span);
+    const end=span>Math.PI/2?center+offset:center-distance*Math.cos(span);
+    mk('path',{d:`M${axis-dx} ${end} A${r} ${r} 0 0 1 ${axis+dx} ${end}`,class:scale<1?'ph':'thin',style:scale<1?'stroke-dasharray:1.3 1;stroke:var(--ink2)':null});
+  }
+  tx(axis,1013,label,'dts',mid);
+  tx(axis,1030,scale===1?'100% · span ±2.00 rad':'55% · span ±0.12 rad','tc',mid);
+}
 at(8.0,.025,.55);
 rule(50,595,1200,595);
 heading(50,635,'Detail A   /   character cell','Enlarged raster · center sample and glyph placement');
@@ -242,7 +300,7 @@ dimH(gx+2*cw,gx+3*cw,693,gy,gy,'C1');
 dimV(gy,gy+ch,345,gx+5*cw,gx+5*cw,'C2',{side:'r'});
 const sx=gx+2.5*cw,sy=gy+ch/2;
 rule(sx-12,sy,sx+12,sy,'cl');rule(sx,sy-12,sx,sy+12,'cl');
-callout(sx,sy,102,782,'Sample',1);nb(301,876,2);
+callout(sx,sy,162,910,'Sample',-1);nb(301,876,2);
 tx(65,937,'Cell center selects a brightness level.','tc');
 tx(65,958,'Atlas glyphs are centered at 0.50 × C1, 0.54 × C2 from the top left.','tc');
 at(8.35,.02,.55);
@@ -288,19 +346,15 @@ tx(832,960,'Crown separation = R1 − R2 + S1 = 0.123 × U.','tc');
     }
 
     this.plan.style.opacity = 1 - eio(seg(t,4.55,5.25)) + eio(seg(t,7.8,9.25));
-    // Invert each final axonometric basis back to the field-plan rectangle,
-    // then interpolate to identity so the hold matches the printed sheet.
-    this.layers.forEach((layer,index)=>{
-      const y=[419,352,285][index];
-      const det=254*54+69*34;
-      const a=710*54/det, b=-335*34/det, c=710*69/det, d=335*254/det;
-      const flat=[a,b,c,d,490-a*148-c*y,145-b*148-d*y];
-      const u=eio(seg(t,4.45+index*.12,6.35+index*.12));
-      const matrix=flat.map((v,i)=>lerp(v,[1,0,0,1,0,0][i],u));
-      layer.setAttribute('transform','matrix('+matrix.join(' ')+')');
-      layer.style.fillOpacity=eo(seg(t,4.45+index*.12+.55,4.45+index*.12+1.25));
-      layer.setAttribute('vector-effect','non-scaling-stroke');
+    const flat=[1,0,0,1,490,145];
+    this.layers.forEach(({group,outline,basis},index)=>{
+      const start=4.45+index*.12;
+      const progress=eio(seg(t,start,start+1.9));
+      const matrix=flat.map((value,i)=>lerp(value,basis[i],progress));
+      group.setAttribute('transform','matrix('+matrix.join(' ')+')');
+      outline.style.fillOpacity=eo(seg(t,start+.55,start+1.25));
     });
+    this.canvasField.style.opacity=eo(seg(t,4.6,5.25));
   },
 });
 </script>
@@ -309,21 +363,7 @@ tx(832,960,'Crown separation = R1 − R2 + S1 = 0.123 × U.','tc');
   const SC = SCENES[cfg.scene] || SCENES[ids[0]];
   SC.init(kit);
   window.R = t => SC.render(t, kit);
-  window.R(0);
-  window.__READY__ = true;
 </script>
-<style>
-html,body{width:100%;height:100%;overflow:hidden;background:#fff;color:#111;font-family:Helvetica,Arial,sans-serif;color-scheme:light}
-#stage{transform-origin:0 0}#controls{position:fixed;bottom:0;left:0;right:0;display:flex;align-items:center;gap:16px;padding:12px 24px;background:#fff;border-top:1px solid #ddd;font-size:11px;letter-spacing:.06em}
-#controls button{background:#fff;color:#111;border:1px solid #999;border-radius:4px;padding:7px 12px;font:inherit;cursor:pointer}#controls input{flex:1;accent-color:#111}#time{font-variant-numeric:tabular-nums;min-width:68px}
-@media(prefers-reduced-motion:reduce){#controls button{transition:none}}
-</style><div id="controls"><button id="play" aria-label="Play or pause animation">PLAY</button><button id="replay">REPLAY</button><input id="seek" type="range" aria-label="Animation time" min="0" max="11" step="0.01" value="0"><output id="time">0.00 / 11 s</output></div>
-<script>
-const resize=()=>{const scale=Math.min(innerWidth/1920,(innerHeight-58)/1080);stage.style.transform='translate('+((innerWidth-1920*scale)/2)+'px,'+((innerHeight-58-1080*scale)/2)+'px) scale('+scale+')'};addEventListener('resize',resize);resize();
-let clock=0,playing=false,last=0;const seek=document.getElementById('seek'),play=document.getElementById('play'),time=document.getElementById('time');
-function show(){R(clock);seek.value=clock;time.textContent=clock.toFixed(2)+' / 11 s';play.textContent=playing?'PAUSE':'PLAY'}
-play.onclick=()=>{if(clock>=11)clock=0;playing=!playing;last=performance.now();show()};document.getElementById('replay').onclick=()=>{clock=0;playing=true;last=performance.now();show()};seek.oninput=()=>{clock=Number(seek.value);playing=false;show()};
-function tick(now){if(playing){clock=Math.min(11,clock+(now-last)/1000);if(clock>=11)playing=false;show()}last=now;requestAnimationFrame(tick)}
-if(matchMedia('(prefers-reduced-motion:reduce)').matches)clock=11;show();requestAnimationFrame(tick);
-</script></body>
+<script src="motion-player.js"></script>
+</body>
 </html>

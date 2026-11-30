@@ -62,12 +62,23 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
 @media(max-width:760px){.wrap{padding:12px}.tb{grid-template-columns:1fr 1fr}.tb .big{grid-column:1/-1;grid-row:auto}.tb .notes{grid-template-columns:1fr;gap:0}.tb .figs{grid-template-columns:repeat(2,1fr);gap:16px}.figs>div:nth-child(odd){border-left:0;padding-left:0}h1{font-size:32px}.foot{flex-wrap:wrap}}
 @media print{@page{size:A3 landscape;margin:8mm}body{background:#fff}.wrap{max-width:none;padding:0}.tb{margin-bottom:8px}.scroll{overflow:visible}svg{min-width:0}.foot{padding-top:6px}.tb>div{padding:8px 12px}.tb .figs{padding:8px 12px}.tb .notes{line-height:1.6}h1{font-size:32px}}
 </style>
+<style>
+@media print {
+  @page { size: A3 landscape; margin: 8mm }
+  body { margin: 0; background: white }
+  .wrap { box-sizing: border-box; display: flex; flex-direction: column; height: 279mm; max-width: none; padding: 0 }
+  .wrap > .tb, .wrap > .foot { flex: none }
+  .wrap > .scroll { flex: 1; min-height: 0; width: 100% !important; height: auto !important; overflow: visible; box-shadow: none }
+  .scroll .ground, .scroll .dw-cam { height: 100% }
+  .wrap #sheet { display: block; width: 100%; min-width: 0; height: 100% }
+}
+</style>
 </head>
 <body><main class="wrap">
 <header class="tb">
  <div class="big"><div><div class="lbl">UI component · dimensional drawing</div><h1>Tabs</h1></div><div class="v scope">Segment, pill and underline navigation.<br>Orientation, selected layers, corners and overflow.</div></div>
  <div><div class="lbl">Dwg no.</div><div class="v">UI-TABS-001</div></div>
- <div><div class="lbl">Rev</div><div class="v">A · 2026-11-14</div></div>
+ <div><div class="lbl">Rev</div><div class="v">D · 2026-12-01</div></div>
  <div><div class="lbl">Sheets</div><div class="v">1 of 1</div></div>
  <div><div class="lbl">Units</div><div class="v">CSS px · root 16 px</div></div>
  <div><div class="lbl">Scale</div><div class="v">As noted · do not scale</div></div>
@@ -76,7 +87,7 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
 <div class="figs"><div><div class="lbl">H1 · track</div><div class="v">32</div></div><div><div class="lbl">H2 · tab</div><div class="v">28</div></div><div><div class="lbl">S1 · inset</div><div class="v">2</div></div><div><div class="lbl">S5 · panel gap</div><div class="v">16</div></div><div><div class="lbl">R1 / R2 · radius</div><div class="v">8 / 6</div></div><div><div class="lbl">S7 · edge fade</div><div class="v">32</div></div><div><div class="lbl">W · width</div><div class="v">hug / fill</div></div></div>
 </header>
 <div class="scroll" id="static-sheet"></div><div id="stage" hidden></div>
-<footer class="foot"><span>2026-11-14 &nbsp;|&nbsp; UI component reference</span><span>Tabs, architecture &nbsp;|&nbsp; 1</span></footer>
+<footer class="foot"><span>2026-12-01 &nbsp;|&nbsp; UI component reference</span><span>Tabs, architecture &nbsp;|&nbsp; 1</span></footer>
 </main>
 <script>
   const cfg = window.__CFG__ || { w: 1920, h: 1080, bg: '#ffffff' };
@@ -160,16 +171,17 @@ kit.scene('drawing', {
     table=function(x,y,ttl,rows){const ws=[40,130,210],rh=16;tx(x,y-9,ttl,'vt');[['Code','Variable','Value / formula']].concat(rows).forEach((r,i)=>{let xx=x;r.forEach((c,j)=>{rr(xx,y+i*rh,ws[j],rh,0,'thin');tx(xx+6,y+i*rh+11.5,c,i?'tc':'th');xx+=ws[j]})});return y+(rows.length+1)*rh+30};
     const W=470,H=32,k=1.05,PX=620,PY=170,X=v=>PX+v*k,Y=v=>PY+v*k;
     const r=(x,y,w,h,rx,c,l)=>{rr(X(x),Y(y),w*k,h*k,rx*k,c);if(l)slotLabel(X(x),Y(y),w*k,h*k,l)};
+    const chip={x:2,y:2,w:154,h:28,r:6}, shadow={side:4,top:2,bottom:6};
     const plan=mk('g',{});this.plan=plan;sv=plan;
     at(-.25,0,1.55);r(0,0,W,H,8,'well');
-    at(.25,0,.85);r(2,2,154,28,6,'obj');
+    at(.25,0,.85);r(chip.x,chip.y,chip.w,chip.h,chip.r,'obj');
     at(.7,.08,.5);r(12,6,134,20,0,'slot','LABEL SLOT · HUG');
     at(1.3,.03,.5);dimV(Y(0),Y(32),X(-28),X(0),X(0),'H1',{side:'l'});rad(X(0),Y(0),8*k,'tl','R1',22);
-    at(1.7,.03,.45);dimH(X(2),X(12),Y(52),Y(30),Y(26),'S3',{dx:-10});dimH(X(12),X(146),Y(52),null,Y(26),'HUG');dimH(X(146),X(156),Y(52),null,Y(30),'S3',{dx:10});
+    at(1.7,.03,.45);dimH(X(2),X(12),Y(-25),Y(2),Y(6),'S3',{dx:-10});dimH(X(12),X(146),Y(-25),null,Y(6),'HUG');dimH(X(146),X(156),Y(-25),null,Y(2),'S3',{dx:10});
     at(2.65,.06,.55);r(158,2,154,28,6,'slot','LABEL SLOT · HUG');r(314,2,154,28,6,'slot','LABEL SLOT · HUG');
-    at(3.0,.02,.5);dimH(X(0),X(W),Y(-45),Y(0),Y(0),'W · HUG / MAX 100%');dimV(Y(2),Y(30),X(W+25),X(W),X(W),'H2',{side:'r'});dimH(X(156),X(158),Y(75),Y(30),Y(30),'S2');
-    at(3.35,.03,.45);line(X(-12),Y(16),X(W+12),Y(16),'cl');nb(X(390),Y(-20),1);detailRef(X(3),Y(3),17,'DETAIL A',X(86),Y(-13));
-    at(3.6,.04,.5);r(0,48,W,126,0,'slot','PANEL SLOT · FILL · HEIGHT HUG');nb(X(155),Y(-20),3);dimV(Y(32),Y(48),X(-28),X(0),X(0),'S5',{side:'l'});nb(X(430),Y(100),2);title(X(W/2),Y(210),'Horizontal segment · plan','Scale 1.05:1 · md default · all widths schematic');
+    at(3.0,.02,.5);dimH(X(0),X(W),Y(-63),Y(0),Y(0),'W · HUG / MAX 100%');dimV(Y(2),Y(30),X(W+25),X(W),X(W),'H2',{side:'r'});dimH(X(312),X(314),Y(-25),Y(2),Y(2),'S2');
+    at(3.35,.03,.45);[[-12,29],[129,185],[285,341],[441,W+12]].forEach(([a,b])=>line(X(a),Y(16),X(b),Y(16),'cl'));nb(X(390),Y(-20),1);detailRef(X(3),Y(3),17,'DETAIL A',X(-42),Y(-46));
+    at(3.6,.04,.5);r(0,48,W,126,0,'slot','PANEL SLOT · FILL · HEIGHT HUG');nb(X(220),Y(-25),3);dimV(Y(32),Y(48),X(-28),X(0),X(0),'S5',{side:'l'});nb(X(430),Y(100),2);title(X(W/2),Y(210),'Horizontal segment · plan','Scale 1.05:1 · md default · all widths schematic');
     sv=sheetGroup;
     // Lift copies from the actual plan origin; physical z separation is schematic.
     const sc=.85,TX=90,TY=685,gap=43,ia=.94*sc,ib=.17*sc,ic=-.34*sc,id=.47*sc;
@@ -177,40 +189,46 @@ kit.scene('drawing', {
     this.flat=[k,0,0,k,PX,PY];this.iso=[ia,ib,ic,id,TX,TY];this.morph=[];
     noreg=1;const mg=(z,a)=>{let g=mk('g',{});this.morph.push({g,z,a});return g};
     let q=mg(0,4.9);rr(0,0,W,H,8,'well',q);
-    q=mg(gap,5.0);rr(1,0,156,36,6,'hs',q).setAttribute('fill',HAT);
-    q=mg(gap*2,5.1);rr(2,2,154,28,6,'obj',q);
+    q=mg(gap,5.0);rr(chip.x-shadow.side,chip.y-shadow.top,chip.w+2*shadow.side,chip.h+shadow.top+shadow.bottom,chip.r+shadow.side,'hs',q).setAttribute('fill',HAT);
+    q=mg(gap*2,5.1);rr(chip.x,chip.y,chip.w,chip.h,chip.r,'obj',q);
     q=mg(gap*3,5.2);[2,158,314].forEach(x=>rr(x,2,154,28,6,'slot',q));
     q=mg(gap*4,5.3);[12,168,324].forEach(x=>rr(x,6,134,20,0,'slot',q));
     noreg=0;at(6.65,.025,.4);[[0,0],[W,0],[W,H],[0,H]].forEach(([x,y])=>{let a=P(x,y,0),b=P(x,y,gap*4);line(...a,...b,'ph')});
-    at(6.9,.025,.45);[[0,'TRACK · MUTED'],[gap,'SHADOW · DEFAULT ONLY'],[gap*2,'INDICATOR · Z 0'],[gap*3,'TAB HIT BOXES · Z 10'],[gap*4,'LABEL / ICON / COUNT']].forEach(([z,l])=>{let p=P(W,H,z);line(...p,p[0]+18,p[1],'lead');tx(p[0]+26,p[1]+3,l,'dts',{'text-anchor':'start'})});title(253,778,'Exploded selection layers','Axonometric · z gaps schematic · labels stay above indicator');
+    at(6.9,.025,.45);[[0,W,16,'TRACK · MUTED'],[gap,chip.x+chip.w+shadow.side,16,'SHADOW · DEFAULT ONLY'],[gap*2,chip.x+chip.w,16,'INDICATOR · Z 0'],[gap*3,468,16,'TAB HIT BOXES · Z 10'],[gap*4,458,16,'LABEL / ICON / COUNT']].forEach(([z,x,y,l])=>{let p=P(x,y,z);line(...p,p[0]+18,p[1],'lead');tx(p[0]+26,p[1]+3,l,'dts',{'text-anchor':'start'})});title(253,778,'Exploded selection layers','Axonometric · z gaps schematic · labels stay above indicator');
     // Sheet and notes.
     at(7.65,0,1);rr(20,20,1660,1020,16,'border');
-    at(8.1,.008,.4);notes([[1,'Segment / pill tracks hug; underline fills.'],[2,'Panels stay mounted; hidden panels leave flow.'],[0,'Base primitive owns selection and arrow keys.'],[3,'Selected indicator measures actual tab bounds.'],[4,'Vertical list stacks; panel flexes beside it.'],[5,'Only hidden edges fade; scrolling reveals tabs.'],[0,'WIDTHS AND CONTENT HEIGHTS ARE SCHEMATIC.'],[0,'SM / MD TABLE VALUES FOLLOW ROOT 16PX.']]);
+    at(8.1,.008,.4);notes([[1,'Horizontal underline fills; other lists hug.'],[2,'Panels stay mounted by default; hidden panels leave flow.'],[0,'Base primitive owns selection and arrow keys.'],[3,'Selected indicator measures actual tab bounds.'],[4,'Vertical list stacks; panel flexes beside it.'],[5,'Only hidden edges fade; scrolling reveals tabs.'],[0,'WIDTHS AND CONTENT HEIGHTS ARE SCHEMATIC.'],[0,'SM / MD TABLE VALUES FOLLOW ROOT 16PX.']]);
     // Detail A: genuinely concentric source corners at 4x, default and outline.
     at(8.3,.012,.4);let ax=650,ay=465,ak=4;
     function corner(x,y,outer,inset,inner,label){let c=x+outer*ak,d=y+outer*ak;mk('path',{d:`M${x},${y+75} V${d} A${outer*ak},${outer*ak} 0 0 1 ${c},${y} H${x+130}`,class:'obj',style:'fill:none'});mk('path',{d:`M${x+inset*ak},${y+75} V${d} A${inner*ak},${inner*ak} 0 0 1 ${c},${y+inset*ak} H${x+130}`,class:'thin'});line(c-7,d,c+7,d,'cl');line(c,d-7,c,d+7,'cl');tx(x+50,y+65,label,'dt');}
     corner(ax,ay,8,2,6,'R2 = R1 − S1');corner(ax+260,ay,8,4,4,'R4 = R1 − B − S8');mk('path',{d:`M${ax+264},${ay+75} V${ay+32} A28,28 0 0 1 ${ax+292},${ay+4} H${ax+390}`,class:'thin'});
     dimH(ax,ax+8,ay+98,ay+75,ay+75,'S1',{dx:-6});dimH(ax+260,ax+264,ay+98,ay+75,ay+75,'B',{dx:-13});dimH(ax+264,ax+276,ay+98,null,ay+75,'S8',{dx:11});
     title(ax+65,ay+132,'Detail A · default','Scale 4:1 · md');title(ax+325,ay+132,'Outline corner','Scale 4:1 · md');
-    at(8.35,.01,.4);const ix=660,iy=425;rr(ix,iy,430,28,6,'obj');xbox(ix+10,iy+6,16,16);rr(ix+32,iy+4,250,20,0,'slot');slotLabel(ix+32,iy+4,250,20,'LABEL SLOT · HUG');rr(ix+290,iy+4,128,20,0,'slot');slotLabel(ix+290,iy+4,128,20,'COUNT · HUG');dimH(ix+10,ix+26,iy-15,iy+6,iy+6,'I1');dimH(ix+26,ix+32,iy-15,null,iy+4,'S6',{dx:7});tx(ix+305,iy-11,'S6 + 2 = 8','dt');
+    at(8.35,.01,.4);const ix=660,iy=425;rr(ix,iy,430,28,6,'obj');xbox(ix+10,iy+6,16,16);rr(ix+32,iy+4,250,20,0,'slot');slotLabel(ix+32,iy+4,250,20,'LABEL SLOT · HUG');rr(ix+290,iy+4,128,20,0,'slot');slotLabel(ix+290,iy+4,128,20,'COUNT · HUG');dimH(ix+10,ix+26,iy-15,iy+6,iy+6,'I1');dimH(ix+26,ix+32,iy-15,null,iy+4,'S6',{dx:7});tx(ix+430,iy-10,'S6 + 2 = 8','dt');
     // Scale family: widths are deliberately identical schematic slots.
     at(8.4,.012,.4);const bx=650,by=685;
     [['SEGMENT',32,8,2,28,6],['PILL',40,20,4,32,16],['UNDERLINE',32,0,0,32,0]].forEach(([name,h,rad,pad,th,tr],i)=>{let xx=bx+i*177;rr(xx,by,150,h,rad,i===2?'ph':'well');if(i<2)rr(xx+pad,by+pad,70,th,tr,'obj');else {line(xx,by+h,xx+150,by+h);rr(xx+6,by+h-1.5,58,1.5,0,'hug')};slotLabel(xx+pad,by+pad,70,th,'LABEL');slotLabel(xx+76,by+pad,70,th,'LABEL');title(xx+75,by+68,name,'MD · HEIGHT '+(i===0?'H1':i===1?'H3':'H4'))});
     at(8.5,.005,.35);lines(650,790,['DEFAULT: RAISED SURFACE CHIP ON MUTED TRACK','SOLID: BACKGROUND CHIP ON BORDER-TONE TRACK; NO SHADOW','OUTLINE: BORDERED TRACK + MUTED CHIP; UNDERLINE IGNORES APPEARANCE']);
     // Vertical architecture and overflow.
-    at(8.5,.009,.4);const vx=70,vy=840;rr(vx,vy,120,126,8,'well');for(let j=0;j<3;j++){rr(vx+2,vy+2+j*42,116,38,6,j===0?'obj':'slot');slotLabel(vx+2,vy+2+j*42,116,38,'LABEL · HUG')};rr(vx+136,vy,230,126,0,'slot');slotLabel(vx+136,vy,230,126,'PANEL SLOT · FLEX');dimH(vx+120,vx+136,vy-20,vy,vy,'S5');nb(vx+378,vy+66,4);title(vx+183,vy+156,'Vertical · orientation','Schematic · rows stretch across track; heights are content-led');
-    const ox=650,oy=866;rr(ox,oy,480,40,20,'well');for(let j=0;j<4;j++){rr(ox+4+j*118,oy+4,114,32,16,j===1?'obj':'slot');slotLabel(ox+4+j*118,oy+4,114,32,'LABEL SLOT')};mk('rect',{x:ox,y:oy,width:32,height:40,class:'hs',fill:HAT});mk('rect',{x:ox+448,y:oy,width:32,height:40,class:'hs',fill:HAT});dimH(ox,ox+32,oy-23,oy,oy,'S7');dimH(ox+448,ox+480,oy-23,oy,oy,'S7');nb(ox+240,oy-16,5);title(ox+240,oy+74,'Overflow · constrained list','S7 fades + blur F1 · horizontal x / vertical y · scrollbars hidden');
+    at(8.5,.009,.4);const vx=70,vy=840;const trackWidth=120, tabHeight=32, tabGap=4;
+    for(let j=0;j<3;j++){const y=vy+j*(tabHeight+tabGap);rr(vx,y,trackWidth,tabHeight,0,'slot');slotLabel(vx,y,trackWidth,tabHeight,'LABEL · HUG')}
+    const edge=vx+trackWidth;line(edge,vy,edge,vy+3*tabHeight+2*tabGap,'thin');rr(edge-1.5,vy+4,1.5,20,0,'arrow');
+    rr(vx+136,vy,230,126,0,'slot');slotLabel(vx+136,vy,230,126,'PANEL SLOT · FLEX');dimH(vx+120,vx+136,vy-20,vy,vy,'S5');nb(vx+378,vy+66,4);title(vx+183,vy+156,'Vertical · underline','MD · marker on inline-end · panel flexes beside the list');
+    const ox=650,oy=866;rr(ox,oy,480,40,20,'well');
+    noreg=1;const clip=mk('clipPath',{id:'overflow-window'},d);rr(ox,oy,480,40,20,'',clip);noreg=0;
+    const strip=mk('g',{'clip-path':'url(#overflow-window)'});
+    for(let j=0;j<5;j++){const x=ox-52+j*118;rr(x,oy+4,114,32,16,j===2?'obj':'slot',strip);if(j>0&&j<4)slotLabel(x,oy+4,114,32,'LABEL SLOT',null,strip)};mk('rect',{x:ox,y:oy,width:32,height:40,class:'hs',fill:HAT},strip);mk('rect',{x:ox+448,y:oy,width:32,height:40,class:'hs',fill:HAT},strip);dimH(ox,ox+32,oy-23,oy,oy,'S7');dimH(ox+448,ox+480,oy-23,oy,oy,'S7');nb(ox+240,oy-16,5);title(ox+240,oy+74,'Overflow · constrained list','S7 fades + blur F1 · horizontal x / vertical y · scrollbars hidden');tx(ox+240,oy+105,'PARTIAL LABELS OMITTED AT FADED EDGES','dts',{'text-anchor':'middle'});
     // Tiny shadow footprint; hatched geometric envelope is not an opaque shadow.
     at(8.35,.01,.4);const ex=90,ey=310;rr(ex-12,ey-6,274,108,23,'env');mk('rect',{x:ex-12,y:ey-6,width:274,height:108,rx:23,class:'hs',fill:HAT});rr(ex,ey,250,84,18,'obj');slotLabel(ex,ey,250,84,'SELECTED CHIP');dimV(ey-6,ey,ex+282,ex+262,ex+250,'E1',{side:'r'});dimV(ey+84,ey+102,ex+282,ex+250,ex+262,'E3',{side:'r'});dimH(ex-12,ex,ey+126,ey+102,ey+84,'E2',{dx:-6});title(253,ey+158,'Indicator shadow envelope','Scale 3:1 · nominal blur envelope · default appearance');
     at(8.6,.001,.3);let yy=table(1240,70,'Spacing · SM / MD',[
       ['S1','segment inset','2 / 2'],['S2','segment gap','2 / 2'],['S3','segment pad-x','8 / 10'],['S4','segment pad-y','4 / 4'],['S5','list → panel','16 / 16'],['S6','icon / count gap','6; count adds 2 = 8'],['S7','hidden edge fade','32'],['F1','edge backdrop blur','1.5'],['S8','outline seg inset/gap','3 / 3'],['S9','pill inset / gap','2 / 4'],['S10','pill pad-x / pad-y','10 / 14; y = 6'],['S11','underline pad-x','6 / 10'],['S12','underline top/bottom','2 + 4 / 4 + 8'],['S13','outline seg pad-x / y','10 / 12; y = 3'],['S14','outline pill pad-y','5 / 5']]);
     at(8.7,.001,.3);yy=table(1240,yy,'Sizes · nominal CSS pixels',[
-      ['H0','text line box','16 / 20'],['H1','segment track','H0+2·S4+2·S1 = 28 / 32'],['H2','segment tab','H0+2·S4 = 24 / 28'],['H3','pill track','H0+12+2·S9 = 32 / 40'],['H4','underline track','H0+S12 = 22 / 32'],['H5','outline segment','H0+6+2·S8+2·B = 30 / 34'],['I1','default icon','14 / 16'],['W','track width','HUG; underline FILL'],['T1','Tab hit area','Drawn tab width × height'],['B','outline / rule','1'],['L1','underline thickness','1 / 1.5'],['L2','label overhang','2 / 4']]);
+      ['H0','text line box','16 / 20'],['H1','segment track','H0+2·S4+2·S1 = 28 / 32'],['H2','segment tab','H0+2·S4 = 24 / 28'],['H3','pill track','H0+12+2·S9 = 32 / 40'],['H4','underline track','H0+S12 = 22 / 32'],['H5','outline segment','H0+6+2·S8+2·B = 30 / 34'],['I1','default icon','14 / 16'],['W','track width','Horizontal underline FILL; otherwise HUG'],['T1','Tab hit area','Drawn tab width × height'],['B','outline / rule','1'],['L1','underline thickness','1 / 1.5'],['L2','label overhang','2 / 4']]);
     at(8.8,.001,.3);yy=table(1240,yy,'Radius / selection geometry',[
       ['R1','segment track','7 / 8'],['R2','default segment tab','R1 − S1 = 5 / 6'],['R4','outline segment tab','R1 − B − S8 = 3 / 4'],['R5','horizontal pill','h ÷ 2 (effective)'],['R6','vertical pill track','16 / 20'],['A1','indicator position','active tab left / top'],['A2','indicator size','active tab width / height']]);
     at(8.9,.001,.3);yy=table(1240,yy,'Shadow · light default chip · offset / blur / spread',[
       ['SH0','Ring','0 / 0 / 1 · Y / BL / SP'],['SH1','Lift','1 / 2 / −1'],['SH2','Ambient','2 / 4 / 0'],['E1','top envelope','max(BL+SP−Y) = 2'],['E2','side envelope','max(BL+SP) = 4'],['E3','bottom envelope','max(BL+SP+Y) = 6']]);
-    at(9,.001,.3);lines(1240,yy+3,['SOURCE: TABS.TSX + TABS.VARIANTS.TS','THEME: GLOBALS.CSS · MOTION.TS','LIVE: MD SEGMENT 32 / 28 PX; ROOT 16PX','UNDERLINE WIDTH = A2.width − 2·(S11−L2)','PANEL SIZE FOLLOWS CONTENT AND HOST; HIT AREA FOLLOWS THE TAB.']);
+    at(9,.001,.3);lines(1240,yy+3,['SOURCE: TABS.TSX + TABS.VARIANTS.TS','THEME: GLOBALS.CSS · MOTION.TS','LIVE: MD SEGMENT 32 / 28 PX; ROOT 16PX','HORIZONTAL MARKER WIDTH = A2.width − 2·(S11−L2)','VERTICAL MARKER HEIGHT = A2.height − TOP/BOTTOM PADDING (S12)']);
     at(8.7,.005,.35);lines(650,995,['INDICATOR: TRANSLATE 450 ms; SIZE 300 ms · LABEL COLOR 300 ms','PANEL: OPACITY + Y 4 → 0, 150 ms · REDUCED MOTION: JS 0 / CSS NONE']);
   },
   render(t) {

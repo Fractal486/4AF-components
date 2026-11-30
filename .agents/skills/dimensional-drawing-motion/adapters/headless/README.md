@@ -26,12 +26,12 @@ node render.mjs --scene ../../templates/scene-dialog.js --css ../../templates/ba
 
 | flag | default | |
 |---|---|---|
-| `--scene` | required | scene file (`kit.scene(id, { init, render })`) |
+| `--scene` / `--url` | one required | scene file (`kit.scene(id, { init, render })`) or served motion HTML URL |
 | `--css` | none | stylesheet for the stage (`templates/base.css`) |
 | `--out` | `out.mp4` | MP4, or PNG with `--still` |
 | `--duration` | `11` | seconds |
 | `--fps` | `60` | 30 renders twice as fast |
-| `--width` / `--height` | `1920` / `1080` | stage size |
+| `--width` / `--height` | `1920` / `1080` | output dimensions in pixels. A URL export scales and centers the complete stage, leaving margins when the aspect ratios differ. |
 | `--bg` | `#ffffff` | background |
 | `--still <t>` | | render a single frame at time `t` |
 | `--crf` | `16` | x264 quality (lower = bigger, sharper) |
@@ -40,3 +40,14 @@ node render.mjs --scene ../../templates/scene-dialog.js --css ../../templates/ba
 Set `CHROMIUM_PATH` to use an existing Chrome/Chromium instead of the downloaded one.
 
 The reference scene was verified with Playwright 1.65.1, Chromium 159 and ffmpeg 9.0.2.
+
+## Rendering a repository drawing
+
+With the site running locally, pass its motion HTML URL to capture the checked-in scene. The renderer requests the unscaled stage, seeks each frame, and replaces the MP4 after encoding succeeds. From the repository root:
+
+```bash
+node .agents/skills/dimensional-drawing-motion/adapters/headless/render.mjs \
+  --url http://localhost:3000/drawings/button-motion.html \
+  --out public/drawings/button-motion.mp4
+node scripts/measure-films.mjs
+```

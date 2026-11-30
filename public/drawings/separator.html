@@ -59,15 +59,26 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
 .nt{font-size:10.5px;letter-spacing:.035em}.source{font:400 10px var(--f);fill:var(--ink2)}
 .accent-free{fill:#555;stroke:var(--ink);stroke-width:1}.faint{fill:#fafafa;stroke:#aaa;stroke-width:.55}
 .rule{stroke:#ccc;stroke-width:.55}.white-label{font:400 9px var(--f);fill:#fff;letter-spacing:.08em}
-@media(max-width:760px){.wrap{padding:12px}.tb{grid-template-columns:1fr 1fr}.tb .big{grid-column:1/-1;grid-row:auto}.tb .notes{grid-template-columns:1fr;gap:0}.tb .figs{grid-template-columns:repeat(2,1fr);gap:16px}.figs>div:nth-child(odd){border-left:0;padding-left:0}h1{font-size:32px}.foot{flex-wrap:wrap}}
+@media(max-width:900px){.wrap{padding:12px}.tb{grid-template-columns:1fr 1fr}.tb .big{grid-column:1/-1;grid-row:auto}.tb .notes{grid-template-columns:1fr;gap:0}.tb .figs{grid-template-columns:repeat(2,1fr);gap:16px}.figs>div:nth-child(odd){border-left:0;padding-left:0}h1{font-size:32px}.foot{flex-wrap:wrap}}
 @media print{@page{size:A3 landscape;margin:8mm}body{background:#fff}.wrap{max-width:none;padding:0}.tb{margin-bottom:8px}.scroll{overflow:visible}svg{min-width:0}.foot{padding-top:6px}.tb>div{padding:8px 12px}.tb .figs{padding:8px 12px}.tb .notes{line-height:1.6}h1{font-size:32px}}
+</style>
+<style>
+@media print {
+  @page { size: A3 landscape; margin: 8mm }
+  body { margin: 0; background: white }
+  .wrap { box-sizing: border-box; display: flex; flex-direction: column; height: 279mm; max-width: none; padding: 0 }
+  .wrap > .tb, .wrap > .foot { flex: none }
+  .wrap > .scroll { flex: 1; min-height: 0; width: 100% !important; height: auto !important; overflow: visible; box-shadow: none }
+  .scroll .ground, .scroll .dw-cam { height: 100% }
+  .wrap #sheet { display: block; width: 100%; min-width: 0; height: 100% }
+}
 </style>
 </head>
 <body><main class="wrap">
 <header class="tb">
  <div class="big"><div><div class="lbl">UI component · dimensional drawing</div><h1>Separator</h1></div><div class="v scope">Hairline, label composition, alignment and orientation.<br>Intrinsic label geometry within caller-owned extents.</div></div>
  <div><div class="lbl">Dwg no.</div><div class="v">UI-SEP-001</div></div>
- <div><div class="lbl">Rev</div><div class="v">A · 2026-11-14</div></div>
+ <div><div class="lbl">Rev</div><div class="v">D · 2026-12-01</div></div>
  <div><div class="lbl">Sheets</div><div class="v">1 of 1</div></div>
  <div><div class="lbl">Units</div><div class="v">CSS px · root 16 px</div></div>
  <div><div class="lbl">Scale</div><div class="v">As noted · do not scale</div></div>
@@ -76,7 +87,7 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
  <div class="figs"><div><div class="lbl">B · hairline</div><div class="v">1 / .5 / .333333</div></div><div><div class="lbl">S1 · label gap</div><div class="v">12</div></div><div><div class="lbl">S2 · icon gap</div><div class="v">6</div></div><div><div class="lbl">L1 · line minimum</div><div class="v">16</div></div><div><div class="lbl">I1 · label icon</div><div class="v">14</div></div><div><div class="lbl">H1 · text line</div><div class="v">≈16</div></div><div><div class="lbl">W · width</div><div class="v">parent fill</div></div></div>
 </header>
 <div class="scroll"><svg id="sheet" viewBox="0 0 1700 1060" role="img" aria-labelledby="drawing-title drawing-desc"></svg></div>
-<footer class="foot"><span>2026-11-14 &nbsp;|&nbsp; UI component reference</span><span>Separator, architecture &nbsp;|&nbsp; 1</span></footer>
+<footer class="foot"><span>2026-12-01 &nbsp;|&nbsp; UI component reference</span><span>Separator, architecture &nbsp;|&nbsp; 1</span></footer>
 </main>
 <script>
 (()=>{
@@ -125,16 +136,16 @@ at(2.2,.025,.5);
 dimH(560,1200,110,210,210,'W · FILL');
 line(880,135,880,265,'cl');
 dimH(560,796,260,210,210,'L2 · FLEX');dimH(820,940,260,226,226,'HUG');dimH(964,1200,260,210,210,'L2 · FLEX');
-nb(1185,190,1);detailRef(785,210,18,'DETAIL B',743,310);detailRef(899,210,24,'DETAIL A',975,260);
+nb(1185,190,1);detailRef(785,210,18,'DETAIL B',743,310);detailRef(899,210,24,'DETAIL A',953,303);
 title(880,68,'Horizontal · centered label','SCALE 2:1 · HUG WIDTH IS SCHEMATIC');
 at(2.6,.03,.5);
 line(560,365,1200,365,'cut');dimH(560,1200,337,365,365,'W · FILL');callout(1000,365,1030,400,'B');
 title(770,401,'Plain separator','SCALE 2:1 · NO CHILDREN');
 at(3,.025,.5);
 rr(560,474,120,32,0,'slot');slotLabel(560,474,120,32,'LABEL · HUG');line(704,490,1200,490,'cut');
-dimH(680,704,452,474,490,'S1');tx(560,530,'START · BEFORE LINE HIDDEN','dts');tx(1000,530,'AFTER · FLEX','dts');
+dimH(680,704,452,474,490,'S1');tx(560,530,'START · BEFORE LINE HIDDEN','dts');nb(546,526,2);tx(1000,530,'AFTER · FLEX','dts');
 rr(1080,564,120,32,0,'slot');slotLabel(1080,564,120,32,'LABEL · HUG');line(560,580,1056,580,'cut');
-dimH(1056,1080,618,580,596,'S1',{below:true});tx(560,618,'BEFORE · FLEX','dts');tx(1080,640,'END','dts');
+dimH(1056,1080,618,580,596,'S1',{below:true});tx(560,618,'BEFORE · FLEX','dts');tx(1080,640,'END · AFTER LINE HIDDEN','dts',{'text-anchor':'end'});nb(1094,636,2);
 // Details, orientation and variables resolve with the full sheet.
 at(8.3,.006,.32);
 tx(50,58,'NOTES:','nth');tx(112,58,'(UNLESS OTHERWISE SPECIFIED)','nt');
@@ -147,7 +158,7 @@ nb(411,829,3);title(220,825,'Detail B · density thresholds','ENLARGED · CSS TH
 lines(50,999,['AT 1× / 2× / 3×: ONE DEVICE PIXEL.'],'dts');
 // Label interior at 4:1, source icon and label line height.
 at(8.9,.012,.35);
-nb(1060,695,2);title(785,716,'Detail A · label composition','SCALE 4:1 · NO FIXED LABEL WIDTH');
+title(785,716,'Detail A · label composition','SCALE 4:1 · NO FIXED LABEL WIDTH');
 rr(620,780,290,64,0,'slot');cross(620,784,56,56);rr(700,780,210,64,0,'slot');slotLabel(700,780,210,64,'TEXT SLOT · HUG / WRAPS');
 dimH(620,676,758,784,784,'I1');dimH(676,700,873,840,844,'S2',{below:true});dimV(780,844,940,910,910,'H1',{side:'r'});
 lines(620,928,['LABEL: MIN-WIDTH 0 · MAX-WIDTH 100%','FLEX ITEMS CENTERED · WRAP ANYWHERE','DIRECT SVG CHILDREN NEVER SHRINK']);
@@ -161,7 +172,7 @@ at(8.7,.003,.3);
 let yy=table(1300,85,'Spacing + size',[
  ['S1','label-gap','12'],['S2','icon-gap','6'],['L1','line-min','16'],['I1','label-icon','14'],['H1','text-line','12 × 1.3333 ≈ 16'],['F1','label-type','12'],['W','horizontal-w','100% parent'],['H2','vertical-h','Stretches to parent']]);
 yy=table(1300,yy,'Hairline density',[
- ['D1','default density','< 2 dppx'],['D2','density step','≥ 2 dppx'],['D3','density step','≥ 3 dppx'],['B','line-thickness','D1: 1 / D2: .5'],['B','line-thickness','D3: .333333']]);
+ ['D1','default density','< 2 dppx'],['D2','density band','2 ≤ dppx < 3'],['D3','density step','≥ 3 dppx'],['B','line-thickness','D1: 1 / D2: .5'],['B','line-thickness','D3: .333333']]);
 yy=table(1300,yy,'Composition + constraints',[
  ['L2','center-line','(W − HUG − 2·S1) ÷ 2'],['L3','edge-line','W − HUG − S1'],['R1','radius','0'],['S3','root-padding','0'],['V1','outer clearance','Caller-defined'],['H3','rich-label-h','Content-sized (HUG)']]);
 lines(1300,yy+7,['SOURCE: SEPARATOR.TSX + VARIANTS','ROOT 16 PX · DEFAULT THEME SPACING','TYPE LINE-HEIGHT ROUNDED FOR LEGIBILITY','NO INTERACTION HIT-AREA CONTRACT'], 'dts',18);
@@ -177,7 +188,10 @@ let q=mg(gap,5.1);line(0,8,118,8,'cut',q);line(202,8,320,8,'cut',q);
 q=mg(gap*2,5.25);rr(130,0,60,16,0,'slot',q);
 
 at(6.7,.04,.45);
-[[0,'ROOT · TRANSPARENT FLEX'],[gap,'LINE SPANS · FLEX'],[gap*2,'LABEL · HUG']].forEach(([z,label])=>{const p=P(0,8,z);line(65,p[1],p[0]-8,p[1],'lead');tx(65,p[1]-10,label,'dts')});
+[[0,0,'ROOT · TRANSPARENT FLEX'],[gap,0,'LINE SPANS · FLEX'],[gap*2,130,'LABEL · HUG']].forEach(([z,x,label])=>{
+ const [edgeX,edgeY]=P(x,8,z);
+ line(65,edgeY,edgeX,edgeY,'lead');tx(65,edgeY-10,label,'dts');
+});
 [[0,0],[320,16]].forEach(([x,y])=>{const p1=P(x,y,0),p2=P(x,y,gap*2);line(p1[0],p1[1],p2[0],p2[1],'ph')});
 title(270,735,'Construction exploded','AXONOMETRIC · VERTICAL OFFSETS SCHEMATIC');
 

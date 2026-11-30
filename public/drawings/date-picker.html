@@ -62,21 +62,32 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
 @media(max-width:760px){.wrap{padding:12px}.tb{grid-template-columns:1fr 1fr}.tb .big{grid-column:1/-1;grid-row:auto}.tb .notes{grid-template-columns:1fr;gap:0}.tb .figs{grid-template-columns:repeat(2,1fr);gap:16px}.figs>div:nth-child(odd){border-left:0;padding-left:0}h1{font-size:32px}.foot{flex-wrap:wrap}}
 @media print{@page{size:A3 landscape;margin:8mm}body{background:#fff}.wrap{max-width:none;padding:0}.tb{margin-bottom:8px}.scroll{overflow:visible}svg{min-width:0}.foot{padding-top:6px}.tb>div{padding:8px 12px}.tb .figs{padding:8px 12px}.tb .notes{line-height:1.6}h1{font-size:32px}}
 </style>
+<style>
+@media print {
+  @page { size: A3 landscape; margin: 8mm }
+  body { margin: 0; background: white }
+  .wrap { box-sizing: border-box; display: flex; flex-direction: column; height: 279mm; max-width: none; padding: 0 }
+  .wrap > .tb, .wrap > .foot { flex: none }
+  .wrap > .scroll { flex: 1; min-height: 0; width: 100% !important; height: auto !important; overflow: visible; box-shadow: none }
+  .scroll .ground, .scroll .dw-cam { height: 100% }
+  .wrap #sheet { display: block; width: 100%; min-width: 0; height: 100% }
+}
+</style>
 </head>
 <body><main class="wrap">
 <header class="tb">
  <div class="big"><div><div class="lbl">UI component · dimensional drawing</div><h1>Date picker</h1></div><div class="v scope">Trigger, calendar, alternate picker, placement and layers.<br>Single, multiple and range selection share one month.</div></div>
  <div><div class="lbl">Dwg no.</div><div class="v">UI-DATE-001</div></div>
- <div><div class="lbl">Rev</div><div class="v">B · 2026-11-14</div></div>
+ <div><div class="lbl">Rev</div><div class="v">E · 2026-12-01</div></div>
  <div><div class="lbl">Sheets</div><div class="v">1 of 1</div></div>
  <div><div class="lbl">Units</div><div class="v">CSS px · root 16 px</div></div>
  <div><div class="lbl">Scale</div><div class="v">As noted · do not scale</div></div>
  <div><div class="lbl">Source</div><div class="v">Local component source<br>+ measured browser layout</div></div>
  <div class="notes"><div><strong>Notes: <span>(unless otherwise specified)</span></strong><ol><li>Use variable tables; screen and printed sizes are not authoritative.</li><li>Dimensions use border-box geometry. Slots replace all real content.</li><li>HUG widths are schematic; FLEX takes remaining space; FILL spans its parent.</li></ol></div><div><strong aria-hidden="true">&nbsp;</strong><ol start="4"><li>Baseline: light theme, default spacing, settled motion and one month.</li><li>Nominal dimensions round browser subpixels. Formulas describe the source.</li><li>Grayscale distinguishes structural layers.</li></ol></div></div>
- <div class="figs"><div><div class="lbl">W · panel width</div><div class="v">7·z1 + 2·s1 + 2·b</div></div><div><div class="lbl">Z1 · day cell</div><div class="v">34</div></div><div><div class="lbl">Z2 · visible mark</div><div class="v">z1 − 2·s5 = 30</div></div><div><div class="lbl">H8 · trigger</div><div class="v">24 / 30 / 34</div></div><div><div class="lbl">H6 · panel height with footer</div><div class="v">115 + 37·n</div><div class="lbl">33 px less without footer</div></div><div><div class="lbl">S7 · anchor gap</div><div class="v">6</div></div><div><div class="lbl">R1 · panel radius</div><div class="v">7</div></div></div>
+ <div class="figs"><div><div class="lbl">W · panel width</div><div class="v">wg + 2·s1 + 2·b</div></div><div><div class="lbl">Z1 · day cell</div><div class="v">34</div></div><div><div class="lbl">Z2 · visible mark</div><div class="v">z1 − 2·s5 = 30</div></div><div><div class="lbl">H8 · trigger</div><div class="v">24 / 30 / 34</div></div><div><div class="lbl">H6 · illustrated height</div><div class="v">115 + 37·n</div><div class="lbl">Weekdays + actions shown</div></div><div><div class="lbl">S7 · anchor gap</div><div class="v">6</div></div><div><div class="lbl">R1 · panel radius</div><div class="v">7</div></div></div>
 </header>
 <div class="scroll"><svg id="sheet" viewBox="0 0 1700 1060" role="img" aria-labelledby="drawing-title drawing-desc"></svg></div>
-<footer class="foot"><span>2026-11-14 &nbsp;|&nbsp; UI component reference</span><span>Date picker, architecture &nbsp;|&nbsp; 1</span></footer>
+<footer class="foot"><span>2026-12-01 &nbsp;|&nbsp; UI component reference</span><span>Date picker, architecture &nbsp;|&nbsp; 1</span></footer>
 </main>
 <script>
 (()=>{
@@ -120,32 +131,46 @@ function hatch(x,y,w,h,r=0){return mk('rect',{x,y,width:w,height:h,rx:r,fill:HAT
 function field(x,y,w,h,pad,r,icon,label='VALUE SLOT · FLEX',plain=false){
  rr(x,y,w,h,r,plain?'slot':'obj');const iy=y+(h-icon)/2;calendarIcon(x+w-pad-icon-(plain?0:1),iy,icon);
  rr(x+pad+(plain?0:1),y+(h-14)/2,Math.max(10,w-2*pad-icon-10),14,0,'slot');slotLabel(x+pad,y,w-2*pad-icon-10,h,label);}
-function panel(x,y,k=1,{alternate=false,footer=true,labels=true}={}){
+function panel(x,y,k=1,{alternate=false,footer=true,labels=true,layer='all'}={}){
  const X=v=>x+v*k,Y=v=>y+v*k;const rect=(a,b,w,h,r,c)=>rr(X(a),Y(b),w*k,h*k,r*k,c);
  const txt=(a,b,s,c='sl',anchor='middle')=>tx(X(a),Y(b),s,c,{'text-anchor':anchor});
- const height=footer?337:304;rect(0,0,252,height,7,'obj');
- if(!alternate){
+ const height=footer?337:304;
+ const controls=layer==='all'||layer==='controls';
+ if(layer==='all')rect(0,0,252,height,7,'obj');
+ if(controls&&!alternate){
   for(const [a,d] of [[9,'m15 18-6-6 6-6'],[213,'m9 18 6-6-6-6']]){
    rect(a,9,30,30,6,'hug');
    mk('path',{d,transform:'translate('+X(a+8)+' '+Y(17)+') scale('+(14*k/24)+')',class:'thin',style:'stroke-width:2;stroke-linecap:round;stroke-linejoin:round'});
   }
  }
- rect(66,10,120,28,6,'slot');if(labels)txt(126,27,'CAPTION · HUG');
+ if(controls){
+  rect(66,10,120,28,6,'hug');
+  mk('path',{d:'m7 10 5-5 5 5 M7 14l5 5 5-5',transform:'translate('+X(166)+' '+Y(17)+') scale('+(14*k/24)+')',class:'thin',style:'stroke-width:2;stroke-linecap:round;stroke-linejoin:round'});
+  if(labels)txt(115,27,'CAPTION · HUG');
+ }
  if(alternate){
    for(let col=0;col<2;col++){let cx=7+col*121;rect(cx,53,117,238,0,'well');
      for(let row=0;row<7;row++)rect(cx+2,67+row*30,113,28,5,row===3?'hug':'slot');
      hatch(X(cx),Y(53),117*k,28*k);hatch(X(cx),Y(263),117*k,28*k);
    }
  }else{
-   for(let col=0;col<7;col++){rect(7+col*34,53,34,16,0,'slot');if(labels)txt(24+col*34,64,'WD')}
-   for(let row=0;row<6;row++)for(let col=0;col<7;col++){
+   if(controls)for(let col=0;col<7;col++){rect(7+col*34,53,34,16,0,'slot');if(labels)txt(24+col*34,64,'WD')}
+   if(layer!=='controls')for(let row=0;row<6;row++)for(let col=0;col<7;col++){
      const a=7+col*34,b=72+row*37;rect(a,b,34,34,0,'faint');
      {const st=row===2&&col===3?'sel':row===4&&col===4?'today':(row===5&&col>=5)||(row===0&&col<=1)?'off':'';if(st==='sel'){const _p=sv;sv=mk('g',{opacity:.9},_p);rect(a+2,b+2,30,30,5,'dot');sv=_p;}else if(st==='today')rect(a+2,b+2,30,30,5,'thin');else{rect(a+2,b+2,30,30,5,'slot');if(st==='off')line(X(a+9),Y(b+17),X(a+25),Y(b+17),'thin');}}
    }
  }
- if(footer){line(X(1),Y(303),X(251),Y(303),'thin');rect(5,308,75,24,3,'hug');rect(166,308,81,24,3,'slot');if(labels){txt(42.5,323,'NAV · HUG');txt(206.5,323,'ACTION · HUG')}}
+ if(controls&&footer){line(X(1),Y(303),X(251),Y(303),'thin');rect(5,308,92,24,3,'hug');rect(166,308,81,24,3,'slot');
+   mk('path',{d:'M9 14 4 9l5-5 M4 9h10a6 6 0 0 1 0 12h-2',transform:'translate('+X(13)+' '+Y(313)+') scale('+(14*k/24)+')',class:'thin',style:'stroke-width:2;stroke-linecap:round;stroke-linejoin:round'});
+   if(labels){txt(61,323,'NAV · HUG');txt(206.5,323,'ACTION · HUG')}}
  return{X,Y};
 }
+function panelLayer(group,layer){
+ const parent=sv;sv=group;
+ panel(0,0,1,{layer});
+ sv=parent;
+}
+
 
 begin('sheet');
 const st=mk('title',{id:'drawing-title'});st.textContent='Date picker dimensional drawing';
@@ -154,11 +179,11 @@ const sd=mk('desc',{id:'drawing-desc'});sd.textContent='One sheet with a measure
 // NOTES — left column.
 tx(50,58,'NOTES:','nth');tx(112,58,'(UNLESS OTHERWISE SPECIFIED)','nt');
 const notesData=[
- ['BOXED TRIGGERS MATCH W; PLAIN IS HUG.', 'VALUE FLEXES AND TRUNCATES. DEFAULT SIZE: SM.'],
- ['ONE MONTH IN ALL THREE SELECTION MODES.', 'N WEEK ROWS; H6 CHANGES WITH THE MONTH.'],
+ ['BOXED WT FITS ITS PARENT UP TO 252; PLAIN HUGS.', 'VALUE FLEXES AND TRUNCATES. DEFAULT SIZE: SM.'],
+ ['PICKER: ONE MONTH. WEEK NUMBERS ADD A COLUMN.', 'N WEEK ROWS; H6 CHANGES WITH THE MONTH.'],
  ['CELL IS THE HIT AREA; MARK IS INSET S5.', 'NO EXTRA HIT-AREA LAYER ON DAY BUTTONS.'],
  ['ALTERNATE PICKER RETAINS H2 WHEN OPENED.', 'TWO SCROLLING COLUMNS; EDGE FADE IS S12.'],
- ['FOOTER IS CONDITIONAL; OMIT H3 IF ABSENT.', 'R5 IS SOURCE GEOMETRY; R6 IS REFERENCE ONLY.'],
+ ['H3 IS THE ACTION STRIP; HC IS CALENDAR STATUS.', 'THE TWO FOOTERS ARE INDEPENDENT.'],
  ['ANCHOR: BOTTOM / START; GAP S7.', 'COLLISION HANDLING MAY FLIP OR SHIFT PANEL.']
 ];
 notesData.forEach((ls,i)=>{const yy=88+i*32;nb(56,yy-4,i+1);lines(72,yy,ls,'nt',13)});
@@ -172,14 +197,14 @@ slotLabel(sx,sy,sw,sh,'PANEL FOOTPRINT · HEIGHT SHORTENED');
 dimH(sx-21.6,sx,sy+sh+58,sy+sh+36,sy+sh,'E2');
 dimV(sy-7.2,sy,sx+sw+50,sx+sw+22,sx+sw,'E1',{side:'r'});
 dimV(sy+sh,sy+sh+36,sx+sw+50,sx+sw,sx+sw+22,'E3',{side:'r'});
-lines(75,508,['E1 / E2 / E3 USE MAXIMUM OF BOTH LAYERS.', 'BLUR HAS NO HARD EDGE; ENVELOPE IS A CONVENTION.']);
+lines(75,508,['LIGHT EXTENTS USE THE MAXIMUM OF BOTH DROPS.', 'BLUR HAS NO HARD EDGE; ENVELOPE IS A CONVENTION.']);
 
 // Primary plan — all true fixed geometry at 1:1; HUG widths schematic.
 title(710,58,'PLAN · OPEN DATE PICKER','SCALE 1:1 · SM TRIGGER · N = 6 · OPTIONAL ACTION SHOWN');
 const px=580,py=180;field(px,144,252,30,12,6,14);nb(846,159,1);
 const {X,Y}=panel(px,py);callout(px+141,py+160,px+300,py+172,'SELECTED',1);callout(px+175,py+237,px+300,py+245,'TODAY · INSET RING',1);callout(px+209,py+274,px+300,py+285,'DISABLED · STRUCK',1);nb(846,487,5);nb(565,316,2);
-line(X(126),Y(-50),X(126),Y(352),'cl');
-dimH(X(0),X(252),110,144,144,'W');
+for(const [start,end] of [[-50,-26],[-15,19],[30,56],[67,352]])line(X(126),Y(start),X(126),Y(end),'cl');
+dimH(X(0),X(252),110,144,144,'WT');
 dimV(174,180,877,832,832,'S7',{side:'r'});nb(917,177,6);
 dimV(Y(0),Y(337),508,X(0),X(0),'H6 (REF)');
 dimV(Y(1),Y(53),542,X(0),X(7),'H1');
@@ -198,25 +223,27 @@ dimH(X(245),X(252),550,Y(337),Y(337),'S1+B',{dx:24,dy:14});
 rad(X(252),Y(0),7,'tr','R1',26);
 detailRef(X(126),Y(163),24,'DETAIL A',914,391);
 detailRef(X(7),Y(330),14,'DETAIL C',605,595);
-lines(675,585,['H6 = 2·B + H1 + H2 + S2 + H3', 'NO FOOTER: H6 − H3', 'N = 4 / 5 / 6 → H6 = 263 / 300 / 337'],'dt',17);
+lines(675,585,['H6 = 2·B + H1 + H2 + HC + S2 + H3', 'H4 = 0 IF HIDDEN; H3 = 0 WITHOUT ACTIONS.', 'HC = 0 SHOWN; N = 4 / 5 / 6 → H6 = 263 / 300 / 337'],'dt',17);
 
 // Alternate body — enlarged into its own contextual view, no real month/year text.
 title(1095,58,'ALTERNATE BODY','SCALE 0.65:1 · MONTH / YEAR SLOTS');
 const ax=1010,ay=108,ak=.65;panel(ax,ay,ak,{alternate:true,labels:false});
-tx(ax+82,ay+20,'CAPTION · HUG','sl',{'text-anchor':'middle'});nb(1213,ay+100,4);
+tx(ax+75,ay+19,'CAPTION','sl',{'text-anchor':'middle'});nb(1213,ay+100,4);
 dimH(ax+7*ak,ax+245*ak,ay-17,ay,ay,'WG');
 dimV(ay+53*ak,ay+291*ak,ax-26,ax+7*ak,ax+7*ak,'H2');
 callout(ax+126*ak,ay+175*ak,1204,250,'S10',1);
 callout(ax+42*ak,ay+68*ak,972,145,'S12',-1);
-lines(984,350,['COLUMNS: (WG − S10) ÷ 2', 'ROWS: H7 HIGH, R2 CORNERS; GAP S11', 'SIDE PAD S11 · EDGE PAD / FADE S12']);
+lines(984,350,['CAPTION TOGGLES THE MONTH / YEAR COLUMNS.', 'NATIVE DROPDOWN CAPTIONS USE SELECTS.', 'COLUMN WIDTH (WG − S10) ÷ 2 · ROW H7, R2.']);
 
 // Detail A — hit cell vs drawn mark, 3:1.
 title(1095,414,'DETAIL A · DAY CELL','SCALE 3:1 · MARK ≠ HIT AREA');
 const dx=1025,dy=465,dk=3;hatch(dx,dy,102,102);rr(dx,dy,102,102,0,'slot');rr(dx+6,dy+6,90,90,15,'obj');
-slotLabel(dx+6,dy+6,90,90,'VALUE SLOT');line(dx-10,dy+51,dx+112,dy+51,'cl');line(dx+51,dy-10,dx+51,dy+112,'cl');
+slotLabel(dx+6,dy+6,90,90,'VALUE SLOT');
+line(dx-10,dy+51,dx+15,dy+51,'cl');line(dx+87,dy+51,dx+112,dy+51,'cl');
+line(dx+51,dy-10,dx+51,dy+46,'cl');line(dx+51,dy+57,dx+51,dy+112,'cl');
 dimH(dx,dx+102,dy-22,dy,dy,'Z1');dimV(dy+6,dy+96,dx+135,dx+96,dx+96,'Z2');
 callout(dx+3,dy+80,987,570,'S5',-1);rad(dx+96,dy+6,15,'tr','R2',19);nb(dx-18,dy+18,3);
-lines(982,600,['HATCH = CELL OUTSIDE THE VISIBLE MARK.', 'DAY HIT = Z1 × Z1 · NAV HIT = 40 × 40.']);
+lines(982,600,['HATCH = CELL OUTSIDE THE VISIBLE MARK.', 'NAV: T1 = 40². DAY: T2 = Z1².', 'FOOTER: H5 SURFACE, T3 PSEUDO-TARGET.', 'PANEL CLIP AND NEIGHBORS LIMIT EFFECTIVE HIT.']);
 
 // Exploded layer stack. No scrim exists in this component.
 title(248,575,'EXPLODED AXONOMETRIC','PROPORTIONAL SCHEMATIC · LAYER SEPARATION NOT TO SCALE');
@@ -224,13 +251,20 @@ const mat=(z)=>'matrix(.658,.119,-.238,.329,284,'+(795-z)+')';
 const layerSpecs=[['CANVAS',0],['DROP SHADOW',35],['BORDER + GLASS SURFACE',70],['DAY / RANGE MARKS',110],['SLOTS + CONTROLS',150]];
 for(const [label,z] of layerSpecs){
  const g=mk('g',{transform:mat(z)});const c=z===35?'hs':z===0?'slot':'obj';
- mk('rect',{x:0,y:0,width:252,height:337,rx:z===0?0:7,class:c,...(z===35?{fill:HAT}:{})},g);
+ if(z<=70)mk('rect',{x:0,y:0,width:252,height:337,rx:z===0?0:7,class:c,...(z===35?{fill:HAT}:{})},g);
  if(z===70)mk('rect',{x:1,y:1,width:250,height:335,rx:6,class:'thin',style:'fill:var(--fill)'},g);
- if(z===110||z===150){for(let row=0;row<6;row++)for(let col=0;col<7;col++)mk('rect',{x:9+col*34,y:74+row*37,width:30,height:30,rx:5,class:z===110&&row===2?'hug':'slot'},g);mk('rect',{x:66,y:10,width:120,height:28,rx:6,class:'slot'},g);}
- [...g.querySelectorAll('*')].forEach(el=>el.setAttribute('vector-effect','non-scaling-stroke'));
+ if(z===110)panelLayer(g,'days');
+ if(z===150)panelLayer(g,'controls');
+ [...g.querySelectorAll('rect,path,line')].filter(el=>!el.style.strokeWidth).forEach(el=>el.setAttribute('vector-effect','non-scaling-stroke'));
 }
-for(const [label,z] of layerSpecs){const ly=795-z;line(259,ly-3,284,ly,'lead');line(194,ly-3,259,ly-3,'lead');tx(185,ly+1,label,'dts',{'text-anchor':'end'});}
-lines(78,930,['PORTAL POSITIONER ANCHORS THE FLOATING SURFACE.', 'NO SCRIM LAYER. OVERFLOW USES THE PANEL SCROLLER.']);
+for(const [label,z] of layerSpecs){const ly=795-z;
+ const [x,y]=z===110?[7,72]:z===150?[9,24]:[0,320];
+ const endX=284+.658*x-.238*y,endY=ly+.119*x+.329*y;
+ const shoulderX=Math.min(259,endX),labelY=z<=70?endY:ly-3;
+ if(z>70)line(shoulderX,labelY,endX,endY,'lead');
+ line(194,labelY,shoulderX,labelY,'lead');
+ tx(185,labelY+4,label,'dts',{'text-anchor':'end'});}
+
 
 // Corner construction. Show actual source and an explicitly separate concentric reference.
 title(705,652,'DETAIL C · FOOTER CORNER','SCALE 4:1 · SOURCE CURVES + CONCENTRIC REFERENCE');
@@ -260,7 +294,24 @@ for(const [idx,size,h,pad,r,icon] of [[0,'XS',24,8,6,14],[1,'SM',30,12,6,14],[2,
 lines(532,1020,['PLAIN: HUG WIDTH · B = 0 · S8 = 0 · S9 = 6'],'dts');
 
 // Compact sources, viewport schematic and traceability text.
-tx(50,980,'SOURCE AUDIT','vt');lines(50,999,['date-picker.tsx + date-picker.variants.ts + calendar.tsx', 'popover.tsx + popover.variants.ts · button.variants.ts · globals.css', 'Four production JSX uses in two demo files; all size / variant branches reviewed.'],'source',13);
+// A cropped week keeps the trigger width comparable across the two panel widths.
+tx(50,946,'WEEK-NUMBER COLUMN','vt');tx(286,946,'STANDALONE · TWO MONTHS','vt');
+for(const [x,columns] of [[50,7],[155,8]]){
+ const k=.34,cell=34*k,w=(14+34*columns)*k,y=957;
+ rr(x,y,252*k,30*k,2,'slot');rr(x,y+15,w,32,2,'obj');
+ for(let i=0;i<columns;i++)rr(x+7*k+i*cell,y+22,cell,cell,0,columns===8&&i===0?'hug':'slot');
+ tx(x,y+60,columns===7?'7 DAYS · W = 252':'WEEK + 7 · W = 286','dts');
+}
+tx(50,1031,'WT = 252 · PANEL CROP 0.34:1','dts');
+for(const [x,stacked] of [[286,true],[385,false]]){
+ for(let i=0;i<2;i++){
+   const mx=x+(stacked?0:41*i),my=957+(stacked?23*i:0);
+   rr(mx,my,38,20,2,'slot');line(mx+2,my+5,mx+36,my+5);
+   for(let j=1;j<7;j++)line(mx+2+j*4.8,my+7,mx+2+j*4.8,my+17,'faint');
+ }
+ tx(x,1017,stacked?'< 40REM · STACK':'≥ 40REM · ROW','dts');
+}
+tx(286,1031,'SCHEMATIC · MONTH GAP 16','dts');
 title(1095,911,'PLACEMENT / CONSTRAINTS','SCHEMATIC · ANCHORED TO TRIGGER');
 rr(984,938,126,72,0,'thin');hatch(984,938,6,72);rr(1009,950,49,8,1,'slot');rr(1009,964,49,36,2,'obj');
 callout(1009,960,1127,950,'S7',1);callout(987,987,1127,986,'V1',1);
@@ -277,29 +328,30 @@ yy=table(xx,yy,'SPACING',[
  ['S13','action pad-x','10 (leading-icon side: 8)']
 ]);
 yy=table(xx,yy,'SIZE / DERIVED GEOMETRY',[
- ['W','panel / boxed field','7·Z1 + 2·S1 + 2·B = 252'],['WG','grid width','7·Z1 = 238'],
+ ['WT','boxed trigger','min(parent width, 7·Z1 + 2·S1 + 2·B)'],['W','popup width','min(MW, WG + 2·S1 + 2·B)'],['WG','grid width','7·Z1 = 238; with week numbers: 8·Z1 = 272'],
  ['Z1','day cell / caption','34'],['Z2','visible day mark','Z1 − 2·S5 = 30'],['Z3','nav button','30'],
- ['H1','header region','S1 + Z1 + S3 = 52'],['H2','grid region','H4 + N·(S4+Z1) = 238 at N=6'],
- ['H3','optional footer','B + 2·S6 + H5 = 33'],['H4 / H4′','Weekday line','Specified 16 · measured ≈15.98'],
- ['H5','footer action','24'],['H6','panel height','2·B+H1+H2+S2+H3 = 337'],
+ ['H1','header region','S1 + Z1 + S3 = 52'],['H2','grid region','H4 + N·(S4+Z1) = 238 shown'],
+ ['H3','action strip','B + 2·S6 + H5 = 33 with actions; else 0'],['H4','weekday line','16 (used ≈15.98); 0 with hideWeekdays'],
+ ['HC','calendar status footer','S2 + caller content height; else 0'],
+ ['H5','footer action','24'],['H6','panel height','2·B+H1+H2+HC+S2+H3 = 337 shown'],
  ['H7','caption / picker row','28 / 28'],['H8','trigger height','24 / 30 / 34 (xs / sm / md)'],
- ['I1','field icon','14 / 14 / 16; nav icon: 14'],['N','week rows','4–6; fixedWeeks: 6'],
- ['T1 / T2','Nav hit / day hit','40 × 40 / Z1 × Z1']
+ ['I1','field / control icons','14 / 14 / 16; nav, caption and footer: 14'],['N','week rows','4–6; fixedWeeks: 6'],
+ ['T1/T2/T3','nav / day / footer hit','40² / Z1² / max(HUG,40) × 40']
 ]);
 yy=table(xx,yy,'RADII',[
  ['R1','panel','7'],['R2','day mark / picker row','R3 − 1 = 5'],['R3','cell / nav / caption','6'],
  ['R4','field','6 / 6 / 8 (xs / sm / md)'],['R5','footer action','3 (source)'],['R6','concentric reference','R1 − B − S6 = 2 (not source)']
 ]);
-yy=table(xx,yy,'SHADOW · LIFT / AMBIENT',[
- ['Key','Y / BL / SP','Offset / blur / spread'],['SH1','Lift','8 / 16 / −6'],['SH2','Ambient','16 / 32 / −8'],
- ['E1','nominal top','max(BL + SP − Y) = 8'],['E2','nominal side','max(BL + SP) = 24'],['E3','nominal bottom','max(BL + SP + Y) = 40']
+yy=table(xx,yy,'SHADOW · Y / BLUR / SPREAD',[
+ ['SH1','Light lift','8 / 16 / −6 · 10%'],['SH2','Light ambient','16 / 32 / −8 · 12%'],['SH3','Dark drop','16 / 32 / −12 · 70%'],
+ ['E1','top · light / dark','max(BL + SP − Y) = 8 / 4'],['E2','side · light / dark','max(BL + SP) = 24 / 20'],['E3','bottom · light / dark','max(BL + SP + Y) = 40 / 36']
 ]);
 yy=table(xx,yy,'VIEWPORT / KEEP-OUT',[
  ['V1','collision padding','8'],['V2','width reserve','1rem = 16'],['MW','panel max-width','100vw − 2·V2'],
  ['MH','panel max-height','available height; else 100dvh−2·V2']
 ]);
 // Store accessible provenance without external assets or network dependencies.
-window.drawingAudit={width:252,cell:34,mark:30,panelForRows:n=>115+37*n,tableBottom:yy-29,sourceDate:'2026-11-14',revision:'B',reservedDocsLink:{x:1500,y:990,width:150,height:45}};
+window.drawingAudit={width:252,cell:34,mark:30,panelForRows:n=>115+37*n,tableBottom:yy-29,sourceDate:'2026-11-14',revision:'E',reservedDocsLink:{x:1500,y:990,width:150,height:45}};
 })();
 </script>
 </body></html>

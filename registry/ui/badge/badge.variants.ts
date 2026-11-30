@@ -71,7 +71,9 @@ export const badgeVariants = cva(
 export type BadgeVariants = VariantProps<typeof badgeVariants>;
 
 export const badgeDotVariants = cva([
-  "relative z-10 size-1.5 shrink-0 rounded-full bg-current group-data-[size=lg]/badge:size-2",
+  "relative z-10 size-(--badge-dot-size) shrink-0 rounded-full bg-current",
+  "[--badge-dot-size:--spacing(1.5)] group-data-[size=lg]/badge:[--badge-dot-size:--spacing(2)]",
+  "group-data-[wrap]/badge:mt-[calc((1lh_-_var(--badge-dot-size))/2)]",
   "data-[pulse]:after:absolute data-[pulse]:after:inset-0 data-[pulse]:after:rounded-full data-[pulse]:after:bg-inherit motion-safe:data-[pulse]:after:animate-ping",
 ]);
 export const badgeCloseVariants = cva([

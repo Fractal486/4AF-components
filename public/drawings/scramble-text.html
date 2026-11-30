@@ -41,7 +41,6 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
 .dt{font:400 11px var(--f);fill:var(--ink);paint-order:stroke;stroke:var(--sheet);stroke-width:4px;stroke-linejoin:round}
 .dts{font:400 9.5px var(--f);fill:var(--ink2);letter-spacing:.06em;text-transform:uppercase;paint-order:stroke;stroke:var(--sheet);stroke-width:3px}
 .sl{font:400 9px var(--f);fill:var(--ink2);letter-spacing:.08em;text-transform:uppercase}
-.spec{font:500 28px var(--f);fill:var(--ink);letter-spacing:-.01em}.spec-dim{fill:var(--ink3)}
 .nt{font:400 10.5px var(--f);fill:var(--ink);letter-spacing:.06em;text-transform:uppercase}
 .nth{font:700 13px var(--f);fill:var(--ink);letter-spacing:.06em}
 .vt{font:400 12px var(--f);fill:var(--ink);letter-spacing:.1em;text-transform:uppercase}
@@ -63,21 +62,32 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
 @media(max-width:760px){.wrap{padding:12px}.tb{grid-template-columns:1fr 1fr}.tb .big{grid-column:1/-1;grid-row:auto}.tb .notes{grid-template-columns:1fr;gap:0}.tb .figs{grid-template-columns:repeat(2,1fr);gap:16px}.figs>div:nth-child(odd){border-left:0;padding-left:0}h1{font-size:32px}.foot{flex-wrap:wrap}}
 @media print{@page{size:A3 landscape;margin:8mm}body{background:#fff}.wrap{max-width:none;padding:0}.tb{margin-bottom:8px}.scroll{overflow:visible}svg{min-width:0}.foot{padding-top:6px}.tb>div{padding:8px 12px}.tb .figs{padding:8px 12px}.tb .notes{line-height:1.6}h1{font-size:32px}}
 </style>
+<style>
+@media print {
+  @page { size: A3 landscape; margin: 8mm }
+  body { margin: 0; background: white }
+  .wrap { box-sizing: border-box; display: flex; flex-direction: column; height: 279mm; max-width: none; padding: 0 }
+  .wrap > .tb, .wrap > .foot { flex: none }
+  .wrap > .scroll { flex: 1; min-height: 0; width: 100% !important; height: auto !important; overflow: visible; box-shadow: none }
+  .scroll .ground, .scroll .dw-cam { height: 100% }
+  .wrap #sheet { display: block; width: 100%; min-width: 0; height: 100% }
+}
+</style>
 </head>
 <body><main class="wrap">
 <header class="tb">
  <div class="big"><div><div class="lbl">UI component · dimensional drawing</div><h1>Scramble text</h1></div><div class="v scope">One visual string, progressive reveal and a separate accessible value.<br>Inherited typography; unreserved width; capped interval count.</div></div>
  <div><div class="lbl">Dwg no.</div><div class="v">UI-SCRAMBLE-001</div></div>
- <div><div class="lbl">Rev</div><div class="v">A · 2026-11-14</div></div>
+ <div><div class="lbl">Rev</div><div class="v">D · 2026-12-01</div></div>
  <div><div class="lbl">Sheets</div><div class="v">1 of 1</div></div>
  <div><div class="lbl">Units</div><div class="v">CSS em / px · timing ms</div></div>
  <div><div class="lbl">Scale</div><div class="v">As noted · do not scale</div></div>
  <div><div class="lbl">Source</div><div class="v">Local component source<br>+ measured browser layout</div></div>
  <div class="notes"><div><strong>Notes: <span>(unless otherwise specified)</span></strong><ol><li>Use variable tables; screen and printed sizes are not authoritative.</li><li>Dimensions use border-box geometry. Slots replace all real content.</li><li>HUG widths are schematic; FLEX takes remaining space; FILL spans its parent.</li></ol></div><div><strong aria-hidden="true">&nbsp;</strong><ol start="4"><li>Baseline: light theme, inherited typography and settled motion.</li><li>Em values scale with the caller font. Browser geometry may round subpixels.</li><li>Grayscale distinguishes structural layers.</li></ol></div></div>
-<div class="figs"><div><div class="lbl">W(t) · flow width</div><div class="v">HUG</div></div><div><div class="lbl">H1 · flow height</div><div class="v">inherited</div></div><div><div class="lbl">N · segments</div><div class="v">graphemes</div></div><div><div class="lbl">M · max steps</div><div class="v">48</div></div><div><div class="lbl">I · interval</div><div class="v">32 ms</div></div><div><div class="lbl">Q · batch</div><div class="v">max(1, …)</div></div><div><div class="lbl">AX · hidden box</div><div class="v">1 × 1px</div></div></div>
+<div class="figs"><div><div class="lbl">W(t) · flow width</div><div class="v">HUG</div></div><div><div class="lbl">H1 · flow height</div><div class="v">content-sized</div></div><div><div class="lbl">N · segments</div><div class="v">graphemes</div></div><div><div class="lbl">M · max steps</div><div class="v">48</div></div><div><div class="lbl">I · interval</div><div class="v">32 ms</div></div><div><div class="lbl">Q · batch</div><div class="v">max(1, ⌈n/48⌉)</div></div><div><div class="lbl">AX · hidden box</div><div class="v">1 × 1px</div></div></div>
 </header>
 <div class="scroll"><svg id="sheet" viewBox="0 0 1700 1060" role="img" aria-labelledby="drawing-title drawing-desc"></svg></div>
-<footer class="foot"><span>2026-11-14 &nbsp;|&nbsp; UI component reference</span><span>Scramble text, architecture &nbsp;|&nbsp; 1</span></footer>
+<footer class="foot"><span>2026-12-01 &nbsp;|&nbsp; UI component reference</span><span>Scramble text, architecture &nbsp;|&nbsp; 1</span></footer>
 </main>
 <script>
 (()=>{
@@ -132,12 +142,21 @@ ns.forEach((ls,i)=>{const n=[1, 2, 3, 4, 5, 0][i];if(n)nb(56,84+i*36,n);lines(n?
 at(3.8,.02,.4);title(862,58,'PLAN · ONE INLINE STRING','PROPORTIONAL SCHEMATIC · NO FIXED CHARACTER CELLS');
 at(-.7,0,1.7);rr(565,210,605,110,0,'obj');
 at(.2,.055,.5);
-const sw=[70,60,90,45,90,70,95,85];let sx=565;
-const planCells=[];sw.forEach((w,i)=>{const e=rr(sx,244,w,43,0,i===3?'slot':i<3?'hug':'hs');if(i>3)e.setAttribute('fill',HAT);planCells.push({x:sx,w});sx+=w;});
+const advances=[70,60,90,45,90,70,95,85];
+function drawSegments(parent,x,y,width,height){
+ const scaleX=width/605, scaleY=height/110;
+ for(const [i,advance] of advances.entries()){
+  const w=advance*scaleX;
+  const cell=rr(x,y+34*scaleY,w,43*scaleY,0,i===3?'slot':i<3?'hug':'hs',parent);
+  if(i>3)cell.setAttribute('fill',HAT);
+  x+=w;
+ }
+}
+drawSegments(sv,565,210,605,110);
 at(1.1,.05,.4);tx(665,270,'REVEALED','sl',{'text-anchor':'middle'});at(3.1,0,.4);tx(990,270,'UNRESOLVED · SYMBOL SLOTS','sl',{'text-anchor':'middle'});
 at(1.5,.035,.4);dimH(565,1170,161,210,210,'W(t) · HUG · CURRENT STRING ADVANCE');dimV(210,320,1205,1170,1170,'H1');
-at(3.4,.04,.45);line(550,287,1183,287,'cl');tx(1164,341,'BASELINE · CALLER FONT METRICS','dts',{'text-anchor':'end'});
-nb(578,222,1);nb(1100,193,2);nb(801,236,3);
+at(3.4,.04,.45);line(550,287,1183,287,'cl');callout(1024,287,986,344,'BASELINE · CALLER FONT METRICS',-1,'dts');
+nb(578,222,1);nb(1100,227,2);nb(801,236,3);
 callout(804,265,820,374,'WHITESPACE SLOT · PRESERVED',1);
 at(3.0,.05,.4);dimH(565,785,195,244,244,'Rk SEGMENTS');dimH(830,1170,195,244,244,'UNREVEALED');
 at(3.5,.025,.4);detailRef(1152,285,27,'DETAIL A',1080,418);
@@ -148,9 +167,9 @@ at(7.0,.02,.4);nb(428,579,4);title(259,379,'EXPLODED · TWO OUTPUT PATHS','SCHEM
 const iso=[.47,.085,-.17,.235,300,740], flat=[605/460,0,0,110/90,565,210];
 const layerDefs=[['ROOT · NORMAL FLOW',0],['VISUAL · CURRENT STRING',78],['ACCESSIBLE · FINAL STRING',156]];
 function layer(g,z){
- if(z===0){rr(0,0,460,90,0,'obj',g);rr(14,24,430,43,0,'slot',g);}
- if(z===78){rr(0,0,460,90,0,'slot',g);let x=14;[58,43,75,38,66,53,72].forEach((w,i)=>{rr(x,24,w,43,0,i===3?'slot':i<3?'hug':'thin',g);x+=w;});}
- if(z===156){rr(0,0,460,90,0,'slot',g);rr(14,24,430,43,0,'hug',g);}
+ rr(0,0,460,90,0,z===0?'obj':'slot',g);
+ if(z===78)drawSegments(g,0,0,460,90);
+ if(z===156)rr(0,34*90/110,460,43*90/110,0,'hug',g);
  if(!IS_MOTION)[...g.querySelectorAll('*')].forEach(e=>e.setAttribute('vector-effect','non-scaling-stroke'));
 }
 if(IS_MOTION){
@@ -161,21 +180,22 @@ at(7.1,.02,.45);layerDefs.forEach(([l,z])=>{line(230,734-z,285,734-z,'lead');lin
 line(300,570,300,753,'ph');
 lines(60,809,['VISIBLE STRING CHANGES; THE LIVE REGION DOES NOT SCRAMBLE.', 'THE UPPER PLANE IS EXPLANATORY: SR-ONLY IS CLIPPED.', 'NO SHADOW ENVELOPE OR SURFACE STACK EXISTS.'],'dts',18);
 
-// Width evidence: state widths are not reserved.
-at(8.2,.007,.4);title(888,487,'DETAIL A · WIDTH IS NOT RESERVED','DEMO STRING · 28 PX SPECIMEN · NOMINAL WIDTHS');
-// Real states of the demo string "Deploying changes…", from the component's own algorithm:
-// the stable hash per segment, a tick with 7 segments revealed, and the final text.
-// Widths come from Helvetica advance widths (per 1000 em), so each slot hugs its string.
-const ADV={D:722,e:556,p:556,l:222,o:556,y:500,i:222,n:556,g:556,' ':278,c:500,h:556,a:556,s:500,'…':1000,'=':584,',':278,'^':469,'%':889,'+':584,'?':556,':':278,'{':334,'|':260,'-':333,'.':278,'(':333,'>':584,';':278,'$':556,'[':278,'<':584,')':333,'&':667,']':278,'_':556};
-const SPEC=28,PAD=10,adv=s=>[...s].reduce((w,c)=>w+(ADV[c]??556),0)*SPEC/1000;
-const states=[{y:541,label:'INITIAL · STABLE HASHED SYMBOLS',prefix:'',suffix:'=,^%+?+:{ |-.(%^>.'},{y:632,label:'TICK k · REVEALED PREFIX + RANDOM SUFFIX',prefix:'Deployi',suffix:';$ [<<)-&]_'},{y:723,label:'FINAL · COMPLETE TEXT',prefix:'Deploying changes…',suffix:''}];
-states.forEach(v=>{const pw=adv(v.prefix),w=pw+adv(v.suffix)+2*PAD;tx(565,v.y-12,v.label,'dts');rr(565,v.y,w,44,0,'slot');
- const t=tx(565+PAD,v.y+32,'','spec');if(v.prefix){const a=document.createElementNS(t.namespaceURI,'tspan');a.textContent=v.prefix;t.appendChild(a);}
- if(v.suffix){const b=document.createElementNS(t.namespaceURI,'tspan');b.setAttribute('class','spec-dim');b.textContent=v.suffix;t.appendChild(b);}
- if(v.prefix&&v.suffix)line(565+PAD+pw,v.y+6,565+PAD+pw,v.y+38,'cl');
- line(565+w,v.y-4,565+w,v.y+55,'ph');tx(565+w+8,v.y+27,'W = '+Math.round(w),'dts');});
-line(565,524,565,784,'cl');dimV(541,585,540,565,565,'H1');
-lines(565,799,['NO HIDDEN FULL-SIZE MEASURER; NO MIN-WIDTH RESERVE.', 'W(t) CAN CHANGE AS SYMBOL ADVANCES CHANGE. WRAPPING IS CALLER-DEFINED.'],'dts',18);
+// Each run hugs its current advances. These lengths illustrate three possible states.
+at(8.2,.007,.4);title(888,487,'DETAIL A · INTRINSIC WIDTH DURING REVEAL','PROPORTIONAL SLOTS · HATCHED SYMBOLS / GRAY REVEALED TEXT');
+const widthStates=[
+ {y:541,label:'INITIAL · STABLE SYMBOL RUN',revealed:0,unresolved:310},
+ {y:632,label:'TICK k · REVEALED PREFIX AND RANDOM SYMBOLS',revealed:135,unresolved:145},
+ {y:723,label:'FINAL · REVEALED RUN',revealed:345,unresolved:0},
+];
+for(const {y,label,revealed,unresolved} of widthStates){
+ const x=565,w=revealed+unresolved;
+ tx(x,y-12,label,'dts');
+ if(revealed)rr(x,y,revealed,38,0,'hug');
+ if(unresolved)hatch(x+revealed,y,unresolved,38);
+ dimH(x,x+w,y+57,y+38,y+38,'W(t) · HUG');
+}
+dimV(541,579,540,565,565,'H1');
+lines(565,814,['GLYPH ADVANCES DETERMINE EACH RUN’S WIDTH.', 'THE ROOT CAN GROW OR SHRINK DURING THE REVEAL.'],'dts',18);
 
 // Timer lattice and prefix progression.
 at(8.6,.005,.4);nb(1185,902,5);title(885,868,'REVEAL CLOCK','N COUNTS SEGMENTS, INCLUDING WHITESPACE');
@@ -187,7 +207,7 @@ lines(565,982,['Rk = min(N, k·Q)     Q = max(1, ceil(N / M))', 'K = ceil(N / Q)
 
 // Sources and specimen audit: no content-dependent width number promoted to API.
 at(8.6,.004,.4);tx(50,894,'SOURCE + BROWSER AUDIT','vt');
-lines(50,916,['scramble-text.tsx + reduced-motion.ts; globals.css;', 'Tailwind sr-only; inspector demo and landing preview.', 'Survey: two live call sites + five test instances.', 'After fonts / hydration: demo F = 18px, LH ≈ 26px;', 'weight 500; tracking −0.18px; one-line H1 ≈ 25.98px.', 'Measured AX box = 1 × 1px; position absolute.', 'Specimen type is inherited, not a component constant.'],'source',15);
+lines(50,916,['scramble-text.tsx + reduced-motion.ts; globals.css;', 'Tailwind sr-only; inspector demo and landing preview.', 'Inspector usage and component behavior tests.', 'After fonts / hydration: demo F = 18px, LH ≈ 26px;', 'weight 500; tracking −0.18px; one-line H1 ≈ 25.98px.', 'Measured AX box = 1 × 1px; position absolute.', 'Specimen type is inherited, not a component constant.'],'source',15);
 
 at(8.35,.001,.4);let yy=70;const xx=1256;
 yy=table(xx,yy,'LAYOUT / TYPOGRAPHY',[

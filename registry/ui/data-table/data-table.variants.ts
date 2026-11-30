@@ -129,5 +129,9 @@ export const dataTableToolbarVariants = cva("flex flex-wrap items-center gap-2 *
 export const dataTableSearchVariants = cva("min-w-[min(100%,12rem)] flex-[1_1_12rem] [&_input::-webkit-search-cancel-button]:appearance-none");
 export const dataTablePaginationVariants = cva("flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-xs text-muted-foreground tabular-nums");
 export const dataTablePaginationControlsVariants = cva("flex flex-wrap items-center gap-x-4 gap-y-2");
+// Share the gap equally between adjacent buttons. Keep the 40px vertical hit area.
+export const dataTablePaginationButtonsVariants = cva(
+  "flex items-center gap-1 [&>button]:after:w-[calc(100%+var(--spacing))]",
+);
 
 export const dataTableCheckboxSkeletonVariants = cva("size-4 shrink-0 rounded-[4px]");

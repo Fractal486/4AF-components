@@ -52,6 +52,8 @@ kit.scene('drawing', {
     /* ---------- plan view (draws first, camera starts on its header) ---------- */
     const k = .9, PX = 720, PY = 232, X = v => PX + v * k, Y = v => PY + v * k;
     const r = (x, y, w, h, rx, c, l, al) => { rr(X(x), Y(y), w * k, h * k, rx * k, c); if (l) slotLabel(X(x), Y(y), w * k, h * k, l, al); };
+    const plan = this.plan = mk('g', {});
+    sv = plan;
     at(-0.95, 0, 2.4); { const x0 = X(0), y0 = Y(0), w = W * k, h = H * k, q = 16 * k; mk('path', { d: 'M' + x0 + ',' + (y0 + h * .55) + ' V' + (y0 + q) + ' A' + q + ',' + q + ' 0 0 1 ' + (x0 + q) + ',' + y0 + ' H' + (x0 + w - q) + ' A' + q + ',' + q + ' 0 0 1 ' + (x0 + w) + ',' + (y0 + q) + ' V' + (y0 + h - q) + ' A' + q + ',' + q + ' 0 0 1 ' + (x0 + w - q) + ',' + (y0 + h) + ' H' + (x0 + q) + ' A' + q + ',' + q + ' 0 0 1 ' + x0 + ',' + (y0 + h - q) + ' Z', class: 'obj' }); }
     at(-0.7, 0, 1.0); mk('circle', { cx: X(31), cy: Y(33), r: 16 * k, class: 'hug' });
     at(-0.05, .12, .55); xbox(X(23), Y(25), 16 * k, 16 * k);
@@ -65,7 +67,12 @@ kit.scene('drawing', {
     at(2.9, .07, .5); r(20, 80, 380, 40, 2, 'slot', 'Content slot · fill'); r(20, 136, 380, 68, 2, 'slot', 'Content slot · fill');
     at(3.15, .06, .5); [[220, 246], [302, 328]].forEach(([l, i]) => { r(20, l, 380, 18, 2, 'slot', 'Label slot', 'l'); r(20, i, 380, 40, 10, 'hug'); r(32, i + 10, 356, 20, 2, 'slot', 'Value slot', 'l'); });
     at(3.5, .08, .55); r(197, 397, 90, 36, 18, 'hug', 'Secondary'); r(295, 397, 110, 36, 10, 'hug', 'Primary');
-    at(3.7, .1, .6); mk('line', { x1: X(-16), y1: Y(33), x2: X(436), y2: Y(33), class: 'cl' }); mk('line', { x1: X(-16), y1: Y(415), x2: X(436), y2: Y(415), class: 'cl' });
+    at(3.7, .1, .6);
+    const centerline = (y, segments) => mk('path', {
+      d: segments.map(([a,b]) => `M${X(a)},${Y(y)}H${X(b)}`).join(' '), class: 'cl'
+    });
+    centerline(33, [[-16, 11], [51, 53], [365, 369], [409, 436]]);
+    centerline(415, [[-16, 193], [409, 436]]);
     at(3.6, .05, .4); dimH(X(57), X(361), ty, null, Y(23), 'FLEX', { c: 'dts' }); dimH(X(361), X(373), ty, null, Y(17), 'S8'); dimH(X(373), X(405), ty, null, Y(17), 'Z2'); dimH(X(405), X(419), ty, null, Y(0), 'S1', { dx: 9 });
     at(3.85, .03, .4); dimH(X(0), X(420), Y(-62), Y(-34), Y(-34), 'W'); tx(X(210), Y(-80), 'W = 420 · fixed', 'dts', { 'text-anchor': 'middle' });
     const by = Y(H + 30);
@@ -73,14 +80,15 @@ kit.scene('drawing', {
     at(4.1, .05, .45); dimV(Y(65), Y(383), X(-58), null, X(5), 'HUG', { c: 'dts' }); dimV(Y(383), Y(447), X(-58), null, X(0), 'H2'); dimV(Y(0), Y(H), X(-96), X(-62), X(-62), '(REF ' + H + ')');
     at(4.2, .012, .35); [[1, 15, 'S1'], [15, 51, 'H3'], [51, 65, 'S1'], [66, 80, 'S2'], [120, 136, 'S3'], [204, 220, 'S3'], [238, 246, 'S4'], [246, 286, 'H5'], [286, 302, 'S3'], [368, 382, 'S2'], [383, 397, 'S1'], [397, 433, 'H3'], [433, 447, 'S1']].forEach(([a, b, l]) => dimV(Y(a), Y(b), X(452), X(420), X(420), l, { side: 'r' }));
     at(4.55, .05, .45); rad(X(0), Y(H), 16 * k, 'bl', 'R1', 22); rad(X(5), Y(383), 11 * k, 'bl', 'R2', 20); rad(X(405), Y(433), 10 * k, 'br', 'R3', 22);
-    at(4.75, .05, .4); nb(X(350), Y(33), 1); nb(X(389), Y(7), 3); nb(X(60), Y(415), 4); nb(X(342), Y(7), 7); nb(X(12), Y(-46), 5); nb(X(280), Y(-84), 8);
-    at(4.9, .06, .45); detailRef(X(6), Y(66), 13, 'DETAIL C', X(42), Y(57)); detailRef(X(389), Y(33), 22, 'DETAIL D', X(330), Y(57)); detailRef(X(32), Y(266), 24, 'DETAIL E', X(108), Y(295)); detailRef(X(300), Y(415), 26, 'DETAIL F', X(168), Y(415));
+    at(4.75, .05, .4); nb(X(350), Y(33), 1); nb(X(18), Y(96), 2); nb(X(389), Y(7), 3); nb(X(60), Y(415), 4); nb(X(342), Y(7), 7); nb(X(12), Y(-46), 5); nb(X(280), Y(-84), 8);
+    at(4.9, .06, .45); detailRef(X(6), Y(66), 13, 'DETAIL C', X(42), Y(57)); detailRef(X(389), Y(33), 22, 'DETAIL D', X(330), Y(57)); detailRef(X(32), Y(266), 24, 'DETAIL E', X(108), Y(295)); detailRef(X(291), Y(415), 10, 'DETAIL F', X(319), Y(454));
     at(5.0, .1, .5); title(X(210), Y(H + 82), 'Plan view', 'Scale 0.9:1 · reference content');
+    sv = svg;
     /* ---------- exploded view: static bottom layers + three layers that lift off the plan ---------- */
     const sc = .45, TX = 330, TY = 560, gap = 46, ia = .94 * sc, ib = .17 * sc, ic = -.34 * sc, id = .47 * sc;
     const P = (x, y, z) => [TX + ia * x + ic * y, TY + ib * x + id * y - z];
     const uIso = 1 / Math.sqrt(ia * id - ib * ic);
-    const G = (z, reg) => { const g = mk('g', { transform: 'matrix(' + ia + ',' + ib + ',' + ic + ',' + id + ',' + TX + ',' + (TY - z) + ')' }); g.style.setProperty('--u', uIso); return g; };
+    const G = (z) => { const g = mk('g', { transform: 'matrix(' + ia + ',' + ib + ',' + ic + ',' + id + ',' + TX + ',' + (TY - z) + ')' }); g.style.setProperty('--u', uIso); return g; };
     at(6.15, .12, .8); let g = G(0); rr(-60, -60, 540, 568, 0, 'thin', g);
     g = G(gap); const scrim = rr(-60, -60, 540, 568, 0, 'hs', g); scrim.setAttribute('fill', HAT); scrim.setAttribute('fill-opacity', '.35');
     g = G(gap * 2); const sh = rr(16, 48, 388, H - 32, 16, 'hs', g); sh.setAttribute('fill', HAT);
@@ -88,38 +96,39 @@ kit.scene('drawing', {
     const mg = (z, a0) => { const g2 = mk('g', {}); g2.style.opacity = 0; MG.push({ g: g2, z: z, a: a0 }); return g2; };
     let q = mg(gap * 3, 5.4); rr(0, 0, W, H, 16, 'obj', q); mk('line', { x1: 1, y1: 65, x2: 419, y2: 65, class: 'ph' }, q); mk('line', { x1: 1, y1: 383, x2: 419, y2: 383, class: 'ph' }, q);
     q = mg(gap * 4, 5.5); rr(5, 65, 410, 318, 11, 'well', q);
-    q = mg(gap * 5, 5.6); mk('circle', { cx: 31, cy: 33, r: 16, class: 'hug' }, q); rr(57, 23, 304, 20, 2, 'slot', q); rr(373, 17, 32, 32, 10, 'slot', q); rr(20, 80, 380, 40, 2, 'slot', q); rr(20, 136, 380, 68, 2, 'slot', q);
-    [[220, 246], [302, 328]].forEach(([l, i]) => { rr(20, l, 380, 18, 2, 'slot', q); rr(20, i, 380, 40, 10, 'hug', q); }); rr(197, 397, 90, 36, 18, 'hug', q); rr(295, 397, 110, 36, 10, 'hug', q);
+    q = mg(gap * 5, 5.6); mk('circle', { cx: 31, cy: 33, r: 16, class: 'hug' }, q); xbox(23, 25, 16, 16, q); rr(57, 23, 304, 20, 2, 'slot', q); rr(373, 17, 32, 32, 10, 'slot', q); xbox(381, 25, 16, 16, q); rr(20, 80, 380, 40, 2, 'slot', q); rr(20, 136, 380, 68, 2, 'slot', q);
+    [[220, 246], [302, 328]].forEach(([l, i]) => { rr(20, l, 380, 18, 2, 'slot', q); rr(20, i, 380, 40, 10, 'hug', q); rr(32, i + 10, 356, 20, 2, 'slot', q); }); rr(197, 397, 90, 36, 18, 'hug', q); rr(295, 397, 110, 36, 10, 'hug', q);
     noreg = 0; this.iso = [ia, ib, ic, id, TX, TY]; this.flat = [k, 0, 0, k, PX, PY]; this.uIso = uIso; this.uFlat = 1 / k;
     at(6.85, .04, .45); [[0, 0], [W, 0], [W, H], [0, H]].forEach(([x, y]) => { const p1 = P(x, y, gap * 2), p2 = P(x, y, gap * 5); mk('line', { x1: p1[0], y1: p1[1], x2: p2[0], y2: p2[1], class: 'ph' }); });
     at(7.0, .07, .45); const LX = 215;
-    [[0, [-60, 508], 'L0 · Viewport', 'Reference 1280 × 800'], [gap, [-60, 508], 'L1 · Scrim', 'Full-bleed, below the dialog'], [gap * 2, [16, H + 16], 'L2 · Shadow', 'Footprint · Y · BL · SP'], [gap * 3, [0, H], 'L3 · Container', 'R1 · B · header / body / footer'], [gap * 4, [5, 383], 'L4 · Body', 'R2 · inset S6'], [gap * 5, [20, 368], 'L5 · Slots & controls', 'Lead · title · close · fields']].forEach(([z, [x, y], t, st]) => {
+    [[0, [-60, 508], 'L0 · Viewport', 'Cropped viewport patch'], [gap, [-60, 508], 'L1 · Scrim', 'Full scrim · same crop'], [gap * 2, [16, H + 16], 'L2 · Shadow', 'Footprint · Y · BL · SP'], [gap * 3, [0, H], 'L3 · Container', 'R1 · B · header / body / footer'], [gap * 4, [5, 383], 'L4 · Body', 'R2 · inset S6'], [gap * 5, [20, 368], 'L5 · Slots & controls', 'Lead · title · close · fields']].forEach(([z, [x, y], t, st]) => {
       const p1 = P(x, y, z); mk('circle', { cx: p1[0], cy: p1[1], r: 1.8, class: 'dot' }); mk('polyline', { points: p1[0] + ',' + p1[1] + ' ' + (LX + 10) + ',' + p1[1] + ' ' + LX + ',' + p1[1], class: 'lead' });
       tx(LX - 4, p1[1] - 2, t, 'vt', { 'text-anchor': 'end' }); tx(LX - 4, p1[1] + 11, st, 'dts', { 'text-anchor': 'end' }); });
     at(7.5, .1, .5); title(390, TY + 168, 'Exploded view', 'Axonometric · z gaps not to scale');
     /* ---------- the rest of the sheet, drawn after the pull-back ---------- */
     at(7.7, 0, 1.6); rr(20, 20, 1860, 1020, 16, 'border');
-    at(8.55, .045, .4); notes([[1, 'Title slot flexes (min-width 0) and wraps. Header grows past H1.'], [2, 'Body inset S6 from container. Body radius R2 = R1 − B − S6 (derived).'], [3, 'Lead, close and footer actions hug their content and never shrink.'], [4, 'Footer actions align to the end: secondary, then primary, gap S7.'], [5, 'Dialog centers on both axes above a full-bleed scrim.'], [6, 'Max height MH = 100vh − 2·V1. Overflow behavior [TBD].'], [7, 'Close is Z2. Hit area 44 min on touch layouts.'], [8, 'W is fixed in source. Narrow-viewport behavior [TBD].']]);
-    at(8.8, .006, .25); let yy = table(1606, 86, 'Spacing', [['S1', 'dialog-pad', '14'], ['S2', 'body-pad', '14'], ['S3', 'body-gap', '16'], ['S4', 'field-gap', '8'], ['S5', 'lead-gap', '10'], ['S6', 'body-inset', '4'], ['S7', 'action-gap', '8'], ['S8', 'gap-min', '12'], ['S9', 'input-pad-x', '12'], ['S10', 'primary-pad-x', '14'], ['S11', 'secondary-pad-x', '16']]);
-    yy = table(1606, yy, 'Size', [['B', 'border', '1'], ['Z1', 'lead-size', '32'], ['Z2', 'close-size', '32'], ['I1', 'icon-size', '16'], ['H3', 'action-h', '36'], ['H5', 'input-h', '40'], ['H1', 'header-min', '2·S1+H3 = 64'], ['H2', 'footer-h', '2·S1+H3 = 64'], ['W', 'dialog-w', '420']]);
+    at(8.1, .02, .4); notes([[1, 'Title slot flexes (min-width 0) and wraps. Header grows past H1.'], [2, 'Body inset S6 from container. Body radius R2 = R1 − B − S6 (derived).'], [3, 'Lead, close and footer actions hug their content and never shrink.'], [4, 'Footer actions align to the end: secondary, then primary, gap S7.'], [5, 'Dialog centers on both axes above a full-bleed scrim.'], [6, 'Max height MH = 100vh − 2·V1. Overflow behavior [TBD].'], [7, 'Close is Z2. T1 is the specimen touch goal.'], [8, 'W is fixed in source. Narrow-viewport behavior [TBD].']]);
+    at(8.35, .005, .25); let yy = table(1606, 86, 'Spacing', [['S1', 'dialog-pad', '14'], ['S2', 'body-pad', '14'], ['S3', 'body-gap', '16'], ['S4', 'field-gap', '8'], ['S5', 'lead-gap', '10'], ['S6', 'body-inset', '4'], ['S7', 'action-gap', '8'], ['S8', 'gap-min', '12'], ['S9', 'input-pad-x', '12'], ['S10', 'primary-pad-x', '14'], ['S11', 'secondary-pad-x', '16']]);
+    yy = table(1606, yy, 'Size', [['B', 'border', '1'], ['Z1', 'lead-size', '32'], ['Z2', 'close-size', '32'], ['I1', 'icon-size', '16'], ['H3', 'action-h', '36'], ['H5', 'input-h', '40'], ['H1', 'header-min', '2·S1+H3 = 64'], ['H2', 'footer-h', '2·S1+H3 = 64'], ['W', 'dialog-w', '420'], ['T1', 'touch goal', '44 · specimen brief']]);
     yy = table(1606, yy, 'Radius', [['R1', 'r-dialog', '16'], ['R2', 'r-body', 'R1−B−S6 = 11'], ['R3', 'r-control', '10'], ['R4', 'r-pill', 'h ÷ 2']]);
     yy = table(1606, yy, 'Shadow', [['Y', 'shadow-y', '32'], ['BL', 'shadow-blur', '72'], ['SP', 'shadow-spread', '−16'], ['E1', 'env-top', 'BL+SP−Y = 24'], ['E2', 'env-side', 'BL+SP = 56'], ['E3', 'env-bottom', 'BL+SP+Y = 88']]);
     table(1606, yy, 'Viewport', [['V1', 'viewport-margin', '[TBD]'], ['MH', 'max-h', '100vh−2·V1']]);
-    { const DX = 1300, DY = 250; at(9.0, .05, .45);
+    { const DX = 1300, DY = 250; at(8.65, .025, .4);
       mk('circle', { cx: DX + 32, cy: DY + 32, r: 32, class: 'hug' }); xbox(DX + 16, DY + 16, 32, 32);
+      rr(DX + 108, DY - 12, 88, 88, 8, 'env'); tx(DX + 152, DY - 40, 'T1 · touch goal', 'dts', { 'text-anchor': 'middle' });
       rr(DX + 120, DY, 64, 64, 20, 'slot'); xbox(DX + 136, DY + 16, 32, 32);
       dimH(DX, DX + 64, DY - 16, DY + 32, DY, 'Z1'); dimH(DX + 120, DX + 184, DY - 16, DY, DY, 'Z2');
       dimH(DX + 136, DX + 168, DY + 82, DY + 48, DY + 48, 'I1', { below: true }); dimH(DX + 120, DX + 136, DY + 82, DY + 64, null, '(Z2−I1)÷2', { below: true, dy: 14 });
       callout(DX + 32 - 22.6, DY + 32 + 22.6, DX - 6, DY + 86, 'R4', -1); rad(DX + 184, DY + 64, 20, 'br', 'R3', 16);
       tx(DX + 32, DY + 108, 'Lead', 'sl', { 'text-anchor': 'middle' }); tx(DX + 152, DY + 122, 'Close', 'sl', { 'text-anchor': 'middle' }); nb(DX + 196, DY + 8, 7);
       title(DX + 100, DY + 150, 'Detail D · header controls', 'Scale 2:1'); }
-    { const FX = 1290, FY = 500; at(9.3, .05, .45);
-      mk('line', { x1: FX + 222, y1: FY - 38, x2: FX + 222, y2: FY + 66, class: 'ph' }); tx(FX + 222, FY - 44, 'Container edge', 'dts', { 'text-anchor': 'middle' });
+    { const FX = 1290, FY = 500; at(8.85, .022, .4);
+      mk('line', { x1: FX + 222, y1: FY - 38, x2: FX + 222, y2: FY + 66, class: 'ph' }); tx(FX + 222, FY - 44, 'Container edge', 'dts', { 'text-anchor': 'end' });
       rr(FX, FY, 90, 36, 18, 'hug'); rr(FX + 98, FY, 110, 36, 10, 'hug'); slotLabel(FX, FY, 90, 36, 'Secondary'); slotLabel(FX + 98, FY, 110, 36, 'Primary');
       const t2 = FY - 14; dimH(FX, FX + 90, t2, FY, FY, 'HUG', { c: 'dts' }); dimH(FX + 90, FX + 98, t2, null, FY, 'S7'); dimH(FX + 98, FX + 208, t2, null, FY, 'HUG', { c: 'dts' }); dimH(FX + 208, FX + 222, t2, null, null, 'S1', { dx: 8 });
       dimV(FY, FY + 36, FX - 14, FX, FX, 'H3', { side: 'l' }); dimH(FX, FX + 16, FY + 52, FY + 36, FY + 36, 'S11', { below: true, dx: -6 }); dimH(FX + 98, FX + 112, FY + 52, FY + 36, FY + 36, 'S10', { below: true, dx: -4 });
       tx(FX + 180, FY + 64, 'R4 · R3', 'dts'); nb(FX + 50, FY + 80, 4); title(FX + 111, FY + 108, 'Detail F · footer actions', 'Scale 1:1'); }
-    { const s = .25, VX = 80, VY = 780, vw = 320, vh = 200, dw = W * s, dh = H * s, dx = VX + (vw - dw) / 2, dy = VY + (vh - dh) / 2, m2 = 10; at(9.6, .06, .5);
+    { const s = .25, VX = 80, VY = 780, vw = 320, vh = 200, dw = W * s, dh = H * s, dx = VX + (vw - dw) / 2, dy = VY + (vh - dh) / 2, m2 = 10; at(8.95, .022, .4);
       const vr = rr(VX, VY, vw, vh, 0, 'hs'); vr.setAttribute('fill', HAT); vr.setAttribute('fill-opacity', '.35');
       rr(VX + vw / 2 - dw / 2, VY + m2, dw, vh - 2 * m2, 0, 'ph'); rr(dx - 14, dy - 6, dw + 28, dh + 28, 0, 'env'); rr(dx, dy, dw, dh, 4, 'obj');
       mk('line', { x1: VX - 8, y1: VY + vh / 2, x2: VX + vw + 8, y2: VY + vh / 2, class: 'cl' }); mk('line', { x1: VX + vw / 2, y1: VY - 8, x2: VX + vw / 2, y2: VY + vh + 8, class: 'cl' });
@@ -128,19 +137,26 @@ kit.scene('drawing', {
       dimV(VY + m2, VY + vh - m2, VX + vw + 60, VX + vw / 2 + dw / 2 + 4, VX + vw / 2 + dw / 2 + 4, 'MH', { side: 'r' });
       callout(dx + dw + 12, dy + dh + 6, VX + vw - 20, VY + vh - 24, 'E1 · E2 · E3', 1, 'dts'); callout(VX + 30, VY + 30, VX + 20, VY + vh + 16, 'Scrim', -1, 'dts');
       nb(VX + vw - 14, VY + m2 + 14, 6); nb(dx - 14, dy - 14, 5); title(VX + vw / 2, VY + vh + 34, 'Viewport placement', 'Scale 0.25:1 · reference 1280 × 800'); }
-    { const K = 4, CX = 620, CY = 956, CP = (u, v) => [CX + u * K, CY - v * K]; at(10.0, .08, .55);
-      const arc = (o, rr2) => { const a1 = CP(o, 36), a2 = CP(o, 16), a3 = CP(16, o), a4 = CP(36, o); return 'M' + a1 + ' L' + a2 + ' A' + rr2 * K + ' ' + rr2 * K + ' 0 0 0 ' + a3 + ' L' + a4; };
-      mk('path', { d: arc(0, 16), class: 'obj', fill: 'none' }); mk('path', { d: arc(1, 15), class: 'thin' }); mk('path', { d: arc(5, 11), class: 'thin' });
-      const cc = CP(16, 16); mk('path', { d: 'M' + (cc[0] - 6) + ',' + cc[1] + ' h12 M' + cc[0] + ',' + (cc[1] - 6) + ' v12', class: 'thin' });
-      [[16, 'R1', 205], [11, 'R2', 250]].forEach(([rq, l, dg], i) => { const a = dg * Math.PI / 180, ex = cc[0] + rq * K * Math.cos(a), ey = cc[1] - rq * K * Math.sin(a); mk('line', { x1: cc[0], y1: cc[1], x2: ex, y2: ey, class: 'dl', 'marker-end': A }); tx(i ? (cc[0] + ex) / 2 + 8 : (cc[0] + ex) / 2 - 6, i ? (cc[1] + ey) / 2 + 2 : (cc[1] + ey) / 2 - 6, l, 'dt', { 'text-anchor': i ? 'start' : 'end' }); });
-      dimH(CP(0, 0)[0], CP(1, 0)[0], CP(0, 32)[1], CP(0, 36)[1], CP(1, 36)[1], 'B', { dx: -10 }); dimH(CP(1, 0)[0], CP(5, 0)[0], CP(0, 32)[1], null, CP(5, 36)[1], 'S6', { dx: 12 });
-      tx(CP(9, 30)[0], CP(9, 30)[1], 'R2 = R1 − B − S6', 'dt', { style: 'text-transform:none' }); title(CX + 72, CY + 38, 'Detail C · nested corner', 'Scale 4:1'); }
-    { const EX = 880, EY = 860, FW = 260; at(10.25, .06, .5);
+    {
+      const k=4, x=u=>620+u*k, y=v=>956+(v-32)*k;
+      at(8.65,.016,.42);
+      for (const edge of [0,1]) mk('line',{x1:x(edge),y1:y(-3),x2:x(edge),y2:y(33),class:'thin'});
+      mk('path',{d:`M${x(5)} ${y(33)} V${y(11)} A${11*k} ${11*k} 0 0 1 ${x(16)} ${y(0)} H${x(37)}`,class:'thin'});
+      const centerX=x(16),centerY=y(11),arm=11*k/Math.SQRT2;
+      mk('path',{d:`M${centerX-5} ${centerY}h10 M${centerX} ${centerY-5}v10`,class:'cl'});
+      mk('line',{x1:centerX,y1:centerY,x2:centerX-arm,y2:centerY-arm,class:'dl','marker-end':A});
+      tx(centerX+7,centerY+4,'R2','dt');
+      dimH(x(0),x(1),y(37),y(33),y(33),'B',{below:true,dx:-12});
+      dimH(x(1),x(5),y(37),null,y(33),'S6',{below:true,dx:14});
+      tx(x(14),y(25),'R2 = R1 − B − S6','dt');
+      title(x(18),y(46),'Detail C · side wall and well','Scale 4:1 · upper left of body');
+    }
+    { const EX = 880, EY = 860, FW = 260; at(9.0, .02, .4);
       rr(EX, EY, FW, 18, 2, 'slot'); slotLabel(EX, EY, FW, 18, 'Label slot', 'l'); rr(EX, EY + 26, FW, 40, 10, 'hug'); rr(EX + 12, EY + 36, FW - 24, 20, 2, 'slot'); slotLabel(EX + 12, EY + 36, FW - 24, 20, 'Value slot', 'l');
       dimV(EY, EY + 18, EX - 16, EX, EX, 'HUG', { side: 'l', c: 'dts' }); dimV(EY + 18, EY + 26, EX - 16, null, EX, 'S4', { side: 'l' }); dimV(EY + 26, EY + 66, EX - 16, null, EX, 'H5', { side: 'l' });
       const b2 = EY + 84; dimH(EX, EX + 12, b2, EY + 66, EY + 56, 'S9', { below: true, dx: -8 }); dimH(EX + 12, EX + FW - 12, b2, null, EY + 56, 'FILL', { below: true, c: 'dts' }); dimH(EX + FW - 12, EX + FW, b2, EY + 56, EY + 66, 'S9', { below: true, dx: 8 });
       rad(EX + FW, EY + 26, 10, 'tr', 'R3', 16); title(EX + FW / 2, EY + 134, 'Detail E · field', 'Scale 1:1 · label → input'); }
-    { at(10.55, .07, .5); [['R1', 'Container', 16], ['R2', 'Body', 11], ['R3', 'Control', 10], ['R4', 'Pill (h = H3)', 18]].forEach(([c, n, rq], i) => { const x0 = 1250 + i * 92, y0 = 950, L = 30, q2 = 2, RP = (u, v) => [x0 + u * q2, y0 - v * q2];
+    { at(9.05, .025, .4); [['R1', 'Container', 16], ['R2', 'Body', 11], ['R3', 'Control', 10], ['R4', 'Pill (h = H3)', 18]].forEach(([c, n, rq], i) => { const x0 = 1250 + i * 92, y0 = 950, L = 30, q2 = 2, RP = (u, v) => [x0 + u * q2, y0 - v * q2];
         mk('path', { d: 'M' + RP(0, L) + ' L' + RP(0, rq) + ' A' + rq * q2 + ' ' + rq * q2 + ' 0 0 0 ' + RP(rq, 0) + ' L' + RP(L, 0), class: 'obj', fill: 'none' });
         const cc = RP(rq, rq), a = 225 * Math.PI / 180; mk('line', { x1: cc[0], y1: cc[1], x2: cc[0] + rq * q2 * Math.cos(a), y2: cc[1] - rq * q2 * Math.sin(a), class: 'dl', 'marker-end': A });
         tx(x0 + L * q2 / 2 + 4, y0 - L * q2 + 12, c, 'dt'); tx(x0, y0 + 16, n, 'dts'); });
@@ -160,8 +176,9 @@ kit.scene('drawing', {
       if (v >= 1) { s.strokeDasharray = ''; s.strokeDashoffset = ''; } else { s.strokeDasharray = '1 2'; s.strokeDashoffset = 1 - e; }
       s.fillOpacity = eo(seg(v, .55, 1));
     }
+    this.plan.style.opacity = 1 - eio(seg(t, 5.38, 5.87)) * (1 - eio(seg(t, 7.8, 8.9)));
     const F = this.flat, I = this.iso;
-    this.morph.forEach((m, j) => {
+    this.morph.forEach((m) => {
       const v = eio(seg(t, m.a, m.a + 1.5)), M = F.map((f, n) => lerp(f, I[n], v));
       M[5] -= m.z * v;
       m.g.style.opacity = eo(seg(t, m.a + 0.05, m.a + 0.5));

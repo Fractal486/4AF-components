@@ -31,6 +31,7 @@
 .dw-svg .env { fill:none; stroke:var(--main); stroke-width:.8; stroke-dasharray:10 3 2 3 }
 .dw-svg .nb { fill:var(--ground); stroke:var(--main); stroke-width:.9 }
 </style>
+<link rel="stylesheet" href="motion-player.css">
 </head>
 <body>
 <div id="stage"></div>
@@ -64,7 +65,7 @@
 const DW_NS = 'http://www.w3.org/2000/svg';
 const DW_CAM = [
  {t:0,cx:880,cy:280,z:4.4},{t:2.3,cx:886,cy:282,z:4.22},
- {t:4.2,cx:950,cy:280,z:2.0},{t:5.0,cx:950,cy:285,z:1.98},
+ {t:4.2,cx:950,cy:280,z:2.0},{t:4.7,cx:950,cy:302,z:1.98},{t:6.15,cx:645,cy:526,z:1.68},
  {t:7.15,cx:370,cy:650,z:2.3},{t:7.7,cx:375,cy:650,z:2.27},
  {t:9.4,cx:950,cy:530,z:.998},{t:13,cx:950,cy:530,z:.988}];
 kit.scene('number-animation', {
@@ -134,37 +135,57 @@ noteRows.forEach((ls,i)=>{const n=[0, 1, 2, 3, 4, 0][i];if(n)nb(56,84+i*34,n);li
 const sheetRoot=sv;sv=mk('g',{},sheetRoot);this.plan=sv;
 // PLAN: dimensions in em; horizontal intervals are placeholder proportions.
 at(3.8,.025,.45);title(870,58,'PLAN · INLINE VALUE ARCHITECTURE','PROPORTIONAL SCHEMATIC · TYPOGRAPHY AND HUG WIDTHS ARE CALLER-DEFINED');
-const py=210;
+const py=210, digitHeight=140;
+const symbolHeight=100*40/36, symbolTop=py+(digitHeight-symbolHeight)/2;
 at(-.55,0,1.7);rr(735,py,90,140,0,'obj');
 at(.25,.12,.6);rr(735,py-27,90,194,0,'env');hatch(735,py-27,90,27);hatch(735,py+140,90,27);
 at(.9,.12,.5);rr(752,py+45,56,50,0,'slot');slotLabel(735,py,90,140,'DIGIT SLOT');
-at(3.55,.035,.5);dimV(py,py+140,1210,1185,1185,'H1');dimV(py-27,py+167,1242,1185,1185,'H2');
+at(3.55,.035,.5);dimV(py,py+digitHeight,1210,1035,1035,'H1');dimV(py-27,py+167,1242,825,825,'H2');
 at(2.2,.07,.45);
-for(const [x,w,l] of [[525,110,'PREFIX'],[635,100,'DIGIT'],[825,30,'SYMBOL'],[855,95,'DIGIT'],[950,95,'DIGIT'],[1045,140,'SUFFIX']]){at(2.2,.0,.45);rr(x,py,w,140,0,'slot');at(3.5,0,.45);slotLabel(x,py,w,140,l==='SYMBOL'?'SYM':l+' · HUG')}
-at(3.05,.03,.4);line(510,py+140,1201,py+140,'cl');tx(1165,py+157,'BASELINE ALIGNMENT','dts',{'text-anchor':'end'});
-dimH(525,1185,135,py,py,'W · HUG = DIGIT ADVANCES + SYMBOL ADVANCES');
+for(const [x,w,l] of [[525,120,'PREFIX'],[645,90,'DIGIT'],[825,30,'SYMBOL'],[855,90,'DIGIT'],[945,90,'DIGIT'],[1035,150,'SUFFIX']]){
+ const isDigit=l==='DIGIT', top=isDigit?py:symbolTop, height=isDigit?digitHeight:symbolHeight;
+ at(2.2,0,.45);rr(x,top,w,height,0,'slot');
+ at(3.5,0,.45);slotLabel(x,top,w,height,l==='SYMBOL'?'SYM':l+' · HUG');
+}
+at(3.05,.03,.4);// Baseline depth varies with the font. The flow box extends below the glyph baseline.
+const baselineY=py+103;
+line(510,baselineY,1201,baselineY,'cl');
+tx(1165,baselineY-5,'GLYPH BASELINE · SCHEMATIC','dts',{'text-anchor':'end'});
+tx(1185,py+157,'DIGIT FLOW BOX BOTTOM','dts',{'text-anchor':'end'});
+dimH(525,1185,135,symbolTop,symbolTop,'W · UNCONSTRAINED INTRINSIC WIDTH');
 dimH(735,825,165,py,py,'WD · HUG');
-dimV(py-27,py,498,525,525,'S1',{side:'l'});
-dimV(py+140,py+167,498,525,525,'S1',{side:'l'});
+dimV(py-27,py,498,735,735,'S1',{side:'l'});
+dimV(py+140,py+167,498,735,735,'S1',{side:'l'});
 nb(718,py-45,1);detailRef(780,280,45,'DETAIL A',1010,410);
-at(3.7,.035,.4);lines(550,412,['INLINE-FLEX · BASELINE · NOWRAP · TABULAR NUMERALS · DIR = LTR', 'NO INTERNAL GAP; INHERITED LETTER-SPACING MAY CHANGE ADVANCES.'],'dts',18);
+at(3.7,.035,.4);lines(550,412,['INLINE-FLEX · BASELINE · NOWRAP · TABULAR NUMERALS · DIR = LTR', 'PREFIX, SYMBOLS AND SUFFIX USE LH. DIGITS RESERVE H1.'],'dts',18);
 
 sv=sheetRoot;
 // An exploded digit: layout box, absolute window, strip, visible glyph plane.
 at(6.7,.02,.5);title(250,360,'EXPLODED DIGIT COLUMN','SCHEMATIC · SEPARATION EXPLAINS PAINT / LAYOUT');
-const layers=[['FLOW SLOT / HIDDEN GLYPH',0],['ABSOLUTE CLIPPING WINDOW',60],['TRANSLATED DIGIT STRIP',120],['VISIBLE GLYPH / SOFT EDGE',180]];
+const layers=[['FLOW SLOT / HIDDEN GLYPH',0],['ABSOLUTE CLIPPING WINDOW',60],['TRANSLATED STRIP · CROPPED',120],['VISIBLE GLYPH / SOFT EDGE',180]];
 function layerBody(g,z){
  if(z===0){mk('rect',{x:0,y:27,width:100,height:140,class:'slot'},g);mk('rect',{x:20,y:72,width:60,height:50,class:'thin'},g);}
  if(z===60){mk('rect',{x:0,y:0,width:100,height:194,class:'obj'},g);mk('rect',{x:0,y:0,width:100,height:27,fill:HAT,class:'hs'},g);mk('rect',{x:0,y:167,width:100,height:27,fill:HAT,class:'hs'},g);}
- if(z===120){mk('rect',{x:0,y:0,width:100,height:194,class:'thin'},g);for(let i=0;i<4;i++)mk('line',{x1:0,y1:i*58,x2:100,y2:i*58,class:'slot'},g);}
+ if(z===120){
+  mk('path',{d:'M0,-18 V212 M100,-18 V212',class:'thin'},g);
+  for(const yy of [-18,212]){
+   mk('path',{d:`M0,${yy} H36 l7,-6 14,12 7,-6 H100`,class:'thin'},g);
+  }
+  for(const yy of [27,167])mk('line',{x1:0,y1:yy,x2:100,y2:yy,class:'slot'},g);
+ }
  if(z===180){mk('rect',{x:0,y:27,width:100,height:140,class:'slot'},g);mk('rect',{x:20,y:72,width:60,height:50,class:'hug'},g);}
  [...g.querySelectorAll('*')].forEach(e=>e.setAttribute('vector-effect','non-scaling-stroke'));
 }
 noreg=1;this.morph=[];this.flat=[.9,0,0,1,735,183];this.iso=[.94,.17,-.34,.47,310,720];
 for(const [label,z] of layers){const g=mk('g',{});this.morph.push({g,z,a:5.05+z/600});layerBody(g,z)}noreg=0;
 at(7.05,.025,.45);
-for(const [name,z] of layers){const yy=692-z;line(239,yy,278,yy,'lead');line(278,yy,310,yy+28,'lead');tx(235,yy-6,name,'dts',{'text-anchor':'end'})}
-line(310,540,310,750,'ph');at(8.35,.005,.4);lines(70,855,['WINDOW: TOP = BOTTOM = −S1; LEFT = RIGHT = 0.', 'STRIP: TOP = S1, LEFT = 0; Y TRANSLATE = Y1.', 'NET CELL ORIGIN: −S1 + S1 + Y1 = Y1.'],'dts',18);
+for (const [name, z] of layers) {
+ const top = z === 0 || z === 180 ? 27 : z === 120 ? -18 : 0;
+ const x = 310 - .34 * top, y = 720 - z + .47 * top;
+ line(239, y-28, 278, y-28, 'lead'); line(278, y-28, x, y, 'lead');
+ tx(235, y-34, name, 'dts', {'text-anchor':'end'});
+}
+line(310,540,310,750,'ph');at(8.35,.005,.4);lines(70,855,['WINDOW: TOP = BOTTOM = −S1; LEFT = RIGHT = 0.', 'STRIP: TOP = S1, LEFT = 0; Y TRANSLATE = Y1.', 'NET CELL ORIGIN: −S1 + S1 + Y1 = Y1.', 'FULL STRIP: H3 = 30·H1 = 42em. SEE DETAIL B.'],'dts',18);
 
 // DETAIL A: window, flow reserve, deepest fade and stationary core.
 at(8.15,.008,.4);title(718,482,'DETAIL A · MASKED WINDOW','ENLARGED EM GEOMETRY · WD SHOWN SCHEMATICALLY');
@@ -198,27 +219,27 @@ for(const [name,w] of segments){rr(fx,961,w,30,0,'slot');slotLabel(fx,961,w,30,n
 lines(550,1018,['ENTER / EXIT: WIDTH 0 ↔ HUG, OPACITY 0% ↔ 100% OVER T2. GROUP SEPARATORS RETAIN THEIR PLACE.'],'dts');
 
 at(8.6,.003,.35);tx(50,935,'SOURCE + MEASUREMENT AUDIT','vt');
-lines(50,955,['number-animation.tsx / .css / .variants.ts; reduced-motion.ts', 'globals.css duration tokens; six JSX uses across four files.', 'Browser F = 36: H1 ≈ 50.39; H2 ≈ 69.83 CSS px.', 'Subpixel layout rounds nominal H1 = 50.4; H2 = 69.84.', 'Glyph advance measured, never promoted to a fixed width.'],'source',15);
+lines(50,955,['number-animation.tsx / .css / .variants.ts; reduced-motion.ts', 'globals.css duration tokens · usage reference and demo.', 'Browser F = 36: H1 ≈ 50.39; H2 ≈ 69.83 CSS px.', 'Same specimen: prefix LH = 40; H3 ≈ 1511.72 CSS px.', 'Glyph advance measured, never promoted to a fixed width.'],'source',15);
 
 // Every dimensional code belongs to the source or a closed derived formula.
 at(8.4,.001,.35);let yy=70;const xx=1270;
 yy=table(xx,yy,'LAYOUT / TYPOGRAPHY',[
- ['F','font-size','Inherited'],['WD','digit advance','HUG · hidden localized zero glyph'],['W','root width','HUG · sum of formatted advances'],
+ ['F','font-size','Inherited'],['WD','digit advance','HUG · hidden localized zero glyph'],['W','intrinsic width','Sum of unconstrained advances'],
  ['H1','cell / flow height','1.4em = 1.4·F'],['S1','bleed','(H1 − .86em) / 2 = .27em'],['H2','window height','H1 + 2·S1 = 1.94em'],
  ['N','strip rows','30 = 3 cycles × 10 glyphs'],['H3','strip height','N·H1 = 42em'],['S2','inter-column gap','0; tracking inherits'],
  ['B / R','border / radius','0 / 0 · no component chrome'],['MW','root max-width','100% of parent; no root clip']]);
 at(8.55,.001,.35);yy=table(xx,yy,'POSITION / FADE',[
  ['D','target digit index','0–9; locale maps glyphs'],['P','rest row index','D + 10 (middle cycle)'],['Y1','strip translate-y','−P·100% / N = −P·H1'],
  ['V1','rest veil depth','S1 × fade = .27em; fade = 1'],['V2','peak veil depth','V1 × 1.9 = .513em'],['K','softness','0 by default; mask alpha profile'],
- ['BL','peak motion blur','.09·F × min(1, |Δ| / 4)'],['Δ','roll distance','Trend-adjusted digit difference']]);
+ ['BL','peak motion blur','.09·F × min(1, |Δ| / 4)'],['Δ','signed roll distance','Rows traveled (9 → 1 up = +2)'],['TR','trend','auto / up / down / shortest']]);
 at(8.65,.001,.35);yy=table(xx,yy,'TIMING / PRESENCE',[
  ['T1','roll duration','450 ms × 1.15555556 ≈ 520 ms'],['T2','width settle','min(240 ms, T1)'],['T3','arrival stagger','min(arrival index, 4) × 18 ms'],
  ['Q','easing','cubic-bezier(.32, .72, 0, 1)'],['Y2','entry offset-y','−S1 / 2 = −.135em'],['X1','entry scale-x','.55 → 1'],
  ['A1','blur offsets','0 / .15 / .62 / 1'],['A2','veil offsets','0 / .32 / 1']]);
 at(8.8,.001,.35);yy=table(xx,yy,'CALLER CONTRACT / LIMITS',[
- ['LH','surrounding line-height','Inherited'],['LS','letter spacing','Inherited'],['WM','outer width policy','Caller-defined; may overflow'],
+ ['LH','surrounding line-height','Inherited'],['LS','letter spacing','Inherited'],['WM','constrained symbols','Prefix / suffix text can wrap'],
  ['RM','reduced motion','No roll / blur / mask; value snaps'],['AX','accessible value','One sr-only string; slots aria-hidden'],['LF','locale / format','Caller / runtime; Intl formatToParts']]);
-at(8.9,.003,.4);lines(xx,yy+5,['CSS GAP / BLUR / EXIT VARIABLES ARE DECLARED;', 'THE JS PRESENCE PATH USES T2 AND BL ABOVE.', 'DURATION PROP OVERRIDES T1; TOKEN SCALE APPLIES.'],'dts',17);
+at(8.9,.003,.4);lines(xx,yy+5,['AUTO FOLLOWS THE CHANGE IN VALUE.', 'T1 DEFAULT FOLLOWS THE MOTION SCALE.', 'A DURATION PROP SETS T1 IN MILLISECONDS.'],'dts',17);
 
   },
   render(t) {
@@ -256,21 +277,7 @@ at(8.9,.003,.4);lines(xx,yy+5,['CSS GAP / BLUR / EXIT VARIABLES ARE DECLARED;', 
   const SC = SCENES[cfg.scene] || SCENES[ids[0]];
   SC.init(kit);
   window.R = t => SC.render(t, kit);
-  window.R(0);
-  window.__READY__ = true;
 </script>
-<style>
-html,body{width:100%;height:100%;overflow:hidden;background:#fff;color:#111;font-family:Helvetica,Arial,sans-serif;color-scheme:light}
-#stage{transform-origin:0 0}#controls{position:fixed;bottom:0;left:0;right:0;display:flex;align-items:center;gap:16px;padding:12px 24px;background:#fff;border-top:1px solid #ddd;font-size:11px;letter-spacing:.06em}
-#controls button{background:#fff;color:#111;border:1px solid #999;border-radius:4px;padding:7px 12px;font:inherit;cursor:pointer}#controls input{flex:1;accent-color:#111}#time{font-variant-numeric:tabular-nums;min-width:68px}
-@media(prefers-reduced-motion:reduce){#controls button{transition:none}}
-</style><div id="controls"><button id="play" aria-label="Play or pause animation">PLAY</button><button id="replay">REPLAY</button><input id="seek" type="range" aria-label="Animation time" min="0" max="11" step="0.01" value="0"><output id="time">0.00 / 11 s</output></div>
-<script>
-const resize=()=>{const scale=Math.min(innerWidth/1920,(innerHeight-58)/1080);stage.style.transform='translate('+((innerWidth-1920*scale)/2)+'px,'+((innerHeight-58-1080*scale)/2)+'px) scale('+scale+')'};addEventListener('resize',resize);resize();
-let clock=0,playing=false,last=0;const seek=document.getElementById('seek'),play=document.getElementById('play'),time=document.getElementById('time');
-function show(){R(clock);seek.value=clock;time.textContent=clock.toFixed(2)+' / 11 s';play.textContent=playing?'PAUSE':'PLAY'}
-play.onclick=()=>{if(clock>=11)clock=0;playing=!playing;last=performance.now();show()};document.getElementById('replay').onclick=()=>{clock=0;playing=true;last=performance.now();show()};seek.oninput=()=>{clock=Number(seek.value);playing=false;show()};
-function tick(now){if(playing){clock=Math.min(11,clock+(now-last)/1000);if(clock>=11)playing=false;show()}last=now;requestAnimationFrame(tick)}
-if(matchMedia('(prefers-reduced-motion:reduce)').matches)clock=11;show();requestAnimationFrame(tick);
-</script></body>
+<script src="motion-player.js"></script>
+</body>
 </html>

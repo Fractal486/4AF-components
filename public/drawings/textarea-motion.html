@@ -71,6 +71,7 @@
 
 #stage{--sheet:#fff;--ink:#111;--ink2:#444;--ink3:#7a7a7a;--fill:#f3f3f3;--fill2:#e6e6e6;--f:Helvetica,Arial,sans-serif}.dw-svg{width:1900px;min-width:0;height:1060px}.dw-svg text{font-family:Helvetica,Arial,sans-serif}
 </style>
+<link rel="stylesheet" href="motion-player.css">
 </head>
 <body>
 <div id="stage"></div>
@@ -102,7 +103,7 @@
 </script>
 <script id="scene-js">// Adapted from templates/scene-dialog.js: same pure-time pen, camera and lifting matrices.
 const {seg,lerp,eo,eio,clamp01}=kit;
-const DW_CAM=[{t:0,cx:668,cy:212,z:4.2},{t:2,cx:680,cy:214,z:4.0},{t:3.8,cx:855,cy:390,z:1.65},{t:4.5,cx:855,cy:420,z:1.62},{t:6.4,cx:325,cy:810,z:2.15},{t:7.3,cx:328,cy:810,z:2.1},{t:9,cx:850,cy:530,z:.98},{t:11,cx:850,cy:530,z:.97}];
+const DW_CAM=[{t:0,cx:668,cy:212,z:4.2},{t:2,cx:680,cy:214,z:4.0},{t:3.8,cx:855,cy:390,z:1.65},{t:4.6,cx:850,cy:350,z:1.62},{t:6.42,cx:360,cy:824,z:1.78},{t:7.3,cx:345,cy:816,z:1.76},{t:9,cx:850,cy:530,z:.98},{t:11,cx:850,cy:530,z:.97}];
 kit.scene('textarea',{init(kit){
 const root=kit.h('<div class="ground"><div class="dw-cam"><svg id="sheet" class="dw-svg" viewBox="0 0 1900 1060" width="1900" height="1060"></svg></div></div>');kit.stage.append(root);this.cam=root.querySelector('.dw-cam').style;
 this.reg=[];let cur={a:0,s:0,d:.5,i:0};
@@ -146,32 +147,34 @@ begin('sheet');
 const st=mk('title',{id:'drawing-title'});st.textContent='Textarea dimensional drawing';
 const sd=mk('desc',{id:'drawing-desc'});sd.textContent='Source-grounded multiline input plan, auto-growth bounds, manual grip, plain variant, focus envelope, concentric border section, exploded semantic layers and variable tables.';
 
+const sheet=sv; this.plan=sv=mk('g',{},sheet);
 at(-.25,.035,.75);
 const px=602,py=180,W=384,H=78;
 title(794,72,'PLAN · AUTO-GROW BASELINE','SCALE 1:1 · N = 3 · W IS CALLER-CONTROLLED');
-rr(px,py,W,H,8,'obj');mk('path',{d:'M'+(px+W-15+11)+','+(py+H-15+4)+' L'+(px+W-15+4)+','+(py+H-15+11)+' M'+(px+W-15+11)+','+(py+H-15+8)+' L'+(px+W-15+8)+','+(py+H-15+11),class:'thin',style:'fill:none;stroke-width:1.5;stroke-linecap:round'});
+rr(px,py,W,H,8,'obj');
 at(.65,.1,.65);
 for(let i=0;i<3;i++){rr(px+13,py+9+20*i,358,20,0,'slot');if(i===0)slotLabel(px+13,py+9,358,20,'VALUE SLOT · FILL · WRAPS')}
 at(1.4,.025,.55);
 dimH(px,px+W,132,py,py,'W');dimV(py,py+H,558,px,px,'H1');
 dimV(py+9,py+29,1024,px+W,px+W,'L',{side:'r'});
-dimV(py+1,py+9,1065,px+W,px+W,'S2',{side:'r'});
+dimV(py+1,py+9,581,px,px,'S2',{side:'l'});
 dimH(px,px+13,298,py+H,py+H,'B+S1',{dx:-19});dimH(px+13,px+W-13,298,py+H,py+H,'CONTENT · FILL');dimH(px+W-13,px+W,298,py+H,py+H,'S1+B',{dx:20});
 rad(px+W,py,8,'tr','R1',24);line(px+W/2,160,px+W/2,273,'cl');nb(px-15,py+18,1);detailRef(px+W-6,py+H-6,15,'DETAIL C',1090,278);
 at(2.3,.025,.45);
 rr(px,py+H+6,W,19.5,0,'slot');slotLabel(px,py+H+6,W,19.5,'DESCRIPTION SLOT · FILL · WRAPS');
-callout(px+30,py+H+3,520,337,'S3',-1);nb(px+W+15,py+H+15,4);
-lines(602,348,['H1 = N·L + 2·S2 + 2·B = 78 AT N = 3', 'OPTIONAL DESCRIPTION DOES NOT CHANGE THE GRIP ANCHOR.'],'dt',17);
+callout(px+30,py+H+3,555,337,'S3',-1);nb(px+W+15,py+H+15,4);
+lines(602,348,['H1 = N·L + 2·S2 + 2·B = 78 AT N = 3', 'OPTIONAL DESCRIPTION FOLLOWS THE CONTROL BY S3.'],'dt',17);
 
 at(2.65,.025,.5);
 title(795,407,'GROWTH / CLAMP SECTION','SCALE 1:1 · DEFAULT BOUNDS · EMPTY OR SHORT VALUE');
-rr(602,460,384,218,8,'ph');rr(602,460,384,78,8,'obj');mk('path',{d:'M'+(986-15+11)+','+(538-15+4)+' L'+(986-15+4)+','+(538-15+11)+' M'+(986-15+11)+','+(538-15+8)+' L'+(986-15+8)+','+(538-15+11),class:'thin',style:'fill:none;stroke-width:1.5;stroke-linecap:round'});
+rr(602,460,384,218,8,'ph');rr(602,460,384,78,8,'obj');
 for(let i=0;i<3;i++)rr(615,469+i*20,358,20,0,'slot');
 for(let i=3;i<10;i++)line(615,469+i*20,973,469+i*20,'ph');
-dimV(460,538,561,602,602,'H1');dimV(460,678,1034,986,986,'H2');
-callout(986,643,1086,630,'OVERFLOW · AUTO',1);
-lines(610,713,['NATURAL HEIGHT IS MEASURED IN A HIDDEN MIRROR.', 'H = CLAMP(H1, NATURAL, H2); CSS MIN / MAX ALSO APPLY.', 'OVERFLOW HIDDEN UNTIL NATURAL > H2 + 1.'],'dts',16);nb(1000,665,2);
+dimV(460,538,561,602,602,'H1');dimV(460,678,1005,986,986,'H2');
+callout(960,678,946,693,'OVERFLOW · AUTO',-1);
+lines(610,713,['NATURAL HEIGHT IS MEASURED IN A HIDDEN MIRROR.', 'H = CLAMP(H1, NATURAL, H2); CSS MIN / MAX ALSO APPLY.', 'OVERFLOW AUTO ABOVE THE EFFECTIVE MAXIMUM + 1 PX.'],'dts',16);nb(1000,665,2);
 
+sv=sheet;
 at(8.0,.015,.45);
 tx(50,58,'NOTES:','nth');tx(112,58,'(UNLESS OTHERWISE SPECIFIED)','nt');
 const nd=[['GRIP SITS BOTTOM-RIGHT; AUTO-GROW HIDES IT.', 'WIDTH FOLLOWS PARENT; DEMO CAPS AT W0.'],['ROW LIMITS CLAMP TO 1–100; M ≥ N.', 'RESIZE / INPUT / FONT CHANGES REMEASURE.'],['MANUAL GRIP REQUIRES AUTORESIZE = FALSE.', 'POINTER DRAG ONLY; TABINDEX = −1.'],['SUPPORTING SLOT IS OPTIONAL AND WRAPS.', 'LABEL / ERROR PLACEMENT BELONGS TO CALLER.'],['PLAIN HAS NO BORDER OR FOCUS SHADOW.', 'PADDING AND CORNER RADIUS ARE RETAINED.'],['HEIGHT TRANSITION INTENTIONALLY REFLOWS.', 'DURATION TOKEN RESPECTS REDUCED MOTION.']];
@@ -183,7 +186,6 @@ title(252,370,'FOCUS ENVELOPE','SCALE 2:1 · NEUTRAL FOCUS · NO BLUR');
 const x=94,y=406,k=2,w=320,h=78*k,spread=3*k,r=8*k,right=x+w,bottom=y+h;
 hatch(x-spread,y-spread,w+2*spread,h+2*spread,r+spread);
 rr(x-spread,y-spread,w+2*spread,h+2*spread,r+spread,'env');rr(x,y,w,h,r,'obj');
-mk('path',{d:`M${right-4*k},${bottom-11*k} l${-7*k},${7*k} M${right-4*k},${bottom-7*k} l${-3*k},${3*k}`,class:'thin',style:'fill:none;stroke-width:3;stroke-linecap:round'});
 slotLabel(x,y,w,h,'FIELD FOOTPRINT · WIDTH SHORTENED');rad(x-spread,y-spread,r+spread,'tl','R4',20);
 dimH(right,right+spread,bottom+25,bottom,bottom+spread,'E2',{dx:22});
 dimV(y-spread,y,right+32,right+spread,right,'E1',{side:'r'});dimV(bottom,bottom+spread,right+32,right,right+spread,'E3',{side:'r'});
@@ -191,9 +193,9 @@ lines(74,608,['REST: NO SHADOW. FOCUS: SOLID SPREAD.', 'ACCENT / INVALID USE THE
 }
 
 // Exploded view: conceptual layers of a native control, not DOM layers.
-at(4.4,.02,.5);
+at(6.1,.02,.5);
 title(260,637,'EXPLODED AXONOMETRIC','SCHEMATIC · SEMANTIC LAYERS · Z SPACING NOT DIMENSIONED');
-const layerSpecs=[['PARENT CANVAS',0],['FOCUS ENVELOPE',38],['NATIVE BORDER / SURFACE',76],['WRAPPING VALUE SLOT',114]];
+const layerSpecs=[['PARENT CANVAS',0,-8,39],['FOCUS ENVELOPE',38,-3,39],['NATIVE BORDER / SURFACE',76,0,39],['WRAPPING VALUE SLOT',114,13,19]];
 for(const [label,z] of layerSpecs){
  const g=mk('g',{transform:`matrix(.58,.11,-.22,.36,258,${868-z})`,'data-layer':z});
  const add=(t,a)=>mk(t,a,g);
@@ -204,7 +206,10 @@ for(const [label,z] of layerSpecs){
  [...g.querySelectorAll('*')].forEach(e=>e.setAttribute('vector-effect','non-scaling-stroke'));
 }
 at(6.2,.05,.45);
-layerSpecs.forEach(([label,z])=>{line(220,865-z,258,868-z,'lead');tx(214,869-z,label,'dts',{'text-anchor':'end'});});
+layerSpecs.forEach(([label,z,x,y])=>{
+ const endX=258+.58*x-.22*y,endY=868-z+.11*x+.36*y;
+ line(220,endY,endX,endY,'lead');tx(214,endY+4,label,'dts',{'text-anchor':'end'});
+});
 lines(64,955,['Z GAPS EXPLAIN PAINT ORDER; THEY ARE NOT CSS DEPTH.', 'MIRROR IS OFFSCREEN AND NOT A VISIBLE LAYER.'],'dts',16);
 
 at(8.35,.01,.45);
@@ -228,14 +233,22 @@ lines(1042,294,['GLYPH INSET = (Z1 − I1) ÷ 2 = 2', 'GRIP RIGHT / BOTTOM OFFSE
 
 at(8.45,.018,.45);
 title(1116,388,'HEIGHT MODE FAMILY','SCALE 0.65:1 · N = 3 · WIDTH SHORTENED');
-for(let i=0;i<3;i++){
- const fy=430+i*105,fw=166.4,fh=(i===1?86:i===2?76:78)*.65;
- rr(1034,fy,fw,fh,5.2,i===2?'slot':'obj');
- for(let j=0;j<3;j++)line(1042.45,fy+5.85+j*13,1192,fy+5.85+j*13,'slot');
- if(i===1){const gx=1188.9,gy=fy+fh-11.7,k=.65;mk('path',{d:'M'+(gx+11*k)+','+(gy+4*k)+' L'+(gx+4*k)+','+(gy+11*k)+' M'+(gx+11*k)+','+(gy+8*k)+' L'+(gx+8*k)+','+(gy+11*k),class:'thin',style:'fill:none;stroke-width:1.2;stroke-linecap:round'});nb(1223,fy+fh/2,3);detailRef(gx+5,gy+5,9,'DETAIL A',gx+26,gy+18)}
- tx(1034,fy+fh+19,['AUTO · H1','MANUAL · H4','PLAIN AUTO · H5'][i],'dts');
-}
-lines(1034,768,['MANUAL: S5 = 16 BOTTOM PAD.', 'FIXED: AUTO OFF + RESIZABLE FALSE.', 'DISABLED HIDES GRIP; FIELD OPACITY 50%.'],'dts',15);
+const heightModes=[
+ ['BOXED · GRIP · H4',1,true],['BOXED · FIXED · H4',1,false],
+ ['PLAIN · GRIP · H4',0,true],['PLAIN · FIXED · H4',0,false]
+];
+heightModes.forEach(([label,border,grip],i)=>{
+ const fx=1034,fy=418+i*80,k=.65,fw=166.4,fh=Math.max(64,3*20+8+(grip?16:8)+2*border)*k;
+ rr(fx,fy,fw,fh,8*k,border?'obj':'ph');
+ for(let j=0;j<3;j++)line(fx+(12+border)*k,fy+(8+border+j*20)*k,fx+fw-(12+border)*k,fy+(8+border+j*20)*k,'slot');
+ if(grip){
+   const gx=fx+fw-20*k,gy=fy+fh-20*k;
+   mk('path',{d:`M${gx+13*k},${gy+6*k} L${gx+6*k},${gy+13*k} M${gx+13*k},${gy+10*k} L${gx+10*k},${gy+13*k}`,class:'thin',style:'fill:none;stroke-width:1.2;stroke-linecap:round'});
+ }
+ tx(fx,fy+fh+15,label,'dts');
+ if(i===0){nb(1223,fy+fh/2,3);detailRef(fx+fw-12*k,fy+fh-12*k,8,'DETAIL A',fx+fw+9,fy+fh+14)}
+});
+lines(1034,757,['AT N = 3, AUTO MINIMUM MATCHES FIXED.', 'FIXED: AUTO OFF + RESIZABLE FALSE.', 'DISABLED: GRIP HIDDEN, S5 RETAINED.', 'DISABLED FIELD OPACITY: 50%.'],'dts',15);
 
 at(8.65,.015,.45);
 title(1120,841,'RADIUS FAMILY','SCALE 2.4:1');
@@ -245,21 +258,22 @@ lines(1034,982,['FIELD / INNER EDGE / GRIP', 'PLAIN RETAINS R1 BUT DRAWS NO FRAM
 at(8.35,.001,.35);
 let yy=70,xx=1270;
 yy=table(xx,yy,'SPACING / STROKES',[
-['B','field border','1 default / 0 plain'],['S1','horizontal padding','12'],['S2','vertical padding','8'],['S3','description margin','6'],['S4','grip edge offset','4'],['S5','manual bottom pad','16 when grip is shown']]);
+['B','field border','1 default / 0 plain'],['S1','horizontal padding','12'],['S2','vertical padding','8'],['S3','description margin','6'],['S4','grip edge offset','4'],['S5','manual bottom pad','16 if resizable and autoResize is off']]);
 yy=table(xx,yy,'SIZE / ROW GEOMETRY',[
-['W','field width','100% parent · min-width 0'],['W0','demo maximum','384 (caller max-w-sm)'],['L / L′','Line height','Specified 20 · measured ≈20'],['N','minimum rows','3 default; integer 1–100'],['M','maximum rows','10 default; integer N–100'],['H1','grow minimum','N·L+2·S2+2·B = 78'],['H2','grow maximum','M·L+2·S2+2·B = 218'],['H','applied grow height','clamp(H1, natural height, H2)'],['H3','manual floor','64'],['H4','manual initial','max(H3,N·L+S2+S5+2·B)=86'],['H5','plain grow minimum','N·L+2·S2 = 76'],['H6','description line','12 × 1.625 = 19.5'],['Z1','grip target','16 × 16'],['I1','grip glyph box','12 × 12'],['T1','Field hit area','W × field height']]);
+['W','field width','100% parent · min-width 0'],['W0','demo maximum','384 (caller max-w-sm)'],['L / L′','Line height','Specified 20 · measured ≈20'],['N','minimum rows','3 default; integer 1–100'],['M','maximum rows','10 default; integer N–100'],['H1','grow minimum','N·L+2·S2+2·B = 78'],['H2','grow maximum','M·L+2·S2+2·B = 218'],['H','applied grow height','clamp(H1, natural height, H2)'],['H3','manual floor','64'],['H4','non-auto initial','max(H3,N·L+S2+P+2·B)'],['P','bottom pad in H4','S5 with grip; S2 fixed'],['H4','boxed · grip / fixed','86 / 78 at N = 3'],['H4','plain · grip / fixed','84 / 76 at N = 3'],['H5','plain grow minimum','N·L+2·S2 = 76'],['H6','description line','12 × 1.625 = 19.5'],['Z1','grip target','16 × 16'],['I1','grip glyph box','12 × 12'],['T1','Field hit area','W × field height']]);
 yy=table(xx,yy,'RADII',[
 ['R1','field outer','8'],['R2','inner border edge','R1 − B = 7 default'],['R3','grip corner','6'],['R4','focus outer radius','R1 + SP = 11']]);
 yy=table(xx,yy,'FOCUS ENVELOPE',[
 ['Key','Y / BL / SP','Offset / blur / spread'],['SH','Focus ring','0 / 0 / 3'],['E1','top','BL + SP − Y = 3'],['E2','side','BL + SP = 3'],['E3','bottom','BL + SP + Y = 3']]);
 yy=table(xx,yy,'CALLER / MOTION',[
 ['V1','viewport margin','Caller-defined'],['MH','CSS max-height','none baseline; caller may set'],['D1','grow transition','--duration-base = 200 ms'],['RM','reduced motion','1 ms (CSS token override)']]);
-lines(1270,yy+3,['SOURCE: textarea.tsx / textarea.variants.ts', 'textarea-autosize.ts / input.variants.ts / globals.css', '2 production uses across 2 inspector entries.', 'Baseline measured in browser after fonts were ready.', 'All variants / modes / state branches reviewed.'],'source',14);
+lines(1270,yy+3,['SOURCE: textarea.tsx / textarea.variants.ts', 'textarea-autosize.ts / input.variants.ts / globals.css', 'Baseline measured in browser after fonts were ready.', 'All variants / modes / state branches reviewed.'],'source',14);
 window.drawingAudit={width:384,height:78,lineHeight:20.0005,minimumRows:3,maximumRows:10,tableBottom:yy,sourceDate:'2026-11-14'};
 
 delete window.__drawingAt;delete window.__drawingRegister;
 this.morph=[...root.querySelectorAll('[data-layer]')].map((g,i)=>({g,z:+g.dataset.layer,a:4.65+i*.11,fills:[...g.querySelectorAll('.obj,.well,.hug,.hs')]}));
 },render(t){
+this.plan.style.opacity=1-eo(seg(t,4.8,5.25))*(1-eo(seg(t,7.55,8.6)));
 let i=0;while(i<DW_CAM.length-2&&t>DW_CAM[i+1].t)i++;const c0=DW_CAM[i],c1=DW_CAM[i+1],p=eio(seg(t,c0.t,c1.t));const z=Math.exp(lerp(Math.log(c0.z),Math.log(c1.z),p)),cx=lerp(c0.cx,c1.cx,p),cy=lerp(c0.cy,c1.cy,p);this.cam.transform=`translate(${960-cx*z}px,${540-cy*z}px) scale(${z})`;
 for(const it of this.reg){const v=clamp01((t-it.a)/(it.b-it.a)),s=it.e.style;if(it.k==='f'){s.opacity=eo(v);continue} s.opacity=Math.min(1,v*6);s.strokeDasharray=v>=1?'':'1 2';s.strokeDashoffset=v>=1?'':1-eio(v);s.fillOpacity=eo(seg(v,.55,1));}
 const F=[1,0,0,1,602,180],I=[.58,.11,-.22,.36,258,868];for(const m of this.morph){const v=eio(seg(t,m.a,m.a+1.4)),M=F.map((f,n)=>lerp(f,I[n],v));M[5]-=m.z*v;m.g.setAttribute('transform',`matrix(${M.join(',')})`);m.g.style.opacity=eo(seg(t,m.a,m.a+.4));const fo=eo(seg(t,m.a+.55,m.a+1.25));m.fills.forEach(e=>e.style.fillOpacity=fo);}
@@ -270,9 +284,7 @@ const F=[1,0,0,1,602,180],I=[.58,.11,-.22,.36,258,868];for(const m of this.morph
   const SC = SCENES[cfg.scene] || SCENES[ids[0]];
   SC.init(kit);
   window.R = t => SC.render(t, kit);
-  window.R(0);
-  window.__READY__ = true;
-if(!new URLSearchParams(location.search).has('render')){const resize=()=>{const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transformOrigin='0 0';stage.style.transform=`translate(${(innerWidth-1920*s)/2}px,${(innerHeight-1080*s)/2}px) scale(${s})`};resize();addEventListener('resize',resize);const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduced)window.R(10.9);else{let t0;const tick=ms=>{t0??=ms;window.R(((ms-t0)/1000)%11);requestAnimationFrame(tick)};requestAnimationFrame(tick)}}
 </script>
+<script src="motion-player.js"></script>
 </body>
 </html>

@@ -62,12 +62,23 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
 @media(max-width:760px){.wrap{padding:12px}.tb{grid-template-columns:1fr 1fr}.tb .big{grid-column:1/-1;grid-row:auto}.tb .notes{grid-template-columns:1fr;gap:0}.tb .figs{grid-template-columns:repeat(2,1fr);gap:16px}.figs>div:nth-child(odd){border-left:0;padding-left:0}h1{font-size:32px}.foot{flex-wrap:wrap}}
 @media print{@page{size:A3 landscape;margin:8mm}body{background:#fff}.wrap{max-width:none;padding:0}.tb{margin-bottom:8px}.scroll{overflow:visible}svg{min-width:0}.foot{padding-top:6px}.tb>div{padding:8px 12px}.tb .figs{padding:8px 12px}.tb .notes{line-height:1.6}h1{font-size:32px}}
 </style>
+<style>
+@media print {
+  @page { size: A3 landscape; margin: 8mm }
+  body { margin: 0; background: white }
+  .wrap { box-sizing: border-box; display: flex; flex-direction: column; height: 279mm; max-width: none; padding: 0 }
+  .wrap > .tb, .wrap > .foot { flex: none }
+  .wrap > .scroll { flex: 1; min-height: 0; width: 100% !important; height: auto !important; overflow: visible; box-shadow: none }
+  .scroll .ground, .scroll .dw-cam { height: 100% }
+  .wrap #sheet { display: block; width: 100%; min-width: 0; height: 100% }
+}
+</style>
 </head>
 <body><main class="wrap">
 <header class="tb">
  <div class="big"><div><div class="lbl">UI component · dimensional drawing</div><h1>Blur text</h1></div><div class="v scope">Inherited text metrics, no-wrap word groups and staggered CSS entrances.<br>One accessible string, a visual run and em-scaled blur / rise.</div></div>
  <div><div class="lbl">Dwg no.</div><div class="v">UI-BLUR-001</div></div>
- <div><div class="lbl">Rev</div><div class="v">A · 2026-11-14</div></div>
+ <div><div class="lbl">Rev</div><div class="v">D · 2026-12-01</div></div>
  <div><div class="lbl">Sheets</div><div class="v">1 of 1</div></div>
  <div><div class="lbl">Units</div><div class="v">CSS em / px · timing ms</div></div>
  <div><div class="lbl">Scale</div><div class="v">As noted · do not scale</div></div>
@@ -76,7 +87,7 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
 <div class="figs"><div><div class="lbl">W · root</div><div class="v">caller</div></div><div><div class="lbl">F · font</div><div class="v">inherited</div></div><div><div class="lbl">BL0 · blur</div><div class="v">0.22em</div></div><div><div class="lbl">Y0 · rise</div><div class="v">0.45em</div></div><div><div class="lbl">P · spread</div><div class="v">300 ms</div></div><div><div class="lbl">T · segment</div><div class="v">300 ms</div></div><div><div class="lbl">E · default finish · 1 / 2+ segments</div><div class="v">300 / 600 ms</div></div></div>
 </header>
 <div class="scroll"><svg id="sheet" viewBox="0 0 1700 1060" role="img" aria-labelledby="drawing-title drawing-desc"></svg></div>
-<footer class="foot"><span>2026-11-14 &nbsp;|&nbsp; UI component reference</span><span>Blur text, architecture &nbsp;|&nbsp; 1</span></footer>
+<footer class="foot"><span>2026-12-01 &nbsp;|&nbsp; UI component reference</span><span>Blur text, architecture &nbsp;|&nbsp; 1</span></footer>
 </main>
 <script>
 (()=>{
@@ -115,7 +126,7 @@ begin('sheet');const at=()=>{};mk('title',{id:'drawing-title'}).textContent='Blu
 // Canonical source-grounded geometry shared by static sheet and film.
 at(8.2,.002,.4);
 tx(50,58,'NOTES:','nth');tx(112,58,'(UNLESS OTHERWISE SPECIFIED)','nt');
-const noteRows=[['ONE ACCESSIBLE COPY, TWO TEXT BRANCHES.','SR-ONLY LABEL + ARIA-HIDDEN VISUAL RUN.'],['ROOT PRESERVES SPACES AND LINE BREAKS.','FONT, LINE-HEIGHT AND WIDTH ARE CALLER-OWNED.'],['CHARACTER MODE KEEPS EACH WORD TOGETHER.','GRAPHEME SEGMENTS NEVER WRAP MID-WORD.'],['SPACES / TABS / NEWLINES DO NOT ANIMATE.','NO-BREAK SPACE DOES NOT SPLIT A WORD.'],['CSS STARTS ON FIRST PAINT; ONE ENTRANCE.','CHANGING TEXT REMOUNTS THE VISUAL RUN.'],['REDUCED MOTION SHOWS ALL TEXT AT ONCE.','NO MOTION RUNTIME OR CLIENT STATE.']];
+const noteRows=[['ONE ACCESSIBLE COPY, TWO TEXT BRANCHES.','SR-ONLY LABEL + ARIA-HIDDEN VISUAL RUN.'],['ROOT PRESERVES SPACES AND LINE BREAKS.','FONT, LINE-HEIGHT AND WIDTH ARE CALLER-OWNED.'],['CHARACTER MODE KEEPS EACH WORD TOGETHER.','GRAPHEME SEGMENTS NEVER WRAP MID-WORD.'],['ASCII SPACES / TABS / NEWLINES SKIP THE INDEX.','NO-BREAK SPACE DOES NOT SPLIT A WORD.'],['CSS STARTS ON FIRST PAINT; ONE ENTRANCE.','CHANGING TEXT REMOUNTS THE VISUAL RUN.'],['REDUCED MOTION SHOWS ALL TEXT AT ONCE.','NO MOTION RUNTIME OR CLIENT STATE.']];
 noteRows.forEach((ls,i)=>{const n=[1, 2, 3, 4, 5, 0][i];if(n)nb(56,84+i*35,n);lines(n?74:50,88+i*35,ls,'nt',13)});
 // PLAN_START
 at(3.45,.004,.4);title(862,65,'PLAN · CHARACTER MODE / WRAPPED TEXT','SCHEMATIC · SLOT WIDTHS ARE NOT GLYPH ADVANCES');
@@ -130,6 +141,21 @@ nb(540,170,2);nb(578,183,3);nb(832,214,4);detailRef(635,207,37,'DETAIL A',727,16
 tx(860,410,'DASHED WORD GROUPS · HUG · INLINE-BLOCK / NOWRAP','dts',{'text-anchor':'middle'});
 lines(555,435,['ROOT: DEFAULT SPAN; CALLER MAY CHOOSE A HEADING OR PARAGRAPH.', 'ALL WORDS SHARE ONE SEQUENCE INDEX; NEW LINES DO NOT RESET IT.'],'dts',17);
 // PLAN_END
+// Same two words, grouped by the element that owns each entrance.
+at(8.15,.004,.4);
+for (const [x, mode] of [[55, 'CHARACTER'], [274, 'WORD']]) {
+ tx(x, 303, mode + ' MODE', 'vt');
+ let left = x;
+ for (const count of [3, 2]) {
+   const width = count * 16;
+   if (mode === 'CHARACTER') {
+     rr(left-3, 314, width+4, 23, 0, 'ph');
+     for (let i=0; i<count; i++) cross(left+i*16, 317, 12, 16, sv);
+   } else cross(left, 317, width-4, 16, sv);
+   left += width+14;
+ }
+ tx(x, 354, mode === 'WORD' ? 'ONE ANIMATED SPAN PER WORD' : 'ONE ANIMATED SPAN PER GRAPHEME', 'dts');
+}
 // EXPLODED_START
 at(6.6,.005,.4);nb(455,421,1);title(270,383,'EXPLODED · LOGICAL TEXT STRUCTURE','PROPORTIONAL SCHEMATIC · PLANE SEPARATION IS ILLUSTRATIVE');
 const layers=[['ROOT / PRE-WRAP',0],['VISUAL RUN / ARIA-HIDDEN',70],['WORD GROUPS / NOWRAP',140],['SEGMENTS / ANIMATED',210]];
@@ -143,27 +169,40 @@ function layerBody(g,z){
 for(const [name,z] of layers){const g=mk('g',{transform:'matrix(.8,.145,-.29,.4,150,'+(665-z)+')'});layerBody(g,z)}
 at(7.1,.015,.4);for(const [name,z] of layers){const y=665-z;line(126,y,150,y);const label=name.split(' / ');label.forEach((v,i)=>tx(120,y-8+i*15,v,'dts',{'text-anchor':'end'}))}
 line(150,455,150,716,'ph');
-at(8.15,.005,.4);lines(52,756,['SR-ONLY IS A SIBLING OF THE VISUAL RUN.', 'IT RETAINS THE COMPLETE STRING ONCE.', 'WORD MODE SKIPS THE INNER CHARACTER WRAPPERS.', 'NO PANEL, BORDER, RADIUS OR SHADOW IS ADDED.'],'dts',18);
+at(8.15,.005,.4);lines(52,756,['SR-ONLY IS A SIBLING OF THE VISUAL RUN.', 'IT RETAINS THE COMPLETE STRING ONCE.', 'WORD MODE APPLIES THE ENTRANCE TO THE WHOLE WORD.', 'NO PANEL, BORDER, RADIUS OR SHADOW IS ADDED.'],'dts',18);
 // EXPLODED_END
 at(8.1,.003,.45);title(862,500,'DETAIL A · SEGMENT ENTRANCE','EM-BASED BLUR AND RISE · TRANSFORM DOES NOT CHANGE LINE FLOW');
 const samples=[[596,'INITIAL / DELAY'],[820,'IN FLIGHT'],[1044,'REST']];
-samples.forEach(([x,label],i)=>{line(x-24,628,x+104,628,'cl');rr(x-4,554,80,74,0,'ph');const dy=[38,13,0][i];rr(x+8,568+dy,54,42,0,i===0?'env':'thin');cross(x+13,573+dy,44,32);tx(x+35,666,label,'dts',{'text-anchor':'middle'});tx(x+35,687,['A0 = 0%','0% < A < 100%','A1 = 100%'][i],'dt',{'text-anchor':'middle'})});
-dimV(610,648,704,650,650,'Y0');callout(604,620,571,710,'BL0',-1);
-lines(555,728,['INITIAL: BL0 = 0.22·F; Y0 = 0.45·F; A0 = 0%.', 'REST: FILTER NONE; TRANSLATE NONE; NO PERSISTENT BLUR.'],'dt formula',19);
+const flightBlur=mk('filter',{id:'flight-blur',x:'-30%',y:'-30%',width:'160%',height:'160%'},sv.querySelector('defs') || sv.ownerSVGElement.querySelector('defs'));
+mk('feGaussianBlur',{stdDeviation:1.75},flightBlur);
+samples.forEach(([x,label],i)=>{
+ line(x-24,628,x+104,628,'cl');
+ rr(x-4,554,80,74,0,'ph');
+ const dy=[38,13,0][i];
+ if(i===0)rr(x+8,568+dy,54,42,0,'env');
+ else{
+  const glyph=mk('g',i===1?{filter:'url(#flight-blur)',opacity:.55}:{});
+  cross(x+13,573+dy,44,32,glyph);
+ }
+ tx(x+35,666,label,'dts',{'text-anchor':'middle'});
+ tx(x+35,687,['A0 = 0%','0% < A < 100%','A1 = 100%'][i],'dt',{'text-anchor':'middle'});
+});
+dimV(610,648,704,658,658,'Y0');
+lines(555,728,['INITIAL OUTLINE IS A GUIDE: BL0 = 0.22·F; Y0 = 0.45·F; GLYPH INVISIBLE.', 'IN-FLIGHT BLUR IS SCHEMATIC. AT REST, BLUR AND TRANSLATION ARE ZERO.'],'dt formula',19);
 at(8.3,.003,.4);nb(1172,843,5);title(862,792,'STAGGERED STARTS','DEFAULT N > 1 · D = 0 · TIMELINE IS NORMALIZED');
 const tx0=605,tx1=1155,ty=837;line(tx0,ty,tx1,ty,'thin');
 [[0,'0'],[.5,'P'],[1,'P + T']].forEach(([p,l])=>{const x=tx0+(tx1-tx0)*p;line(x,ty-5,x,ty+7);tx(x,ty-12,l,'dt',{'text-anchor':'middle'})});
 [['i = 0',0],['i',.25],['i = N−1',.5]].forEach(([l,p],j)=>{const y=ty+28+j*29,x=tx0+p*(tx1-tx0);tx(tx0-15,y+5,l,'dt',{'text-anchor':'end'});rr(x,y-5,(tx1-tx0)/2,15,0,'hug');line(x,y-9,x,y+13,'thin')});
 lines(555,968,['dᵢ = D + i·S; S = P/(N−1); E = D + (N−1)·S + T', 'DEFAULT LAST FINISH: E = 0 + 300 + 300 = 600 ms.'],'dt formula',21);
-at(8.55,.002,.4);tx(50,960,'SOURCE / BROWSER AUDIT','vt');lines(50,981,['blur-text.tsx; cn.ts; globals.css; registry + demo + tests.', '1 demo, 3 shared usage examples, 6 behavior tests surveyed.', 'Live demo: F = 36px; LH ≈ 40px; W = 448px; 3 lines.', 'Observed values are caller choices, not component constraints.'],'source',14);
+at(8.55,.002,.4);tx(50,960,'SOURCE / BROWSER AUDIT','vt');lines(50,981,['blur-text.tsx; cn.ts; globals.css; registry + demo + tests.', 'Inspector demo, shared usage examples and behavior tests.', 'Live demo: F = 36px; LH ≈ 40px; W = 448px; 3 lines.', 'Observed values are caller choices, not component constraints.'],'source',14);
 at(8.4,.001,.35);let yy=70;const xx=1260;
 yy=table(xx,yy,'LAYOUT / TYPOGRAPHY',[
  ['W','root width','Element / caller'],['H','root height','Content-sized'],['F','font-size','Inherited'],['LH','line-height','Inherited'],['S0','word spacing','Preserved text'],['R / B','radius / border','None supplied'],['SH','shadow','None supplied'],['CL','overflow / clip','No clipping rule supplied']]);
 yy=table(xx,yy,'ENTRANCE / PER SEGMENT',[
  ['BL0','initial blur','0.22em = 0.22·F'],['Y0','initial translate-y','0.45em = 0.45·F'],['A','segment opacity','0% … 100% during entrance'],['A0','initial opacity','0%'],['A1','rest opacity','100% (underlying style)'],['T','duration','--duration-slow = 300 ms'],['Q','easing','ease-out: 0, 0, .58, 1'],['FM','fill mode','backwards (during delay)'],['RM','reduced motion','animation: none']]);
 yy=table(xx,yy,'STAGGER / GLOBAL SEQUENCE',[
- ['N','segment count','Non-whitespace segments'],['i','segment index','0 … N−1'],['P','default start spread','300 ms'],['D','start delay','0 ms; delay prop override'],['S','step / N > 1','stagger ?? P/(N−1)'],['S','step / N ≤ 1','stagger ?? 0 ms'],['dᵢ','segment delay','D + i·S'],['E','last finish / N ≥ 1','D + (N−1)·S + T']]);
-at(8.65,.003,.4);tx(xx,yy+10,'SPLITTING / ACCESSIBILITY','vt');lines(xx,yy+34,['CHARACTER: Intl.Segmenter GRAPHEME.', 'FALLBACK: UNICODE CODE POINTS.', 'WORD: ONE SEGMENT PER NON-SPACE PART.', 'SPLIT: ASCII SPACE, TAB, NEWLINE ONLY.', 'NON-BREAKING SPACE STAYS INSIDE A WORD.', 'WHITESPACE DOES NOT ADVANCE INDEX i.', 'ROOT: data-slot="blur-text"; data-by.', 'VISUAL RUN KEY = CHILDREN STRING.'],'source',19);
+ ['N','segment count','Segments in non-separator runs'],['i','segment index','0 … N−1'],['P','default start spread','300 ms'],['D','start delay','0 ms; delay prop override'],['S','step / N > 1','stagger ?? P/(N−1)'],['S','step / N ≤ 1','stagger ?? 0 ms'],['dᵢ','segment delay','D + i·S'],['E','latest finish / N ≥ 1','max(0, D + max(0, (N−1)·S) + T)']]);
+at(8.65,.003,.4);tx(xx,yy+10,'SPLITTING / ACCESSIBILITY','vt');lines(xx,yy+34,['CHARACTER: Intl.Segmenter GRAPHEME.', 'FALLBACK: UNICODE CODE POINTS.', 'WORD: ONE SEGMENT PER NON-SPACE PART.', 'SPLIT: ASCII SPACE, TAB, NEWLINE ONLY.', 'NON-BREAKING SPACE STAYS INSIDE A WORD.', 'CHARACTER MODE COUNTS THE NO-BREAK SPACE.', 'ROOT: data-slot="blur-text"; data-by.', 'VISUAL RUN KEY = CHILDREN STRING.'],'source',19);
 at(8.8,.003,.4);lines(xx,933,['THE SLOW TOKEN CONTROLS SEGMENT DURATION.', 'DELAY / STAGGER ARE EXPLICIT MILLISECONDS.', 'NO WIDTH ANIMATION; NO GLYPH METRIC CONTRACT.'],'dts',18);
 
 })();

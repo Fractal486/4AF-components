@@ -54,7 +54,8 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
 .rule{stroke:#ccc;stroke-width:.55}.white-label{font:400 9px var(--f);fill:#fff;letter-spacing:.08em}
 @media(max-width:760px){.wrap{padding:12px}.tb{grid-template-columns:1fr 1fr}.tb .big{grid-column:1/-1;grid-row:auto}.tb .notes{grid-template-columns:1fr;gap:0}.tb .figs{grid-template-columns:repeat(2,1fr);gap:16px}.figs>div:nth-child(odd){border-left:0;padding-left:0}h1{font-size:32px}.foot{flex-wrap:wrap}}
 @media print{@page{size:A3 landscape;margin:8mm}body{background:#fff}.wrap{max-width:none;padding:0}.tb{margin-bottom:8px}.scroll{overflow:visible}svg{min-width:0}.foot{padding-top:6px}.tb>div{padding:8px 12px}.tb .figs{padding:8px 12px}.tb .notes{line-height:1.6}h1{font-size:32px}}
-</style><style>html,body{margin:0;background:#fff;overflow:hidden}#stage{position:absolute;width:1920px;height:1080px;overflow:hidden;background:#fff}.dw-cam{position:absolute;transform-origin:0 0;width:1700px;height:1060px}svg{width:1700px;min-width:0;height:1060px}</style></head><body><div id="stage"><div class="dw-cam"><svg id="sheet" viewBox="0 0 1700 1060"></svg></div></div><script>
+</style><style>html,body{margin:0;background:#fff;overflow:hidden}#stage{position:absolute;width:1920px;height:1080px;overflow:hidden;background:#fff}.dw-cam{position:absolute;transform-origin:0 0;width:1700px;height:1060px}svg{width:1700px;min-width:0;height:1060px}</style><link rel="stylesheet" href="motion-player.css">
+</head><body><div id="stage"><div class="dw-cam"><svg id="sheet" viewBox="0 0 1700 1060"></svg></div></div><script>
 (()=>{
 const NS='http://www.w3.org/2000/svg';let sv,A,HAT,uid=0,CUR={a:8,s:0,d:.5,i:0}; function at(a,s=0,d=.5){CUR={a,s,d,i:0}}
 function mk(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)if(a[k]!=null)e.setAttribute(k,a[k]);(p||sv).appendChild(e);if(!['defs','marker','pattern','g'].includes(t)&&!p?.closest('defs')){e.dataset.a=CUR.a+CUR.i++*CUR.s;e.dataset.d=CUR.d;}return e}
@@ -102,61 +103,100 @@ function hatch(x,y,w,h,r=0){return mk('rect',{x,y,width:w,height:h,rx:r,fill:HAT
 begin('sheet');
 mk('title',{id:'drawing-title'}).textContent='Input dimensional drawing';
 mk('desc',{id:'drawing-desc'}).textContent='Native input architecture, optional icon and measured end action, focus ring, number stepper and variable tables.';
+function valueSlot(w,k,icon,action,variant='default',actionWidth=24){
+ const pad=variant==='underline'?0:12;
+ const endInset=variant==='underline'?0:5;
+ const border=variant==='default'?1:0;
+ const left=(pad+(icon?24:0)+border)*k;
+ const right=((action?actionWidth+8+endInset:pad)+border)*k;
+ return {pad,endInset,left,width:w-left-right};
+}
 function field(x,y,w=500,k=1,{icon=true,action=true,variant='default'}={}){
- const h=34*k;const pad=variant==='underline'?0:12;
- if(variant==='underline')line(x,y+h,x+w,y+h,'obj');else rr(x,y,w,h,(variant==='plain'?0:8)*k,variant==='plain'?'ph':'obj');
+ const h=34*k;
+ const {pad,endInset,left,width}=valueSlot(w,k,icon,action,variant);
+ if(variant==='underline')line(x,y+h,x+w,y+h,'obj');else rr(x,y,w,h,8*k,variant==='plain'?'ph':'obj');
  if(icon)cross(x+pad*k,y+9*k,16*k,16*k);
- const left=(icon?pad+24+(variant==='default'?1:0):pad+1)*k,right=(action?38:13)*k;
- rr(x+left,y+7*k,w-left-right,20*k,0,'slot');slotLabel(x+left,y,w-left-right,h,'VALUE SLOT · FLEX');
- if(action){rr(x+w-29*k,y+5*k,24*k,24*k,3*k,'hug');cross(x+w-24*k,y+10*k,14*k,14*k);}
+ rr(x+left,y+7*k,width,20*k,0,'slot');slotLabel(x+left,y,width,h,'VALUE SLOT · FLEX');
+ if(action){const ax=x+w-(24+endInset)*k;rr(ax,y+5*k,24*k,24*k,3*k,'hug');cross(ax+5*k,y+10*k,14*k,14*k);}
  return {x,y,w,h};
 }
+const sheet=sv; sv=mk('g',{id:'assembled-plan'},sheet);
 // PLAN: width is a proportional schematic; fixed vertical and inset geometry is enlarged 2:1.
 at(2.5,.02,.6);title(850,58,'PLAN · INPUT WITH OPTIONAL SLOTS','SCALE 2:1 · W IS FILL / SCHEMATIC');
-const px=575,py=175;at(0,.08,1);field(px,py,570,2);at(1.2,.025,.5);
-line(px-18,py+34,px+588,py+34,'cl');
+const px=575,py=175,planWidth=285,planScale=2;at(0,.08,1);field(px,py,planWidth*planScale,planScale);at(1.2,.025,.5);
+const projectedValue=valueSlot(planWidth,1,true,true);
+const valueCenter=px+(projectedValue.left+projectedValue.width/2)*planScale;
+line(px-18,py+34,valueCenter-60,py+34,'cl');line(valueCenter+60,py+34,px+588,py+34,'cl');
 dimH(px,px+570,114,py,py,'W · FILL');nb(px-14,114,1);dimV(py,py+68,px-32,px,px,'H1');
 dimH(px,px+24,145,py,py+18,'S1',{dx:-8});dimH(px+24,px+56,145,py+18,py+18,'I1');dimH(px+56,px+74,145,py+18,py+14,'S2+B',{dx:8});
 dimH(px+74,px+494,318,py+68,py+68,'FLEX');dimH(px+494,px+512,318,py+68,py+58,'S2+B',{dx:-6,dy:15});dimH(px+512,px+560,318,py+58,py+58,'WA');dimH(px+560,px+570,318,py+58,py+68,'S3',{dx:12,dy:15});
 rad(px+570,py,16,'tr','R1',25);nb(px+590,py+45,2);
 rr(px,py+80,570,39,0,'slot');slotLabel(px,py+80,570,39,'DESCRIPTION SLOT · FILL · WRAPS');dimV(py+68,py+80,px-32,px,px,'S4',{side:'l'});nb(px-15,py+99,3);
 at(2,.02,.5);lines(600,346,['PS = S1 + I1 + S2 = 36; TEXT EDGE ADDS B.', 'PE = WA + S2 + S3 = WA + 13; TEXT EDGE ADDS B.', 'ACTION WIDTH IS MEASURED; WA = 24 IS THE INITIAL FALLBACK.'],'dt',18);
+sv=sheet;
 // Notes and exact uniform ring envelope.
 at(7.6,.015,.45);tx(50,58,'NOTES:','nth');
 [['BASE UI NATIVE INPUT; WIDTH FILLS ITS WRAPPER.','NO FIXED MINIMUM WIDTH OR EXTRA HIT AREA.'],['OPTIONAL ICON IS DECORATIVE; ACTION IS INTERACTIVE.','ACTION WIDTH TRACKS RESIZE WITHOUT REMOUNTING.'],['DESCRIPTION IS LINKED THROUGH ARIA-DESCRIBEDBY.','WRAPS; NO FIXED DESCRIPTION HEIGHT.'],['NUMBER / FILE TYPES IGNORE CUSTOM END ACTION.','NATIVE DATE / TIME CHROME IS BROWSER-OWNED.'],['DEFAULT, PLAIN AND UNDERLINE SHARE H1.','FOCUS TONE CHANGES COLOR, NOT GEOMETRY.'],['DISABLED OPACITY IS 50%; GEOMETRY IS UNCHANGED.','INPUTCOUNT IS A SEPARATE CALLER-PLACED SLOT.']].forEach((ls,i)=>{const n=[1, 2, 3, 4, 5, 0][i];if(n)nb(56,84+i*36,n);lines(n?72:50,88+i*36,ls,'nt',14)});
 title(260,350,'FOCUS ENVELOPE','SCALE 2:1 · EXACT SPREAD · NO BLUR');hatch(90,390,326,80,22);rr(90,390,326,80,22,'env');rr(96,396,314,68,16,'obj');slotLabel(96,396,314,68,'VALUE SLOT · FLEX');dimH(90,96,490,470,464,'E',{dx:-12});dimV(390,396,447,416,410,'E',{side:'r'});
 lines(74,527,['NEUTRAL BOXED FOCUS: Y = 0, BL = 0, SP = 3.', 'ACCENT / INVALID BOXED RING ALSO USES E = 3.', 'RESTING FIELD HAS NO ELEVATION SHADOW.'],'dts',16);
 // Exploded stack: these are render roles, not separate physical DOM planes.
-at(4.0,.03,.65);title(295,624,'EXPLODED AXONOMETRIC','PROPORTIONAL SCHEMATIC · Z SEPARATION NOT TO SCALE');
-const layerData=[['CANVAS',0],['FOCUS SPREAD',48],['FIELD BORDER',96],['SLOT LAYER',144]];
-for(const [label,z] of layerData){const g=mk('g',{transform:'matrix(.9,.19,-.38,.53,200,'+(880-z)+')','data-lift':z});
+at(5.85,.03,.5);title(295,624,'EXPLODED AXONOMETRIC','PROPORTIONAL SCHEMATIC · Z SEPARATION NOT TO SCALE');
+at(4.0,.03,.65);
+const layerData=[['CANVAS',0,-8,17],['FOCUS SPREAD',48,-3,17],['FIELD BORDER',96,0,17],['VALUE SLOT',144,projectedValue.left+12,7]];
+for(const [label,z,x,y] of layerData){const g=mk('g',{transform:'matrix(.9,.19,-.38,.53,200,'+(880-z)+')','data-lift':z,'data-plan-transform':[planScale,0,0,planScale,px,py].join(',')});
  const old=sv;sv=g;
- if(z===0)rr(-8,-8,400,50,0,'slot');
- if(z===48){hatch(-3,-3,390,40,11);rr(-3,-3,390,40,11,'env');}
- if(z===96)rr(0,0,384,34,8,'obj');
- if(z===144){cross(12,9,16,16);rr(36,7,311,20,0,'slot');rr(355,5,24,24,3,'hug');cross(360,10,14,14);}
+ if(z===0)rr(-8,-8,planWidth+16,50,0,'slot');
+ if(z===48){hatch(-3,-3,planWidth+6,40,11);rr(-3,-3,planWidth+6,40,11,'env');}
+ if(z===96)rr(0,0,planWidth,34,8,'obj');
+ if(z===144){
+   const actionX=planWidth-5-24;
+   cross(12,9,16,16);rr(projectedValue.left,7,projectedValue.width,20,0,'slot');
+   rr(actionX,5,24,24,3,'hug');cross(actionX+5,10,14,14);
+ }
  sv=old;g.querySelectorAll('*').forEach(e=>e.setAttribute('vector-effect','non-scaling-stroke'));
- at(6.1,.01,.4);line(160,880-z,194,880-z,'lead');tx(153,884-z,label,'dts',{'text-anchor':'end'});at(4.0,.03,.65);
+ const endX=200+.9*x-.38*y, endY=880-z+.19*x+.53*y;
+ at(6.1,.01,.4);
+ const labelY=z===144?endY-21:endY;
+ mk('polyline',{points:`160,${labelY} ${endX},${labelY} ${endX},${endY}`,class:'lead'});
+ tx(153,labelY+4,label,'dts',{'text-anchor':'end'});at(4.0,.03,.65);
 }
-at(7.9,.02,.45);lines(74,980,['SOURCE AUDIT · INPUT.TSX / INPUT.VARIANTS.TS / INPUT-COUNT.TSX', 'GLOBALS.CSS: ROOT 16; TEXT-SM 13 / 20; DURATION-SLOW 300 ms.', '11 JSX USES ACROSS 7 INSPECTOR FILES; ALL THREE VARIANTS REVIEWED.'],'source',16);
+at(7.9,.02,.45);lines(74,980,['SOURCE AUDIT · INPUT.TSX / INPUT.VARIANTS.TS / INPUT-COUNT.TSX', 'GLOBALS.CSS: ROOT 16; TEXT-SM 13 / 20; DURATION-SLOW 300 ms.', 'FILE CHOOSER: INNER HEIGHT; S1 GAP TO THE FILENAME.'],'source',16);
 // Corner construction A, concentric outer edge and action.
-at(8,.01,.5);{const X=730,W=380;title(X+W/2,436,'INPUT COMPOSITIONS · ICONS + BUTTONS','SCALE 1:1 · MD · H1 = 34');
+at(8,.01,.5);{const X=730,W=380;title(X+W/2,436,'INPUT COMPOSITIONS · ACCESSORIES AND FILE','SCALE 1:1 · BOXED · H1 = 34');
  const glyph=(x,y,s,paths)=>{const g=mk('g',{transform:'translate('+x+','+y+') scale('+s+')'});for(const d of paths)mk('path',{d,class:'thin',style:'fill:none;stroke-width:1.8'},g);};
  const box=(y,tag)=>{rr(X,y,W,34,8,'obj');tx(X-12,y+21,tag,'dts',{'text-anchor':'end'});};
+ const accessoryValue=(y,icon,action,actionWidth=24)=>{
+   const {left,width}=valueSlot(W,1,icon,action,'default',actionWidth);
+   rr(X+left,y+10,width,14,0,'slot');
+   slotLabel(X+left,y+10,width,14,'VALUE · FLEX','l');
+ };
  // Start icon: Search inside the leading edge.
- let y=470;box(y,'START ICON');searchIcon(X+12,y+9,16);rr(X+38,y+10,W-50,14,0,'slot');slotLabel(X+38,y+10,W-50,14,'VALUE · FLEX','l');
+ let y=470;box(y,'START ICON');searchIcon(X+12,y+9,16);accessoryValue(y,true,false);
  // End action: an icon button inside the trailing edge.
- y=522;box(y,'END ACTION');rr(X+13,y+10,W-51,14,0,'slot');slotLabel(X+13,y+10,W-51,14,'VALUE · FLEX','l');
+ y=522;box(y,'END ACTION');accessoryValue(y,false,true);
  rr(X+W-29,y+5,24,24,3,'thin');glyph(X+W-24,y+10,14/24,['M18 6 6 18','m6 6 12 12']);
- // Joined button: input and button in one Button Group frame.
- y=574;box(y,'JOINED BUTTON');line(X+W-96,y,X+W-96,y+34);rr(X+12,y+10,W-130,14,0,'slot');slotLabel(X+12,y+10,W-130,14,'VALUE · FLEX','l');rr(X+W-84,y+10,72,14,0,'slot');slotLabel(X+W-84,y+10,72,14,'LABEL');}
+ // A labelled action hugs its content; its measured width reserves the input text space.
+ y=574;box(y,'LABELLED ACTION');
+ const actionW=104, actionX=X+W-5-actionW;
+ accessoryValue(y,false,true,actionW);
+ rr(actionX,y+5,actionW,24,3,'hug');
+ slotLabel(actionX,y+5,actionW,24,'ACTION · HUG');
+ dimH(actionX-9,actionX,y-5,null,y+5,'S2+B',{dx:-21});
+ dimH(actionX,actionX+actionW,y-5,y+5,y+5,'WA');
+ dimH(actionX+actionW,X+W,y-5,y+5,y,'S3',{dx:17});
+ rad(actionX+actionW,y+29,3,'br','R2',9);
+ // The browser supplies the file button and filename; only the gap and heights are fixed.
+ y=626;box(y,'FILE · NATIVE');
+ rr(X+13,y+1,118,32,0,'hug');slotLabel(X+13,y+1,118,32,'CHOOSER · HUG');
+ rr(X+143,y+7,W-156,20,0,'slot');slotLabel(X+143,y+7,W-156,20,'FILENAME SLOT · FLEX','l');
+ dimH(X+131,X+143,y-3,null,null,'S1',{dy:-1});}
 // Three structural variants and states, source dimensions only.
 nb(1082,790,5);title(870,682,'VARIANTS / STATE FOOTPRINT','SCALE 1:1 · W SCHEMATIC');
 for(const [i,v] of ['default','plain','underline'].entries()){const y=716+i*62;field(670,y,350,1,{icon:true,action:false,variant:v});tx(640,y+21,v,'dts',{'text-anchor':'end'});dimV(y,y+34,1050,1020,1020,'H1',{side:'r'});}
 lines(634,921,['PLAIN: B = 0; UNDERLINE: BOTTOM B = 1, R = 0.', 'UNDERLINE ICON INSET = 0; PS = I1 + S2 = 24.', 'INVALID / DISABLED / READONLY KEEP THE SAME FIELD SIZE.'],'dts',17);
 // Number stepper detail under tables.
 at(8.2,.015,.45);nb(1280,866,4);title(1438,764,'NUMBER STEPPER','SCALE 3:1 · END ACTION REPLACEMENT');
-const nx=1335,ny=815;rr(nx-40,ny,206,102,24,'obj');rr(nx+70,ny+9,84,42,18,'slot');rr(nx+70,ny+51,84,42,18,'slot');stepperChevron(nx+94,ny+12,36,'up');stepperChevron(nx+94,ny+54,36,'down');dimH(nx+70,nx+154,ny-18,ny+9,ny+9,'Z1');dimV(ny+9,ny+51,nx+190,nx+154,nx+154,'H3',{side:'r'});dimH(nx+70,nx+166,ny+126,ny+102,ny+102,'S6');
+const nx=1335,ny=815;rr(nx-40,ny,206,102,24,'obj');rr(nx+76,ny+9,84,42,18,'slot');rr(nx+76,ny+51,84,42,18,'slot');stepperChevron(nx+100,ny+12,36,'up');stepperChevron(nx+100,ny+54,36,'down');dimH(nx+76,nx+160,ny-18,ny+9,ny+9,'Z1');dimV(ny+9,ny+51,nx+190,nx+160,nx+160,'H3',{side:'r'});dimH(nx+70,nx+166,ny+126,ny+102,ny+102,'S6');
 // Tables.
 at(8.1,.001,.35);let yy=70,xx=1258;
 yy=table(xx,yy,'SIZE / SPACING',[
@@ -174,13 +214,17 @@ window.drawingAudit={fieldHeight:34,radius:8,actionInset:5,sourceDate:'2026-11-1
 const clamp01=x=>Math.max(0,Math.min(1,x)),seg=(t,a,b)=>clamp01((t-a)/(b-a));
 const lerp=(a,b,p)=>a+(b-a)*p,eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,eo=x=>1-Math.pow(1-x,3);
 const reg=[...document.querySelectorAll('#sheet [data-a]')].filter(e=>!e.closest('defs')).map(e=>{const k=e.tagName==='text'||/slot|ph|cl|env|hs/.test(e.getAttribute('class')||'')||e.getAttribute('fill')?.startsWith('url')?'f':'d';if(k==='d')e.setAttribute('pathLength','1');return {e,k,a:+e.dataset.a,d:+e.dataset.d}});
-const lifts=[...document.querySelectorAll('[data-lift]')].map(g=>({g,z:+g.dataset.lift}));
+const lifts=[...document.querySelectorAll('[data-lift]')].map(g=>({g,z:+g.dataset.lift,flat:g.dataset.planTransform.split(',').map(Number)}));
+const plan=document.getElementById('assembled-plan');
 const cam=document.querySelector('.dw-cam');
-const keys=[{t:0,cx:680,cy:210,z:3.3},{t:1.8,cx:692,cy:211,z:3.15},{t:3.3,cx:856,cy:247,z:2.0},{t:4.0,cx:850,cy:250,z:1.95},{t:5.6,cx:400,cy:810,z:1.85},{t:6.7,cx:400,cy:810,z:1.8},{t:8.5,cx:850,cy:530,z:1.01},{t:11,cx:850,cy:530,z:.995}];
+const keys=[{t:0,cx:680,cy:210,z:3.3},{t:1.8,cx:692,cy:211,z:3.15},{t:3.3,cx:856,cy:247,z:2.0},{t:4.14,cx:850,cy:250,z:1.9},{t:5.72,cx:400,cy:810,z:1.85},{t:6.7,cx:400,cy:810,z:1.8},{t:8.5,cx:850,cy:530,z:1.01},{t:11,cx:850,cy:530,z:.995}];
 window.R=function(t){
+ plan.style.opacity=1-eo(seg(t,4.35,4.85))*(1-eo(seg(t,7.15,8.35)));
  for(const {e,k,a,d} of reg){const p=seg(t,a,a+d);e.style.opacity=k==='f'?eo(p):(p>0?1:0);if(k==='d'){e.style.strokeDasharray=p>=1?'none':'1 2';e.style.strokeDashoffset=1-eio(p);e.style.fillOpacity=eo(seg(t,a+d*.55,a+d));}}
- for(const {g,z} of lifts){const a=4.05+z/900,p=eio(seg(t,a,a+1.75));const flat=[570/384,0,0,2,575,175],iso=[.9,.19,-.38,.53,200,880-z];g.setAttribute('transform','matrix('+flat.map((v,i)=>lerp(v,iso[i],p)).join(',')+')');g.style.opacity=eo(seg(t,a,a+.45));for(const e of g.children)e.style.fillOpacity=eo(seg(t,a+.55,a+1.25));}
+ for(const {g,z,flat} of lifts){const a=4.05+z/900,p=eio(seg(t,a,a+1.75));const iso=[.9,.19,-.38,.53,200,880-z];g.setAttribute('transform','matrix('+flat.map((v,i)=>lerp(v,iso[i],p)).join(',')+')');g.style.opacity=eo(seg(t,a,a+.45));for(const e of g.children)e.style.fillOpacity=eo(seg(t,a+.55,a+1.25));}
  let i=0;while(i<keys.length-2&&t>keys[i+1].t)i++;const a=keys[i],b=keys[i+1],p=eio(seg(t,a.t,b.t)),cx=lerp(a.cx,b.cx,p),cy=lerp(a.cy,b.cy,p),z=Math.exp(lerp(Math.log(a.z),Math.log(b.z),p));cam.style.transform=`translate(${960-cx*z}px,${540-cy*z}px) scale(${z})`;
-};window.__READY__=true;window.R(0);
-let start=null;function play(now){if(start===null)start=now;if(!window.__HEADLESS__)window.R(((now-start)/1000)%11);requestAnimationFrame(play)}requestAnimationFrame(play);
-</script></body></html>
+};
+</script>
+<script src="motion-player.js"></script>
+</body>
+</html>

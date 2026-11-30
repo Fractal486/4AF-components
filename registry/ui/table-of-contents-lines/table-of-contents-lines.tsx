@@ -42,9 +42,7 @@ export interface TableOfContentsLinesProps
   activeId?: string;
 }
 
-// The label is intentionally aligned with the first line in each three-line row. Its 14px
-// line box is slightly taller than that first track, so leave the whole first row a little
-// room before the scrollport edge instead of changing the label's alignment.
+// Leave space between the first label and the top of the scrollport.
 const FIRST_ROW_INSET_PX = 3;
 
 export function TableOfContentsLines({
@@ -112,15 +110,16 @@ export function TableOfContentsLines({
                 className={cn(
                   // The arrow cursor, like the library's other rows: the entry moves within
                   // the page rather than leaving it.
-                  "group grid h-7 cursor-default grid-cols-[1.5rem_minmax(0,1fr)] grid-rows-3 items-center gap-x-2.5 text-sm leading-none outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-                  "text-muted-foreground transition-[color,translate] duration-(--duration-slow) ease-out",
+                  "group grid min-h-7 cursor-default grid-cols-[1.5rem_minmax(0,1fr)] grid-rows-[auto_repeat(2,0.4375rem)] items-center gap-x-2.5 text-sm leading-none outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+                  "text-muted-foreground transition-colors duration-(--duration-slow) ease-out",
                   "hover:text-foreground focus-visible:text-foreground",
                   "data-[active=true]:text-foreground",
+                  "[--toc-label-shift:0.25rem] rtl:[--toc-label-shift:-0.25rem]",
                 )}
               >
                 <span
                   aria-hidden
-                  className="col-start-1 row-span-3 row-start-1 grid h-full w-6 grid-rows-3 items-center"
+                  className="col-start-1 row-span-3 row-start-1 grid w-6 grid-rows-subgrid items-center self-stretch"
                 >
                   <span
                     className={cn(
@@ -132,8 +131,8 @@ export function TableOfContentsLines({
                       // crisp again at the end. Both endpoints looked right; only the
                       // middle was fat. `clip-path` is on the compositor list too, and it
                       // moves an edge instead of resampling the line.
-                      "h-px w-[1.875rem] rounded-full bg-border-strong",
-                      "[clip-path:inset(0_20%_0_0)]",
+                      "mt-[calc((1lh-1px)/2)] h-px w-[1.875rem] self-start rounded-full bg-border-strong",
+                      "[clip-path:var(--toc-primary-clip)] [--toc-primary-clip:inset(0_20%_0_0)] rtl:[--toc-primary-clip:inset(0_0_0_20%)]",
                       "transition-[clip-path,background-color] duration-(--duration-slow) ease-out",
                       "group-hover:[clip-path:inset(0_0_0_0)] group-hover:bg-foreground",
                       "group-focus-visible:[clip-path:inset(0_0_0_0)] group-focus-visible:bg-foreground",
@@ -143,19 +142,19 @@ export function TableOfContentsLines({
                   {hasFollowingHeading && (
                     <>
                       <span
-                        className="h-px w-4 rounded-full bg-border"
-                        style={{ transform: `translateX(${secondaryOffset}rem)` }}
+                        className="relative h-px w-4 rounded-full bg-border"
+                        style={{ insetInlineStart: `${secondaryOffset}rem` }}
                       />
                       <span
-                        className="h-px w-4 rounded-full bg-border"
-                        style={{ transform: `translateX(${secondaryOffset}rem)` }}
+                        className="relative h-px w-4 rounded-full bg-border"
+                        style={{ insetInlineStart: `${secondaryOffset}rem` }}
                       />
                     </>
                   )}
                 </span>
                 <span
                   className={cn(
-                    "col-start-2 row-start-1 min-w-0 self-center",
+                    "col-start-2 row-start-1 min-w-0 self-center wrap-anywhere",
                     revealsLabels
                       ? cn(
                           // The label is still in flow and still in the accessibility
@@ -163,7 +162,7 @@ export function TableOfContentsLines({
                           // either clipping (the list scrolls, so `overflow-x` cannot be
                           // visible) or taking it out of flow and doing the row's vertical
                           // maths by hand, and neither buys anything a reader can see.
-                          "opacity-0 -translate-x-1",
+                          "opacity-0 translate-x-[calc(-1*var(--toc-label-shift))]",
                           "transition-[opacity,translate] duration-(--duration-slow) ease-out",
                           "group-hover/toc:translate-x-0 group-hover/toc:opacity-100",
                           // `:has(:focus-visible)`, not `:focus-within`: clicking a label
@@ -180,21 +179,22 @@ export function TableOfContentsLines({
                           // and the winner would come down to emission order. Pointing at a
                           // row always means pointing at the list, so the pair is never
                           // false when the single would have been true.
-                          "group-hover/toc:group-hover:translate-x-1",
-                          "group-has-[:focus-visible]/toc:group-focus-visible:translate-x-1",
+                          "group-hover/toc:group-hover:translate-x-(--toc-label-shift)",
+                          "group-has-[:focus-visible]/toc:group-focus-visible:translate-x-(--toc-label-shift)",
                           // The active row keeps that nudge once the labels are showing.
                           // Keyed off the row's own `data-active` rather than the `active`
                           // flag: an attribute selector outranks the plain reveal above it
                           // on specificity, so which one applies is not left to emission
                           // order. Below the reveal it changes nothing — the label is at
                           // zero opacity, so where it sits is unobservable.
-                          "group-data-[active=true]:group-hover/toc:translate-x-1",
-                          "group-data-[active=true]:group-has-[:focus-visible]/toc:translate-x-1",
+                          "group-data-[active=true]:group-hover/toc:translate-x-(--toc-label-shift)",
+                          "group-data-[active=true]:group-has-[:focus-visible]/toc:translate-x-(--toc-label-shift)",
+                          "group-data-[active=true]:pointer-coarse:translate-x-(--toc-label-shift)",
                         )
                       : cn(
                           "transition-[translate] duration-(--duration-slow) ease-out",
-                          "group-hover:translate-x-1 group-focus-visible:translate-x-1",
-                          "group-data-[active=true]:translate-x-1",
+                          "group-hover:translate-x-(--toc-label-shift) group-focus-visible:translate-x-(--toc-label-shift)",
+                          "group-data-[active=true]:translate-x-(--toc-label-shift)",
                         ),
                   )}
                 >

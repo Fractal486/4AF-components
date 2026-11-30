@@ -59,24 +59,35 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
 .nt{font-size:10.5px;letter-spacing:.035em}.source{font:400 10px var(--f);fill:var(--ink2)}
 .accent-free{fill:#555;stroke:var(--ink);stroke-width:1}.faint{fill:#fafafa;stroke:#aaa;stroke-width:.55}
 .rule{stroke:#ccc;stroke-width:.55}.white-label{font:400 9px var(--f);fill:#fff;letter-spacing:.08em}
-@media(max-width:760px){.wrap{padding:12px}.tb{grid-template-columns:1fr 1fr}.tb .big{grid-column:1/-1;grid-row:auto}.tb .notes{grid-template-columns:1fr;gap:0}.tb .figs{grid-template-columns:repeat(2,1fr);gap:16px}.figs>div:nth-child(odd){border-left:0;padding-left:0}h1{font-size:32px}.foot{flex-wrap:wrap}}
+@media(max-width:960px){.wrap{padding:12px}.tb{grid-template-columns:1fr 1fr}.tb .big{grid-column:1/-1;grid-row:auto}.tb .notes{grid-template-columns:1fr;gap:0}.tb .figs{grid-template-columns:repeat(2,1fr);gap:16px}.figs>div:nth-child(odd){border-left:0;padding-left:0}h1{font-size:32px}.foot{flex-wrap:wrap}}
 @media print{@page{size:A3 landscape;margin:8mm}body{background:#fff}.wrap{max-width:none;padding:0}.tb{margin-bottom:8px}.scroll{overflow:visible}svg{min-width:0}.foot{padding-top:6px}.tb>div{padding:8px 12px}.tb .figs{padding:8px 12px}.tb .notes{line-height:1.6}h1{font-size:32px}}
+</style>
+<style>
+@media print {
+  @page { size: A3 landscape; margin: 8mm }
+  body { margin: 0; background: white }
+  .wrap { box-sizing: border-box; display: flex; flex-direction: column; height: 279mm; max-width: none; padding: 0 }
+  .wrap > .tb, .wrap > .foot { flex: none }
+  .wrap > .scroll { flex: 1; min-height: 0; width: 100% !important; height: auto !important; overflow: visible; box-shadow: none }
+  .scroll .ground, .scroll .dw-cam { height: 100% }
+  .wrap #sheet { display: block; width: 100%; min-width: 0; height: 100% }
+}
 </style>
 </head>
 <body><main class="wrap">
 <header class="tb">
  <div class="big"><div><div class="lbl">UI component · dimensional drawing</div><h1>Breadcrumb</h1></div><div class="v scope">Inline trail, collapse, sibling menus, target geometry and wrapping.<br>Two sizes share semantic navigation and list structure.</div></div>
  <div><div class="lbl">Dwg no.</div><div class="v">UI-BREAD-001</div></div>
- <div><div class="lbl">Rev</div><div class="v">B · 2026-11-14</div></div>
+ <div><div class="lbl">Rev</div><div class="v">E · 2026-12-01</div></div>
  <div><div class="lbl">Sheets</div><div class="v">1 of 1</div></div>
  <div><div class="lbl">Units</div><div class="v">CSS px · root 16 px</div></div>
  <div><div class="lbl">Scale</div><div class="v">As noted · do not scale</div></div>
  <div><div class="lbl">Source</div><div class="v">Local component source<br>+ measured browser layout</div></div>
  <div class="notes"><div><strong>Notes: <span>(unless otherwise specified)</span></strong><ol><li>Use variable tables; screen and printed sizes are not authoritative.</li><li>Dimensions use border-box geometry. Slots replace all real content.</li><li>HUG widths are schematic; FLEX takes remaining space; FILL spans its parent.</li></ol></div><div><strong aria-hidden="true">&nbsp;</strong><ol start="4"><li>Baseline: light theme, root 16 px, default spacing and settled motion.</li><li>Nominal dimensions round browser subpixels. Formulas describe the source.</li><li>Grayscale distinguishes structural layers.</li></ol></div></div>
- <div class="figs"><div><div class="lbl">W · trail</div><div class="v">caller / hug</div></div><div><div class="lbl">H1 · line</div><div class="v">16 / 20</div></div><div><div class="lbl">S1 · list gap</div><div class="v">4 / 6</div></div><div><div class="lbl">Z1 · ellipsis</div><div class="v">20 / 24</div></div><div><div class="lbl">T1 · hit target</div><div class="v">40</div></div><div><div class="lbl">R1 · link</div><div class="v">4</div></div><div><div class="lbl">S2 · inner gap</div><div class="v">4</div></div></div>
+ <div class="figs"><div><div class="lbl">W · list</div><div class="v">parent · fill</div></div><div><div class="lbl">H1 · line</div><div class="v">16 / 20</div></div><div><div class="lbl">S1 · list gap</div><div class="v">4 / 6</div></div><div><div class="lbl">Z1 · ellipsis</div><div class="v">20 / 24</div></div><div><div class="lbl">T1 · hit target</div><div class="v">40</div></div><div><div class="lbl">R1 · link</div><div class="v">4</div></div><div><div class="lbl">S2 · inner gap</div><div class="v">4</div></div></div>
 </header>
 <div class="scroll"><svg id="sheet" viewBox="0 0 1700 1060" role="img" aria-labelledby="drawing-title drawing-desc"></svg></div>
-<footer class="foot"><span>2026-11-14 &nbsp;|&nbsp; UI component reference</span><span>Breadcrumb, architecture &nbsp;|&nbsp; 1</span></footer>
+<footer class="foot"><span>2026-12-01 &nbsp;|&nbsp; UI component reference</span><span>Breadcrumb, architecture &nbsp;|&nbsp; 1</span></footer>
 </main>
 <script>
 (()=>{
@@ -96,7 +107,7 @@ function dimV(y1,y2,x,e1,e2,l,o){o=o||{};[[y1,e1],[y2,e2]].forEach(([y,e])=>{if(
 function callout(px,py,ex,ey,l,dir,c){const s=dir||(ex>=px?1:-1);mk('circle',{cx:px,cy:py,r:1.8,class:'dot'});mk('polyline',{points:px+','+py+' '+ex+','+ey+' '+(ex+s*10)+','+ey,class:'lead'});tx(ex+s*14,ey+4,l,c||'dt',{'text-anchor':s>0?'start':'end'})}
 function rad(cx,cy,r,c,l,L){const sx=c.includes('l')?-1:1,sy=c.includes('t')?-1:1;const ox=cx-sx*r,oy=cy-sy*r;const px=ox+sx*r*Math.SQRT1_2,py=oy+sy*r*Math.SQRT1_2;callout(px,py,px+sx*L,py+sy*L,l,sx)}
 function nb(x,y,n){mk('rect',{x:x-6,y:y-6,width:12,height:12,class:'nb'});tx(x,y+3.5,String(n),'nbt',{'text-anchor':'middle'})}
-function rr(x,y,w,h,r,c){return mk('rect',{x:x,y:y,width:w,height:h,rx:r,class:c})}
+function rr(x,y,w,h,r,c,p){return mk('rect',{x:x,y:y,width:w,height:h,rx:r,class:c},p)}
 function slotLabel(x,y,w,h,l,al){tx(al==='l'?x+6:x+w/2,y+h/2+3.2,l,'sl',{'text-anchor':al==='l'?'start':'middle'})}
 function title(x,y,t,s){tx(x,y,t,'vt',{'text-anchor':'middle'});if(s)tx(x,y+14,s,'dts',{'text-anchor':'middle'})}
 function notes(list,extra){const NX=50,NY=58;tx(NX,NY,'NOTES:','nth');tx(NX+62,NY,'(UNLESS OTHERWISE SPECIFIED)','nt');
@@ -135,17 +146,32 @@ tx(50,58,'NOTES:','nth');tx(112,58,'(UNLESS OTHERWISE SPECIFIED)','nt');
 ].forEach((ls,i)=>{const y=88+i*34;nb(56,y-4,i+1);lines(72,y,ls,'nt',13)});
 // @beat plan
 const PX=540,PY=175;
-function ellipsis(x,y,z,i){rr(x,y,z,z,6*(z/24),'hug');gly('dots',x+(z-i)/2,y+(z-i)/2,i)}
+const closedParts=[
+ {x:0,y:0,w:125,h:20,label:'LINK SLOT · HUG'},
+ {x:131,y:3,w:14,h:14,glyph:'chevron'},
+ {x:151,y:-2,w:24,h:24,glyph:'dots'},
+ {x:181,y:3,w:14,h:14,glyph:'chevron'},
+ {x:201,y:0,w:109,h:20,label:'CURRENT · HUG'}
+];
+const trailWidth=closedParts.at(-1).x+closedParts.at(-1).w;
+function ellipsis(x,y,z,i,p){rr(x,y,z,z,z/4,'hug',p);gly('dots',x+(z-i)/2,y+(z-i)/2,i,p)}
+function closedTrail(x,y,k,p,showLabels){
+ for(const part of closedParts){
+  const xx=x+part.x*k, yy=y+part.y*k, w=part.w*k, h=part.h*k;
+  if(part.glyph==='dots')ellipsis(xx,yy,w,16*k,p);
+  else if(part.glyph)gly(part.glyph,xx,yy,w,p);
+  else {rr(xx,yy,w,h,0,'slot',p);if(showLabels)slotLabel(xx,yy,w,h,part.label)}
+ }
+}
 function trail(x,y,k=1,closed=true){
- const h=20*k,sz=14*k,gap=6*k;
- rr(x,y,125*k,h,0,'slot');slotLabel(x,y,125*k,h,'LINK SLOT · HUG');
- gly('chevron',x+131*k,y+3*k,sz);
- if(closed){ellipsis(x+151*k,y-2*k,24*k,16*k);gly('chevron',x+181*k,y+3*k,sz);rr(x+201*k,y,109*k,h,0,'slot');slotLabel(x+201*k,y,109*k,h,'CURRENT · HUG')}
- else {rr(x+151*k,y,85*k,h,0,'slot');slotLabel(x+151*k,y,85*k,h,'LINK · HUG');rr(x+240*k,y,20*k,h,4*k,'hug');gly('updown',x+243*k,y+3*k,14*k);gly('chevron',x+266*k,y+3*k,sz);rr(x+286*k,y,105*k,h,0,'slot');slotLabel(x+286*k,y,105*k,h,'CURRENT · HUG')}
+ if(closed){closedTrail(x,y,k,null,true);return}
+ const h=20*k, sz=14*k;
+ rr(x,y,125*k,h,0,'slot');slotLabel(x,y,125*k,h,'LINK SLOT · HUG');gly('chevron',x+131*k,y+3*k,sz);
+ rr(x+151*k,y,85*k,h,0,'slot');slotLabel(x+151*k,y,85*k,h,'LINK · HUG');rr(x+240*k,y,20*k,h,4*k,'hug');gly('updown',x+243*k,y+3*k,14*k);gly('chevron',x+266*k,y+3*k,sz);rr(x+286*k,y,105*k,h,0,'slot');slotLabel(x+286*k,y,105*k,h,'CURRENT · HUG');
 }
 title(850,58,'PLAN · COLLAPSED TRAIL','FIXED GEOMETRY 2:1 · MD · HUG WIDTHS PROPORTIONAL');
-trail(PX,PY,2,true);line(PX-20,PY+20,PX+640,PY+20,'cl');
-dimH(PX,PX+620,116,PY,PY,'W · CALLER / HUG');
+trail(PX,PY,2,true);[[-20,75],[175,460],[560,640]].forEach(([a,b])=>line(PX+a,PY+20,PX+b,PY+20,'cl'));
+dimH(PX,PX+620,116,PY,PY,'WC · OCCUPIED SPAN');
 dimV(PY,PY+40,510,PX,PX,'H1');
 dimH(PX+250,PX+262,246,PY+40,PY+34,'S1',{dx:-15,dy:12});
 dimH(PX+262,PX+290,246,PY+34,PY+34,'I1',{dx:8,dy:-2});
@@ -164,18 +190,21 @@ title(680,390,'DETAIL A · ELLIPSIS','SCALE 4:1 · MD / INTERACTIVE ONLY');
 const ex=604,ey=446;hatch(ex-32,ey-32,160,160);rr(ex-32,ey-32,160,160,0,'env');ellipsis(ex,ey,96,64);
 line(ex-45,ey+48,ex+140,ey+48,'cl');line(ex+48,ey-45,ex+48,ey+140,'cl');
 dimH(ex-32,ex+128,ey+155,ey+128,ey+128,'T1');dimV(ey,ey+96,ex+155,ex+96,ex+96,'Z1');
-callout(ex+16,ey+16,577,438,'I2',-1);rad(ex+96,ey,24,'tr','R2',18);nb(565,557,4);
+rr(ex+16,ey+16,64,64,0,'slot');dimH(ex+16,ex+80,ey-14,ey+16,ey+16,'I2 × I2');rad(ex+96,ey,24,'tr','R2',18);nb(565,557,4);
 lines(540,640,['TOP / BOTTOM MARGIN = −S4.', 'FLOW HEIGHT = Z1 − 2·S4 = H1.', 'HIT OVERHANG = (T1 − Z1) ÷ 2.']);
 title(1025,390,'SIBLING TRIGGER','SCALE 4:1 · MD');
 const bx=978,by=446;hatch(bx,by-40,80,160);rr(bx,by-40,80,160,0,'env');rr(bx,by,80,80,16,'hug');gly('updown',bx+12,by+12,56);
 dimH(bx,bx+80,by+151,by+80,by+80,'Z2');dimV(by-40,by+120,bx+115,bx+80,bx+80,'T1');rad(bx,by,16,'tl','R1',18);
 lines(904,640,['HIT WIDTH = Z2; HEIGHT = T1.', 'NO SIDEWAYS EXPANSION OVER THE LINK.', 'ICON INSET = (Z2 − I1) ÷ 2.']);
+rr(904,682,233,22,3,'slot');slotLabel(911,682,184,22,'CURRENT SIBLING MENU ROW','l');
+gly('check',1111,686,14);
 // @beat explode
 title(250,585,'EXPLODED SEMANTIC LAYERS','PROPORTIONAL SCHEMATIC · NOT PHYSICAL SURFACES');
 const layerSpecs=[['NAV LANDMARK',0],['ORDERED FLEX LIST',40],['ITEMS + SEPARATORS',80],['LINK / CURRENT / CONTROL',120]];
 for(const [label,z] of layerSpecs){const g=mk('g',{transform:'matrix(.94,.17,-.34,.47,199,'+(810-z)+')','data-layer':z});
- mk('rect',{x:0,y:0,width:265,height:90,class:z<80?'ph':'slot'},g);
- if(z>=80){for(let j=0;j<3;j++)mk('rect',{x:8+j*84,y:30,width:j===1?24:66,height:24,rx:z===120?4:0,class:z===120?'hug':'slot'},g)}
+ if(z<80)rr(0,0,trailWidth,20,0,'ph',g);
+ if(z===80)for(const part of closedParts)rr(part.x,0,part.w,20,0,'slot',g);
+ if(z===120)closedTrail(0,0,1,g,false);
  [...g.querySelectorAll('*')].forEach(e=>e.setAttribute('vector-effect','non-scaling-stroke'));
  line(182,810-z,199,810-z,'lead');line(65,810-z,182,810-z,'lead');tx(65,800-z,label,'dts');}
 lines(65,925,['NO SCRIM, CONTAINER FILL OR ELEVATION IN THE TRAIL.', 'OPTIONAL MENU PORTAL IS A SEPARATE SURFACE.']);
@@ -184,16 +213,16 @@ title(751,725,'EXPANSION / WRAPPING','FIXED GEOMETRY 1:1 · WIDTHS SCHEMATIC');
 trail(530,766,1,false);nb(505,778,5);
 rr(530,812,390,104,0,'ph');rr(542,826,130,20,0,'slot');slotLabel(542,826,130,20,'LINK SLOT · HUG');gly('chevron',678,829,14);rr(698,826,170,20,0,'slot');slotLabel(698,826,170,20,'LINK SLOT · HUG');
 gly('chevron',542,855,14);rr(562,852,170,20,0,'slot');slotLabel(562,852,170,20,'CURRENT · WRAPS');
-dimV(846,852,889,868,732,'S1',{side:'r'});nb(505,862,3);
+dimH(530,920,800,812,812,'W');dimV(846,852,889,868,732,'S1',{side:'r'});nb(505,862,3);
 lines(530,948,['FLEX-WRAP + WRAP-ANYWHERE; NO FIXED BREAKPOINT.', 'DURING EXPANSION: NOWRAP + CLIP, THEN RESTORE.', 'W = AVAILABLE CALLER SPACE; WRAPPED HEIGHT = HUG.']);
 // @beat menu
-title(1090,725,'MENU COMPOSITION','SCALE 0.85:1 · THREE SINGLE-LINE ROWS');
+title(1090,725,'COLLAPSE MENU','SCALE 0.85:1 · THREE SINGLE-LINE ROWS');
 rr(1001,759,20.4,20.4,5.1,'hug');gly('dots',1004.4,762.4,13.6);rr(1001,784.5,170,79.9,5.95,'obj');
-for(let j=0;j<3;j++){rr(1005.25,788.75+j*23.8,161.5,23.8,2.55,j===1?'hug':'slot');slotLabel(1014,788.75+j*23.8,120,23.8,'LABEL · FLEX');if(j===1)gly('check',1146,793.8+j*23.8,11.9)}
+for(let j=0;j<3;j++){rr(1005.25,788.75+j*23.8,161.5,23.8,2.55,j===1?'hug':'slot');slotLabel(1014,788.75+j*23.8,120,23.8,'LABEL · FLEX')}
 dimV(779.4,784.5,1200,1021.4,1171,'S5',{side:'r'});dimH(1001,1171,895,864.4,864.4,'WM');
-lines(980,928,['MENU: CHILD ITEMS BECOME ROWS.', 'SEPARATORS + SIBLING MENUS OMITTED.', 'CURRENT SIBLING GETS A TRAILING MARK.', 'BOTTOM / START; MAY FLIP OR SHIFT.']);nb(1192,834,6);
+lines(980,928,['MENU: CHILD ITEMS BECOME ROWS.', 'SEPARATORS + SIBLING MENUS OMITTED.', 'CURRENT PAGE SETS ARIA-CURRENT.', 'BOTTOM / START; MAY FLIP OR SHIFT.']);nb(1192,834,6);
 // @beat separators
-title(245,980,'SEPARATOR FAMILY','24-UNIT GLYPH GRID · SVG BOX = I1');
+title(245,980,'SEPARATOR FAMILY','24-UNIT GRID · I1 · CHEVRON MIRRORS IN RTL');
 ['slash','chevron','line','dot'].forEach((kind,i)=>{
   const x=80+i*103,y=1008;
   rr(x,y,24,24,0,'slot');gly(kind,x,y,24);
@@ -202,7 +231,7 @@ title(245,980,'SEPARATOR FAMILY','24-UNIT GLYPH GRID · SVG BOX = I1');
 // @beat tables
 let yy=70;const xx=1260;
 yy=table(xx,yy,'SPACING / SIZE · SM / MD',[
- ['S1','list gap','4 / 6 (both axes)'],['S2','item / icon gap','4'],['S3','link pad-inline','4; margin-inline: −4'],['S4','margin magnitude','2; block margin: −S4'],['H1','nominal line','16 / 20'],['Z1','ellipsis box','20 / 24'],['Z2','siblings button','16 / 20'],['I1','separator / siblings','12 / 14'],['I2','link / page / dots','14 / 16'],['T1','Ellipsis / sibling hit','40 × 40 / Z2 × 40'],['W','trail width','Content-sized; caller caps width'],['F1','focus ring','2; no offset'],['R1','link / siblings','4'],['R2','ellipsis','6']]);
+ ['S1','list gap','4 / 6 (both axes)'],['S2','item / icon gap','4'],['S3','link pad-inline','4; margin-inline: −4'],['S4','margin magnitude','2; block margin: −S4'],['H1','nominal line','16 / 20'],['Z1','ellipsis box','20 / 24'],['Z2','siblings button','16 / 20'],['I1','separator / siblings','12 / 14'],['I2','link / page / dots','14 / 16'],['T1','Ellipsis / sibling hit','40 × 40 / Z2 × 40'],['W / WC','list / occupied span','FILL parent / HUG crumbs + gaps'],['F1','focus ring','2; no offset'],['R1','link / siblings','4'],['R2','ellipsis','6']]);
 yy=table(xx,yy,'MENU · SHARED DEPENDENCY',[
  ['S5','anchor offset','6'],['V1','collision padding','8'],['B','menu border','1'],['S6','menu inset','4'],['S7','row pad-x / pad-y','10 / 6'],['S8','row slot gap','8'],['H2','single-line row','16 + 2·6 = 28 nominal'],['HM','menu height','2·B + 2·S6 + N·H2'],['WM','panel width','HUG; 200–320 if room'],['MW','available width','viewport / collision bounded'],['MH','panel max-height','available height'],['N','visible menu rows','caller-controlled'],['R3','panel radius','7'],['R4','row radius','3; source value'],['R5','concentric ref.','R3 − B − S6 = 2']]);
 yy=table(xx,yy,'MOTION / CONSTRAINTS',[

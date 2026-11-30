@@ -230,7 +230,7 @@ export function SelectionToolbarToggleGroup<Value extends string = string>({
     <BaseToolbar.Group
       data-slot="selection-toolbar-group"
       render={<BaseToggleGroup<Value> {...props} />}
-      className={cn("flex items-center gap-0.5", className)}
+      className={cn("flex w-max max-w-full flex-wrap items-center gap-x-0.5 gap-y-4", className)}
     />
   );
 }

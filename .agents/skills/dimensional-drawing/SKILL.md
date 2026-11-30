@@ -38,7 +38,7 @@ Draw one subject the way Apple's accessory dimensional drawings do (developer.ap
 - **Plan view** top-center at 0.9–1.1:1: wireframe with slots; ordinate/chain dims top and bottom (codes, FLEX/HUG words, overall W with range label), region chain left (H1 / HUG / H2, overall `(REF n)`), inner chain right (S1 / H3 / S1 / S2 / S3 …), radius callouts, dash-dot centerlines, boxed note numbers, and dashed detail circles with labels (`DETAIL C`) pointing at features drawn larger elsewhere.
 - **Under the notes:** shadow envelope (card outline, hatched footprint, dash-dot envelope, E1/E2/E3).
 - **Left/bottom-left:** exploded axonometric of the layer stack with labels and leaders on the left (canvas → [scrim] → shadow → container → inset surfaces → slots & controls).
-- **Bottom row:** nested-corner detail (shared center, B and S6, `R2 = R1 − B − S6`), radius details (one quarter-arc per radius, 2–2.4:1), inner/body detail at ~0.65:1, plus component-specific details.
+- **Bottom row:** corner or wall-to-well detail (B and S6, actual centers, and `R2 = R1 − B − S6` when the source uses that rule), radius details (one quarter-arc per radius, 2–2.4:1), inner/body detail at ~0.65:1, plus component-specific details.
 - **Right column:** variable tables (Spacing, Size, Radius, Shadow, plus Viewport / Keep-out when relevant).
 
 ## Component-specific views (pick what applies)
@@ -71,6 +71,14 @@ notes([[n,text]…])                                 // n=0 → unnumbered
 Conventions: object outline 1.6 px; dim lines 0.7 px; extension lines 0.55 px, 3 px off the feature, 5 px overshoot; 7 px filled arrows; dim text 11 px with a white `paint-order: stroke` knockout; slot labels 9 px caps letter-spaced; view titles 12 px caps letter-spaced with a 9.5 px subtitle (`SCALE 0.9:1 · …`). Slots dashed 4 3; hug elements light gray fill; inset surfaces lighter gray; phantom/region lines long-dash; envelopes dash-dot; keep-outs hatched.
 
 Pitfalls: a CSS `fill` rule on a class overrides a `fill="url(#hatch)"` attribute, so hatched shapes need a class without `fill`. Inside transformed groups (exploded view) use `vector-effect: non-scaling-stroke`, and set CSS-variable fills via `style`, not attributes. Stagger labels in tight chains with `dx`/`dy`. Exploded projection: `matrix(.94s, .17s, −.34s, .47s, tx, ty−z)`.
+
+## Repository sheets
+
+Use `svg#sheet` for the drawn SVG. Keep the HTML self-contained so it works from disk and the SVG builder can run its script. Identify the state and anchor for each measurement, including whether the value comes from the component, a caller or the illustrated specimen. Show an alternate composition when a variant changes the geometry. Derive exploded geometry and leader endpoints from the same specimen as the assembled view. Keep the same slot order, selection, clipping bounds and visible glyphs. Attach each leader to the named part. Label a cropped projection or a schematic transfer function explicitly. Distinguish the natural, translated and clipped boxes, a minimum and a used size, and a painted control and its effective hit region. For adjacent compact controls, check ownership where nominal targets meet.
+
+Check painted geometry as well as box measurements. Sample pointer ownership inside adjacent painted faces and at their shared edge, including keyboard focus and the mobile breakpoint. Compare a scrollport with its natural content in the same specimen and scroll state. Give an invisible or cropped part a construction outline or break marks. Check the finished sheet for later fills covering earlier annotations, rulers crossing note badges, and centerlines striking through labels.
+
+Check the full title block at 320 CSS px and at the first desktop width above its responsive breakpoint. Confirm each value fits the outer frame as well as its own cell. Print the HTML with the sheet, footer and full variable schedule on one landscape page. When a published measurement, state or view changes, advance the drawing revision and issue date. Preserve the date of any earlier specimen measurement.
 
 ## Before publishing
 

@@ -39,7 +39,7 @@ Total ~11 s. Keep films 8–15 s.
 - **Two kinds of element.**
   - `d` (drawn): solid strokes. `pathLength=1`, `strokeDasharray: 1 2`, `strokeDashoffset: 1 → 0` with ease-in-out; fill fades in over the last 45 %.
   - `f` (faded): text, dashed slots, centerlines, envelopes, hatches. Opacity with ease-out. Dashed lines can't use the dash trick, so they fade.
-- **Morph groups.** `mg(z, start)` makes a group that lerps its matrix from `flat = [k,0,0,k,PX,PY]` (the plan) to `iso = [.94s,.17s,−.34s,.47s,TX,TY]` and subtracts `z·v` from ty. Set `--u = 1/√|det M|` each frame so stroke widths stay constant while the group scales.
+- **Morph groups.** `mg(z, start)` makes a group that lerps its matrix from `flat = [k,0,0,k,PX,PY]` (the plan) to `iso = [.94s,.17s,−.34s,.47s,TX,TY]` and subtracts `z·v` from ty. For normally scaling strokes, set `--u = 1/√|det M|` each frame. On an element with `vector-effect: non-scaling-stroke`, set `--u: 1` so its stroke and dash lengths receive a single correction.
 - **Performance.** Values are quantized to 1/400 and skipped when unchanged; fills of morph groups are queried once.
 
 ## Adapting to a new component
@@ -49,7 +49,10 @@ Total ~11 s. Keep films 8–15 s.
 3. List the layers for the exploded view (bottom static ones with `G(z)`, lifting ones with `mg(z, start)`), 0.1 s apart.
 4. Retarget `DW_CAM`: close-up → plan center → exploded center → sheet center (`950, 530`, z ≈ 1).
 5. Check frames at the key beats (0, 1.2, 2.4, 3.3, 4.6, 5, 5.9, 6.6, 8, 10, 11 s scene time). Look for: elements popping instead of drawing, fills flashing, labels outside the frame mid-move, a busy first second.
+   Scrub the entire plan-to-exploded transition at the export aspect ratio. Keep the stationary base and moving contours in frame. Keep an identifiable outline visible across the handoff, and clear adjacent annotations while the layers travel through their positions. Inspect the same handoff at docs-preview size. Let an already drawn outline transfer at full length. Bring its moving copy into view at the flat pose before fading the plan, and reveal fresh details on their own timeline. Fade an enclosing group when descendants have individual opacity values. Check the last registered reveal against the film duration and reserve a readable hold on the completed sheet.
 6. Render (Motion export, or `render.mjs`).
+
+Give the standalone film page a descriptive `<title>`, set its document language, and use the sheet’s local font stack. In this repository, expose the scene's seek function as `window.R` and load the shared `motion-player.css` and `motion-player.js`. The player fits the stage, handles replay and keyboard seeking, and starts on the closing sheet for reduced motion. The `?render` URL preserves the intrinsic stage for encoding. Use the headless adapter’s `--url` option for a checked-in HTML scene, then remeasure its final border.
 
 ## Style rules for motion
 

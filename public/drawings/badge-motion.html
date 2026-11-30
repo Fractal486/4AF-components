@@ -32,6 +32,7 @@
 .dw-svg .nb { fill:var(--ground); stroke:var(--main); stroke-width:.9 }
 .dw-svg .source{font-size:10px;fill:#444}.dw-svg .nt{font-size:10.5px;letter-spacing:.035em}
 </style>
+<link rel="stylesheet" href="motion-player.css">
 </head>
 <body>
 <div id="stage"></div>
@@ -142,25 +143,25 @@ kit.scene('drawing', {
     at(2.4,.035,.5);r(84,2,12,12,2,'hug');closeIcon(X(85.5),Y(3.5),54);
     at(2.8,.02,.45);dimH(X(18),X(80),Y(-7),null,Y(2),'HUG / FLEX');dimH(X(80),X(84),Y(-7),null,Y(2),'S2',{dx:-5});dimH(X(84),X(96),Y(-7),null,Y(2),'Z1');dimH(X(96),X(100),Y(-7),null,Y(0),'S1',{dx:7});
     at(3.1,.02,.45);dimH(X(0),X(100),Y(-16),Y(-10),Y(-10),'W · CONTENT / CONTAINER DEPENDENT');dimV(Y(0),Y(16),X(-9),X(0),X(0),'H1');dimV(Y(2),Y(14),X(108),X(100),X(100),'L1',{side:'r'});
-    at(3.4,.03,.5);line(X(-4),Y(8),X(104),Y(8),'cl');rad(X(100),Y(16),24,'br','R1',20);nb(540,370,1);nb(1190,370,2);
+    at(3.4,.03,.5);line(X(-4),Y(8),X(36),Y(8),'cl');line(X(62),Y(8),X(104),Y(8),'cl');rad(X(100),Y(16),24,'br','R1',20);nb(540,370,1);nb(1190,370,2);
     at(3.9,.025,.4);title(870,90,'PLAN · REMOVABLE BADGE','SCALE 6:1 IN HEIGHT · SM / SOLID / ROUNDED · WIDTH SCHEMATIC');
     lines(610,400,['W = 2·S1 + I1 + 2·S2 + LABEL + Z1   (B = 0)', 'WITHOUT CLOSE: OMIT Z1 AND ONE S2. WITHOUT GLYPH: OMIT I1 AND ONE S2.']);
     sv=svg;
     const sc=4,TX=275,TY=690,ia=.94*sc,ib=.17*sc,ic=-.34*sc,id=.47*sc;
     const P=(x,y,z)=>[TX+ia*x+ic*y,TY+ib*x+id*y-z];
     const G=z=>{const g=mk('g',{transform:'matrix('+[ia,ib,ic,id,TX,TY-z].join(',')+')'});g.style.setProperty('--u',1/Math.sqrt(ia*id-ib*ic));return g};
-    at(5.7,.03,.65);rr(-3,-3,106,22,0,'ph',G(0));
+    at(6.32,.03,.52);rr(-3,-3,106,22,0,'ph',G(0));
     noreg=1;this.morph=[];const mg=(z,a)=>{const g=mk('g',{});g.style.opacity=0;this.morph.push({g,z,a});return g};
     let q=mg(55,5.0);rr(0,0,W,H,4,'obj',q);
-    q=mg(110,5.12);rr(0,0,W,H,4,'well',q);rr(4,3,10,10,0,'slot',q);rr(18,2,62,12,0,'slot',q);
+    q=mg(110,5.12);rr(0,0,W,H,4,'well',q);
     q=mg(165,5.24);xbox(4,3,10,10,q);rr(18,2,62,12,0,'slot',q);rr(84,2,12,12,2,'hug',q);closeIcon(85.5,3.5,9,q);
     noreg=0;this.flat=[k,0,0,k,PX,PY];this.iso=[ia,ib,ic,id,TX,TY];
-    at(6.7,.02,.5);[[0,'PARENT FLOW'],[55,'SURFACE / SHAPE'],[110,'HOVER WASH'],[165,'GLYPH · LABEL · CLOSE']].forEach(([z,l])=>{const p=P(0,H,z);line(226,p[1],p[0],p[1],'lead');tx(215,p[1]+4,l,'dts',{'text-anchor':'end'})});
+    at(6.7,.02,.5);[[0,'PARENT FLOW',-3,19],[55,'SURFACE / SHAPE',0,H-4],[110,'HOVER WASH',0,H-4],[165,'GLYPH · LABEL · CLOSE',4,13]].forEach(([z,l,x,y])=>{const p=P(x,y,z);line(226,p[1],p[0],p[1],'lead');tx(215,p[1]+4,l,'dts',{'text-anchor':'end'})});
     at(7.1,.025,.5);title(365,800,'EXPLODED · PAINT LAYERS','PROPORTIONAL AXONOMETRIC · SCHEMATIC LIFT');
     lines(80,827,['HOVER WASH IS ABSOLUTE AND INHERITS R1.', 'CONTENT IS Z-10. NO DROP SHADOW OR SCRIM.']);
     at(7.8,0,1.0);rr(20,20,1660,1020,16,'border');
     at(8,.003,.4);tx(50,58,'NOTES:','nth');tx(112,58,'(UNLESS OTHERWISE SPECIFIED)','nt');
-    const ns=[['ROOT HUGS CONTENT; MAX-WIDTH IS 100%.','LABEL SHRINKS AND TRUNCATES AT THE LIMIT.'],['CLOSE IS OPTIONAL; HIT EXTENDS S3.','BASE UI OWNS DISMISSAL AND PRESENCE.'],['PLAIN HAS NO FIXED HEIGHT OR PADDING.','BOXED VARIANTS SHARE THE SIZE MAP.'],['WRAP USES AUTO HEIGHT AND TOP ALIGNMENT.','GLYPH / DOT CENTRES ON THE FIRST LINE.'],['STATUS CHANGES INK AND OPTIONAL FILL.','ALL SIX STATUSES SHARE THE SAME GEOMETRY.'],['MORPH RETAINS OUTGOING CONTENT.','CLOSE COLLAPSES WIDTH; REDUCED MOTION SKIPS.']];
+    const ns=[['ROOT HUGS CONTENT; MAX-WIDTH IS 100%.','LABEL SHRINKS AND TRUNCATES AT THE LIMIT.'],['CLOSE IS OPTIONAL; HIT EXTENDS S3.','BASE UI OWNS DISMISSAL AND PRESENCE.'],['PLAIN: AUTO HEIGHT, ZERO INLINE PADDING.','BOXED VARIANTS SHARE THE SIZE MAP.'],['WRAP USES AUTO HEIGHT AND TOP ALIGNMENT.','GLYPH, DOT OR BADGEDOT CENTRES ON LINE 1.'],['STATUS SETS THE DEFAULT COLOURS.','ALL SIX STATUSES SHARE THE SAME GEOMETRY.'],['MORPH RETAINS OUTGOING CONTENT.','CLOSE COLLAPSES WIDTH; REDUCED MOTION SKIPS.']];
     ns.forEach((ss,i)=>{const n=[1, 2, 3, 4, 5, 0][i];if(n)nb(56,88+i*43-4,n);lines(n?72:50,88+i*43,ss,'nt',14)});
     at(8.2,.004,.4);let yy=70;
     yy=table(1290,yy,'BOXED SIZE MAP · SM / MD / LG',[
@@ -182,24 +183,49 @@ kit.scene('drawing', {
   if(d.bars){classicLoader(g,light ? LIGHT : undefined);return;}
   for(const p of d.p||[])mk('path',{d:p,class:'thin',style:st()},g);for(const [cx,cy,r] of d.c||[])mk('circle',{cx,cy,r,class:'thin',style:st()},g);};
  // One badge at 2.5:1 (SM: 16 high, 4 radius, 4 pad, 4 gap, 10 glyph).
- const badge=(x,y,{variant='solid',lead='circle',name})=>{const W=150,H=40;const light=variant==='filled';
-  if(variant==='solid')rr(x,y,W,H,10,'hug');if(variant==='pill')rr(x,y,W,H,20,'hug');if(variant==='outline')rr(x,y,W,H,10,'thin');
-  if(variant==='filled'){const _p=sv;sv=mk('g',{opacity:.9},_p);rr(x,y,W,H,10,'dot');sv=_p;}
-  if(lead==='dot'||lead==='pulse'){mk('circle',{cx:x+22.5,cy:y+20,r:7.5,class:'dot'});if(lead==='pulse')mk('circle',{cx:x+22.5,cy:y+20,r:12.5,class:'ph'});}
-  else if(lead==='icon'){rr(x+10,y+7.5,25,25,0,'slot');}else glyph(lead,x+10,y+7.5,light);
-  const ls=rr(x+45,y+12,95,16,0,'slot');if(light)ls.setAttribute('style','stroke:'+LIGHT);
-  tx(x+W/2,y+H+16,name,'dts',{'text-anchor':'middle'});};
+ const badge=(x,y,{variant='solid',lead='circle',name})=>{
+  const W=150, plain=variant==='plain', H=plain?30:40, pad=plain?0:10;
+  const light=variant==='filled', isDot=lead==='dot'||lead==='pulse';
+  const leadSize=isDot?15:25, glyphX=x+pad, centerY=y+H/2;
+  if(variant==='solid'||variant==='pill')rr(x,y,W,H,variant==='pill'?20:10,'hug');
+  if(variant==='outline')rr(x,y,W,H,10,'thin');
+  if(light){const parent=sv;sv=mk('g',{opacity:.9},parent);rr(x,y,W,H,10,'dot');sv=parent;}
+  if(isDot){
+    mk('circle',{cx:glyphX+leadSize/2,cy:centerY,r:leadSize/2,class:'dot'});
+    if(lead==='pulse')mk('circle',{cx:glyphX+leadSize/2,cy:centerY,r:12.5,class:'ph'});
+  }else if(lead==='icon')rr(glyphX,centerY-leadSize/2,leadSize,leadSize,0,'slot');
+  else glyph(lead,glyphX,centerY-leadSize/2,light);
+  const labelX=glyphX+leadSize+10;
+  const ls=rr(labelX,centerY-15,x+W-pad-labelX,30,0,'slot');
+  if(light)ls.setAttribute('style','stroke:'+LIGHT);
+  tx(x+W/2,y+56,name,'dts',{'text-anchor':'middle'});
+ };
  nb(654,537,5);title(990,485,'STATUSES + MARKS','SCALE 2.5:1 · SM · SOLID · GLYPH FOLLOWS STATUS');
  [['circle','NEUTRAL'],['info','INFO'],['check','SUCCESS'],['warning','WARNING'],['danger','DANGER'],['loading','LOADING']].forEach(([g,n],i)=>badge(720+(i%3)*190,515+Math.floor(i/3)*75,{lead:g,name:n}));
  [['dot','DOT'],['pulse','DOT + PULSE'],['icon','CUSTOM ICON']].forEach(([g,n],i)=>badge(720+i*190,665,{lead:g,name:n}));
- nb(1250,820,3);title(990,770,'VARIANTS + SHAPE','SCALE 2.5:1 · SM · SUCCESS STATUS');
+ nb(1264,820,3);title(990,770,'VARIANTS + SHAPE','SCALE 2.5:1 · SM · SUCCESS STATUS');
  [['solid','SOLID'],['outline','OUTLINE'],['plain','PLAIN'],['filled','FILLED'],['pill','SOLID · PILL']].forEach(([v,n],i)=>badge(720+(i%3)*190,800+Math.floor(i/3)*75,{variant:v,lead:'check',name:n}));
- lines(720,972,['STATUS SETS THE INK FOR TEXT AND GLYPH IN EVERY VARIANT.','A DOT REPLACES THE GLYPH; PULSE IS DECORATIVE. PLAIN HAS NO BOX.'],'dts',15);}
+ lines(720,968,['FILLED USES CONTRASTING INK. OTHER VARIANTS USE STATUS INK.','NEUTRALTEXT GIVES NON-FILLED BADGES A NEUTRAL LABEL.','PLAIN: ZERO SIDE PADDING; HEIGHT FOLLOWS CONTENT.'],'dts',15);}
     // Size and shape strip, fitted to left lower corner.
-    at(8.85,.01,.4);nb(551,941,4);title(365,900,'SIZE / SHAPE FAMILY','SCALE 2:1 IN HEIGHT · ALL WIDTHS SCHEMATIC');
-    [['SM',16,4],['MD',20,4],['LG',24,6]].forEach(([n,h,rad],i)=>{const x=82+i*185,y=965-h*2;rr(x,y,142,h*2,rad*2,'obj');rr(x+16,y+h-8,110,16,0,'slot');dimV(y,965,x-13,x,x,'H1');tx(x+71,990,n,'dts',{'text-anchor':'middle'})});
+    at(8.85,.01,.4);title(365,900,'SIZE / SHAPE FAMILY','SCALE 2:1 IN HEIGHT · ALL WIDTHS SCHEMATIC');
+    [['SM',16,4,4,12],['MD',20,4,6,16],['LG',24,6,8,20]].forEach(([n,h,rad,pad,lineHeight],i)=>{
+      const x=82+i*185,y=965-2*h,w=142;
+      rr(x,y,w,2*h,2*rad,'obj');
+      rr(x+2*pad,y+h-lineHeight,w-4*pad,2*lineHeight,0,'slot');
+      dimV(y,965,x-13,x,x,'H1');
+      tx(x+w/2,990,n,'dts',{'text-anchor':'middle'});
+    });
     at(9,.01,.4);rr(355,410,120,32,16,'obj');slotLabel(355,410,120,32,'PILL · R2');
-    lines(50,1020,['SOURCE: BADGE + VARIANTS + PARTS + PRESENCE + MOTION · MORPH · GLOBALS.CSS · 5 PRODUCTION JSX USES / 5 DEMO FILES'],'source');
+    at(8.9,.012,.4);title(1459,856,'WRAPPING AND COUNT','SM · SCALE 2:1');
+    rr(1290,889,160,64,8,'hug');
+    line(1279,909,1294,909,'cl');
+    mk('circle',{cx:1304,cy:909,r:6,class:'dot'});
+    rr(1318,897,124,24,0,'slot');slotLabel(1318,897,124,24,'LABEL · LINE 1');
+    rr(1318,921,106,24,0,'slot');slotLabel(1318,921,106,24,'LINE 2');
+    nb(1461,898,4);lines(1290,976,['DOT OR BADGEDOT ON LINE 1','CENTRE: S4 + L1÷2 (SOLID)'],'dts',15);
+    rr(1502,905,120,32,8,'hug');slotLabel(1502,905,120,32,'COUNT SLOT · HUG');
+    tx(1502,961,'STATIC / ANIMATED','dts');tx(1502,976,'DEFAULT MAX 99 · OVERFLOW 99+','dts');
+    lines(50,1020,['SOURCE: BADGE, VARIANTS, PARTS, PRESENCE, MOTION, MORPH AND NUMBER ANIMATION.'],'source');
 
   },
   render(t) {
@@ -237,21 +263,7 @@ kit.scene('drawing', {
   const SC = SCENES[cfg.scene] || SCENES[ids[0]];
   SC.init(kit);
   window.R = t => SC.render(t, kit);
-  window.R(0);
-  window.__READY__ = true;
 </script>
-<style>
-html,body{width:100%;height:100%;overflow:hidden;background:#fff;color:#111;font-family:Helvetica,Arial,sans-serif;color-scheme:light}
-#stage{transform-origin:0 0}#controls{position:fixed;bottom:0;left:0;right:0;display:flex;align-items:center;gap:16px;padding:12px 24px;background:#fff;border-top:1px solid #ddd;font-size:11px;letter-spacing:.06em}
-#controls button{background:#fff;color:#111;border:1px solid #999;border-radius:4px;padding:7px 12px;font:inherit;cursor:pointer}#controls input{flex:1;accent-color:#111}#time{font-variant-numeric:tabular-nums;min-width:68px}
-@media(prefers-reduced-motion:reduce){#controls button{transition:none}}
-</style><div id="controls"><button id="play" aria-label="Play or pause animation">PLAY</button><button id="replay">REPLAY</button><input id="seek" type="range" aria-label="Animation time" min="0" max="11" step="0.01" value="0"><output id="time">0.00 / 11 s</output></div>
-<script>
-const resize=()=>{const scale=Math.min(innerWidth/1920,(innerHeight-58)/1080);stage.style.transform='translate('+((innerWidth-1920*scale)/2)+'px,'+((innerHeight-58-1080*scale)/2)+'px) scale('+scale+')'};addEventListener('resize',resize);resize();
-let clock=0,playing=false,last=0;const seek=document.getElementById('seek'),play=document.getElementById('play'),time=document.getElementById('time');
-function show(){R(clock);seek.value=clock;time.textContent=clock.toFixed(2)+' / 11 s';play.textContent=playing?'PAUSE':'PLAY'}
-play.onclick=()=>{if(clock>=11)clock=0;playing=!playing;last=performance.now();show()};document.getElementById('replay').onclick=()=>{clock=0;playing=true;last=performance.now();show()};seek.oninput=()=>{clock=Number(seek.value);playing=false;show()};
-function tick(now){if(playing){clock=Math.min(11,clock+(now-last)/1000);if(clock>=11)playing=false;show()}last=now;requestAnimationFrame(tick)}
-if(matchMedia('(prefers-reduced-motion:reduce)').matches)clock=11;show();requestAnimationFrame(tick);
-</script></body>
+<script src="motion-player.js"></script>
+</body>
 </html>

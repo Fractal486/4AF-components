@@ -65,9 +65,9 @@ describe("TableOfContentsLines", () => {
     );
     expect(
       screen.getByRole("link", { name: "First section" }).querySelector(":scope > span:last-child"),
-    ).toHaveClass("group-data-[active=true]:translate-x-1");
+    ).toHaveClass("wrap-anywhere", "group-data-[active=true]:translate-x-(--toc-label-shift)");
     expect(screen.getByRole("link", { name: "First section" })).toHaveAttribute("data-active", "true");
-    expect(firstRules?.querySelector<HTMLElement>(":scope > :nth-child(2)")?.style.transform).toBe("translateX(-0.75rem)");
+    expect(firstRules?.querySelector<HTMLElement>(":scope > :nth-child(2)")?.style.insetInlineStart).toBe("-0.75rem");
     const lastRules = screen
       .getByRole("link", { name: "Last section" })
       .querySelector("[aria-hidden]");
@@ -128,7 +128,7 @@ describe("TableOfContentsLines", () => {
       "pointer-coarse:opacity-100",
     );
     // And a pointed-at row still nudges its label along with its own rule.
-    expect(label).toHaveClass("group-hover/toc:group-hover:translate-x-1");
+    expect(label).toHaveClass("group-hover/toc:group-hover:translate-x-(--toc-label-shift)");
   });
 
 });

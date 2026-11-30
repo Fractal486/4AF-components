@@ -229,7 +229,7 @@ export function Badge({
       )} />}
     >
       {dot || customDot.length > 0 ? (
-        customDot.length ? customDot : <BadgeDot pulse={pulse} className={wrap ? "mt-[calc((1lh_-_0.375rem)/2)]" : undefined} />
+        customDot.length ? customDot : <BadgeDot pulse={pulse} />
       ) : (
         showIcon &&
         icon !== null &&

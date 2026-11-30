@@ -31,6 +31,7 @@
 .dw-svg .env { fill:none; stroke:var(--main); stroke-width:.8; stroke-dasharray:10 3 2 3 }
 .dw-svg .nb { fill:var(--ground); stroke:var(--main); stroke-width:.9 }
 </style>
+<link rel="stylesheet" href="motion-player.css">
 </head>
 <body>
 <div id="stage"></div>
@@ -64,8 +65,8 @@
 const DW_NS = 'http://www.w3.org/2000/svg';
 const DW_CAM = [
 {t:0,cx:858,cy:195,z:4.4},{t:2.3,cx:858,cy:197,z:4.2},
-{t:4.2,cx:850,cy:235,z:1.75},{t:4.9,cx:850,cy:250,z:1.72},
-{t:7.1,cx:325,cy:770,z:2.1},{t:7.6,cx:325,cy:770,z:2.08},
+{t:4.2,cx:850,cy:235,z:1.75},{t:4.9,cx:802,cy:244,z:1.72},
+{t:6.35,cx:322,cy:776,z:1.86},{t:7.6,cx:325,cy:770,z:2.08},
 {t:9.4,cx:850,cy:530,z:.998},{t:13,cx:850,cy:530,z:.988}];
 kit.scene('breadcrumb', {
   init(kit) {
@@ -145,17 +146,34 @@ tx(50,58,'NOTES:','nth');tx(112,58,'(UNLESS OTHERWISE SPECIFIED)','nt');
 ].forEach((ls,i)=>{const y=88+i*34;nb(56,y-4,i+1);lines(72,y,ls,'nt',13)});
 this.plan=mk('g',{});sv=this.plan;at(.1,.07,.65);
 const PX=540,PY=175;
-function ellipsis(x,y,z,i){rr(x,y,z,z,6*(z/24),'hug');gly('dots',x+(z-i)/2,y+(z-i)/2,i)}
+const closedParts=[
+ {x:0,y:0,w:125,h:20,label:'LINK SLOT · HUG'},
+ {x:131,y:3,w:14,h:14,glyph:'chevron'},
+ {x:151,y:-2,w:24,h:24,glyph:'dots'},
+ {x:181,y:3,w:14,h:14,glyph:'chevron'},
+ {x:201,y:0,w:109,h:20,label:'CURRENT · HUG'}
+];
+const trailWidth=closedParts.at(-1).x+closedParts.at(-1).w;
+function ellipsis(x,y,z,i,p){rr(x,y,z,z,z/4,'hug',p);gly('dots',x+(z-i)/2,y+(z-i)/2,i,p)}
+function closedTrail(x,y,k,p,showLabels){
+ for(const part of closedParts){
+  const xx=x+part.x*k, yy=y+part.y*k, w=part.w*k, h=part.h*k;
+  if(showLabels)at(part.glyph==='dots'?-.2:part.x<151?.72:1.12,.13,.65);
+  if(part.glyph==='dots')ellipsis(xx,yy,w,16*k,p);
+  else if(part.glyph)gly(part.glyph,xx,yy,w,p);
+  else {rr(xx,yy,w,h,0,'slot',p);if(showLabels)slotLabel(xx,yy,w,h,part.label)}
+ }
+}
 function trail(x,y,k=1,closed=true){
- const h=20*k,sz=14*k,gap=6*k;if(x===PX)at(.72,.13,.6);
- rr(x,y,125*k,h,0,'slot');slotLabel(x,y,125*k,h,'LINK SLOT · HUG');
- gly('chevron',x+131*k,y+3*k,sz);
- if(closed){if(x===PX)at(-.2,.13,1);ellipsis(x+151*k,y-2*k,24*k,16*k);if(x===PX)at(1.12,.14,.6);gly('chevron',x+181*k,y+3*k,sz);rr(x+201*k,y,109*k,h,0,'slot');slotLabel(x+201*k,y,109*k,h,'CURRENT · HUG')}
- else {rr(x+151*k,y,85*k,h,0,'slot');slotLabel(x+151*k,y,85*k,h,'LINK · HUG');rr(x+240*k,y,20*k,h,4*k,'hug');gly('updown',x+243*k,y+3*k,14*k);gly('chevron',x+266*k,y+3*k,sz);rr(x+286*k,y,105*k,h,0,'slot');slotLabel(x+286*k,y,105*k,h,'CURRENT · HUG')}
+ if(closed){closedTrail(x,y,k,null,true);return}
+ const h=20*k, sz=14*k;
+ rr(x,y,125*k,h,0,'slot');slotLabel(x,y,125*k,h,'LINK SLOT · HUG');gly('chevron',x+131*k,y+3*k,sz);
+ rr(x+151*k,y,85*k,h,0,'slot');slotLabel(x+151*k,y,85*k,h,'LINK · HUG');rr(x+240*k,y,20*k,h,4*k,'hug');gly('updown',x+243*k,y+3*k,14*k);gly('chevron',x+266*k,y+3*k,sz);rr(x+286*k,y,105*k,h,0,'slot');slotLabel(x+286*k,y,105*k,h,'CURRENT · HUG');
 }
 at(3.5,.02,.4);title(850,58,'PLAN · COLLAPSED TRAIL','FIXED GEOMETRY 2:1 · MD · HUG WIDTHS PROPORTIONAL');
-at(-.15,.055,.7);trail(PX,PY,2,true);at(2.25,.03,.6);line(PX-20,PY+20,PX+640,PY+20,'cl');
-dimH(PX,PX+620,116,PY,PY,'W · CALLER / HUG');
+this.planInk=mk('g',{});sv=this.planInk;
+at(-.15,.055,.7);trail(PX,PY,2,true);sv=this.plan;at(2.25,.03,.6);[[-20,75],[175,460],[560,640]].forEach(([a,b])=>line(PX+a,PY+20,PX+b,PY+20,'cl'));
+dimH(PX,PX+620,116,PY,PY,'WC · OCCUPIED SPAN');
 dimV(PY,PY+40,510,PX,PX,'H1');
 dimH(PX+250,PX+262,246,PY+40,PY+34,'S1',{dx:-15,dy:12});
 dimH(PX+262,PX+290,246,PY+34,PY+34,'I1',{dx:8,dy:-2});
@@ -174,19 +192,22 @@ title(680,390,'DETAIL A · ELLIPSIS','SCALE 4:1 · MD / INTERACTIVE ONLY');
 const ex=604,ey=446;hatch(ex-32,ey-32,160,160);rr(ex-32,ey-32,160,160,0,'env');ellipsis(ex,ey,96,64);
 line(ex-45,ey+48,ex+140,ey+48,'cl');line(ex+48,ey-45,ex+48,ey+140,'cl');
 dimH(ex-32,ex+128,ey+155,ey+128,ey+128,'T1');dimV(ey,ey+96,ex+155,ex+96,ex+96,'Z1');
-callout(ex+16,ey+16,577,438,'I2',-1);rad(ex+96,ey,24,'tr','R2',18);nb(565,557,4);
+rr(ex+16,ey+16,64,64,0,'slot');dimH(ex+16,ex+80,ey-14,ey+16,ey+16,'I2 × I2');rad(ex+96,ey,24,'tr','R2',18);nb(565,557,4);
 lines(540,640,['TOP / BOTTOM MARGIN = −S4.', 'FLOW HEIGHT = Z1 − 2·S4 = H1.', 'HIT OVERHANG = (T1 − Z1) ÷ 2.']);
 title(1025,390,'SIBLING TRIGGER','SCALE 4:1 · MD');
 const bx=978,by=446;hatch(bx,by-40,80,160);rr(bx,by-40,80,160,0,'env');rr(bx,by,80,80,16,'hug');gly('updown',bx+12,by+12,56);
 dimH(bx,bx+80,by+151,by+80,by+80,'Z2');dimV(by-40,by+120,bx+115,bx+80,bx+80,'T1');rad(bx,by,16,'tl','R1',18);
 lines(904,640,['HIT WIDTH = Z2; HEIGHT = T1.', 'NO SIDEWAYS EXPANSION OVER THE LINK.', 'ICON INSET = (Z2 − I1) ÷ 2.']);
+rr(904,682,233,22,3,'slot');slotLabel(911,682,184,22,'CURRENT SIBLING MENU ROW','l');
+gly('check',1111,686,14);
 at(6.2,.008,.5);
 title(250,585,'EXPLODED SEMANTIC LAYERS','PROPORTIONAL SCHEMATIC · NOT PHYSICAL SURFACES');
 const layerSpecs=[['NAV LANDMARK',0],['ORDERED FLEX LIST',40],['ITEMS + SEPARATORS',80],['LINK / CURRENT / CONTROL',120]];
 this.flat=[2,0,0,2,540,175];this.iso=[.94,.17,-.34,.47,199,810];this.morph=[];
 for(const [label,z] of layerSpecs){noreg=1;const g=mk('g',{transform:'matrix(.94,.17,-.34,.47,199,'+(810-z)+')','data-layer':z});
- mk('rect',{x:0,y:0,width:265,height:90,class:z<80?'ph':'slot'},g);
- if(z>=80){for(let j=0;j<3;j++)mk('rect',{x:8+j*84,y:30,width:j===1?24:66,height:24,rx:z===120?4:0,class:z===120?'hug':'slot'},g)}
+ if(z<80)rr(0,0,trailWidth,20,0,'ph',g);
+ if(z===80)for(const part of closedParts)rr(part.x,0,part.w,20,0,'slot',g);
+ if(z===120)closedTrail(0,0,1,g,false);
  this.morph.push({g,z,a:4.7+z*.0025,fo:-1});noreg=0;at(6.2+z*.003,.03,.4);
  [...g.querySelectorAll('*')].forEach(e=>e.setAttribute('vector-effect','non-scaling-stroke'));
  line(182,810-z,199,810-z,'lead');line(65,810-z,182,810-z,'lead');tx(65,800-z,label,'dts');}
@@ -196,16 +217,16 @@ title(751,725,'EXPANSION / WRAPPING','FIXED GEOMETRY 1:1 · WIDTHS SCHEMATIC');
 trail(530,766,1,false);nb(505,778,5);
 rr(530,812,390,104,0,'ph');rr(542,826,130,20,0,'slot');slotLabel(542,826,130,20,'LINK SLOT · HUG');gly('chevron',678,829,14);rr(698,826,170,20,0,'slot');slotLabel(698,826,170,20,'LINK SLOT · HUG');
 gly('chevron',542,855,14);rr(562,852,170,20,0,'slot');slotLabel(562,852,170,20,'CURRENT · WRAPS');
-dimV(846,852,889,868,732,'S1',{side:'r'});nb(505,862,3);
+dimH(530,920,800,812,812,'W');dimV(846,852,889,868,732,'S1',{side:'r'});nb(505,862,3);
 lines(530,948,['FLEX-WRAP + WRAP-ANYWHERE; NO FIXED BREAKPOINT.', 'DURING EXPANSION: NOWRAP + CLIP, THEN RESTORE.', 'W = AVAILABLE CALLER SPACE; WRAPPED HEIGHT = HUG.']);
 at(8.7,.006,.4);
-title(1090,725,'MENU COMPOSITION','SCALE 0.85:1 · THREE SINGLE-LINE ROWS');
+title(1090,725,'COLLAPSE MENU','SCALE 0.85:1 · THREE SINGLE-LINE ROWS');
 rr(1001,759,20.4,20.4,5.1,'hug');gly('dots',1004.4,762.4,13.6);rr(1001,784.5,170,79.9,5.95,'obj');
-for(let j=0;j<3;j++){rr(1005.25,788.75+j*23.8,161.5,23.8,2.55,j===1?'hug':'slot');slotLabel(1014,788.75+j*23.8,120,23.8,'LABEL · FLEX');if(j===1)gly('check',1146,793.8+j*23.8,11.9)}
+for(let j=0;j<3;j++){rr(1005.25,788.75+j*23.8,161.5,23.8,2.55,j===1?'hug':'slot');slotLabel(1014,788.75+j*23.8,120,23.8,'LABEL · FLEX')}
 dimV(779.4,784.5,1200,1021.4,1171,'S5',{side:'r'});dimH(1001,1171,895,864.4,864.4,'WM');
-lines(980,928,['MENU: CHILD ITEMS BECOME ROWS.', 'SEPARATORS + SIBLING MENUS OMITTED.', 'CURRENT SIBLING GETS A TRAILING MARK.', 'BOTTOM / START; MAY FLIP OR SHIFT.']);nb(1192,834,6);
+lines(980,928,['MENU: CHILD ITEMS BECOME ROWS.', 'SEPARATORS + SIBLING MENUS OMITTED.', 'CURRENT PAGE SETS ARIA-CURRENT.', 'BOTTOM / START; MAY FLIP OR SHIFT.']);nb(1192,834,6);
 at(8.8,.008,.4);
-title(245,980,'SEPARATOR FAMILY','24-UNIT GLYPH GRID · SVG BOX = I1');
+title(245,980,'SEPARATOR FAMILY','24-UNIT GRID · I1 · CHEVRON MIRRORS IN RTL');
 ['slash','chevron','line','dot'].forEach((kind,i)=>{
   const x=80+i*103,y=1008;
   rr(x,y,24,24,0,'slot');gly(kind,x,y,24);
@@ -214,7 +235,7 @@ title(245,980,'SEPARATOR FAMILY','24-UNIT GLYPH GRID · SVG BOX = I1');
 at(8.2,.001,.45);
 let yy=70;const xx=1260;
 yy=table(xx,yy,'SPACING / SIZE · SM / MD',[
- ['S1','list gap','4 / 6 (both axes)'],['S2','item / icon gap','4'],['S3','link pad-inline','4; margin-inline: −4'],['S4','margin magnitude','2; block margin: −S4'],['H1','nominal line','16 / 20'],['Z1','ellipsis box','20 / 24'],['Z2','siblings button','16 / 20'],['I1','separator / siblings','12 / 14'],['I2','link / page / dots','14 / 16'],['T1','Ellipsis / sibling hit','40 × 40 / Z2 × 40'],['W','trail width','Content-sized; caller caps width'],['F1','focus ring','2; no offset'],['R1','link / siblings','4'],['R2','ellipsis','6']]);
+ ['S1','list gap','4 / 6 (both axes)'],['S2','item / icon gap','4'],['S3','link pad-inline','4; margin-inline: −4'],['S4','margin magnitude','2; block margin: −S4'],['H1','nominal line','16 / 20'],['Z1','ellipsis box','20 / 24'],['Z2','siblings button','16 / 20'],['I1','separator / siblings','12 / 14'],['I2','link / page / dots','14 / 16'],['T1','Ellipsis / sibling hit','40 × 40 / Z2 × 40'],['W / WC','list / occupied span','FILL parent / HUG crumbs + gaps'],['F1','focus ring','2; no offset'],['R1','link / siblings','4'],['R2','ellipsis','6']]);
 yy=table(xx,yy,'MENU · SHARED DEPENDENCY',[
  ['S5','anchor offset','6'],['V1','collision padding','8'],['B','menu border','1'],['S6','menu inset','4'],['S7','row pad-x / pad-y','10 / 6'],['S8','row slot gap','8'],['H2','single-line row','16 + 2·6 = 28 nominal'],['HM','menu height','2·B + 2·S6 + N·H2'],['WM','panel width','HUG; 200–320 if room'],['MW','available width','viewport / collision bounded'],['MH','panel max-height','available height'],['N','visible menu rows','caller-controlled'],['R3','panel radius','7'],['R4','row radius','3; source value'],['R5','concentric ref.','R3 − B − S6 = 2']]);
 yy=table(xx,yy,'MOTION / CONSTRAINTS',[
@@ -242,7 +263,8 @@ sv=svg;at(8.0,0,1);rr(20,20,1660,1020,16,'border');at(8.75,.01,.4);
     const c0 = DW_CAM[i], c1 = DW_CAM[i + 1], p = eio(seg(t, c0.t, c1.t));
     const z = Math.exp(lerp(Math.log(c0.z), Math.log(c1.z), p)), cx = lerp(c0.cx, c1.cx, p), cy = lerp(c0.cy, c1.cy, p);
     this.cam.transform = 'translate(' + (960 - cx * z) + 'px,' + (540 - cy * z) + 'px) scale(' + z + ')';
-    this.plan.style.opacity=1-eo(seg(t,5.0,5.65))*(1-eo(seg(t,7.75,8.75)));
+    this.planInk.style.opacity=1-eio(seg(t,4.8,5))*(1-eo(seg(t,7.75,8.75)));
+    this.plan.style.opacity=1-eio(seg(t,5.12,5.65))*(1-eo(seg(t,7.75,8.75)));
     for (const it of this.reg) {
       let v = clamp01((t - it.a) / (it.b - it.a)); v = Math.round(v * 400) / 400;
       if (v === it.last) continue; it.last = v; const s = it.e.style;
@@ -255,8 +277,9 @@ sv=svg;at(8.0,0,1);rr(20,20,1660,1020,16,'border');at(8.75,.01,.4);
     this.morph.forEach((m, j) => {
       const v = eio(seg(t, m.a, m.a + 1.5)), M = F.map((f, n) => lerp(f, I[n], v));
       M[5] -= m.z * v;
-      m.g.style.opacity = eo(seg(t, m.a + 0.05, m.a + 0.5));
-      const progress=eio(seg(t,m.a,m.a+.7));
+      m.g.style.opacity = m.z===120 ? eio(seg(t,4.8,5)) : eo(seg(t,m.a+.05,m.a+.5));
+      // Glyphs lift fully inked from the matching plan positions.
+      const progress=m.z===120?1:eio(seg(t,m.a,m.a+.7));
       m.strokes=m.strokes||[...m.g.querySelectorAll('.obj,.thin,.hug')];
       for(const el of m.strokes){el.setAttribute('pathLength','1');el.style.strokeDasharray=progress>=1?'':'1 2';el.style.strokeDashoffset=progress>=1?'':String(1-progress)}
       const fo = eo(seg(t, m.a + 0.55, m.a + 1.25)); if (fo !== m.fo) { m.fo = fo; m.fills = m.fills || m.g.querySelectorAll('.obj,.well,.hug'); m.fills.forEach(e => { e.style.fillOpacity = fo; }); }
@@ -271,23 +294,8 @@ sv=svg;at(8.0,0,1);rr(20,20,1660,1020,16,'border');at(8.75,.01,.4);
   SC.init(kit);
   window.R = t => SC.render(Math.max(0,Math.min(11,Number(t)||0)), kit);
   window.renderAt = window.R;
-  window.sceneMetadata={duration:11,width:1920,height:1080,fps:60,frames:660,revision:'B'};
-  window.R(0);
-  window.__READY__ = true;
+  window.sceneMetadata={duration:11,width:1920,height:1080,fps:60,frames:660,revision:'E'};
 </script>
-<style>
-html,body{width:100%;height:100%;overflow:hidden;background:#fff;color:#111;font-family:Helvetica,Arial,sans-serif;color-scheme:light}
-#stage{transform-origin:0 0}#controls{position:fixed;bottom:0;left:0;right:0;display:flex;align-items:center;gap:16px;padding:12px 24px;background:#fff;border-top:1px solid #ddd;font-size:11px;letter-spacing:.06em}
-#controls button{background:#fff;color:#111;border:1px solid #999;border-radius:4px;padding:7px 12px;font:inherit;cursor:pointer}#controls input{flex:1;accent-color:#111}#time{font-variant-numeric:tabular-nums;min-width:68px}
-@media(prefers-reduced-motion:reduce){#controls button{transition:none}}
-</style><div id="controls"><button id="play" aria-label="Play or pause animation">PLAY</button><button id="replay">REPLAY</button><input id="seek" type="range" aria-label="Animation time" min="0" max="11" step="0.01" value="0"><output id="time">0.00 / 11 s</output></div>
-<script>
-const exportMode=new URLSearchParams(location.search).has('render');if(exportMode)document.getElementById('controls').hidden=true;
-const resize=()=>{if(exportMode){stage.style.transform='none';document.getElementById('controls').style.display='none';return}const scale=Math.min(innerWidth/1920,(innerHeight-58)/1080);stage.style.transform='translate('+((innerWidth-1920*scale)/2)+'px,'+((innerHeight-58-1080*scale)/2)+'px) scale('+scale+')'};addEventListener('resize',resize);resize();
-let clock=0,playing=false,last=0;const seek=document.getElementById('seek'),play=document.getElementById('play'),time=document.getElementById('time');
-function show(){R(clock);seek.value=clock;time.textContent=clock.toFixed(2)+' / 11 s';play.textContent=playing?'PAUSE':'PLAY'}
-play.onclick=()=>{if(clock>=11)clock=0;playing=!playing;last=performance.now();show()};document.getElementById('replay').onclick=()=>{clock=0;playing=true;last=performance.now();show()};seek.oninput=()=>{clock=Number(seek.value);playing=false;show()};
-function tick(now){if(playing){clock=Math.min(11,clock+(now-last)/1000);if(clock>=11)playing=false;show()}last=now;requestAnimationFrame(tick)}
-if(matchMedia('(prefers-reduced-motion:reduce)').matches)clock=11;show();requestAnimationFrame(tick);
-</script></body>
+<script src="motion-player.js"></script>
+</body>
 </html>

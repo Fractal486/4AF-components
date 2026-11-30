@@ -135,6 +135,8 @@ each change and prevents hiding the last visible column. Sort trigger props are 
 | `formatPage` | Page X of Y, or Page X when unknown | `(page, count) => ReactNode`; page is one-based and count is `-1` when unknown. |
 
 Native div props are forwarded. Page controls disable at the boundaries and during loading.
+The four icon buttons share the horizontal space between them at the midpoint. With the
+default spacing, each 24 px button has a 28 × 40 px pointer target.
 Empty results show page 1 of 1. When records shrink, an out-of-range page returns to the last
 available page. Selection persists across pages; select-all affects only selectable rows on
 the current page.

@@ -32,6 +32,7 @@
 .dw-svg .nb { fill:var(--ground); stroke:var(--main); stroke-width:.9 }
 
 .dw-svg .source{font-size:10px;fill:#444;text-transform:none}.dw-svg .nt{font-size:10.5px;letter-spacing:.035em}.dw-svg .cut{stroke:#111;stroke-width:2}</style>
+<link rel="stylesheet" href="motion-player.css">
 </head>
 <body>
 <div id="stage"></div>
@@ -124,36 +125,55 @@ function lines(x,y,items,c='dts',step=15){items.forEach((s,i)=>tx(x,y+i*step,s,c
 function hatch(x,y,w,h,r=0){return mk('rect',{x,y,width:w,height:h,rx:r,fill:HAT,class:'hs'})}
 
 // Layout and slot bounds are proportional where the caller owns geometry.
-const W=420,H=288,PX=600,PY=156,k=1;
+const W=420,H=288,PX=600,PY=156,S3=40,F1=28;
+const slots=[{y:8,h:24,label:'HEADER SLOT · CALLER'},
+ ...Array.from({length:5},(_,i)=>({y:78+i*36,h:28,label:'CONTENT SLOT · FILL'}))];
+function slotShape(slot,x,y,g){rr(x+16,y+slot.y,W-46,slot.h,0,'slot',g)}
+function planSlot(slot){slotShape(slot,PX,PY);slotLabel(PX+16,PY+slot.y,W-46,slot.h,slot.label)}
+function verticalOverlay(x,y,w,h,inset,thumbY,thumbHeight,g){
+ rr(x+w-10,y+inset,10,h-inset,0,'slot',g);
+ rr(x+w-8,y+inset+2,5,h-inset-4,2.5,'well',g);
+ rr(x+w-8,y+thumbY,5,thumbHeight,2.5,'hug',g);
+}
 function layer(g,z){
  if(z===0)rr(0,0,W,H,14,'slot',g);
- if(z===48){rr(0,0,W,H,14,'obj',g);rr(16,16,W-32,H-32,0,'slot',g)}
- if(z===96){rr(0,0,W,28,0,'hug',g);rr(0,H-28,W,28,0,'hug',g)}
- if(z===144){rr(W-10,0,10,H,0,'slot',g);rr(W-8,2,5,H-4,2.5,'well',g);rr(W-8,65,5,70,2.5,'hug',g)}
+ if(z===48){rr(0,0,W,H,14,'obj',g);slots.forEach(slot=>slotShape(slot,0,0,g))}
+ if(z===96){rr(0,S3,W,F1,0,'hug',g);rr(0,H-F1,W,F1,0,'hug',g)}
+ if(z===144)verticalOverlay(0,0,W,H,S3,90,70,g);
 }
+const sheetGroup=sv;this.plan=mk('g',{});sv=this.plan;
 at(-.35,0,1.6);mk('path',{d:`M ${PX+W},${PY+H/2} V ${PY+14} Q ${PX+W},${PY} ${PX+W-14},${PY} H ${PX+14} Q ${PX},${PY} ${PX},${PY+14} V ${PY+H-14} Q ${PX},${PY+H} ${PX+14},${PY+H} H ${PX+W-14} Q ${PX+W},${PY+H} ${PX+W},${PY+H-14} Z`,class:'obj'});
-at(.2,.12,.55);rr(PX+410,PY,10,H,0,'slot');rr(PX+412,PY+2,5,H-4,2.5,'well');rr(PX+412,PY+65,5,70,2.5,'hug');
-at(.9,.03,.5);dimH(PX+410,PX+420,PY-30,PY,PY,'T1');callout(PX+414.5,PY+90,1095,235,'W1',1);nb(PX+428,PY+50,2);
-at(1.7,.05,.5);rr(PX+16,PY+34,W-46,24,0,'slot');slotLabel(PX+16,PY+34,W-46,24,'HEADER SLOT · CALLER');
-at(2.1,.06,.5);for(let j=0;j<5;j++){rr(PX+16,PY+70+j*36,W-46,28,0,'slot');slotLabel(PX+16,PY+70+j*36,W-46,28,'CONTENT SLOT · FILL')}
-at(2.55,.06,.55);hatch(PX,PY,W,28);hatch(PX,PY+H-28,W,28);nb(PX-16,PY+22,3);
-at(2.8,.02,.45);dimH(PX,PX+W,105,PY,PY,'W · CALLER');dimV(PY,PY+H,PX-44,PX,PX,'H · CALLER');dimV(PY,PY+28,1060,PX+W,PX+W,'F1',{side:'r'});dimV(PY+H-28,PY+H,1060,PX+W,PX+W,'F1',{side:'r'});rad(PX,PY,14,'tl','R2',24);detailRef(PX+415,PY+H-8,20,'DETAIL A',1115,480);detailRef(PX+W-40,PY+14,15,'DETAIL B',PX+W-93,PY-17);
-at(3.25,.05,.45);title(PX+W/2,58,'PLAN · VERTICAL OVERFLOW','REFERENCE DEMO H · WIDTH SCHEMATIC · MID-SCROLL');lines(600,492,['ROOT AND VIEWPORT SHARE THE SAME CLIP.', 'TRACK OVERLAYS CONTENT; IT RESERVES NO WIDTH.', 'HATCH = MASK REGION, NOT A VISIBLE SURFACE.']);nb(995,418,1);
+at(2.55,.06,.55);hatch(PX,PY+S3,W,F1);hatch(PX,PY+H-F1,W,F1);
+at(.2,.12,.55);verticalOverlay(PX,PY,W,H,S3,90,70);
+at(.9,.03,.5);dimH(PX+410,PX+420,PY-30,PY+S3,PY+S3,'T1');callout(PX+414.5,PY+113,1095,268,'W1',1);nb(PX+428,PY+118,2);
+at(1.7,.05,.5);planSlot(slots[0]);
+at(2.1,.06,.5);slots.slice(1).forEach(planSlot);
+at(2.55,.06,.55);nb(PX-16,PY+S3+14,3);
+at(2.8,.02,.45);dimH(PX,PX+W,105,PY,PY,'W · CALLER');dimV(PY,PY+H,PX-44,PX,PX,'H · CALLER');dimV(PY,PY+S3,1060,PX+W,PX+W,'S3',{side:'r'});dimV(PY+S3,PY+S3+F1,1060,PX+W,PX+W,'F1',{side:'r'});dimV(PY+H-F1,PY+H,1060,PX+W,PX+W,'F1',{side:'r'});rad(PX,PY,14,'tl','R2',24);detailRef(PX+415,PY+H-8,20,'DETAIL A',1115,480);detailRef(PX+W-52,PY+S3,15,'DETAIL B',PX+W-119,PY-19);
+at(3.25,.05,.45);title(PX+W/2,58,'PLAN · VERTICAL OVERFLOW','SCHEMATIC WIDTH / INSET · DEMO HEIGHT · MID-SCROLL');lines(600,492,['ROOT AND VIEWPORT SHARE THE SAME CLIP.', 'TRACK OVERLAYS CONTENT; IT RESERVES NO WIDTH.', 'HATCH = MASK REGION, NOT A VISIBLE SURFACE.']);nb(995,418,1);
+sv=sheetGroup;
 at(8,.02,.4);tx(50,58,'NOTES:','nth');
-const notesList=[['CALLER SIZES AND STYLES THE ROOT.', 'NO BUILT-IN PADDING, BORDER OR SHADOW.'],['AXIS BARS MOUNT ONLY WHILE OVERFLOWING.', 'NATIVE SCROLL / TOUCH / KEYBOARD REMAIN.'],['FADES TRACK REMAINING SCROLL DISTANCE.', 'TOP INSET CAN PRESERVE A PINNED HEADER.'],['AUTO: HOVER OR SCROLL REVEALS THE BAR.', 'HIDDEN BAR PASSES POINTER EVENTS THROUGH.'],['HORIZONTAL / BOTH WRAP THE CONTENT.', 'VERTICAL MODE OBSERVES CHILD RESIZES.'],['FOCUS OUTLINE IS ON THE UNMASKED ROOT.', 'ONLY DIRECT-CHILD VIEWPORT FOCUS TRIGGERS IT.']];
+const notesList=[['CALLER SIZES AND STYLES THE ROOT.', 'NO BUILT-IN PADDING, BORDER OR SHADOW.'],['AXIS BARS MOUNT ONLY WHILE OVERFLOWING.', 'NATIVE SCROLL / TOUCH / KEYBOARD REMAIN.'],['FADES TRACK REMAINING SCROLL DISTANCE.', 'TOP INSET MOVES BOTH MASK AND VERTICAL TRACK.'],['AUTO: HOVER OR SCROLL REVEALS THE BAR.', 'HIDDEN BAR PASSES POINTER EVENTS THROUGH.'],['HORIZONTAL / BOTH WRAP THE CONTENT.', 'VERTICAL MODE OBSERVES CHILD RESIZES.'],['FOCUS OUTLINE IS ON THE UNMASKED ROOT.', 'ONLY DIRECT-CHILD VIEWPORT FOCUS TRIGGERS IT.']];
 notesList.forEach((ls,i)=>{const n=[1, 2, 3, 0, 4, 0][i];if(n)nb(56,88+i*43,n);lines(n?72:50,91+i*43,ls,'nt',15)});
 at(8.35,.02,.45);title(245,399,'AXIS COMPOSITION','PROPORTIONAL · SAME CROSS-AXIS GEOMETRY');
-for(let j=0;j<3;j++){let x=65+j*124;rr(x,430,104,91,7,'obj');rr(x+9,440,76,62,0,'slot');if(j!==1){rr(x+96,432,5,87,2.5,'well');rr(x+96,444,5,28,2.5,'hug')}if(j!==0){rr(x+2,513,100,5,2.5,'well');rr(x+15,513,30,5,2.5,'hug')}tx(x+52,544,['VERTICAL','HORIZONTAL','BOTH'][j],'sl',{'text-anchor':'middle'})}
-lines(65,574,['BOTH: CORNER JOINS THE TWO OVERLAY TRACKS.', 'CONTENT WRAPPER SIZES TO FIT WIDE CHILDREN.']);nb(430,490,4);
-at(8.6,.025,.45);title(1082,594,'DETAIL A · TRACK SECTION','SCALE 10:1 · VERTICAL CROSS AXIS');
+[['VERTICAL',true,false],['HORIZONTAL',false,true],['BOTH · Y ONLY',true,false],['BOTH · X + Y',true,true]].forEach(([label,v,h],i)=>{
+ const x=58+i*106,w=90,corner=v&&h?10:0;
+ rr(x,430,w,91,7,'obj');rr(x+9,440,w-28,62,0,'slot');
+ if(v){rr(x+w-8,432,5,87-corner,2.5,'well');rr(x+w-8,444,5,28,2.5,'hug');}
+ if(h){rr(x+2,513,w-4-corner,5,2.5,'well');rr(x+15,513,30,5,2.5,'hug');}
+ if(corner)rr(x+w-corner,521-corner,corner,corner,0,'ph');
+ tx(x+w/2,544,label,'sl',{'text-anchor':'middle'});
+});
+lines(65,574,['T1 × T1 CORNER RESERVED ONLY WITH OVERFLOW ON BOTH AXES.', 'ALWAYS: SHOW EACH OVERFLOWING AXIS AT REST.', 'FADE=FALSE: BOTH EDGE MASKS ARE OFF.']);nb(473,490,4);
+at(8.6,.025,.45);title(1082,582,'DETAIL A · TRACK SECTION','SCALE 10:1 · VERTICAL CROSS AXIS');
 rr(1030,640,100,170,0,'slot');rr(1050,640,50,170,25,'well');rr(1050,672,50,106,25,'hug');line(1130,625,1130,835,'cut');
 dimH(1030,1130,619,640,640,'T1');dimH(1030,1050,845,810,810,'S1',{dx:-12,dy:15});dimH(1050,1100,845,810,810,'W1');dimH(1100,1130,845,810,810,'S2',{dx:12,dy:15});rad(1100,672,25,'tr','R1',18);lines(987,891,['DASH = HIT AREA · GREY = RAIL / THUMB', 'OUTER EDGE →  S2 + W1 + S1 = T1', 'HORIZONTAL: ROTATE THIS SECTION 90°']);
-at(8.9,.025,.4);title(780,650,'DETAIL B · EDGE MASK','PROPORTIONAL · PINNED TOP REGION');
-rr(654,690,230,203,0,'obj');rr(654,690,230,38,0,'slot');slotLabel(654,690,230,38,'PINNED SLOT · CALLER');hatch(654,728,230,40);hatch(654,853,230,40);rr(670,781,198,55,0,'slot');slotLabel(670,781,198,55,'CONTENT · SCROLLS');dimV(690,728,628,654,654,'S3',{side:'l'});dimV(728,768,913,884,884,'F2',{side:'r'});dimV(853,893,913,884,884,'F2',{side:'r'});nb(866,708,3);lines(650,936,['F2 = min(REMAINING DISTANCE, F1)', 'X / Y MASKS INTERSECT; RTL FLIPS X.', 'AT AN EDGE: THAT EDGE HAS ZERO FADE.']);
+at(8.9,.025,.4);title(780,650,'DETAIL B · TOP INSET','PROPORTIONAL · PINNED TOP REGION');
+rr(654,690,230,203,0,'obj');rr(654,690,230,38,0,'slot');slotLabel(654,690,230,38,'PINNED SLOT · CALLER');hatch(654,728,230,40);hatch(654,853,230,40);verticalOverlay(654,690,230,203,38,116,40);rr(670,781,198,55,0,'slot');slotLabel(670,781,198,55,'CONTENT · SCROLLS');dimV(690,728,628,654,654,'S3',{side:'l'});dimV(728,768,913,884,884,'F2',{side:'r'});dimV(853,893,913,884,884,'F2',{side:'r'});nb(866,708,3);lines(650,936,['F2 = min(REMAINING DISTANCE, F1)', 'X / Y MASKS INTERSECT; RTL FLIPS X.', 'VERTICAL HIT TRACK BEGINS AT S3.']);
 at(9.1,.003,.3);let yy=table(1280,86,'Spacing + geometry',[
- ['T1','Track thickness','10'], ['Hit','Track hit · V / H','T1 × length / length × T1'],['S1','inner / end pad','0.5 spacing = 2 px'],['S2','outer edge pad','3 px'],['W1','rail / thumb','T1 − S1 − S2 = 5 px'],['R1','rail / thumb radius','W1 ÷ 2 = 2.5 px'],['S3','top inset','custom property; default 0'],['F1','fade cap','1.75rem = 28 px'],['F2','live fade','min(remaining, F1)']]);
+ ['T1','Track thickness','10'], ['Hit','Track hit · V / H','T1 × length / length × T1'],['S1','inner / end pad','0.5 spacing = 2 px'],['S2','outer edge pad','3 px'],['W1','rail / thumb','T1 − S1 − S2 = 5 px'],['R1','rail / thumb radius','W1 ÷ 2 = 2.5 px'],['S3','mask / V track inset','default 0; schematic plan 40'],['F1','fade cap','1.75rem = 28 px'],['F2','live fade','min(remaining, F1)']]);
 yy=table(1280,yy,'Caller + runtime dimensions',[
- ['W','root width','Caller-defined'],['H','root height','Caller-defined; demo 288 px'],['R2','root / viewport radius','Caller-defined; demo 14 px'],['L1','thumb length','runtime · content ratio'],['P1','thumb position','runtime · scroll offset'],['O1','focus outline','2 px; offset −2 px']]);
+ ['W','root width','Caller-defined'],['H','root height','Caller-defined; demo 288 px'],['R2','root / viewport radius','Caller-defined; demo 14 px'],['L1','thumb length','runtime · inset track / content ratio'],['P1','thumb position','runtime · scroll offset'],['O1','focus outline','2 px; offset −2 px']]);
 yy=table(1280,yy,'Visibility timing',[
  ['D1','auto reveal','--duration-fast = 150 ms'],['D2','auto disappear','--duration-slow = 300 ms'],['RM','reduced motion','D1 / D2 = 1 ms'],['D4','scroll linger','500 ms after the last scroll']]);
 tx(1280,yy+10,'SOURCE REGISTER','vt');lines(1280,yy+35,['registry/ui/scroll-area/', '  scroll-area.tsx · composition / resize', '  scroll-area.variants.ts · geometry', 'app/globals.css · motion / spacing', 'inspector/entries/scroll-area.tsx · demo'],'source',19);lines(1280,yy+157,['NOMINAL PIXELS ASSUME 16PX ROOT FONT.', 'SHEET IS NOT A SCALE MEASUREMENT.', 'L1 / P1 CHANGE WITH LIVE CONTENT.'],'dts',18);
@@ -162,14 +182,18 @@ at(9.3,.02,.4);line(50,990,1650,990,'thin');tx(50,1015,'UI-SCROLL-001 · SCROLL 
 const ia=.658,ib=.119,ic=-.238,id=.329,TX=310,TY=825;
 const P=(x,y,z)=>[TX+ia*x+ic*y,TY+ib*x+id*y-z];
 at(7,.04,.4);title(274,638,'EXPLODED ARCHITECTURE','Z SEPARATION SCHEMATIC · NO SHADOW LAYER');
-for(const [z,name] of [[144,'OVERLAY TRACK + THUMB'],[96,'VIEWPORT MASK'],[48,'SCROLLING VIEWPORT'],[0,'ROOT CLIP + FOCUS']]){
- let p=P(0,200,z);line(p[0],p[1],71,p[1],'lead');tx(65,p[1]-5,name,'sl');
-}
+
 at(7.3,.05,.4);lines(65,963,['MASK AFFECTS VIEWPORT; OVERLAY BAR STAYS OPAQUE.']);
 
 noreg=1;this.morph=[];
 for(const z of [0,48,96,144]){const g=mk('g',{});g.style.opacity=0;this.morph.push({g,z,a:5.3+z/480});layer(g,z)}
 noreg=0;this.iso=[ia,ib,ic,id,TX,TY];this.flat=[1,0,0,1,PX,PY];
+at(7,.02,.4);
+for(const [z,x,y,ly,name] of [[144,W-5,S3+2,688,'OVERLAY TRACK + THUMB'],[96,0,S3+14,745,'VIEWPORT MASK'],[48,0,115,815,'SCROLLING VIEWPORT'],[0,0,220,897,'ROOT CLIP + FOCUS']]){
+ const p=P(x,y,z), elbow=z===144?p[0]+16:p[0]-18;
+ mk('polyline',{points:`65,${ly} ${elbow},${ly} ${p[0]},${p[1]}`,class:'lead'});
+ mk('circle',{cx:p[0],cy:p[1],r:1.75,class:'dot'});tx(65,ly-5,name,'sl');
+}
 at(7.9,0,1.2);rr(20,20,1660,1020,16,'border');
   },
   render(t) {
@@ -178,6 +202,7 @@ at(7.9,0,1.2);rr(20,20,1660,1020,16,'border');
     const c0 = DW_CAM[i], c1 = DW_CAM[i + 1], p = eio(seg(t, c0.t, c1.t));
     const z = Math.exp(lerp(Math.log(c0.z), Math.log(c1.z), p)), cx = lerp(c0.cx, c1.cx, p), cy = lerp(c0.cy, c1.cy, p);
     this.cam.transform = 'translate(' + (960 - cx * z) + 'px,' + (540 - cy * z) + 'px) scale(' + z + ')';
+    this.plan.style.opacity=1-eio(seg(t,5.4,5.95))*(1-eo(seg(t,8.2,9.15)));
     for (const it of this.reg) {
       let v = clamp01((t - it.a) / (it.b - it.a)); v = Math.round(v * 400) / 400;
       if (v === it.last) continue; it.last = v; const s = it.e.style;
@@ -203,21 +228,7 @@ at(7.9,0,1.2);rr(20,20,1660,1020,16,'border');
   const SC = SCENES[cfg.scene] || SCENES[ids[0]];
   SC.init(kit);
   window.R = t => SC.render(t, kit);
-  window.R(0);
-  window.__READY__ = true;
 </script>
-<style>
-html,body{width:100%;height:100%;overflow:hidden;background:#fff;color:#111;font-family:Helvetica,Arial,sans-serif;color-scheme:light}
-#stage{transform-origin:0 0}#controls{position:fixed;bottom:0;left:0;right:0;display:flex;align-items:center;gap:16px;padding:12px 24px;background:#fff;border-top:1px solid #ddd;font-size:11px;letter-spacing:.06em}
-#controls button{background:#fff;color:#111;border:1px solid #999;border-radius:4px;padding:7px 12px;font:inherit;cursor:pointer}#controls input{flex:1;accent-color:#111}#time{font-variant-numeric:tabular-nums;min-width:68px}
-@media(prefers-reduced-motion:reduce){#controls button{transition:none}}
-</style><div id="controls"><button id="play" aria-label="Play or pause animation">PLAY</button><button id="replay">REPLAY</button><input id="seek" type="range" aria-label="Animation time" min="0" max="11" step="0.01" value="0"><output id="time">0.00 / 11 s</output></div>
-<script>
-const resize=()=>{if(location.search.includes('render=1')){stage.style.transform='none';document.getElementById('controls').style.display='none';return}const scale=Math.min(innerWidth/1920,(innerHeight-58)/1080);stage.style.transform='translate('+((innerWidth-1920*scale)/2)+'px,'+((innerHeight-58-1080*scale)/2)+'px) scale('+scale+')'};addEventListener('resize',resize);resize();
-let clock=0,playing=false,last=0;const seek=document.getElementById('seek'),play=document.getElementById('play'),time=document.getElementById('time');
-function show(){R(clock);seek.value=clock;time.textContent=clock.toFixed(2)+' / 11 s';play.textContent=playing?'PAUSE':'PLAY'}
-play.onclick=()=>{if(clock>=11)clock=0;playing=!playing;last=performance.now();show()};document.getElementById('replay').onclick=()=>{clock=0;playing=true;last=performance.now();show()};seek.oninput=()=>{clock=Number(seek.value);playing=false;show()};
-function tick(now){if(playing){clock=Math.min(11,clock+(now-last)/1000);if(clock>=11)playing=false;show()}last=now;requestAnimationFrame(tick)}
-if(matchMedia('(prefers-reduced-motion:reduce)').matches)clock=11;show();requestAnimationFrame(tick);
-</script></body>
+<script src="motion-player.js"></script>
+</body>
 </html>

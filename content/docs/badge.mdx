@@ -70,8 +70,9 @@ the cap with a plus sign, while assistive technology receives the full formatted
 Counts read left to right even inside a right-to-left badge. Reduced motion shows changes immediately.
 
 `BadgeDot` can replace the built-in glyph as a direct child; `pulse` adds the same optional ping
-as the root's `dot`/`pulse` props. Dots are decorative. Parts scale with the badge size. Composed
-count and close parts stay mounted outside the label's Morph animation, avoiding duplicate controls.
+as the root's `dot`/`pulse` props. Both dot compositions center on the first line of a wrapping label.
+Dots are decorative and measure 6px at `sm` and `md`, and 8px at `lg`. Composed count and close
+parts stay mounted outside the label's Morph animation, avoiding duplicate controls.
 
 ```tsx
 <Badge color="oklch(0.7 0.15 250 / 0.15)">Beta</Badge>

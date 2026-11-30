@@ -31,6 +31,7 @@
 .dw-svg .env { fill:none; stroke:var(--main); stroke-width:.8; stroke-dasharray:10 3 2 3 }
 .dw-svg .nb { fill:var(--ground); stroke:var(--main); stroke-width:.9 }
 </style>
+<link rel="stylesheet" href="motion-player.css">
 </head>
 <body>
 <div id="stage"></div>
@@ -65,7 +66,7 @@ const DW_NS = 'http://www.w3.org/2000/svg';
 const DW_CAM = [
 {t:0,cx:652,cy:228,z:4.4},{t:2.3,cx:658,cy:235,z:4.2},
 {t:4.2,cx:795,cy:325,z:1.85},{t:4.9,cx:795,cy:330,z:1.82},
-{t:5.7,cx:590,cy:540,z:1.65},{t:7.1,cx:288,cy:810,z:2.25},
+{t:5.7,cx:590,cy:584,z:1.42},{t:6.16,cx:434,cy:701,z:1.48},{t:7.1,cx:288,cy:810,z:2.25},
 {t:7.6,cx:288,cy:810,z:2.22},{t:9.4,cx:850,cy:530,z:.998},
 {t:13,cx:850,cy:530,z:.988}];
 kit.scene('dropdown-menu', {
@@ -135,30 +136,112 @@ const GLYPH={dots:{c:[[5,12,1],[12,12,1],[19,12,1]]},check:{p:['M4 12l5 5L20 6']
 function gl(name,x,y,s=14){const g=mk('g',{transform:'translate('+x+','+y+') scale('+(s/24)+')'});const d=GLYPH[name];const st='fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round';
  if(d.bars){classicLoader(g);return g;}
  for(const p of d.p||[])mk('path',{d:p,class:'thin',style:st},g);for(const [cx,cy,r] of d.c||[])mk('circle',{cx,cy,r,class:'thin',style:st},g);for(const [rx,ry,w,h,rad] of d.r||[])mk('rect',{x:rx,y:ry,width:w,height:h,rx:rad,class:'thin',style:st},g);return g}
-function row(x,y,w,type='item',labels=true,lead='copy'){if(type==='active')rr(x,y,w,28,3,'hug');if(lead)gl(type==='action'?'loader':lead,x+10,y+7,14);const trail=type==='shortcut'?48:14;rr(x+32,y+6,w-32-10-trail-8,16,0,'slot');if(labels)slotLabel(x+32,y+6,w-32-10-trail-8,16,type==='action'?'STATE LABEL · FLEX':'LABEL · FLEX');if(type==='shortcut'){rr(x+w-58,y+6,48,16,3,'hug');if(labels)slotLabel(x+w-58,y+6,48,16,'KEY')}else if(type==='sub'){gl('right',x+w-24,y+7,14)}else if(type==='check'){gl('check',x+w-24,y+7,14)}}
+const rootRows=[
+ [33,'shortcut','copy'],[61,'check','bell'],[89,'action','loader'],[126,'item','pencil'],
+ [154,'sub','folder'],[182,'item','archive'],[210,'item','copy']
+];
+const optionRows=[[43,'active-check'],[71,'item'],[99,'item']];
+const child={x:263,y:150,width:260,height:132};
+function row(x,y,w,type='item',labels=true,lead='copy',nested=false,slotsOnly=false) {
+  const active = type === 'active-check' || type === 'sub';
+  const gap = nested ? 10 : 8;
+  const start = 10 + (lead ? 14 + gap : 0);
+  const trail = type === 'shortcut' ? 48 : (nested || type === 'check' || type === 'sub' ? 14 : 0);
+  const summaryW = type === 'sub' ? 78 : 0;
+  const labelWidth = w - start - 10 - (trail ? gap + trail : 0) - (summaryW ? gap + summaryW : 0);
+  if (active && !slotsOnly) rr(x,y,w,28,3,'hug');
+  if (lead) gl(type === 'action' ? 'loader' : lead,x+10,y+7,14);
+  rr(x+start,y+6,labelWidth,16,0,'slot');
+  if (labels) slotLabel(x+start,y+6,labelWidth,16,type === 'action' ? 'STATE LABEL · FLEX' : 'LABEL · FLEX');
+  if (type === 'shortcut') {
+    rr(x+w-58,y+6,48,16,3,'hug');
+    if (labels) slotLabel(x+w-58,y+6,48,16,'KEY');
+  } else if (type === 'sub') {
+    const summaryX=x+w-24-gap-summaryW;
+    rr(summaryX,y+6,summaryW,16,0,'slot');
+    if(labels)slotLabel(summaryX,y+6,summaryW,16,'VALUE / COUNT');
+    gl('right',x+w-24,y+7,14);
+  } else if (type === 'check' || type === 'active-check') gl('check',x+w-24,y+7,14);
+}
+function indicatorOffRows(x,y,w){
+  const gap=8, pad=10, icon=14;
+  for(const [i,hasIcon,caption] of [
+    [0,true,'INDICATOR OFF · ICON CARRIES STATUS'],
+    [1,false,'INDICATOR OFF · DEFERRED, NO ICON']
+  ]){
+    const left=x+i*(w+18), statusX=hasIcon?left+pad:left+w-pad-icon;
+    const labelX=left+pad+(hasIcon?icon+gap:0), labelW=w-2*pad-icon-gap;
+    tx(left,y-8,caption,'dts');
+    rr(left,y,w,28,3,'thin');
+    rr(statusX,y+7,icon,icon,0,'slot');gl('loader',statusX,y+7,icon);
+    rr(labelX,y+6,labelW,16,0,'slot');
+    slotLabel(labelX,y+6,labelW,16,'LABEL · FLEX');
+  }
+}
 const rootSvg=sv;
 at(8.2,.002,.45);tx(50,58,'NOTES:','nth');tx(112,58,'(UNLESS OTHERWISE SPECIFIED)','nt');
-[['WIDTH IS CONTENT / CALLER CONTROLLED.','ALL HUG WIDTHS ARE PROPORTIONAL SCHEMATICS.'],['ROWS WRAP; H1 IS A SINGLE-LINE BASELINE.','ITEM / CHECK / RADIO / ACTION SHARE THE ROW.'],['TRAILING CHECK SPACE STAYS RESERVED.','SHORTCUT THEN CHECK: ONLY ONE AUTO MARGIN.'],['ORDINARY SUBMENUS: POINTER OPENS DORMANT;','KEYBOARD OPENS ON FIRST ENABLED ROW.'],['SELECT OPENS ON SELECTED / FIRST ENABLED.','SEARCH KEEPS ACTIVE ROW; QUERY PICKS FIRST.'],['NO SCRIM. COLLISION LOGIC CAN FLIP / SHIFT.','ACTION AND DEFERRED CHECK KEEP THE ROW OPEN.']].forEach((ls,i)=>{nb(56,84+i*35,i+1);lines(72,88+i*35,ls,'nt',13)});
+[['WIDTH IS CONTENT / CALLER CONTROLLED.','ALL HUG WIDTHS ARE PROPORTIONAL SCHEMATICS.'],['ROWS WRAP; H1 IS A SINGLE-LINE BASELINE.','ITEM / CHECK / RADIO / ACTION SHARE THE ROW.'],['DEFAULT INDICATOR RESERVES TRAIL SPACE.','SHORTCUT THEN CHECK: ONLY ONE AUTO MARGIN.'],['ORDINARY SUBMENUS: POINTER OPENS DORMANT;','KEYBOARD OPENS ON FIRST ENABLED ROW.'],['SELECT OPENS ON SELECTED / FIRST ENABLED.','SEARCH KEEPS ACTIVE ROW; QUERY PICKS FIRST.'],['NO SCRIM. COLLISION LOGIC CAN FLIP / SHIFT.','ACTION AND DEFERRED CHECK KEEP THE ROW OPEN.']].forEach((ls,i)=>{
+ const n=[1,2,3,0,4,5][i];if(n)nb(56,84+i*35,n);lines(n?72:50,88+i*35,ls,'nt',13);
+});
 at(8.4,.01,.45);title(250,327,'SHADOW ENVELOPE','SCALE 0.8:1 · LIGHT THEME · HEIGHT SHORTENED');hatch(116,360,248,107,8);rr(116,360,248,107,8,'env');rr(135,366,210,69,6,'obj');slotLabel(135,366,210,69,'PANEL FOOTPRINT');dimV(360,366,391,364,345,'E1',{side:'r'});dimV(435,467,391,345,364,'E3',{side:'r'});dimH(116,135,490,467,435,'E2',{dx:-8});lines(75,520,['NOMINAL BLUR ENVELOPE; NOT A CSS CLIP EDGE.','E1 / E2 / E3 TAKE THE MAXIMUM OF BOTH SHADOWS.']);
 sv=mk('g',{'data-view':'plan'},rootSvg);this.plan=sv;
 at(3.8,.015,.45);title(810,58,'PLAN · COMPOSED MENU + NESTED SELECT','SCALE 1:1 FIXED DETAILS · HUG WIDTH / ROW COUNT SCHEMATIC');
 at(1.7,.04,.5);rr(540,144,30,30,6,'hug');gl('dots',548,152,14);tx(582,163,'TRIGGER · CALLER SETS WT / HT','dts');
 at(-.5,0,1.8);rr(540,180,260,243,7,'obj');at(.45,.08,.5);rr(553,191,224,16,0,'slot');slotLabel(553,191,224,16,'SECTION LABEL · FLEX');
-const rowYs=[213,241,269,306,334,362,390],types=['shortcut','check','action','item','sub','active','item'],leads=['copy','bell','loader','pencil','folder','archive','copy'];rowYs.forEach((y,i)=>{at(.8+i*.33,.025,.55);row(545,y,250,types[i],true,leads[i]);});at(2.1,.05,.5);line(541,301,799,301);nb(815,241,3);nb(815,283,6);nb(526,345,4);at(3.5,.025,.45);line(670,174,670,436,'cl');dimH(540,800,107,144,180,'W');nb(818,107,1);nb(526,224,2);dimV(180,423,488,540,540,'H = HUG');dimV(213,241,515,545,545,'H1');dimV(174,180,830,654,800,'S7',{side:'r'});dimH(540,545,453,423,418,'B+S1',{dx:-25});dimH(545,795,453,418,418,'WR = W − 2·(B+S1)');dimH(795,800,453,418,423,'S1+B',{dx:25});rad(800,180,7,'tr','R1',24);detailRef(550,417,12,'DETAIL C',598,500);detailRef(690,226,20,'DETAIL A',753,152);
-at(3.1,.025,.5);rr(808,330,260,132,7,'obj');rr(823,339,230,20,0,'slot');slotLabel(823,339,230,20,'FILTER SLOT · FILL');line(809,369,1067,369);[373,401,429].forEach((y,i)=>row(813,y,250,i===0?'active':i===1?'check':'item',true,null));at(3.8,.02,.45);dimH(800,808,315,334,330,'S8',{dx:0,dy:-8});dimV(330,334,1101,1068,800,'S9',{side:'r'});dimV(331,369,1101,1068,1068,'H2',{side:'r'});nb(1085,400,5);lines(858,493,['RIGHT / START · SEARCH TOP OR BOTTOM','NESTED LIST CAP: ML · SINGLE OR MULTIPLE','NO SEARCH: HUG ROW STACK + 2·(B+S1)']);
+rootRows.forEach(([top,type,lead],i)=>{at(.8+i*.33,.025,.55);row(545,180+top,250,type,true,lead)});
+at(2.1,.05,.5);line(541,301,799,301);nb(815,241,3);nb(815,283,5);at(3.5,.025,.45);
+let guideStart=174;
+for(const center of [199,...rootRows.map(([top])=>180+top+14)]){
+  line(670,guideStart,670,center-5,'cl');guideStart=center+5;
+}
+line(670,guideStart,670,436,'cl');
+dimH(540,800,107,144,180,'W');nb(818,107,1);nb(526,224,2);dimV(180,423,488,540,540,'H = HUG');dimV(213,241,515,545,545,'H1');dimV(174,180,830,654,800,'S7',{side:'r'});dimH(540,545,476,423,418,'B+S1',{dx:-25});dimH(545,795,476,418,418,'WR = W − 2·(B+S1)');dimH(795,800,476,418,423,'S1+B',{dx:25});rad(800,180,7,'tr','R1',24);detailRef(550,417,12,'DETAIL C',598,500);detailRef(690,226,20,'DETAIL A',753,152);
+at(3.1,.025,.5);rr(803,330,260,132,7,'obj');rr(818,339,230,20,0,'slot');slotLabel(818,339,230,20,'FILTER SLOT · FILL');line(804,369,1062,369);optionRows.forEach(([top,type])=>row(808,330+top,250,type,true,null,true));at(3.8,.02,.45);dimH(795,803,315,334,330,'S8',{dx:0,dy:-8});dimV(330,334,1138,1063,795,'S9',{side:'r'});dimV(331,369,1101,1063,1063,'H2',{side:'r'});nb(1085,400,4);lines(858,493,['RIGHT / START · SEARCH TOP OR BOTTOM','NESTED LIST CAP: ML · SINGLE OR MULTIPLE','NO SEARCH: HUG ROW STACK + 2·(B+S1)']);
 at(8.45,.02,.4);lines(540,540,['H = 2·(B+S1) + Σ ROW HEIGHTS + LABELS + SEPARATORS','COMPOSED HEIGHT SHOWN ONLY; NO FIXED ROW COUNT.'],'dt',17);
 sv=rootSvg;
 at(8.55,.005,.45);title(790,603,'DETAIL A · ROW COMPOSITION','SCALE 2:1 FIXED SPACING · WIDTH IS SCHEMATIC');
-rr(540,649,520,56,6,'hug');gl('copy',560,663,28);rr(604,661,306,32,0,'slot');slotLabel(604,661,306,32,'LABEL SLOT · FLEX · WRAPS');gl('check',1012,663,28);dimH(540,560,627,649,663,'S2',{dx:-8});dimH(560,588,627,663,663,'I1');dimH(588,604,627,663,661,'S4',{dx:8});dimH(1012,1040,627,663,663,'I1');dimV(649,705,1094,1060,1060,'H1',{side:'r'});dimV(649,661,1135,1060,1060,'S3',{side:'r'});dimV(661,693,1135,1060,1060,'L1',{side:'r'});dimV(693,705,1135,1060,1060,'S3',{side:'r'});lines(540,735,['ORDINARY GAP S4 · NESTED SELECT GAP S5.','ACTION: LEAD I1 STAYS FIXED; LABEL RESERVES ITS WIDEST STATE.','CHECK / RADIO: TRAIL I1 RESERVED; DEFERRED LOADER USES THE SAME SLOT.','SUBMENU: TRAIL I1 CHEVRON · SELECT SUMMARY HUG, MAX 50%.']);
+rr(540,649,520,56,6,'hug');gl('copy',560,663,28);rr(604,661,306,32,0,'slot');slotLabel(604,661,306,32,'LABEL SLOT · FLEX · WRAPS');gl('check',1012,663,28);dimH(540,560,627,649,663,'S2',{dx:-8});dimH(560,588,627,663,663,'I1');dimH(588,604,627,663,661,'S4',{dx:8});dimH(1012,1040,627,663,663,'I1');dimV(649,705,1094,1060,1060,'H1',{side:'r'});dimV(649,661,1135,1060,1060,'S3',{side:'r'});dimV(661,693,1135,1060,1060,'L1',{side:'r'});dimV(693,705,1135,1060,1060,'S3',{side:'r'});lines(540,730,[
+ 'ORDINARY GAP S4 · NESTED SELECT GAP S5 · SELECT SUMMARY HUG, MAX 50%.',
+ 'DEFAULT CHECK TRAIL AND INDICATOR-OFF STATUS SLOTS USE I1 FOR PENDING / ERROR.'
+]);
+indicatorOffRows(540,783,301);
 at(8.7,.008,.4);title(685,838,'DETAIL C · NESTED CORNER','SCALE 4:1 · SOURCE + CONCENTRIC REFERENCE');
 const cx=555,cy=883;mk('path',{d:`M${cx},${cy+90} V${cy+28} A28,28 0 0 1 ${cx+28},${cy} H${cx+105}`,class:'thin'});mk('path',{d:`M${cx+4},${cy+90} V${cy+28} A24,24 0 0 1 ${cx+28},${cy+4} H${cx+105}`,class:'thin'});mk('path',{d:`M${cx+20},${cy+90} V${cy+32} A12,12 0 0 1 ${cx+32},${cy+20} H${cx+105}`,class:'thin'});mk('path',{d:`M${cx+20},${cy+57} V${cy+28} A8,8 0 0 1 ${cx+28},${cy+20} H${cx+55}`,class:'env'});line(cx+14,cy+28,cx+42,cy+28,'cl');line(cx+28,cy+14,cx+28,cy+42,'cl');dimH(cx,cx+4,cy-16,cy+90,cy+90,'B',{dx:-12});dimH(cx+4,cx+20,cy-16,cy+90,cy+90,'S1',{dx:13});lines(682,893,['R1 = 7 · R2 = 3 SOURCE','R3 = R1 − B − S1 = 2','R3 IS REFERENCE ONLY.','SOURCE ROW IS NOT EXACTLY','CONCENTRIC WITH BORDER.'],'dt',17);
 at(8.85,.006,.4);title(1024,838,'PLACEMENT + SCROLL','PROPORTIONAL SCHEMATIC');hatch(897,868,260,132);rr(905,876,244,116,0,'ph');rr(930,885,70,20,3,'slot');rr(930,911,110,70,5,'obj');rr(935,916,100,60,3,'slot');dimV(868,876,1180,1157,1149,'V1',{side:'r'});dimV(911,981,1072,1040,1040,'MH',{side:'r'});lines(895,1020,['AVAILABLE HEIGHT CLIPS VIA SCROLLER; WIDTH ≤ AW.']);
 // EXPLODED
-sv=rootSvg;const ia=.94*.85,ib=.17*.85,ic=-.34*.85,id=.47*.85,TX=292,TY=858;
+sv=rootSvg;const ia=.94*.54,ib=.17*.54,ic=-.34*.54,id=.47*.54,TX=260,TY=845;
+const boxes=[[0,0,260,243],[child.x,child.y,child.width,child.height]];
 const G=z=>mk('g',{transform:'matrix('+[ia,ib,ic,id,TX,TY-z].join(',')+')'},rootSvg);
-at(6.1,.06,.6);rr(0,0,260,243,0,'slot',G(0));at(6.2,.06,.6);const sh=rr(0,0,260,243,7,'hs',G(32));sh.setAttribute('fill',HAT);
-const MG=this.morph=[];const mg=(z,a)=>{const g=mk('g',{},rootSvg);MG.push({g,z,a});return g};noreg=1;let q=mg(70,5.05);rr(0,0,260,243,7,'obj',q);rr(1,1,258,241,6,'thin',q);q=mg(113,5.15);rr(5,5,250,233,3,'well',q);[33,61,89,126,154,182,210].forEach(y=>rr(5,y,250,28,3,y===182?'hug':'slot',q));q=mg(155,5.25);[33,61,89,126,154,182,210].forEach(y=>{cross(15,y+7,14,14,q);rr(37,y+6,180,16,0,'slot',q);cross(231,y+7,14,14,q)});noreg=0;this.iso=[ia,ib,ic,id,TX,TY];this.flat=[1,0,0,1,540,180];
-for(const [i,label,z] of [[0,'CANVAS',0],[1,'DROP SHADOW',32],[2,'BORDER + GLASS',70],[3,'SCROLL + HIGHLIGHT',113],[4,'GLYPHS / LABEL SLOTS',155]]){const x=TX+ic*243,y=TY+id*243-z;at(6.7+i*.05,.03,.4);line(190,y,x,y,'lead');mk('circle',{cx:x,cy:y,r:1.8,class:'dot'});tx(180,y+4,label,'dts',{'text-anchor':'end'})}
+at(6.1,.025,.6);
+for(const [x,y,w,h] of boxes)rr(x,y,w,h,0,'slot',G(0));
+at(6.2,.025,.6);
+for(const [x,y,w,h] of boxes)rr(x-24,y-8,w+48,h+48,7,'hs',G(32)).setAttribute('fill',HAT);
+
+const moving=this.morph=[];
+function lift(z,a){const g=mk('g',{},rootSvg);moving.push({g,z,a});return g}
+noreg=1;
+sv=lift(70,5.05);
+for(const [x,y,w,h] of boxes)rr(x,y,w,h,7,'obj');
+line(1,121,259,121);line(child.x+1,child.y+39,child.x+259,child.y+39);
+sv=lift(113,5.15);
+rr(5,5,250,233,3,'well');
+rr(child.x+5,child.y+43,250,84,3,'well');
+for(const [top,type] of rootRows)if(type==='sub')rr(5,top,250,28,3,'hug');
+for(const [top,type] of optionRows)if(type==='active-check')rr(child.x+5,child.y+top,250,28,3,'hug');
+sv=lift(155,5.25);
+rr(13,11,224,16,0,'slot');rr(child.x+15,child.y+9,230,20,0,'slot');
+for(const [top,type,lead] of rootRows)row(5,top,250,type,false,lead,false,true);
+for(const [top,type] of optionRows)row(child.x+5,child.y+top,250,type,false,null,true,true);
+noreg=0;sv=rootSvg;
+this.iso=[ia,ib,ic,id,TX,TY];this.flat=[1,0,0,1,540,180];
+const layerLeaders=[
+ ['CANVAS',0,0,236],['DROP SHADOW',32,-24,238],['BORDER + GLASS',70,0,236],
+ ['SCROLL + HIGHLIGHT',113,5,231],['GLYPHS / LABEL SLOTS',155,37,225]
+];
+for(const [i,[label,z,x,y]] of layerLeaders.entries()){
+ const endX=TX+ia*x+ic*y,endY=TY+ib*x+id*y-z;
+ at(6.7+i*.05,.03,.4);line(180,endY,endX,endY,'lead');tx(170,endY+4,label,'dts',{'text-anchor':'end'});
+}
 at(7,.05,.4);title(270,603,'EXPLODED AXONOMETRIC','PROPORTIONAL LAYER SEPARATION · NO SCRIM');at(8.7,.01,.4);lines(65,1000,['SURFACE BLUR IS MATERIAL; SHADOW IS SEPARATE.','ALL PANELS USE THE SAME PORTAL / POSITIONER STACK.']);
 at(8.2,.001,.4);rr(20,20,1660,1020,16,'border');
 let yy=69;at(8.2,.001,.35);yy=table(1240,yy,'SPACING',[
@@ -208,23 +291,8 @@ at(8.9,.001,.35);lines(1240,yy,['MATERIAL: BACKDROP BLUR 12; GLASS FILL.','ENTER
   SC.init(kit);
   window.R = t => SC.render(Math.max(0,Math.min(11,Number(t)||0)), kit);
   window.renderAt = window.R;
-  window.sceneMetadata={duration:11,width:1920,height:1080,fps:60,frames:660,revision:'A'};
-  window.R(0);
-  window.__READY__ = true;
+  window.sceneMetadata={duration:11,width:1920,height:1080,fps:60,frames:660,revision:'D'};
 </script>
-<style>
-html,body{width:100%;height:100%;overflow:hidden;background:#fff;color:#111;font-family:Helvetica,Arial,sans-serif;color-scheme:light}
-#stage{transform-origin:0 0}#controls{position:fixed;bottom:0;left:0;right:0;display:flex;align-items:center;gap:16px;padding:12px 24px;background:#fff;border-top:1px solid #ddd;font-size:11px;letter-spacing:.06em}
-#controls button{background:#fff;color:#111;border:1px solid #999;border-radius:4px;padding:7px 12px;font:inherit;cursor:pointer}#controls input{flex:1;accent-color:#111}#time{font-variant-numeric:tabular-nums;min-width:68px}
-@media(prefers-reduced-motion:reduce){#controls button{transition:none}}
-</style><div id="controls"><button id="play" aria-label="Play or pause animation">PLAY</button><button id="replay">REPLAY</button><input id="seek" type="range" aria-label="Animation time" min="0" max="11" step="0.01" value="0"><output id="time">0.00 / 11 s</output></div>
-<script>
-const exportMode=new URLSearchParams(location.search).has('render');if(exportMode)document.getElementById('controls').hidden=true;
-const resize=()=>{if(exportMode){stage.style.transform='none';document.getElementById('controls').style.display='none';return}const scale=Math.min(innerWidth/1920,(innerHeight-58)/1080);stage.style.transform='translate('+((innerWidth-1920*scale)/2)+'px,'+((innerHeight-58-1080*scale)/2)+'px) scale('+scale+')'};addEventListener('resize',resize);resize();
-let clock=0,playing=false,last=0;const seek=document.getElementById('seek'),play=document.getElementById('play'),time=document.getElementById('time');
-function show(){R(clock);seek.value=clock;time.textContent=clock.toFixed(2)+' / 11 s';play.textContent=playing?'PAUSE':'PLAY'}
-play.onclick=()=>{if(clock>=11)clock=0;playing=!playing;last=performance.now();show()};document.getElementById('replay').onclick=()=>{clock=0;playing=true;last=performance.now();show()};seek.oninput=()=>{clock=Number(seek.value);playing=false;show()};
-function tick(now){if(playing){clock=Math.min(11,clock+(now-last)/1000);if(clock>=11)playing=false;show()}last=now;requestAnimationFrame(tick)}
-if(matchMedia('(prefers-reduced-motion:reduce)').matches)clock=11;show();requestAnimationFrame(tick);
-</script></body>
+<script src="motion-player.js"></script>
+</body>
 </html>

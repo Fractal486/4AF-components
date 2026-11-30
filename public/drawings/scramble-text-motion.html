@@ -33,6 +33,7 @@
 
 .dw-svg .source{font-size:10px;fill:var(--second);text-transform:none} .dw-svg .dt{text-transform:none} .dw-svg .nt{font-size:10.5px;letter-spacing:.035em}
 </style>
+<link rel="stylesheet" href="motion-player.css">
 </head>
 <body>
 <div id="stage"></div>
@@ -71,8 +72,7 @@ const DW_CAM = [
 {t:9.2,cx:850,cy:530,z:.998},{t:13,cx:850,cy:530,z:.988}];
 kit.scene('drawing', {
   init(kit) {
-    kit.css('.dw-svg .spec{font-size:28px;font-weight:500;fill:var(--main);letter-spacing:-.01em;text-transform:none}.dw-svg .spec-dim{fill:var(--accent)}' +
-      '.dw-svg .dt{font-size:11px;fill:var(--main);paint-order:stroke;stroke:var(--ground);stroke-width:4px;stroke-linejoin:round}' +
+    kit.css('.dw-svg .dt{font-size:11px;fill:var(--main);paint-order:stroke;stroke:var(--ground);stroke-width:4px;stroke-linejoin:round}' +
       '.dw-svg .dts{font-size:9.5px;fill:color-mix(in srgb,var(--second) 75%,var(--ground));letter-spacing:.06em;paint-order:stroke;stroke:var(--ground);stroke-width:3px}' +
       '.dw-svg .sl{font-size:9px;fill:color-mix(in srgb,var(--second) 75%,var(--ground));letter-spacing:.08em}' +
       '.dw-svg .nt{font-size:10.5px;fill:var(--main);letter-spacing:.035em}.dw-svg .nth{font-size:13px;font-weight:700;fill:var(--main);letter-spacing:.06em}' +
@@ -137,29 +137,40 @@ const ns=[
  ['TYPE, WRAPPING AND WIDTH POLICY INHERIT.', 'NO SURFACE, BORDER, RADIUS OR SHADOW.']];
 ns.forEach((ls,i)=>{const n=[1, 2, 3, 4, 5, 0][i];if(n)nb(56,84+i*36,n);lines(n?74:50,88+i*36,ls,'nt',14)});
 
+this.plan=mk('g',{},svg);sv=this.plan;
 // Plan: no numeric typography or content widths. Slot lengths are schematic.
 at(3.8,.02,.4);title(862,58,'PLAN · ONE INLINE STRING','PROPORTIONAL SCHEMATIC · NO FIXED CHARACTER CELLS');
 at(-.7,0,1.7);rr(565,210,605,110,0,'obj');
 at(.2,.055,.5);
-const sw=[70,60,90,45,90,70,95,85];let sx=565;
-const planCells=[];sw.forEach((w,i)=>{const e=rr(sx,244,w,43,0,i===3?'slot':i<3?'hug':'hs');if(i>3)e.setAttribute('fill',HAT);planCells.push({x:sx,w});sx+=w;});
+const advances=[70,60,90,45,90,70,95,85];
+function drawSegments(parent,x,y,width,height){
+ const scaleX=width/605, scaleY=height/110;
+ for(const [i,advance] of advances.entries()){
+  const w=advance*scaleX;
+  const cell=rr(x,y+34*scaleY,w,43*scaleY,0,i===3?'slot':i<3?'hug':'hs',parent);
+  if(i>3)cell.setAttribute('fill',HAT);
+  x+=w;
+ }
+}
+drawSegments(sv,565,210,605,110);
 at(1.1,.05,.4);tx(665,270,'REVEALED','sl',{'text-anchor':'middle'});at(3.1,0,.4);tx(990,270,'UNRESOLVED · SYMBOL SLOTS','sl',{'text-anchor':'middle'});
 at(1.5,.035,.4);dimH(565,1170,161,210,210,'W(t) · HUG · CURRENT STRING ADVANCE');dimV(210,320,1205,1170,1170,'H1');
-at(3.4,.04,.45);line(550,287,1183,287,'cl');tx(1164,341,'BASELINE · CALLER FONT METRICS','dts',{'text-anchor':'end'});
-nb(578,222,1);nb(1100,193,2);nb(801,236,3);
+at(3.4,.04,.45);line(550,287,1183,287,'cl');callout(1024,287,986,344,'BASELINE · CALLER FONT METRICS',-1,'dts');
+nb(578,222,1);nb(1100,227,2);nb(801,236,3);
 callout(804,265,820,374,'WHITESPACE SLOT · PRESERVED',1);
 at(3.0,.05,.4);dimH(565,785,195,244,244,'Rk SEGMENTS');dimH(830,1170,195,244,244,'UNREVEALED');
 at(3.5,.025,.4);detailRef(1152,285,27,'DETAIL A',1080,418);
 lines(565,397,['ROOT: SPAN · INLINE-BLOCK · NATIVE PROPS / REF', 'VISUAL CHILD: SPAN · ARIA-HIDDEN = TRUE · ONE TEXT NODE'],'dts',18);
 
+sv=svg;
 // Exploded semantic planes. AX is a sibling, not a literal positioned overlay.
 at(7.0,.02,.4);nb(428,579,4);title(259,379,'EXPLODED · TWO OUTPUT PATHS','SCHEMATIC PLANES · SEPARATION DOES NOT IMPLY Z-INDEX');
 const iso=[.47,.085,-.17,.235,300,740], flat=[605/460,0,0,110/90,565,210];
 const layerDefs=[['ROOT · NORMAL FLOW',0],['VISUAL · CURRENT STRING',78],['ACCESSIBLE · FINAL STRING',156]];
 function layer(g,z){
- if(z===0){rr(0,0,460,90,0,'obj',g);rr(14,24,430,43,0,'slot',g);}
- if(z===78){rr(0,0,460,90,0,'slot',g);let x=14;[58,43,75,38,66,53,72].forEach((w,i)=>{rr(x,24,w,43,0,i===3?'slot':i<3?'hug':'thin',g);x+=w;});}
- if(z===156){rr(0,0,460,90,0,'slot',g);rr(14,24,430,43,0,'hug',g);}
+ rr(0,0,460,90,0,z===0?'obj':'slot',g);
+ if(z===78)drawSegments(g,0,0,460,90);
+ if(z===156)rr(0,34*90/110,460,43*90/110,0,'hug',g);
  if(!IS_MOTION)[...g.querySelectorAll('*')].forEach(e=>e.setAttribute('vector-effect','non-scaling-stroke'));
 }
 if(IS_MOTION){
@@ -170,21 +181,22 @@ at(7.1,.02,.45);layerDefs.forEach(([l,z])=>{line(230,734-z,285,734-z,'lead');lin
 line(300,570,300,753,'ph');
 lines(60,809,['VISIBLE STRING CHANGES; THE LIVE REGION DOES NOT SCRAMBLE.', 'THE UPPER PLANE IS EXPLANATORY: SR-ONLY IS CLIPPED.', 'NO SHADOW ENVELOPE OR SURFACE STACK EXISTS.'],'dts',18);
 
-// Width evidence: state widths are not reserved.
-at(8.2,.007,.4);title(888,487,'DETAIL A · WIDTH IS NOT RESERVED','DEMO STRING · 28 PX SPECIMEN · NOMINAL WIDTHS');
-// Real states of the demo string "Deploying changes…", from the component's own algorithm:
-// the stable hash per segment, a tick with 7 segments revealed, and the final text.
-// Widths come from Helvetica advance widths (per 1000 em), so each slot hugs its string.
-const ADV={D:722,e:556,p:556,l:222,o:556,y:500,i:222,n:556,g:556,' ':278,c:500,h:556,a:556,s:500,'…':1000,'=':584,',':278,'^':469,'%':889,'+':584,'?':556,':':278,'{':334,'|':260,'-':333,'.':278,'(':333,'>':584,';':278,'$':556,'[':278,'<':584,')':333,'&':667,']':278,'_':556};
-const SPEC=28,PAD=10,adv=s=>[...s].reduce((w,c)=>w+(ADV[c]??556),0)*SPEC/1000;
-const states=[{y:541,label:'INITIAL · STABLE HASHED SYMBOLS',prefix:'',suffix:'=,^%+?+:{ |-.(%^>.'},{y:632,label:'TICK k · REVEALED PREFIX + RANDOM SUFFIX',prefix:'Deployi',suffix:';$ [<<)-&]_'},{y:723,label:'FINAL · COMPLETE TEXT',prefix:'Deploying changes…',suffix:''}];
-states.forEach(v=>{const pw=adv(v.prefix),w=pw+adv(v.suffix)+2*PAD;tx(565,v.y-12,v.label,'dts');rr(565,v.y,w,44,0,'slot');
- const t=tx(565+PAD,v.y+32,'','spec');if(v.prefix){const a=document.createElementNS(t.namespaceURI,'tspan');a.textContent=v.prefix;t.appendChild(a);}
- if(v.suffix){const b=document.createElementNS(t.namespaceURI,'tspan');b.setAttribute('class','spec-dim');b.textContent=v.suffix;t.appendChild(b);}
- if(v.prefix&&v.suffix)line(565+PAD+pw,v.y+6,565+PAD+pw,v.y+38,'cl');
- line(565+w,v.y-4,565+w,v.y+55,'ph');tx(565+w+8,v.y+27,'W = '+Math.round(w),'dts');});
-line(565,524,565,784,'cl');dimV(541,585,540,565,565,'H1');
-lines(565,799,['NO HIDDEN FULL-SIZE MEASURER; NO MIN-WIDTH RESERVE.', 'W(t) CAN CHANGE AS SYMBOL ADVANCES CHANGE. WRAPPING IS CALLER-DEFINED.'],'dts',18);
+// Each run hugs its current advances. These lengths illustrate three possible states.
+at(8.2,.007,.4);title(888,487,'DETAIL A · INTRINSIC WIDTH DURING REVEAL','PROPORTIONAL SLOTS · HATCHED SYMBOLS / GRAY REVEALED TEXT');
+const widthStates=[
+ {y:541,label:'INITIAL · STABLE SYMBOL RUN',revealed:0,unresolved:310},
+ {y:632,label:'TICK k · REVEALED PREFIX AND RANDOM SYMBOLS',revealed:135,unresolved:145},
+ {y:723,label:'FINAL · REVEALED RUN',revealed:345,unresolved:0},
+];
+for(const {y,label,revealed,unresolved} of widthStates){
+ const x=565,w=revealed+unresolved;
+ tx(x,y-12,label,'dts');
+ if(revealed)rr(x,y,revealed,38,0,'hug');
+ if(unresolved)hatch(x+revealed,y,unresolved,38);
+ dimH(x,x+w,y+57,y+38,y+38,'W(t) · HUG');
+}
+dimV(541,579,540,565,565,'H1');
+lines(565,814,['GLYPH ADVANCES DETERMINE EACH RUN’S WIDTH.', 'THE ROOT CAN GROW OR SHRINK DURING THE REVEAL.'],'dts',18);
 
 // Timer lattice and prefix progression.
 at(8.6,.005,.4);nb(1185,902,5);title(885,868,'REVEAL CLOCK','N COUNTS SEGMENTS, INCLUDING WHITESPACE');
@@ -196,7 +208,7 @@ lines(565,982,['Rk = min(N, k·Q)     Q = max(1, ceil(N / M))', 'K = ceil(N / Q)
 
 // Sources and specimen audit: no content-dependent width number promoted to API.
 at(8.6,.004,.4);tx(50,894,'SOURCE + BROWSER AUDIT','vt');
-lines(50,916,['scramble-text.tsx + reduced-motion.ts; globals.css;', 'Tailwind sr-only; inspector demo and landing preview.', 'Survey: two live call sites + five test instances.', 'After fonts / hydration: demo F = 18px, LH ≈ 26px;', 'weight 500; tracking −0.18px; one-line H1 ≈ 25.98px.', 'Measured AX box = 1 × 1px; position absolute.', 'Specimen type is inherited, not a component constant.'],'source',15);
+lines(50,916,['scramble-text.tsx + reduced-motion.ts; globals.css;', 'Tailwind sr-only; inspector demo and landing preview.', 'Inspector usage and component behavior tests.', 'After fonts / hydration: demo F = 18px, LH ≈ 26px;', 'weight 500; tracking −0.18px; one-line H1 ≈ 25.98px.', 'Measured AX box = 1 × 1px; position absolute.', 'Specimen type is inherited, not a component constant.'],'source',15);
 
 at(8.35,.001,.4);let yy=70;const xx=1256;
 yy=table(xx,yy,'LAYOUT / TYPOGRAPHY',[
@@ -216,6 +228,8 @@ window.drawingAudit={subject:'scramble-text',widthReservation:false,intervalMs:3
     const c0 = DW_CAM[i], c1 = DW_CAM[i + 1], p = eio(seg(t, c0.t, c1.t));
     const z = Math.exp(lerp(Math.log(c0.z), Math.log(c1.z), p)), cx = lerp(c0.cx, c1.cx, p), cy = lerp(c0.cy, c1.cy, p);
     this.cam.transform = 'translate(' + (960 - cx * z) + 'px,' + (540 - cy * z) + 'px) scale(' + z + ')';
+    const transfer=eio(seg(t,5.25,5.6));
+    this.plan.style.opacity=1-transfer*(1-eo(seg(t,8.35,9.20)));
     for (const it of this.reg) {
       let v = clamp01((t - it.a) / (it.b - it.a)); v = Math.round(v * 400) / 400;
       if (v === it.last) continue; it.last = v; const s = it.e.style;
@@ -228,7 +242,7 @@ window.drawingAudit={subject:'scramble-text',widthReservation:false,intervalMs:3
     this.morph.forEach((m, j) => {
       const v = eio(seg(t, m.a, m.a + 1.5)), M = F.map((f, n) => lerp(f, I[n], v));
       M[5] -= m.z * v;
-      m.g.style.opacity = eo(seg(t, m.a + 0.05, m.a + 0.5));
+      m.g.style.opacity = eio(seg(t, m.a - 0.28, m.a));
       const fo = eo(seg(t, m.a + 0.55, m.a + 1.25)); if (fo !== m.fo) { m.fo = fo; m.fills = m.fills || m.g.querySelectorAll('.obj,.well,.hug'); m.fills.forEach(e => { e.style.fillOpacity = fo; }); }
       m.g.setAttribute('transform', 'matrix(' + M.join(',') + ')');
       m.g.style.setProperty('--u', 1 / Math.sqrt(Math.abs(M[0] * M[3] - M[1] * M[2])));
@@ -241,21 +255,7 @@ window.drawingAudit={subject:'scramble-text',widthReservation:false,intervalMs:3
   const SC = SCENES[cfg.scene] || SCENES[ids[0]];
   SC.init(kit);
   window.R = t => SC.render(t, kit);
-  window.R(0);
-  window.__READY__ = true;
 </script>
-<style>
-html,body{width:100%;height:100%;overflow:hidden;background:#fff;color:#111;font-family:Helvetica,Arial,sans-serif;color-scheme:light}
-#stage{transform-origin:0 0}#controls{position:fixed;bottom:0;left:0;right:0;display:flex;align-items:center;gap:16px;padding:12px 24px;background:#fff;border-top:1px solid #ddd;font-size:11px;letter-spacing:.06em}
-#controls button{background:#fff;color:#111;border:1px solid #999;border-radius:4px;padding:7px 12px;font:inherit;cursor:pointer}#controls input{flex:1;accent-color:#111}#time{font-variant-numeric:tabular-nums;min-width:68px}
-@media(prefers-reduced-motion:reduce){#controls button{transition:none}}
-</style><div id="controls"><button id="play" aria-label="Play or pause animation">PLAY</button><button id="replay">REPLAY</button><input id="seek" type="range" aria-label="Animation time" min="0" max="11" step="0.01" value="0"><output id="time">0.00 / 11 s</output></div>
-<script>
-const resize=()=>{const scale=Math.min(innerWidth/1920,(innerHeight-58)/1080);stage.style.transform='translate('+((innerWidth-1920*scale)/2)+'px,'+((innerHeight-58-1080*scale)/2)+'px) scale('+scale+')'};addEventListener('resize',resize);resize();
-let clock=0,playing=false,last=0;const seek=document.getElementById('seek'),play=document.getElementById('play'),time=document.getElementById('time');
-function show(){R(clock);seek.value=clock;time.textContent=clock.toFixed(2)+' / 11 s';play.textContent=playing?'PAUSE':'PLAY'}
-play.onclick=()=>{if(clock>=11)clock=0;playing=!playing;last=performance.now();show()};document.getElementById('replay').onclick=()=>{clock=0;playing=true;last=performance.now();show()};seek.oninput=()=>{clock=Number(seek.value);playing=false;show()};
-function tick(now){if(playing){clock=Math.min(11,clock+(now-last)/1000);if(clock>=11)playing=false;show()}last=now;requestAnimationFrame(tick)}
-if(matchMedia('(prefers-reduced-motion:reduce)').matches)clock=11;show();requestAnimationFrame(tick);
-</script></body>
+<script src="motion-player.js"></script>
+</body>
 </html>

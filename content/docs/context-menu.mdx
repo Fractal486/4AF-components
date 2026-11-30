@@ -62,7 +62,9 @@ Refs, native props, and touch handlers are forwarded.
 
 Accepts every [`DropdownMenuContent`](/docs/dropdown-menu#portals-and-positioning) prop:
 `side`, `align`, `alignOffset`, `portalProps`, `positionerProps`, `keepMounted`, and the
-popup's own props. `sideOffset` defaults to `0`, so the menu's corner sits at the pointer.
+popup's own props. `sideOffset` defaults to `0`. A right-click anchors the menu to the mouse
+point. A long press anchors it to a 10 × 10 px rectangle starting at the touch point. With
+room for the default bottom/start placement, the popup opens 10 px below that point.
 Pass `positionerProps.anchor` to place it against an element instead.
 
 | Attribute | Purpose |

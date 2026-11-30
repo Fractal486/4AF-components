@@ -8,7 +8,10 @@ import { Button } from "@/registry/ui/button/button";
 import { Input, type InputProps } from "@/registry/ui/input/input";
 import { Select, SelectContent, SelectGroup, SelectGroupLabel, SelectItem, SelectSortTrigger, SelectTrigger, SelectValue, type SelectSortTriggerProps } from "@/registry/ui/select/select";
 import { columnLabel, useDataTableContext, useDataTableOptions } from "./data-table.model";
-import { dataTableToolbarVariants, dataTablePaginationVariants, dataTablePaginationControlsVariants, dataTableSearchVariants } from "./data-table.variants";
+import {
+  dataTableToolbarVariants, dataTablePaginationVariants, dataTablePaginationControlsVariants,
+  dataTablePaginationButtonsVariants, dataTableSearchVariants,
+} from "./data-table.variants";
 
 export function DataTableToolbar({ className, ...props }: ComponentProps<"div">) {
   return <div data-slot="data-table-toolbar" className={cn(dataTableToolbarVariants(), className)} {...props} />;
@@ -137,7 +140,7 @@ function Pagination({ pageSizes = PAGE_SIZES, showSelection, labels: overrides, 
         <SelectContent>{sizes.map((size) => <SelectItem key={size} value={size}>{size}</SelectItem>)}</SelectContent>
       </Select>
       <span aria-live="polite" aria-atomic>{formatPage(pageIndex + 1, count)}</span>
-      <span className="flex items-center gap-1">
+      <span className={dataTablePaginationButtonsVariants()}>
         <Button variant="plain" size="icon-xs" aria-label={labels.firstPage} disabled={loading || !table.getCanPreviousPage()} onClick={() => table.firstPage()}><ChevronsLeft className="rtl:rotate-180" /></Button>
         <Button variant="plain" size="icon-xs" aria-label={labels.previousPage} disabled={loading || !table.getCanPreviousPage()} onClick={() => table.previousPage()}><ChevronLeft className="rtl:rotate-180" /></Button>
         <Button variant="plain" size="icon-xs" aria-label={labels.nextPage} disabled={loading || !table.getCanNextPage()} onClick={() => table.nextPage()}><ChevronRight className="rtl:rotate-180" /></Button>

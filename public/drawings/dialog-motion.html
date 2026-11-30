@@ -1,6 +1,7 @@
 <!doctype html>
-<html>
+<html lang="en">
 <head>
+<title>Dialog · Motion drawing</title>
 <meta charset="utf-8">
 <!-- Headless player for dimensional-drawing motion scenes.
      render.mjs injects: STAGE_W, STAGE_H, BG, the scene CSS and the scene JS.
@@ -33,6 +34,8 @@
 
 .dw-svg .nt{font-size:10.5px;letter-spacing:.025em}.dw-svg .source{font-size:10px;fill:var(--second)}.dw-svg .cut{stroke:var(--main);stroke-width:2}.dw-svg .dw-cam{width:1700px}
 </style>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="motion-player.css">
 </head>
 <body>
 <div id="stage"></div>
@@ -121,6 +124,26 @@ function line(x1,y1,x2,y2,c='thin',p){return mk('line',{x1,y1,x2,y2,class:c},p)}
 function lines(x,y,a,c='dts',step=15){a.forEach((s,i)=>tx(x,y+i*step,s,c))}
 function hatch(x,y,w,h,r=0,p){return mk('rect',{x,y,width:w,height:h,rx:r,class:'hs',fill:HAT},p)}
 table=function(x,y,ttl,rows){const ws=[65,102,203],rh=16;tx(x,y-9,ttl,'vt');[['Code','Variable','Value / formula']].concat(rows).forEach((r,i)=>{let xx=x;r.forEach((c,j)=>{rr(xx,y+i*rh,ws[j],rh,0,'thin');tx(xx+5,y+i*rh+11.5,c,i?'tc':'th');xx+=ws[j]})});return y+(rows.length+1)*rh+29};
+// CSS --elevation-overlay-drop (app/globals.css), embedded for offline drawings.
+const overlayShadowLayers = [
+  ['SH1', 'Light lift', 8, 16, -6, 10],
+  ['SH2', 'Light ambient', 16, 32, -8, 12],
+  ['SH3', 'Dark drop', 16, 32, -12, 70],
+];
+const shadowEnvelope = (layers, direction) =>
+  Math.max(...layers.map(([, , y, blur, spread]) => blur + spread + direction * y));
+const lightShadows = overlayShadowLayers.slice(0, 2), darkShadows = overlayShadowLayers.slice(2);
+const [shadowTop, shadowSide, shadowBottom] = [-1, 0, 1].map(direction => shadowEnvelope(lightShadows, direction));
+const shadowRows = [
+  ['Key', 'Y / BL / SP / α', 'Offset / blur / spread / opacity'],
+  ...overlayShadowLayers.map(([code, name, y, blur, spread, opacity]) =>
+    [code, name, `${y} / ${blur} / −${Math.abs(spread)} / ${opacity}%`]),
+  ...[['E1', 'top envelope', '−Y', -1], ['E2', 'side envelope', '', 0], ['E3', 'bottom envelope', '+Y', 1]]
+    .map(([code, name, term, direction]) => [code, name,
+      `max(BL+SP${term}) = ${shadowEnvelope(lightShadows, direction)} / ${shadowEnvelope(darkShadows, direction)}`]),
+];
+const shadowFootprint = (x, y, w, h) =>
+  [x-shadowSide, y-shadowTop, w+2*shadowSide, h+shadowTop+shadowBottom];
 const W=512,H=360,k=1,PX=632,PY=166,X=v=>PX+v*k,Y=v=>PY+v*k;
 const r=(x,y,w,h,rad,c,label)=>{rr(X(x),Y(y),w*k,h*k,rad*k,c);if(label)slotLabel(X(x),Y(y),w*k,h*k,label)};
 sv=mk('g',{},svg);this.plan=sv;
@@ -140,20 +163,33 @@ sv=svg;at(8.05,.006,.4);tx(50,58,'NOTES:','nth');tx(112,58,'(UNLESS OTHERWISE SP
 ['DIRECT BODY SCROLLS BETWEEN FIXED EDGES.','WITHOUT IT, THE WHOLE CONTENT SCROLLS.'],
 ['FOOTER IS END-ALIGNED AT SM AND ABOVE.','BELOW SM: COLUMN-REVERSE, FILL ACTIONS.'],
 ['FRAME MEASURES NATURAL CONTENT HEIGHT.','AUTO SIZE FALSE LEAVES HEIGHT TO CALLER.'],
-['MODAL CENTERS ON BOTH VIEWPORT AXES.','NESTED PARENT SHRINKS AND MOVES UP.'],
+['MODAL CENTERS ON BOTH VIEWPORT AXES.','NESTED POSE FOLLOWS THE MOTION SETTING.'],
 ['STEPS KEEP ONLY THE ACTIVE PHASE.','THREE EQUAL NAV COLUMNS CENTER DOTS.'],
 ['SLOT LENGTHS AND LAYER DEPTH SCHEMATIC.','SOURCE DEFAULTS; CALLER OVERRIDES MAY VARY.']].forEach((a,i)=>{const n=[1, 2, 3, 4, 5, 6, 0][i];if(n)nb(56,84+i*35,n);lines(n?72:50,88+i*35,a,'nt',13)});
-at(8.25,.015,.4);title(255,360,'SHADOW ENVELOPE','NOMINAL BLUR EXTENT · LIGHT THEME');hatch(92,391,296,102,7);rr(92,391,296,102,7,'env');rr(116,399,248,54,7,'obj');slotLabel(116,399,248,54,'SHELL FOOTPRINT · SHORTENED');dimH(92,116,519,493,453,'E2',{dx:-5});dimV(391,399,419,388,364,'E1',{side:'r'});dimV(453,493,419,364,388,'E3',{side:'r'});lines(64,546,['E1 / E2 / E3 ARE NOMINAL DESIGN ENVELOPES.','CSS BLUR HAS NO HARD BOUNDARY.']);
+at(8.25,.015,.4);title(255,360,'SHADOW ENVELOPE','NOMINAL BLUR EXTENT · LIGHT THEME');const sx=116,sy=399,sw=248,sh=54;
+const [ex,ey,ew,eh]=shadowFootprint(sx,sy,sw,sh);
+hatch(ex,ey,ew,eh,7);rr(ex,ey,ew,eh,7,'env');rr(sx,sy,sw,sh,7,'obj');
+slotLabel(sx,sy,sw,sh,'SHELL FOOTPRINT · SHORTENED');
+dimH(ex,sx,519,ey+eh,sy+sh,'E2',{dx:-5});dimV(ey,sy,419,ex+ew,sx+sw,'E1',{side:'r'});dimV(sy+sh,ey+eh,419,sx+sw,ex+ew,'E3',{side:'r'});lines(64,546,['E1 / E2 / E3 ARE NOMINAL DESIGN ENVELOPES.','CSS BLUR HAS NO HARD BOUNDARY.']);
 // Layer decomposition: screen, scrim, shadow, shell, scrolling viewport and content.
 const ia=.94*.43,ib=.17*.43,ic=-.34*.43,id=.47*.43,TX=272,TY=870;
 const G=z=>{const g=mk('g',{transform:'matrix('+[ia,ib,ic,id,TX,TY-z].join(',')+')'});g.style.setProperty('--u',1/Math.sqrt(ia*id-ib*ic));return g};
-at(6.1,.07,.7);rr(-25,-25,562,410,0,'slot',G(0));hatch(-25,-25,562,410,0,G(34));hatch(0,0,W,H,7,G(68));
+at(6.24,.07,.7);rr(-25,-25,562,410,0,'slot',G(0));hatch(-25,-25,562,410,0,G(34));hatch(...shadowFootprint(0,0,W,H),7,G(68));
 noreg=1;const MG=this.morph=[];const mg=(z,a)=>{const g=mk('g',{});MG.push({g,z,a});return g};
 let q=mg(102,5.05);rr(0,0,W,H,7,'obj',q);
 q=mg(140,5.15);rr(25,91,462,194,0,'well',q);
 q=mg(178,5.25);rr(25,25,438,24,0,'slot',q);rr(25,55,438,20,0,'slot',q);rr(465,17,30,30,6,'slot',q);closeIcon(473,25,14,q);rr(39,109,424,46,0,'slot',q);rr(39,171,424,96,0,'slot',q);rr(279,301,100,34,8,'hug',q);rr(387,301,100,34,8,'hug',q);
 noreg=0;this.flat=[k,0,0,k,PX,PY];this.iso=[ia,ib,ic,id,TX,TY];
-for(const [i,z,label] of [[0,0,'CANVAS'],[1,34,'FULL-BLEED SCRIM'],[2,68,'DROP SHADOW'],[3,102,'BORDER + GLASS'],[4,140,'BODY SCROLLER'],[5,178,'SLOTS + CONTROLS']]){at(6.7+i*.08,.04,.4);const yy=TY+id*H-z;line(197,yy,TX+ic*H,yy,'lead');tx(50,yy+4,label,'dts');}
+const layerLeaders = [
+  [0, -25, H+25, 'CANVAS'], [34, -25, H+25, 'FULL-BLEED SCRIM'],
+  [68, -shadowSide, H, 'DROP SHADOW'], [102, 0, H-7, 'BORDER + GLASS'],
+  [140, 25, 285, 'BODY SCROLLER'], [178, 25, 49, 'SLOTS + CONTROLS']
+];
+layerLeaders.forEach(([z,x,y,label],i)=>{
+  at(6.7+i*.08,.04,.4);
+  const endX=TX+ia*x+ic*y, endY=TY+ib*x+id*y-z;
+  line(190,endY,endX,endY,'lead'); tx(50,endY+4,label,'dts');
+});
 at(7,.04,.5);title(265,635,'EXPLODED AXONOMETRIC','PROPORTIONAL SCHEMATIC · NO PHYSICAL DEPTH');
 // Close and nested-radius details: actual source radii, no invented body well radius.
 at(8.4,.006,.4);title(641,650,'DETAIL A · CLOSE','SCALE 3:1 · VISIBLE / HIT');
@@ -170,7 +206,7 @@ lines(561,850,['ICON INSET (Z1−I1)÷2 = 8','PLAIN BUTTON · NO PAINTED FRAME']
 }
 at(8.45,.006,.4);title(860,665,'DETAIL B · CORNER','SCALE 4:1 · BORDER SECTION');mk('path',{d:'M802,783 V734 A28,28 0 0 1 830,706 H906',class:'obj',style:'fill:none'});mk('path',{d:'M806,783 V734 A24,24 0 0 1 830,710 H906',class:'thin'});line(822,734,838,734,'cl');line(830,726,830,742,'cl');callout(809,716,785,697,'R1',-1);callout(813,718,846,754,'R2',1);dimV(706,710,926,906,906,'B',{side:'r'});lines(780,820,['R2 = R1 − B = 6','BODY HAS NO RADIUS OR INSET SURFACE.']);
 // Viewport mini-plan + source nesting transform.
-at(8.5,.006,.4);nb(1016,717,5);title(1124,665,'PLACEMENT / NESTING','PROPORTIONAL VIEWPORT');hatch(1000,697,244,124);rr(1054,729,136,60,3,'obj');rr(1060,716,125,55,3,'ph');line(994,759,1250,759,'cl');line(1122,688,1122,831,'cl');dimV(697,713,1270,1244,1244,'V1',{side:'l'});lines(986,850,['CENTER = (50%, 50%)','PARENT SCALE = MAX(.8, 1−.04·N)','PARENT Y OFFSET = −8·N','N = OPEN NESTED DIALOG COUNT'],'dts',14);
+at(8.5,.006,.4);nb(984,717,5);title(1124,665,'PLACEMENT / NESTING','PROPORTIONAL VIEWPORT');hatch(1000,697,244,124);rr(1005,713,234,92,0,'ph');rr(1054,729,136,60,3,'obj');rr(1060,716,125,55,3,'ph');line(994,759,1250,759,'cl');line(1122,688,1122,831,'cl');dimV(697,713,1270,1244,1239,'V1',{side:'l'});lines(986,850,['CENTER = (50%, 50%)','PARENT SCALE = MAX(.8, 1−.04·N)','PARENT Y OFFSET = −8·N','N = OPEN NESTED DIALOG COUNT','REDUCED MOTION: SCALE 1, Y OFFSET 0'],'dts',14);
 // Responsive footer and step navigation: never assign content-dependent action widths.
 at(8.55,.006,.4);title(679,888,'FOOTER · BELOW SM','SCALE 0.8:1 · COLUMN-REVERSE');rr(554,908,250,27.2,6.4,'hug');slotLabel(554,908,250,27.2,'ACTION 2 · FILL');rr(554,941.6,250,27.2,6.4,'hug');slotLabel(554,941.6,250,27.2,'ACTION 1 · FILL');dimV(935.2,941.6,831,804,804,'S5',{side:'r'});lines(556,994,['FOOTER HEIGHT: Σ(ACTION HEIGHTS) + (n−1)·S5','ACTION COUNT / WIDTH ARE CALLER-DEFINED.']);
 at(8.6,.006,.4);nb(1020,970,6);title(1080,930,'STEPS · NAVIGATION','THREE EQUAL GRID COLUMNS · SM BUTTONS');rr(931,956,300,30,0,'ph');line(1031,950,1031,992,'cl');line(1131,950,1131,992,'cl');rr(931,956,66,30,6,'hug');slotLabel(931,956,66,30,'BACK');rr(1165,956,66,30,6,'hug');slotLabel(1165,956,66,30,'NEXT');[1066,1078,1090].forEach((x,i)=>mk('circle',{cx:x+3,cy:971,r:3,class:i===1?'hug':'thin'}));dimH(1066,1072,1006,977,977,'Z2',{dx:-10});dimH(1072,1078,1006,977,977,'S8',{dx:10});
@@ -181,8 +217,12 @@ yy=table(xx,yy,'SIZE / CONTENT FORMULAS',[
 ['W','shell width','min(512, 100% − 32)'],['W1','inner content','W − 2·B − 2·S1 = W−50'],['H','frame height','min(natural, MH) · autoSize'],['H1','header height','L1+S3+L2 = 50 single-line'],['H2','body height','caller content / remaining space'],['H4 / H3','sm / md action','30 / 34'],['L1 / L2','title / description','24 / 20 line height; may wrap'],['Z1 / I1','close / icon','30 / 14'],['T1','close hit box','40 × 40 (pseudo-element)'],['Z2','step dot','6'],['MH','maximum height','100dvh − 2·V1'],['V1','viewport reserve','16 per edge; centered']]);
 yy=table(xx,yy,'RADIUS / MATERIAL',[
 ['R1 / R2','outer / inner edge','7 / R1−B = 6'],['R4 / R3','sm / md button','6 / 8; close uses R4'],['R5','step dot','Z2÷2 = 3'],['F1 / F2','glass / scrim blur','12 / 8'],['A1 / A2','scrim / nested scrim','50% / 25% black opacity']]);
-yy=table(xx,yy,'SHADOW / FLOW',[
-['Key','Y / BL / SP','Offset / blur / spread'], ['SH1','Lift','8 / 16 / −6'],['SH2','Ambient','16 / 32 / −8'],['E1','nominal top','max(BL+SP−Y) = 8'],['E2','nominal side','max(BL+SP) = 24'],['E3','nominal bottom','max(BL+SP+Y) = 40'],['V2','footer breakpoint','sm ≥ 40rem (640px)'],['N','nested count','number of open child dialogs'],['D1','phase travel','±24; blur 4 → 0'],['T2','Step dot hit','6 × 6']]);
+yy=table(xx,yy,'SHADOW · LIGHT / DARK / FLOW',[
+...shadowRows,['V2','footer breakpoint','sm ≥ 40rem (640px)'],['N','nested count','number of open child dialogs'],['D1','step entry (JS)','±24; blur 4 → 0; 450 ms; reduced 0 ms'],['T2','Step dot hit','6 × 6']]);
+yy=table(xx,yy,'SHARED DIALOG MOTION · TOKEN DEFAULTS',[
+  ['M1','popup enter','300 ms · scale .96 → 1, blur 4 → 0'],['M2','popup exit','200 ms · blur 0 → 8, opacity → 0'],
+  ['M3','frame height','450 ms · measured resize'],['M4','backdrop exit','150 ms · opacity → 0'],
+  ['RM','shell CSS · reduced','1 ms · scale 1, blur 0, offset 0']]);
 at(8.7,.005,.4);lines(50,1000,['SOURCE: 5 DIALOG MODULES + BUTTON / SCROLL AREA / GLOBAL TOKENS.','BROWSER: 512 × 306 DEMO; HEADER 50, BODY 140, FOOTER 34.','H2 / TOTAL H / ACTION WIDTHS ARE NOT FIXED COMPONENT VALUES.'],'source',14);
 at(8.1,0,1);rr(20,20,1660,1020,16,'border');
 
@@ -220,22 +260,7 @@ at(8.1,0,1);rr(20,20,1660,1020,16,'border');
   const SC = SCENES[cfg.scene] || SCENES[ids[0]];
   SC.init(kit);
   window.R = t => SC.render(t, kit);
-  window.R(0);
-  window.__READY__ = true;
 </script>
-<style>
-html,body{width:100%;height:100%;overflow:hidden;background:#fff;color:#111;font-family:Helvetica,Arial,sans-serif;color-scheme:light}
-#stage{transform-origin:0 0}#controls{position:fixed;bottom:0;left:0;right:0;display:flex;align-items:center;gap:16px;padding:12px 24px;background:#fff;border-top:1px solid #ddd;font-size:11px;letter-spacing:.06em}
-#controls button{background:#fff;color:#111;border:1px solid #999;border-radius:4px;padding:7px 12px;font:inherit;cursor:pointer}#controls input{flex:1;accent-color:#111}#time{font-variant-numeric:tabular-nums;min-width:68px}
-@media(prefers-reduced-motion:reduce){#controls button{transition:none}}
-</style><div id="controls"><button id="play" aria-label="Play or pause animation">PLAY</button><button id="replay">REPLAY</button><input id="seek" type="range" aria-label="Animation time" min="0" max="11" step="0.01" value="0"><output id="time">0.00 / 11 s</output></div>
-<script>
-const exportMode=new URLSearchParams(location.search).has('render');if(exportMode)document.getElementById('controls').hidden=true;
-const resize=()=>{if(exportMode){stage.style.transform='none';document.getElementById('controls').style.display='none';return}const scale=Math.min(innerWidth/1920,(innerHeight-58)/1080);stage.style.transform='translate('+((innerWidth-1920*scale)/2)+'px,'+((innerHeight-58-1080*scale)/2)+'px) scale('+scale+')'};addEventListener('resize',resize);resize();
-let clock=0,playing=false,last=0;const seek=document.getElementById('seek'),play=document.getElementById('play'),time=document.getElementById('time');
-function show(){R(clock);seek.value=clock;time.textContent=clock.toFixed(2)+' / 11 s';play.textContent=playing?'PAUSE':'PLAY'}
-play.onclick=()=>{if(clock>=11)clock=0;playing=!playing;last=performance.now();show()};document.getElementById('replay').onclick=()=>{clock=0;playing=true;last=performance.now();show()};seek.oninput=()=>{clock=Number(seek.value);playing=false;show()};
-function tick(now){if(playing){clock=Math.min(11,clock+(now-last)/1000);if(clock>=11)playing=false;show()}last=now;requestAnimationFrame(tick)}
-if(matchMedia('(prefers-reduced-motion:reduce)').matches)clock=11;show();requestAnimationFrame(tick);
-</script></body>
+<script src="motion-player.js"></script>
+</body>
 </html>

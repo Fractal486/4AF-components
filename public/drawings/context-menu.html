@@ -62,12 +62,23 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
 @media(max-width:760px){.wrap{padding:12px}.tb{grid-template-columns:1fr 1fr}.tb .big{grid-column:1/-1;grid-row:auto}.tb .notes{grid-template-columns:1fr;gap:0}.tb .figs{grid-template-columns:repeat(2,1fr);gap:16px}.figs>div:nth-child(odd){border-left:0;padding-left:0}h1{font-size:32px}.foot{flex-wrap:wrap}}
 @media print{@page{size:A3 landscape;margin:8mm}body{background:#fff}.wrap{max-width:none;padding:0}.tb{margin-bottom:8px}.scroll{overflow:visible}svg{min-width:0}.foot{padding-top:6px}.tb>div{padding:8px 12px}.tb .figs{padding:8px 12px}.tb .notes{line-height:1.6}h1{font-size:32px}}
 </style>
+<style>
+@media print {
+  @page { size: A3 landscape; margin: 8mm }
+  body { margin: 0; background: white }
+  .wrap { box-sizing: border-box; display: flex; flex-direction: column; height: 279mm; max-width: none; padding: 0 }
+  .wrap > .tb, .wrap > .foot { flex: none }
+  .wrap > .scroll { flex: 1; min-height: 0; width: 100% !important; height: auto !important; overflow: visible; box-shadow: none }
+  .scroll .ground, .scroll .dw-cam { height: 100% }
+  .wrap #sheet { display: block; width: 100%; min-width: 0; height: 100% }
+}
+</style>
 </head>
 <body><main class="wrap">
 <header class="tb">
  <div class="big"><div><div class="lbl">UI component · dimensional drawing</div><h1>Context menu</h1></div><div class="v scope">Pointer anchor, shared menu rows, touch hold and portal layers.<br>Target geometry and content widths belong to the caller.</div></div>
  <div><div class="lbl">Dwg no.</div><div class="v">UI-CONTEXT-001</div></div>
- <div><div class="lbl">Rev</div><div class="v">A · 2026-11-14</div></div>
+ <div><div class="lbl">Rev</div><div class="v">D · 2026-12-01</div></div>
  <div><div class="lbl">Sheets</div><div class="v">1 of 1</div></div>
  <div><div class="lbl">Units</div><div class="v">CSS px · root 16 px</div></div>
  <div><div class="lbl">Scale</div><div class="v">As noted · do not scale</div></div>
@@ -76,7 +87,7 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
  <div class="figs"><div><div class="lbl">W · panel width</div><div class="v">caller / content</div></div><div><div class="lbl">S1 · panel inset</div><div class="v">4</div></div><div><div class="lbl">H1 · row baseline</div><div class="v">2·s3 + max(l1,i1)</div></div><div><div class="lbl">I1 · glyph box</div><div class="v">14</div></div><div><div class="lbl">S5 · pointer offset</div><div class="v">0</div></div><div><div class="lbl">R1 · panel radius</div><div class="v">7</div></div><div><div class="lbl">Q · hold scale</div><div class="v">0.98</div></div></div>
 </header>
 <div class="scroll"><svg id="sheet" viewBox="0 0 1700 1060" role="img" aria-labelledby="drawing-title drawing-desc"></svg></div>
-<footer class="foot"><span>2026-11-14 &nbsp;|&nbsp; UI component reference</span><span>Context menu, architecture &nbsp;|&nbsp; 1</span></footer>
+<footer class="foot"><span>2026-12-01 &nbsp;|&nbsp; UI component reference</span><span>Context menu, architecture &nbsp;|&nbsp; 1</span></footer>
 </main>
 <script>
 (()=>{
@@ -133,9 +144,25 @@ const GLYPH={check:{p:['M4 12l5 5L20 6']},right:{p:['m9 18 6-6-6-6']},
 function gl(name,x,y,s=14){const g=mk('g',{transform:'translate('+x+','+y+') scale('+(s/24)+')'});const d=GLYPH[name];const st='fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round';
  if(d.bars){classicLoader(g);return g;}
  for(const p of d.p||[])mk('path',{d:p,class:'thin',style:st},g);for(const [rx,ry,w,h,rad] of d.r||[])mk('rect',{x:rx,y:ry,width:w,height:h,rx:rad,class:'thin',style:st},g);return g}
+function indicatorOffRows(x,y,w){
+  const gap=8, pad=10, icon=14;
+  for(const [i,hasIcon,caption] of [
+    [0,true,'INDICATOR OFF · ICON CARRIES STATUS'],
+    [1,false,'INDICATOR OFF · DEFERRED, NO ICON']
+  ]){
+    const left=x+i*(w+18), statusX=hasIcon?left+pad:left+w-pad-icon;
+    const labelX=left+pad+(hasIcon?icon+gap:0), labelW=w-2*pad-icon-gap;
+    tx(left,y-8,caption,'dts');
+    rr(left,y,w,28,3,'thin');
+    rr(statusX,y+7,icon,icon,0,'slot');gl('loader',statusX,y+7,icon);
+    rr(labelX,y+6,labelW,16,0,'slot');
+    slotLabel(labelX,y+6,labelW,16,'LABEL · FLEX');
+  }
+}
 const LEADS={active:'copy',check:'bell',radio:'pencil',sub:'folder',action:'loader',item:'trash'};
-function row(x,y,w,kind='item',labels=true,p){
- const old=sv;if(p)sv=p;rr(x,y,w,28,3,kind==='active'?'hug':'thin');
+function row(x,y,w,kind='item',labels=true,p,slotsOnly=false){
+ const old=sv;if(p)sv=p;
+ if(!slotsOnly)rr(x,y,w,28,3,kind==='active'?'hug':'thin');
  gl(LEADS[kind]||'copy',x+10,y+7,14);rr(x+32,y+6,w-68,16,0,'slot');
  if(labels)slotLabel(x+32,y+6,w-68,16,'LABEL · FLEX');
  if(kind==='check'||kind==='radio')gl('check',x+w-24,y+7,14);
@@ -153,11 +180,11 @@ section('notes');at(8.1,.004,.4);
 tx(50,58,'NOTES:','nth');tx(112,58,'(UNLESS OTHERWISE SPECIFIED)','nt');
 [
  ['TRIGGER HAS NO INTRINSIC SIZE OR SURFACE.', 'CALLER OWNS AREA / ROW GEOMETRY.'],
- ['POINTER ANCHOR: BOTTOM / START, S5 = 0.', 'POSITIONER MAY FLIP OR SHIFT AT VIEWPORT EDGES.'],
+ ['MOUSE POINT ANCHOR · BOTTOM / START, S5 = 0.', 'POSITIONER MAY FLIP OR SHIFT AT VIEWPORT EDGES.'],
  ['ROWS SHARE ONE MENU IMPLEMENTATION.', 'GLYPH / STATUS BOXES NEVER SHRINK.'],
  ['LABELS WRAP; ROW HEIGHT CAN GROW.', 'H1 IS THE SINGLE-LINE BASELINE ONLY.'],
  ['ROW R2 IS 3; CONCENTRIC REFERENCE R3 IS 2.', 'BORDER MUST BE COUNTED IN THE INSET.'],
- ['NO SCRIM. PANEL CLIPS; INNER VIEWPORT SCROLLS.', 'CHECK / RADIO SLOT REMAINS RESERVED.']
+ ['NO SCRIM. PANEL CLIPS; INNER VIEWPORT SCROLLS.', 'DEFAULT INDICATOR RESERVES TRAIL SPACE.']
 ].forEach((a,i)=>{nb(56,84+i*34,i+1);lines(72,88+i*34,a,'nt',13)});
 section('shadow');at(8.2,.01,.4);
 title(250,325,'SHADOW ENVELOPE','SCALE 1:1 · SHORTENED HEIGHT · LIGHT THEME');
@@ -165,14 +192,14 @@ hatch(126,352,272,136,7);rr(126,352,272,136,7,'env');rr(150,360,224,88,7,'obj');
 dimH(126,150,510,488,448,'E2');dimV(352,360,425,398,374,'E1',{side:'r'});dimV(448,488,425,374,398,'E3',{side:'r'});
 lines(75,542,['NOMINAL EXTENTS USE THE MAXIMUM OF TWO SHADOWS.', 'BLUR HAS NO HARD EDGE; THIS IS A DRAWING CONVENTION.']);
 section('plan');at(3.8,.04,.4);
-title(760,58,'PLAN · POINTER-ANCHORED MENU','SCALE 1:1 · W IS CALLER / CONTENT DEPENDENT');
+title(760,58,'PLAN · MOUSE-ANCHORED MENU','SCALE 1:1 · W IS CALLER / CONTENT DEPENDENT');
 at(2.05,.035,.5);rr(570,118,350,150,0,'ph');slotLabel(595,130,300,24,'CALLER-SIZED TARGET · WT × HT');nb(932,144,1);
 at(-.35,0,1.65);rr(620,190,224,215,7,'obj');
 at(.28,.06,.5);rr(625,195,214,205,3,'well');rr(633,201,198,16,0,'slot');slotLabel(633,201,198,16,'GROUP LABEL · FILL');
 for(let i=0;i<3;i++){at(.78+i*.45,.035,.5);row(625,223+i*28,214,['active','check','radio'][i])}
 at(2.25,.035,.45);line(621,311.5,843,311.5);for(let i=0;i<3;i++){at(2.5+i*.18,.02,.5);row(625,316+i*28,214,['sub','action','item'][i])}
 at(1.8,.02,.4);line(608,190,632,190,'cl');line(620,178,620,202,'cl');mk('circle',{cx:620,cy:190,r:3,class:'dot'});
-callout(620,190,558,174,'POINTER · S5',-1);nb(560,188,2);
+callout(620,190,558,174,'MOUSE · S5',-1);nb(560,188,2);
 at(3.5,.01,.5);dimH(620,844,92,118,190,'W');dimV(190,405,532,620,620,'H = HUG');
 dimV(195,223,578,625,625,'H2');dimV(223,251,578,625,625,'H1');dimV(307,316,578,625,625,'H3');
 dimV(190,195,875,844,839,'B+S1',{side:'r'});dimV(223,229,875,839,829,'S3',{side:'r'});dimV(229,245,908,829,829,'L1',{side:'r'});dimV(245,251,875,829,839,'S3',{side:'r'});
@@ -180,14 +207,46 @@ dimH(620,625,440,405,400,'B+S1',{dx:-23,dy:14});dimH(625,839,440,400,400,'WR = W
 rad(844,190,7,'tr','R1',27);detailRef(628,398,14,'DETAIL C',682,483);detailRef(686,254,21,'DETAIL A',603,289);nb(855,366,3);nb(855,280,4);
 at(4.05,.035,.4);lines(586,508,['H = 2·(B+S1) + N·H1 + G·H2 + K·H3', 'SCHEMATIC: N=6, G=1, K=1 → H=215', 'W=224 DRAWN FOR LEGIBILITY; NOT A WIDTH CONTRACT.'],'dt',17);
 section('submenu');at(8.5,.008,.4);
-title(1100,58,'SUBMENU PLACEMENT','SCHEMATIC · RIGHT / START');rr(968,110,90,88,7,'well');row(973,138,80,'sub',false);rr(1066,134,144,94,7,'obj');
-for(let i=0;i<3;i++)row(1071,139+i*28,134,'check',false);
-dimH(1058,1066,100,138,134,'S6');dimV(134,138,1235,1210,1058,'S7',{side:'r'});nb(966,245,3);
-lines(978,266,['SUBMENU HAS THE SAME PANEL / ROW GEOMETRY.', 'S6 = 8 · S7 = −4 · COLLISIONS CAN FLIP.', 'POINTER OPEN: NO INITIAL ROW HIGHLIGHT.', 'KEYBOARD OPEN: FIRST ENABLED ROW.']);
-section('hold');at(8.65,.008,.4);
-nb(855,394,6);title(1100,367,'TOUCH HOLD FEEDBACK','PROPORTIONAL TARGET · NO FIXED WT OR HT');rr(991,404,215,91,0,'ph');rr(993.15,404.91,210.7,89.18,0,'obj');slotLabel(1003,427,191,39,'CALLER TARGET · SCALE Q');
-callout(996,493,974,520,'Q',-1);
-lines(978,550,['D1 WAIT → Q WHILE HELD → D2 MENU OPEN.', 'MOVEMENT > D3 ON EITHER AXIS CANCELS.', 'RELEASE / MULTI-TOUCH CANCELS FEEDBACK.', 'REDUCED MOTION: Q = 1.']);
+title(1100,58,'SUBMENU PLACEMENT','SCHEMATIC · RIGHT / START');rr(968,110,90,88,7,'well');row(973,138,80,'sub',false);rr(1061,134,144,94,7,'obj');
+for(let i=0;i<3;i++)row(1066,139+i*28,134,'check',false);
+dimH(1053,1061,100,138,134,'S6');dimV(134,138,1235,1205,1053,'S7',{side:'r'});
+lines(965,251,['POINTER OPEN: NO INITIAL ROW HIGHLIGHT.', 'KEYBOARD OPEN: FIRST ENABLED ROW.']);
+section('nested-select');at(8.55,.004,.4);
+title(1100,292,'NESTED SELECT','SCALE 0.65:1 · OPTIONAL TOP SEARCH SHOWN');
+{
+ const k=.65,w=200,x=962,y=321, childX=x+(w-5+8)*k,childY=y+(5+28-4)*k;
+ const box=(x0,y0,left,top,width,height,r,cls)=>rr(x0+left*k,y0+top*k,width*k,height*k,r*k,cls);
+ box(x,y,0,0,w,66,7,'obj');
+ box(x,y,5,5,190,28,3,'slot');
+ box(x,y,5,33,190,28,3,'hug');
+ box(x,y,15,39,86,16,0,'slot');slotLabel(x+15*k,y+39*k,86*k,16*k,'LABEL');
+ box(x,y,109,39,54,16,0,'slot');slotLabel(x+109*k,y+39*k,54*k,16*k,'VALUE');
+ gl('right',x+171*k,y+40*k,14*k);
+ box(childX,childY,0,0,w,104,7,'obj');
+ box(childX,childY,15,11,170,16,0,'slot');slotLabel(childX+15*k,childY+11*k,170*k,16*k,'FILTER · FILL');
+ line(childX+k,childY+39*k,childX+(w-1)*k,childY+39*k);
+ for(const [i,selected] of [[0,true],[1,false]]){
+   const top=43+i*28;
+   if(selected)box(childX,childY,5,top,190,28,3,'hug');
+   box(childX,childY,15,top+6,146,16,0,'slot');
+   if(selected)gl('check',childX+171*k,childY+(top+7)*k,14*k);
+ }
+}
+lines(962,427,[
+ 'TRIGGER SUMMARIZES VALUE OR SELECTION COUNT.',
+ 'OPEN: LAST SELECTED ENABLED; ELSE FIRST ENABLED.',
+ 'QUERY: FIRST MATCH · SEARCH MAY PIN AT EITHER END.'
+]);
+section('hold');at(8.65,.006,.4);
+nb(855,394,6);title(1100,475,'TOUCH HOLD FEEDBACK','PROPORTIONAL TARGET · NO FIXED WT OR HT');
+rr(991,504,215,41,0,'ph');rr(993.15,504.41,210.7,40.18,0,'obj');
+slotLabel(1003,506,191,37,'CALLER TARGET · SCALE Q');callout(994,541,974,550,'Q',-1);
+lines(955,565,[
+ 'HOLD: 10 × 10 ANCHOR; OPENS 10 PX BELOW CONTACT.',
+ 'D1 WAIT → Q WHILE HELD → D2 MENU OPEN.',
+ 'CANCEL: MOVEMENT > D3, RELEASE OR MULTI-TOUCH.',
+ 'REDUCED MOTION: Q = 1.'
+],'dts',13);
 section('exploded');at(7.0,.03,.45);
 title(285,603,'EXPLODED AXONOMETRIC','PROPORTIONAL SCHEMATIC · LAYER SEPARATION NOT TO SCALE');
 const iso=[.752,.136,-.272,.376,315,835];
@@ -198,16 +257,27 @@ for(const [label,z] of layers){
  if(z===35)mk('rect',{x:0,y:0,width:224,height:215,rx:7,class:'hs',fill:HAT},g);
  if(z===75)mk('rect',{x:0,y:0,width:224,height:215,rx:7,class:'obj'},g);
  if(z===115){mk('rect',{x:5,y:5,width:214,height:205,rx:3,class:'well'},g);mk('rect',{x:5,y:33,width:214,height:28,rx:3,class:'hug'},g)}
- if(z===155){mk('rect',{x:13,y:11,width:198,height:16,class:'slot'},g);for(let i=0;i<6;i++){let yy=i<3?33+i*28:126+(i-3)*28;cross(15,yy+7,14,14,g);mk('rect',{x:37,y:yy+6,width:146,height:16,class:'slot'},g);}}
- [...g.querySelectorAll('*')].forEach(e=>e.setAttribute('vector-effect','non-scaling-stroke'));
+ if(z===155){
+   mk('rect',{x:13,y:11,width:198,height:16,class:'slot'},g);
+   for(const [top,kind] of [[33,'active'],[61,'check'],[89,'radio'],[126,'sub'],[154,'action'],[182,'item']])row(5,top,214,kind,false,g,true);
+ }
+ g.querySelectorAll('rect:not([style]),line:not([style])').forEach(e=>e.setAttribute('vector-effect','non-scaling-stroke'));
 }
-at(7.12,.015,.45);for(const [label,z] of layers){const yy=835+215*.376-z;line(205,yy,256.5,yy,'lead');tx(195,yy+4,label,'dts',{'text-anchor':'end'})}
+at(7.12,.015,.45);for(const [label,z] of layers){
+ const [x,y]=z===155?[37,196]:z===115?[5,207]:[0,208];
+ const targetX=iso[4]+iso[0]*x+iso[2]*y, targetY=iso[5]+iso[1]*x+iso[3]*y-z;
+ line(205,targetY,targetX,targetY,'lead');tx(195,targetY+4,label,'dts',{'text-anchor':'end'});
+}
 at(8.7,.03,.4);lines(76,954,['PORTAL → POSITIONER → POPUP → SCROLL VIEWPORT.', 'LAYER ORDER IS STRUCTURAL; NO SCRIM IS INSERTED.']);
 section('row-detail');at(8.25,.006,.4);
-title(879,622,'DETAIL A · ROW ANATOMY','SCALE 2:1 · SINGLE LINE BASELINE · TRAILING SLOT IS OPTIONAL');
+title(879,622,'DETAIL A · ROW ANATOMY','SCALE 2:1 · SINGLE LINE BASELINE · DEFAULT CHECK TRAIL');
 const rx=618,ry=681;rr(rx,ry,548,56,6,'obj');gl('copy',rx+20,ry+14,28);rr(rx+64,ry+12,394,32,0,'slot');slotLabel(rx+64,ry+12,394,32,'LABEL SLOT · FLEX · WRAPS');gl('check',rx+500,ry+14,28);
 dimH(rx,rx+20,656,ry,ry+14,'S2',{dx:-8});dimH(rx+20,rx+48,656,ry+14,ry+14,'I1',{dy:-13});dimH(rx+48,rx+64,656,ry+14,ry+12,'S4',{dx:9});dimH(rx+500,rx+528,656,ry+14,ry+14,'I1');dimV(ry,ry+56,1196,rx+548,rx+548,'H1');
-lines(618,767,['LEAD GLYPH ↔ LOADER: SAME I1 BOX. TRAIL: SELECTION CHECK / SUBMENU CHEVRON.', 'H1 = 2·S3 + MAX(L1,I1) = 28; WRAPPING ADDS LINE HEIGHT.', 'SHORTCUT HUGS ITS CONTENT AND START-ALIGNS; NO TEXT WIDTH IS SPECIFIED.']);
+lines(618,755,[
+ 'H1 = 2·S3 + MAX(L1,I1) = 28; LABELS WRAP AND SHORTCUTS HUG.',
+ 'DEFAULT CHECK TRAIL AND INDICATOR-OFF STATUS SLOTS USE I1 FOR PENDING / ERROR.'
+]);
+indicatorOffRows(618,798,265);
 section('corner');at(8.45,.006,.4);
 title(760,848,'DETAIL C · NESTED CORNER','SCALE 4:1 · SOURCE R2 ≠ CONCENTRIC R3');
 const cx=630,cy=908;
@@ -217,7 +287,7 @@ mk('path',{d:`M${cx+20},${cy-10} V${cy+24} A12,12 0 0 0 ${cx+32},${cy+36} H${cx+
 mk('path',{d:`M${cx+20},${cy+8} V${cy+28} A8,8 0 0 0 ${cx+28},${cy+36} H${cx+60}`,class:'env'});
 line(cx+14,cy+28,cx+42,cy+28,'cl');line(cx+28,cy+14,cx+28,cy+42,'cl');dimH(cx,cx+4,cy-31,cy-14,cy-14,'B',{dx:-14});dimH(cx+4,cx+20,cy-31,cy-14,cy-10,'S1',{dx:13});
 lines(795,904,['R1 = 7 · R2 = 3 (SOURCE)', 'R3 = R1 − B − S1 = 2', 'DASH-DOT = CONCENTRIC REFERENCE', 'NOT AN IMPLEMENTED RADIUS.'],'dt',18);nb(773,939,5);
-section('sources');at(8.9,.01,.4);tx(50,999,'SOURCE AUDIT','vt');lines(50,1016,['context-menu.tsx / variants · dropdown-menu.menu / actions / shared / variants · globals.css', 'Two JSX root compositions in one demo; area and file-row callers. Browser geometry checked at root 16px.'],'source',13);
+section('sources');at(8.9,.01,.4);tx(50,999,'SOURCE AUDIT','vt');lines(50,1016,['context-menu.tsx / variants · dropdown-menu.menu / actions / shared / variants · globals.css', 'Area and file-row inspector examples. Browser geometry checked at root 16px.'],'source',13);
 section('tables');at(8.3,.0005,.35);let yy=70;const xx=1270;
 yy=table(xx,yy,'SPACING',[
  ['B','panel border','1'],['S1','scroll viewport pad','4'],['S2','row pad-x','10 (inset left: 32)'],['S3','row / label pad-y','6'],['S4','row slot gap','8'],['S5','pointer side offset','0'],['S6','submenu side offset','8'],['S7','submenu align offset','−4'],['S8','separator margin-y','4'],['S9','label pad-x','8']]);
@@ -229,6 +299,6 @@ yy=table(xx,yy,'SHADOW · LIFT / AMBIENT',[
  ['Key','Y / BL / SP','Offset / blur / spread'],['SH1','Lift','8 / 16 / −6'],['SH2','Ambient','16 / 32 / −8'],['E1','nominal top','max(BL+SP−Y) = 8'],['E2','nominal side','max(BL+SP) = 24'],['E3','nominal bottom','max(BL+SP+Y) = 40']]);
 yy=table(xx,yy,'PLACEMENT / HOLD',[
  ['V1','collision padding','8'],['AW','available width','positioner; fallback 100vw−16'],['M1','minimum width','min(200,AW)'],['M2','maximum width','min(320,AW)'],['MH','maximum height','available height'],['Q','held target scale','0.98; reduced motion: 1'],['D1/D2','feedback / open delay','120 ms / 500 ms'],['D3','hold cancellation','>10px on either axis']]);
-window.drawingAudit={component:'context-menu',revision:'A',sourceDate:'2026-11-14',tableBottom:yy-30,rowNominal:28,panelFormula:'2*(B+S1)+N*H1+G*H2+K*H3',measured:{panelWidth:224,panelHeight:344.828125,rowHeight:27.984375},reservedDocsLink:{x:1500,y:990,width:150,height:45}};
+window.drawingAudit={component:'context-menu',revision:'D',sourceDate:'2026-11-14',tableBottom:yy-30,rowNominal:28,panelFormula:'2*(B+S1)+N*H1+G*H2+K*H3',measured:{panelWidth:224,panelHeight:344.828125,rowHeight:27.984375},reservedDocsLink:{x:1500,y:990,width:150,height:45}};
 
 })();</script></body></html>

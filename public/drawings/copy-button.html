@@ -63,12 +63,23 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
 .rule{stroke:#ccc;stroke-width:.55}.white-label{font:400 9px var(--f);fill:#fff;letter-spacing:.08em}
 @media(max-width:760px){.wrap{padding:12px}.tb{grid-template-columns:1fr 1fr}.tb .big{grid-column:1/-1;grid-row:auto}.tb .notes{grid-template-columns:1fr;gap:0}.tb .figs{grid-template-columns:repeat(2,1fr);gap:16px}.figs>div:nth-child(odd){border-left:0;padding-left:0}h1{font-size:32px}.foot{flex-wrap:wrap}}
 @media print{@page{size:A3 landscape;margin:8mm}body{background:#fff}.wrap{max-width:none;padding:0}.tb{margin-bottom:8px}.scroll{overflow:visible}svg{min-width:0}.foot{padding-top:6px}.tb>div{padding:8px 12px}.tb .figs{padding:8px 12px}.tb .notes{line-height:1.6}h1{font-size:32px}}
-</style></head><body><div class="wrap"><header class="tb">
+</style><style>
+@media print {
+  @page { size: A3 landscape; margin: 8mm }
+  body { margin: 0; background: white }
+  .wrap { box-sizing: border-box; display: flex; flex-direction: column; height: 279mm; max-width: none; padding: 0 }
+  .wrap > .tb, .wrap > .foot { flex: none }
+  .wrap > .scroll { flex: 1; min-height: 0; width: 100% !important; height: auto !important; overflow: visible; box-shadow: none }
+  .scroll .ground, .scroll .dw-cam { height: 100% }
+  .wrap #sheet { display: block; width: 100%; min-width: 0; height: 100% }
+}
+</style>
+</head><body><div class="wrap"><header class="tb">
 <div class="big"><div><div class="lbl">UI component · dimensional drawing</div><h1>Copy Button</h1></div><div class="v scope">Clipboard action architecture · square target, independent glyph and label sizing, delayed feedback and retained state geometry.</div></div>
-<div><div class="lbl">Dwg no.</div><div class="v">UI-COPY-BUTTON-001</div></div><div><div class="lbl">Rev</div><div class="v">A · 2026-11-14</div></div><div><div class="lbl">Sheets</div><div class="v">1</div></div>
+<div><div class="lbl">Dwg no.</div><div class="v">UI-COPY-BUTTON-001</div></div><div><div class="lbl">Rev</div><div class="v">D · 2026-12-01</div></div><div><div class="lbl">Sheets</div><div class="v">1</div></div>
 <div><div class="lbl">Units</div><div class="v">CSS px @ 1×</div></div><div><div class="lbl">Scale</div><div class="v">As noted · W schematic</div></div><div><div class="lbl">Source</div><div class="v">Copy / Action / Button / Morph<br>Theme + live measurement</div></div>
-<div class="notes"><div><strong>NOTES: <span>(UNLESS OTHERWISE SPECIFIED)</span></strong><ol><li>Do not scale from screen. Codes refer to source dimensions.</li><li>Slots mark replaceable content. The feedback detail shows the default icons.</li><li>HUG = content width; FLEX = remainder; FILL = parent width.</li></ol></div><div><ol start="4"><li>Width follows content. Exploded layer spacing is schematic.</li><li>MD labelled plan has symmetric 14 px padding through its wrapper.</li><li>Text XS/SM: max(width, 40) × 40. Icon XS/SM/MD: 40 × 40. Other sizes use the drawn box.</li><li>Colors omitted. Shadow envelope is a geometric reference.</li></ol></div></div>
-<div class="figs"><div><div class="lbl">H1 · MD height</div><div class="v">34</div></div><div><div class="lbl">S1 · pad-x</div><div class="v">14</div></div><div><div class="lbl">S2 · gap</div><div class="v">10</div></div><div><div class="lbl">S3 · icon-inset</div><div class="v">9</div></div><div><div class="lbl">I1 · icon</div><div class="v">16</div></div><div><div class="lbl">R1 · radius</div><div class="v">8</div></div><div><div class="lbl">T1 · compact icon hit</div><div class="v">40 × 40</div></div></div></header><div class="scroll" id="static-sheet"></div><div class="foot"><span>2026-11-14 | UI component reference</span><span>Copy Button, architecture | 1</span></div></div><div id="stage" hidden></div><script>
+<div class="notes"><div><strong>NOTES: <span>(UNLESS OTHERWISE SPECIFIED)</span></strong><ol><li>Do not scale from screen. Codes refer to source dimensions.</li><li>Slots mark replaceable content. The feedback detail shows the default icons.</li><li>HUG = content width; FLEX = remainder; FILL = parent width.</li></ol></div><div><ol start="4"><li>Labelled controls hug content. Icon sizes are fixed squares.</li><li>MD labelled plan has symmetric 14 px padding through its wrapper.</li><li>Text XS/SM: max(width, 40) × 40. Icon XS/SM/MD: 40 × 40. Other sizes use the drawn box.</li><li>Colors omitted. Shadow envelope is a geometric reference.</li></ol></div></div>
+<div class="figs"><div><div class="lbl">H1 · MD height</div><div class="v">34</div></div><div><div class="lbl">S1 · pad-x</div><div class="v">14</div></div><div><div class="lbl">S2 · gap</div><div class="v">10</div></div><div><div class="lbl">S3 · icon-inset</div><div class="v">9</div></div><div><div class="lbl">I1 · icon</div><div class="v">16</div></div><div><div class="lbl">R1 · radius</div><div class="v">8</div></div><div><div class="lbl">T1 · compact icon hit</div><div class="v">40 × 40</div></div></div></header><div class="scroll" id="static-sheet"></div><div class="foot"><span>2026-12-01 | UI component reference</span><span>Copy Button, architecture | 1</span></div></div><div id="stage" hidden></div><script>
   const cfg = window.__CFG__ || { w: 1920, h: 1080, bg: '#ffffff' };
   const stage = document.getElementById('stage');
   stage.style.width = cfg.w + 'px';
@@ -172,6 +183,8 @@ kit.scene('drawing', {
     // Geometry sampled after live docs hydration and fonts; widths remain intrinsic.
     const W=150,H=34,k=4,PX=620,PY=220,X=v=>PX+v*k,Y=v=>PY+v*k;
     const r=(x,y,w,h,rx,c,l)=>{rr(X(x),Y(y),w*k,h*k,rx*k,c);if(l)slotLabel(X(x),Y(y),w*k,h*k,l);};
+    const planParent=sv;
+    sv=this.plan=mk('g',{});
     at(-.6,0,2);r(0,0,W,H,8,'obj');
     at(.2,.08,.6);xbox(X(14),Y(9),64,64);
     at(.8,.06,.6);r(40,7,96,20,0,'slot','LABEL SLOT · HUG');
@@ -179,26 +192,27 @@ kit.scene('drawing', {
     at(2.5,.02,.5);dimH(X(40),X(136),Y(-9),null,Y(7),'HUG');dimH(X(136),X(150),Y(-9),null,Y(0),'S1');
     at(2.8,.02,.5);dimV(Y(0),Y(H),X(-11),X(0),X(0),'H1');dimV(Y(9),Y(25),X(160),X(150),X(150),'I1',{side:'r'});
     at(3.1,.02,.5);dimH(X(0),X(W),Y(-23),Y(-13),Y(-13),'W · WIDEST STATE');
-    at(3.35,.03,.45);mk('line',{x1:X(-6),y1:Y(17),x2:X(156),y2:Y(17),class:'cl'});rad(X(W),Y(H),32,'br','R1',24);nb(X(4),Y(40),1);nb(X(26),Y(40),2);
+    at(3.35,.03,.45);mk('line',{x1:X(-6),y1:Y(17),x2:X(72),y2:Y(17),class:'cl'});mk('line',{x1:X(104),y1:Y(17),x2:X(156),y2:Y(17),class:'cl'});rad(X(W),Y(H),32,'br','R1',24);nb(X(4),Y(40),1);nb(X(26),Y(40),2);
     at(3.6,.02,.5);nb(X(75),Y(40),3);title(920,417,'PLAN · LABELLED COPY ACTION','SCALE 4:1 IN HEIGHT · WIDTH SCHEMATIC · MD');
     tx(920,449,'W = 2·S1 + I1 + S2 + MAX(LABEL STATES)','dts',{'text-anchor':'middle'});
     at(3.85,.03,.45);detailRef(X(76),Y(17),43,'DETAIL A',X(87),Y(41));
 
+    sv=planParent;
     const sc=2.8,TX=290,TY=650,gap=62,ia=.94*sc,ib=.17*sc,ic=-.34*sc,id=.47*sc;
     const P=(x,y,z)=>[TX+ia*x+ic*y,TY+ib*x+id*y-z];
     const G=z=>{const g=mk('g',{transform:'matrix('+[ia,ib,ic,id,TX,TY-z].join(',')+')'});g.style.setProperty('--u',1/Math.sqrt(ia*id-ib*ic));return g};
-    at(5.6,.03,.8);let g=G(0);rr(-5,-5,160,44,0,'ph',g);
+    at(6.36,.03,.5);let g=G(0);rr(-5,-5,160,44,0,'ph',g);
     noreg=1;const MG=this.morph=[];const mg=(z,a)=>{const g=mk('g',{});g.style.opacity=0;MG.push({g,z,a});return g};
     let q=mg(gap,5);rr(0,0,W,H,8,'obj',q);
     q=mg(gap*2,5.12);rr(14,9,16,16,0,'slot',q);rr(40,7,96,20,0,'slot',q);
     q=mg(gap*3,5.24);xbox(14,9,16,16,q);rr(40,7,96,20,0,'hug',q);
     noreg=0;this.flat=[k,0,0,k,PX,PY];this.iso=[ia,ib,ic,id,TX,TY];
     at(6.55,.01,.5);[[0,0],[W,0],[W,H],[0,H]].forEach(([x,y])=>{const a=P(x,y,0),b=P(x,y,gap*3);mk('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],class:'ph'})});
-    at(6.8,.025,.5);[[0,'PARENT','NO ADDED LAYOUT HEIGHT'],[gap,'SURFACE','B = 0 · SHADOW EDGE'],[gap*2,'HIDDEN SIZERS','WIDEST GLYPH + LABEL'],[gap*3,'VISIBLE STATE','INDEPENDENT MORPH SLOTS']].forEach(([z,t,s])=>{const p=P(0,H,z);mk('line',{x1:245,y1:p[1],x2:p[0],y2:p[1],class:'lead'});tx(235,p[1]-3,t,'vt',{'text-anchor':'end'});tx(235,p[1]+12,s,'dts',{'text-anchor':'end'})});
+    at(6.8,.025,.5);[[0,-5,39,'PARENT','NO ADDED LAYOUT HEIGHT'],[gap,0,26,'SURFACE','B = 0 · SHADOW EDGE'],[gap*2,14,25,'HIDDEN SIZERS','WIDEST GLYPH + LABEL'],[gap*3,14,25,'VISIBLE STATE','INDEPENDENT MORPH SLOTS']].forEach(([z,x,y,t,s])=>{const p=P(x,y,z);mk('line',{x1:245,y1:p[1],x2:p[0],y2:p[1],class:'lead'});tx(235,p[1]-3,t,'vt',{'text-anchor':'end'});tx(235,p[1]+12,s,'dts',{'text-anchor':'end'})});
     at(7.1,.06,.5);title(435,796,'EXPLODED · RESERVED STATE GEOMETRY','AXONOMETRIC · SCHEMATIC LAYER SPACING Z');
 
     at(7.65,0,1);rr(20,20,1660,1020,16,'border');
-    at(8,.007,.4);notes([[1,'NO LABEL: SQUARE ICON SIZE MAPPING.'],[2,'WRAPPED LABEL: SYMMETRIC PAD S1.'],[3,'GLYPH AND LABEL SIZE IN SEPARATE GRIDS.'],[4,'DEFAULT PENDING DELAY D1 = 50 ms.'],[5,'OUTCOME REVERT D2 = 2000 ms.'],[0,'ASYNC VALUE RESOLVES BEFORE WRITING.']]);
+    at(8,.007,.4);notes([[1,'NO LABEL: SQUARE ICON SIZE MAPPING.'],[2,'WRAPPED LABEL: SYMMETRIC PAD S1.'],[3,'GLYPH AND LABEL SIZE IN SEPARATE GRIDS.'],[4,'DEFAULT PENDING DELAY D1 = 50 ms.'],[5,'OUTCOME CLOCK D2 DEFAULTS TO 2000 ms.'],[0,'ASYNC VALUE RESOLVES BEFORE WRITING.']]);
     at(8.25,.001,.35);let yy=table(1345,82,'MD GEOMETRY',[['H1','height / square','34'],['I1','glyph / loader','16'],['S1','label-pad-x','14'],['S2','label-gap','10'],['S3','glyph-inset','(H1−I1)÷2 = 9'],['R1','corner','8'],['R2','pill / circle','H1÷2 = 17'],['W','labelled width','Content-sized (HUG)'],['B','layout-border','0']]);
     yy=table(1345,yy,'INTERACTION',[['T1','Icon hit · XS/SM/MD','40 × 40'], ['T2','XS / SM text hit','max(W, 40) × 40'],['S4','target outset','(40−H1)÷2 = 3'],['F1','focus-ring','2'],['F2','ring-offset','2'],['D1','pending delay','50 ms'],['D2','outcome hold','2000 ms'],['Z','layer lift','Schematic']]);
     yy=table(1345,yy,'Light outline · offset/blur/spread',[['SH0','Ring','0 / 0 / 1 · Y / BL / SP'],['SH1','Lift','1 / 2 / −1'],['SH2','Ambient','2 / 4 / 0'],['E1','top-envelope','max(BL+SP−Y) = 2'],['E2','side-envelope','max(BL+SP) = 4'],['E3','bottom-envelope','max(BL+SP+Y) = 6']]);
@@ -206,7 +220,7 @@ kit.scene('drawing', {
 
     // Default square action: target, glyph, focus and radii are all source-grounded.
     at(8.45,.012,.4);title(1065,482,'COPY FLOW · ICON ONLY','SCALE 2:1 · D1 PENDING DELAY · D2 OUTCOME HOLD');
-    {const B=70,S={idle:[800,612,'IDLE · COPY'],pending:[960,612,'PENDING · LOADER'],success:[1120,540,'SUCCESS · CHECK'],error:[1120,690,'ERROR · ALERT']};
+    {const B=68,S={idle:[800,612,'IDLE · COPY'],pending:[960,612,'PENDING · LOADER'],success:[1120,540,'SUCCESS · CHECK'],error:[1120,690,'ERROR · ALERT']};
      // CopyIcon fits its 17.46-unit viewBox into the 32px glyph box in this detail.
      // Painting the front sheet over the back one reproduces the component's mask.
      const copyGlyph=(x,y,copied)=>{
@@ -222,16 +236,25 @@ kit.scene('drawing', {
      };
      const icon=(k,x,y)=>{
       if(k==='idle'||k==='success'){copyGlyph(x,y,k==='success');return;}
-      const g=mk('g',{transform:'translate('+(x+19)+','+(y+19)+') scale(1.3333)'});const p=d=>mk('path',{d,class:'thin',style:'fill:none;stroke-width:1.4'},g);
+      const g=mk('g',{transform:'translate('+(x+18)+','+(y+18)+') scale(1.3333)'});const p=d=>mk('path',{d,class:'thin',style:'fill:none;stroke-width:1.4'},g);
       if(k==='pending') classicLoader(g);
       if(k==='error'){p('m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3');p('M12 9v4');p('M12 17h.01');}};
-     for(const [k,[x,y,name]] of Object.entries(S)){const _p=sv;if(k==='error')sv=mk('g',{opacity:.5},_p);rr(x,y,B,B,16,'obj');icon(k,x,y);tx(x+B/2,y+B+18,name,'dts',{'text-anchor':'middle'});sv=_p;}
+     for(const [k,[x,y,name]] of Object.entries(S)){const _p=sv;if(k==='pending')sv=mk('g',{opacity:.5},_p);rr(x,y,B,B,16,'obj');icon(k,x,y);sv=_p;tx(x+B/2,y+B+18,name,'dts',{'text-anchor':'middle'});}
      const arrow=d=>mk('path',{d,class:'dl','marker-end':A});
-     arrow('M870,647 H960');tx(915,639,'PRESS','dts',{'text-anchor':'middle'});
-     arrow('M1030,635 L1120,590');tx(1064,603,'COPIED','dts',{'text-anchor':'end'});
-     arrow('M1155,540 V520 H835 V612');tx(995,514,'REVERT AFTER D2','dts',{'text-anchor':'middle'});
-     {const _p=sv;sv=mk('g',{opacity:.5},_p);arrow('M1030,660 L1120,705');tx(1112,724,'FAILED','dts',{'text-anchor':'end'});
-      arrow('M1135,760 V790 H780 V647 H800');tx(960,804,'REVERT AFTER D2','dts',{'text-anchor':'middle'});sv=_p;}
+     arrow('M868,646 H960');tx(914,624,'PRESS','dts',{'text-anchor':'middle'});tx(914,636,'SHOW AFTER D1','dts',{'text-anchor':'middle'});
+     arrow('M868,621 H889 V572 H1120');tx(993,566,'COPIED BEFORE D1','dts',{'text-anchor':'middle'});
+     arrow('M868,671 H889 V737 H1120');tx(993,730,'FAILED BEFORE D1','dts',{'text-anchor':'middle'});
+     arrow('M1028,635 L1120,590');tx(1064,603,'COPIED','dts',{'text-anchor':'end'});
+     arrow('M1154,540 V520 H834 V612');tx(995,514,'REVERT AFTER D2','dts',{'text-anchor':'middle'});
+     arrow('M1028,660 L1120,705');tx(1108,679,'FAILED','dts',{'text-anchor':'end'});
+     arrow('M1188,741 H1207 V790 H780 V646 H800');
+     arrow('M1188,573 H1215 V622 H1231');
+     arrow('M1188,705 H1215 V658 H1231');
+     rr(1231,610,100,60,8,'thin');
+     tx(1281,627,'PRESS AGAIN','dts',{'text-anchor':'middle'});
+     tx(1281,642,'START NEW RUN','dts',{'text-anchor':'middle'});
+     tx(1281,657,'SAME D1 DELAY','dts',{'text-anchor':'middle'});
+     tx(993,806,'ERROR D2 PAUSES ON HOVER OR VISIBLE FOCUS; RETRY STILL WORKS','dts',{'text-anchor':'middle'});
      nb(788,600,1);nb(1005,598,4);nb(1068,509,5);}
 
     at(8.7,.01,.4);const foot=rr(73,296,324,84,20,'hs');foot.setAttribute('fill',HAT);rr(81,300,308,68,16,'obj');rr(73,296,324,84,20,'env');dimV(296,300,58,73,81,'E1',{side:'l'});dimH(73,81,390,380,368,'E2',{dx:-7});dimV(368,380,419,389,397,'E3',{side:'r'});title(242,420,'SHADOW ENVELOPE','SCALE 2:1 · GEOMETRIC BLUR REFERENCE');
@@ -241,8 +264,9 @@ kit.scene('drawing', {
 
     // Four statuses share reserved glyph and label geometry. Glyphs shown as X slots.
     at(9.1,.007,.4);title(625,830,'DETAIL A · FEEDBACK STATES','SCALE 2:1 HEIGHT · WIDTH SCHEMATIC');
-    ['IDLE','PENDING','SUCCESS','ERROR'].forEach((name,i)=>{const x=70+i*302,y=865;rr(x,y,244,68,16,'obj');xbox(x+28,y+18,32,32);rr(x+80,y+14,136,40,0,'slot');slotLabel(x+80,y+14,136,40,'LABEL HUG');tx(x+122,y+91,name,'vt',{'text-anchor':'middle'});tx(x+122,y+111,['RESTING GLYPH','LOADER AFTER D1','SUCCESS GLYPH','ERROR GLYPH'][i],'dts',{'text-anchor':'middle'})});
-    tx(670,1011,'SUCCESS MAY SWAP LABEL · swapLabel=false RETAINS LABEL · LIVE ANNOUNCEMENT OUTSIDE VISUAL BOX','dts',{'text-anchor':'middle'});
+    ['IDLE','PENDING','SUCCESS','ERROR'].forEach((name,i)=>{const x=70+i*302,y=865,detail=sv;if(name==='PENDING')sv=mk('g',{opacity:.5},detail);rr(x,y,244,68,16,'obj');xbox(x+28,y+18,32,32);rr(x+80,y+14,136,40,0,'slot');sv=detail;slotLabel(x+80,y+14,136,40,'LABEL HUG');tx(x+122,y+91,name,'vt',{'text-anchor':'middle'});tx(x+122,y+111,['RESTING GLYPH','LOADER AFTER D1','SUCCESS GLYPH','ERROR GLYPH'][i],'dts',{'text-anchor':'middle'})});
+    tx(670,1002,'TEXT LABELS MORPH SHARED CHARACTERS BY DEFAULT · 450 ms · JSX OR EXPLICIT SWAP USES THE 180 ms SPRING','dts',{'text-anchor':'middle'});
+    tx(670,1020,'swapLabel=false RETAINS THE LABEL · LIVE ANNOUNCEMENT OUTSIDE THE VISUAL BOX','dts',{'text-anchor':'middle'});
     at(9.3,.001,.35);table(1345,852,'SIZE MAP',[['H1','height / square','24','30','34','38'],['S1','label-pad-x','10','12','14','20'],['S2','label-gap','8','8','10','12'],['I1','glyph','14','14','16','16'],['R1','corner','6','6','8','8']]);
   },
   render(t) {
@@ -251,6 +275,7 @@ kit.scene('drawing', {
     const c0 = DW_CAM[i], c1 = DW_CAM[i + 1], p = eio(seg(t, c0.t, c1.t));
     const z = Math.exp(lerp(Math.log(c0.z), Math.log(c1.z), p)), cx = lerp(c0.cx, c1.cx, p), cy = lerp(c0.cy, c1.cy, p);
     this.cam.transform = 'translate(' + (960 - cx * z) + 'px,' + (540 - cy * z) + 'px) scale(' + z + ')';
+    this.plan.style.opacity=1-eio(seg(t,4.85,5.22))*(1-eio(seg(t,7.85,8.5)));
     for (const it of this.reg) {
       let v = clamp01((t - it.a) / (it.b - it.a)); v = Math.round(v * 400) / 400;
       if (v === it.last) continue; it.last = v; const s = it.e.style;
@@ -261,9 +286,9 @@ kit.scene('drawing', {
     }
     const F = this.flat, I = this.iso;
     this.morph.forEach((m) => {
-      const v = eio(seg(t, m.a, m.a + 1.5)), M = F.map((f, n) => lerp(f, I[n], v));
+      const v = eio(seg(t, m.a + .22, m.a + 1.5)), M = F.map((f, n) => lerp(f, I[n], v));
       M[5] -= m.z * v;
-      m.g.style.opacity = eo(seg(t, m.a + 0.05, m.a + 0.5));
+      m.g.style.opacity = eo(seg(t, m.a - .1, m.a + .22));
       const pp=eio(seg(t,m.a,m.a+.7));for(const e of m.g.querySelectorAll('.obj,.thin,.hug')){e.setAttribute('pathLength','1');e.style.strokeDasharray=pp>=1?'':'1 2';e.style.strokeDashoffset=pp>=1?'':String(1-pp)}
       const fo = eo(seg(t, m.a + 0.55, m.a + 1.25)); if (fo !== m.fo) { m.fo = fo; m.fills = m.fills || m.g.querySelectorAll('.obj,.well,.hug'); m.fills.forEach(e => { e.style.fillOpacity = fo; }); }
       m.g.setAttribute('transform', 'matrix(' + M.join(',') + ')');

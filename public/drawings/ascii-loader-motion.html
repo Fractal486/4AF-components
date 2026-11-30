@@ -31,6 +31,7 @@
 .dw-svg .env { fill:none; stroke:var(--main); stroke-width:.8; stroke-dasharray:10 3 2 3 }
 .dw-svg .nb { fill:var(--ground); stroke:var(--main); stroke-width:.9 }
 </style>
+<link rel="stylesheet" href="motion-player.css">
 </head>
 <body>
 <div id="stage"></div>
@@ -117,17 +118,20 @@ const patterns=[11,25,57,56,60,52,38,39,7,15];
 function braille(x,y,w,h,idx,p){const dots=[[0,0,1],[0,1,2],[0,2,4],[1,0,8],[1,1,16],[1,2,32]];dots.forEach(([col,row,bit])=>mk('circle',{cx:x+w*(.28+.44*col),cy:y+h*(.17+.33*row),r:Math.min(w*.12,h*.085),class:patterns[idx]&bit?'dot':'faint'},p))}
 function frame(x,y,w,h,idx,p){rr(x,y,w,h,0,'slot',p);braille(x,y,w,h,idx,p)}
 const PX=710,PY=175,k=16,W=9.53125*k,H=13*k;
+this.planBody = sv = mk('g', {}, svg);
 at(-.35,0,1.4);rr(PX,PY,W,H,0,'slot');
 at(.1,.11,.7);braille(PX+22,PY+27,W-44,H-54,0);
+this.planAnnotations = sv = mk('g', {}, svg);
 at(.9,.1,.5);line(PX-32.55,PY-20,PX-32.55,PY+H+20,'ph');line(PX+W+22.95,PY-20,PX+W+22.95,PY+H+20,'ph');
 at(1.2,.06,.5);dimV(PY,PY+H,PX-58,PX,PX,'H1 = F');dimH(PX,PX+W,PY-34,PY,PY,'W · HUG');
 at(1.8,.08,.5);dimH(PX-32.55,PX+W+22.95,PY+H+39,PY+H+18,PY+H+18,'Z1 · OPTIONAL LOADER SLOT');
-at(2.5,.06,.5);rr(PX-195,PY+74,125,60,0,'slot');slotLabel(PX-195,PY+74,125,60,'CONTEXT SLOT');rr(PX+W+72,PY+74,140,60,0,'slot');slotLabel(PX+W+72,PY+74,140,60,'LABEL SLOT · HUG');line(PX-210,PY+104,PX+W+230,PY+104,'cl');
+at(2.5,.06,.5);rr(PX-195,PY+74,125,60,0,'slot');slotLabel(PX-195,PY+74,125,60,'CONTEXT SLOT');rr(PX+W+72,PY+74,140,60,0,'slot');slotLabel(PX+W+72,PY+74,140,60,'LABEL SLOT · HUG');line(PX-210,PY+104,PX-195,PY+104,'cl');line(PX-70,PY+104,PX+W+72,PY+104,'cl');line(PX+W+212,PY+104,PX+W+230,PY+104,'cl');
 at(2.9,.04,.5);title(PX+W/2,67,'PLAN · SINGLE GLYPH SPAN','SCALE 16:1 · CORE F = 13 · INK IS SCHEMATIC');
 at(3.1,.04,.5);callout(PX+W-3,PY+H-3,1008,390,'NO PADDING / BORDER',1,'dts');nb(PX-16,PY-34,2);nb(880,189,1);detailRef(PX+W/2,PY+H/2,60,'DETAIL A',1050,154);
 at(3.4,.02,.45);lines(550,479,['ONE UNICODE FRAME, REPLACED IN PLACE. NO WIDTH RESERVATION IN THE ROOT.', 'DASHED BOX = LAYOUT BOX; GLYPH INK AND BASELINE DEPEND ON FONT FALLBACK.', 'X1 SHIFTS THE WHOLE CELL RIGHT; IT DOES NOT RECENTER EACH FRAME.']);
 at(3.8,.04,.45);title(805,542,'DETAIL A · FRAME SEQUENCE','PROPORTIONAL INK SCHEMATIC · FIXED ORDER · N FRAMES');
 at(4,.012,.4);for(let i=0;i<10;i++){let x=550+i*60;frame(x,571,36,51,i);tx(x+18,641,String(i).padStart(2,'0'),'dts',{'text-anchor':'middle'})}
+sv = svg;
 // Three logical planes, all belonging to one span; Z separation is explanatory only.
 const iso=[.94*.9,.17*.9,-.34*.9,.47*.9,290,700],flat=[1,0,0,1,PX,PY];
 const P=(x,y,z)=>[iso[4]+iso[0]*x+iso[2]*y,iso[5]+iso[1]*x+iso[3]*y-z];
@@ -141,20 +145,20 @@ at(7.65,0,1.1);rr(20,20,1660,1020,16,'border');
 at(8.05,.015,.35);tx(50,58,'NOTES:','nth');tx(112,58,'(UNLESS OTHERWISE SPECIFIED)','nt');[
 ['ONE FIXED BRAILLE SEQUENCE; NO SHAPE VARIANTS.','FONT SIZE IS INHERITED; FONT-MONO IS THE DEFAULT.'],
 ['WIDTH HUGS THE CURRENT FRAME STRING.','ALL TEN FRAMES SHARE THE MEASURED ADVANCE.'],
-['CORE LINE HEIGHT IS ONE EM; NO FIXED SIZE.','THE DEMO TEXT-SM CLASS OVERRIDES LINE HEIGHT.'],
+['CORE LINE HEIGHT IS ONE EM; NO FIXED SIZE.','THE DEMO USES A 13 PX FONT AND LINE HEIGHT.'],
 ['LOADING FALSE REMOVES THE SPAN AND TIMER.','THE ROOT RESERVES NO SPACE WHILE HIDDEN.'],
 ['LABEL PRESENT: NAMED STATUS; OTHERWISE HIDDEN.','NATIVE ARIA PROPS MAY OVERRIDE THESE DEFAULTS.'],
 ['LOADER SLOT CAN RESERVE AN ICON-SIZED BOX.','IT BELONGS TO THE CALLER / SHARED WRAPPER.']
 ].forEach((v,i)=>{const y=93+i*51;const n=[1, 2, 3, 0, 0, 4][i];if(n)nb(56,y-4,n);lines(n?73:50,y,v,'nt',16)});
 at(8.25,.002,.35);let yy=tableWide(1220,76,'GEOMETRY · CORE / OBSERVED',[
-['F','font-size','inherited; core sample 13 px'],['H1','root-line-h','1em = F; sample 13 px'],['W','root-width','advance(frame, font) · HUG'],['X1','cell-offset','translate-x = 0.3 px'],['S1','root-padding','0'],['B','root-border','0'],['Z1','wrapper-size','1em; caller may override'],['H2','demo-line-h','≈20 px (20 px box)'],['W1','demo-width','≈9.53 px, all 10 frames']]);
+['F','font-size','inherited; core sample 13 px'],['H1','root-line-h','1em = F; sample 13 px'],['W','root-width','advance(frame, font) · HUG'],['X1','cell-offset','translate-x = 0.3 px'],['S1','root-padding','0'],['B','root-border','0'],['Z1','wrapper-size','1em; caller may override'],['H2','demo-line-h','1em = 13 px in the demo'],['W1','demo-width','≈9.53 px, all 10 frames']]);
 yy=tableWide(1220,yy,'TIME · JAVASCRIPT INTERVAL',[
-['N','frame-count','10 · fixed internal sequence'],['T','cycle','speed = 0.8 s default'],['D1','frame-step','1000·T/N = 80 ms'],['M','reduced-factor','2.5'],['T2','reduced-cycle','M·T = 2 s default'],['D2','reduced-step','1000·M·T/N = 200 ms'],['I','next-index','(index + 1) mod N']]);
+['N','frame-count','10 · fixed internal sequence'],['T','speed input / period (s)','Seconds per cycle; default 0.8'],['D1','frame-step','1000·T/N = 80 ms'],['M','reduced-factor','2.5'],['T2','reduced motion','Period = M·T = 2 s by default'],['D2','reduced-step','1000·M·T/N = 200 ms'],['I','next-index','(index + 1) mod N']]);
 yy=tableWide(1220,yy,'TYPE / FONT METRICS',[
 ['G','glyph-ink','Font-dependent'],['BL','glyph-baseline','Font-dependent'],['R','radius','none · no painted shell'],['E','shadow-envelope','none · no shadow'],['V','built-in-variants','none · caller styles only']]);
 at(8.6,.02,.4);title(843,699,'INTERVAL · UNIFORM FRAME HOLDS','NORMALIZED CYCLE AXIS · REDUCED LOOP TAKES M TIMES LONGER');
 for(let row=0;row<2;row++){let y=727+row*47;tx(550,y+12,row?'REDUCED':'STANDARD','dts');for(let i=0;i<10;i++){rr(658+i*43,y,43,24,0,i===0?'hug':'thin');tx(679+i*43,y+16,String(i),'sl',{'text-anchor':'middle'})}dimH(658,1088,y+35,y+24,y+24,row?'T2':'T');}
-at(8.95,.03,.4);nb(508,927,3);title(300,903,'FONT SIZE · CALLER CONTROL','MEASURED CORE CLASSES · NOT BUILT-IN SIZE VARIANTS');
+at(8.95,.03,.4);nb(508,903,3);title(300,903,'FONT SIZE · CALLER CONTROL','MEASURED CORE CLASSES · NOT BUILT-IN SIZE VARIANTS');
 const samples=[['F = 13','≈9.53 × 13'],['F = 16','≈11.72 × 16'],['F = 20','≈14.66 × 20']];samples.forEach(([a,b],i)=>{const x=86+i*157;rr(x,927,133,46,0,'thin');tx(x+66,945,a,'dt',{'text-anchor':'middle'});tx(x+66,963,b,'tc',{'text-anchor':'middle'})});
 lines(76,997,['WIDTHS ARE BROWSER OBSERVATIONS, NOT PORTABLE FONT METRICS.','SHAPE, ADVANCE AND BASELINE ARE FONT-DEPENDENT.'],'dts',15);
 at(9.05,.025,.4);nb(630,943,4);title(843,887,'COMPOSITION · RESERVED LOADER SLOT','SHARED WRAPPER CENTERS ITS CHILD IN Z1');rr(650,921,50,50,0,'ph');frame(663,925,24,42,0);rr(729,930,180,32,0,'slot');slotLabel(729,930,180,32,'LABEL SLOT · HUG');dimH(650,700,991,971,971,'Z1');lines(941,932,['ROOT: HUG','WRAPPER: SHRINK 0','CHILD: MAX-W / MAX-H','HIDDEN ROOT: NULL'],'dts',17);
@@ -167,6 +171,9 @@ at(9.25,.01,.35);lines(1220,897,['SOURCE: ASCII-LOADER.TSX / .VARIANTS.TS', 'SHA
     const c0 = DW_CAM[i], c1 = DW_CAM[i + 1], p = eio(seg(t, c0.t, c1.t));
     const z = Math.exp(lerp(Math.log(c0.z), Math.log(c1.z), p)), cx = lerp(c0.cx, c1.cx, p), cy = lerp(c0.cy, c1.cy, p);
     this.cam.transform = 'translate(' + (960 - cx * z) + 'px,' + (540 - cy * z) + 'px) scale(' + z + ')';
+    const restorePlan = eo(seg(t, 7.8, 8.6));
+    this.planAnnotations.style.opacity = 1 - eo(seg(t, 4.9, 5.2)) * (1 - restorePlan);
+    this.planBody.style.opacity = 1 - eo(seg(t, 5.3, 5.65)) * (1 - restorePlan);
     for (const it of this.reg) {
       let v = clamp01((t - it.a) / (it.b - it.a)); v = Math.round(v * 400) / 400;
       if (v === it.last) continue; it.last = v; const s = it.e.style;
@@ -180,7 +187,7 @@ at(9.25,.01,.35);lines(1220,897,['SOURCE: ASCII-LOADER.TSX / .VARIANTS.TS', 'SHA
       const v = eio(seg(t, m.a, m.a + 1.5)), M = F.map((f, n) => lerp(f, I[n], v));
       M[5] -= m.z * v;
       m.g.style.opacity = eo(seg(t, m.a + 0.05, m.a + 0.5));
-      const fo = eo(seg(t, m.a + 0.55, m.a + 1.25)); if (fo !== m.fo) { m.fo = fo; m.fills = m.fills || m.g.querySelectorAll('.obj,.well,.hug,.dot'); m.fills.forEach(e => { e.style.fillOpacity = fo; }); }
+      const fo = eo(seg(t, m.a + 0.55, m.a + 1.25)); if (fo !== m.fo) { m.fo = fo; m.fills = m.fills || m.g.querySelectorAll('.obj,.well,.hug'); m.fills.forEach(e => { e.style.fillOpacity = fo; }); }
       m.g.setAttribute('transform', 'matrix(' + M.join(',') + ')');
       m.g.style.setProperty('--u', 1 / Math.sqrt(Math.abs(M[0] * M[3] - M[1] * M[2])));
     });
@@ -192,8 +199,7 @@ at(9.25,.01,.35);lines(1220,897,['SOURCE: ASCII-LOADER.TSX / .VARIANTS.TS', 'SHA
   const SC = SCENES[cfg.scene] || SCENES[ids[0]];
   SC.init(kit);
   window.R = t => SC.render(t, kit);
-  window.R(0);
-  window.__READY__ = true;
 </script>
+<script src="motion-player.js"></script>
 </body>
 </html>

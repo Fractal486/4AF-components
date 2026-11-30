@@ -1,6 +1,7 @@
 <!doctype html>
-<html>
+<html lang="en">
 <head>
+<title>Alert dialog · Motion drawing</title>
 <meta charset="utf-8">
 <!-- Headless player for dimensional-drawing motion scenes.
      render.mjs injects: STAGE_W, STAGE_H, BG, the scene CSS and the scene JS.
@@ -33,6 +34,8 @@
 
 .dw-svg .nt{font-size:10.5px;letter-spacing:.015em}.dw-svg .source{font-size:10px;fill:var(--second)}.dw-svg .cut{stroke:var(--main);stroke-width:2}.dw-svg .dw-cam{width:1700px}
 </style>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="motion-player.css">
 </head>
 <body>
 <div id="stage"></div>
@@ -122,68 +125,113 @@ kit.scene('drawing', {
     function table(x, y, ttl, rows) { const ws = [40, 88, 96], rh = 16; tx(x, y - 8, ttl, 'vt'); [['Code', 'Variable', 'Value']].concat(rows).forEach((r, i) => { let c2 = x; r.forEach((c, j) => { mk('rect', { x: c2, y: y + i * rh, width: ws[j], height: rh, class: 'thin' }); tx(c2 + (j ? ws[j] / 2 : 6), y + i * rh + 11.5, c, i ? 'tc' : 'th', { 'text-anchor': j ? 'middle' : 'start' }); c2 += ws[j]; }); }); return y + (rows.length + 1) * rh + 36; }
     function notes(list) { tx(50, 58, 'Notes:', 'nth'); tx(112, 58, '(unless otherwise specified)', 'nt'); list.forEach(([n, t], i) => { const y = 88 + i * 24; nb(56, y - 4, n); tx(72, y, t, 'nt'); }); }
     // Source audited 2026-11-14; every caller-sized slot below is schematic.
-    table=function(x,y,ttl,rows){const ws=[46,114,216],rh=16;tx(x,y-9,ttl,'vt');[['CODE','VARIABLE','VALUE / FORMULA'],...rows].forEach((r,i)=>{let xx=x;r.forEach((c,j)=>{rr(xx,y+i*rh,ws[j],rh,0,'thin');tx(xx+5,y+i*rh+11.5,c,i?'tc':'th');xx+=ws[j]})});return y+(rows.length+1)*rh+29};
+    table=function(x,y,ttl,rows){const ws=[46,114,216],rh=15;tx(x,y-9,ttl,'vt');[['CODE','VARIABLE','VALUE / FORMULA'],...rows].forEach((r,i)=>{let xx=x;r.forEach((c,j)=>{rr(xx,y+i*rh,ws[j],rh,0,'thin');tx(xx+5,y+i*rh+11.5,c,i?'tc':'th');xx+=ws[j]})});return y+(rows.length+1)*rh+29};
     function line(x1,y1,x2,y2,c='thin',p){mk('line',{x1,y1,x2,y2,class:c},p)}
     function lines(x,y,ls,c='dts',step=15){ls.forEach((s,i)=>tx(x,y+i*step,s,c))}
     function hatch(x,y,w,h,r=0,p){return mk('rect',{x,y,width:w,height:h,rx:r,fill:HAT,class:'hs'},p)}
+    // CSS --elevation-overlay-drop (app/globals.css), embedded for offline drawings.
+    const overlayShadowLayers = [
+      ['SH1', 'Light lift', 8, 16, -6, 10],
+      ['SH2', 'Light ambient', 16, 32, -8, 12],
+      ['SH3', 'Dark drop', 16, 32, -12, 70],
+    ];
+    const shadowEnvelope = (layers, direction) =>
+      Math.max(...layers.map(([, , y, blur, spread]) => blur + spread + direction * y));
+    const lightShadows = overlayShadowLayers.slice(0, 2), darkShadows = overlayShadowLayers.slice(2);
+    const [shadowTop, shadowSide, shadowBottom] = [-1, 0, 1].map(direction => shadowEnvelope(lightShadows, direction));
+    const shadowRows = [
+      ['Key', 'Y / BL / SP / α', 'Offset / blur / spread / opacity'],
+      ...overlayShadowLayers.map(([code, name, y, blur, spread, opacity]) =>
+        [code, name, `${y} / ${blur} / −${Math.abs(spread)} / ${opacity}%`]),
+      ...[['E1', 'top envelope', '−Y', -1], ['E2', 'side envelope', '', 0], ['E3', 'bottom envelope', '+Y', 1]]
+        .map(([code, name, term, direction]) => [code, name,
+          `max(BL+SP${term}) = ${shadowEnvelope(lightShadows, direction)} / ${shadowEnvelope(darkShadows, direction)}`]),
+    ];
+    const shadowFootprint = (x, y, w, h) =>
+      [x-shadowSide, y-shadowTop, w+2*shadowSide, h+shadowTop+shadowBottom];
     const W=512,H=170,k=1,PX=610,PY=177,X=v=>PX+v,Y=v=>PY+v;
+    const trackX=81,trackY=25,trackW=406,trackH=70;
+    const mediaTextSlots=[
+      {x:trackX,y:trackY,w:142,h:24,label:'TITLE SLOT · HUG'},
+      {x:trackX,y:55,w:317,h:40,label:'DESCRIPTION SLOT · HUG / WRAPS'},
+    ];
+    const [titleSlot,descriptionSlot]=mediaTextSlots;
+    function drawMediaTextSlot(slot, ox, oy, parent, withLabel=true) {
+      const {x,y,w,h,label}=slot;
+      rr(ox+x,oy+y,w,h,0,'slot',parent);
+      if(withLabel)slotLabel(ox+x,oy+y,w,h,label,'l',parent);
+    }
+    this.planShell=mk('g',{},svg);
+    at(-.7,0,2.2);rr(PX,PY,W,H,7,'obj',this.planShell);
     const plan=this.plan=mk('g',{});sv=plan;
-    at(-.7,0,2.2);rr(PX,PY,W,H,7,'obj');
     at(-.25,.09,.55);rr(X(25),Y(25),40,40,10,'hug');xbox(X(35),Y(35),20,20);
-    at(.55,.15,.5);rr(X(81),Y(25),406,24,0,'slot');slotLabel(X(81),Y(25),406,24,'TITLE SLOT · HUG ≤ FLEX TRACK','l');
-    at(1.1,.1,.5);rr(X(81),Y(55),406,40,0,'slot');slotLabel(X(81),Y(55),406,40,'DESCRIPTION SLOT · HUG ≤ FLEX TRACK','l');
+    at(.45,0,.4);rr(X(trackX),Y(trackY),trackW,trackH,0,'ph');
+    at(.55,.15,.5);drawMediaTextSlot(titleSlot,PX,PY,plan);
+    at(1.1,.1,.5);drawMediaTextSlot(descriptionSlot,PX,PY,plan);
     at(1.5,.035,.4);dimH(X(1),X(25),Y(-22),Y(0),Y(25),'S1',{dx:-8});dimH(X(25),X(65),Y(-22),Y(25),Y(25),'Z1');dimH(X(65),X(81),Y(-22),Y(25),Y(25),'S4',{dx:10});
     at(2.4,.06,.45);rr(X(299),Y(111),90,34,8,'hug');slotLabel(X(299),Y(111),90,34,'CANCEL · HUG');rr(X(397),Y(111),90,34,8,'hug');slotLabel(X(397),Y(111),90,34,'ACTION · HUG');
-    at(2.8,.04,.4);line(X(256),Y(-8),X(256),Y(185),'cl');line(X(-10),Y(128),X(525),Y(128),'cl');
-    dimH(X(81),X(487),Y(-22),Y(25),Y(25),'FLEX',{c:'dts'});dimH(X(0),X(W),Y(-64),Y(-38),Y(-38),'W');
+    at(2.8,.04,.4);line(X(256),Y(-8),X(256),Y(185),'cl');line(X(-10),Y(128),X(295),Y(128),'cl');line(X(491),Y(128),X(525),Y(128),'cl');
+    dimH(X(trackX),X(trackX+trackW),Y(-22),Y(trackY),Y(trackY),'AVAILABLE FLEX TRACK',{c:'dts'});dimH(X(0),X(W),Y(-64),Y(-38),Y(-38),'W');
     at(3,.03,.4);dimV(Y(0),Y(H),X(-70),X(0),X(0),'H (REF)');dimV(Y(1),Y(25),X(-35),X(0),X(25),'S1',{side:'l'});dimV(Y(25),Y(95),X(-35),X(25),X(25),'H1');dimV(Y(95),Y(111),X(-35),X(25),X(299),'S2',{side:'l'});dimV(Y(111),Y(145),X(-35),X(299),X(299),'H2');dimV(Y(145),Y(169),X(-35),X(299),X(0),'S1',{side:'l'});
-    at(3.3,.03,.4);dimV(Y(25),Y(49),X(546),X(487),X(487),'HT',{side:'r'});dimV(Y(49),Y(55),X(575),X(487),X(487),'S3',{side:'r'});dimV(Y(55),Y(95),X(546),X(487),X(487),'HD',{side:'r'});
+    at(3.3,.03,.4);dimV(Y(25),Y(49),X(546),X(trackX+titleSlot.w),X(trackX+titleSlot.w),'HT',{side:'r'});dimV(Y(49),Y(55),X(575),X(trackX+titleSlot.w),X(trackX+descriptionSlot.w),'S3',{side:'r'});dimV(Y(55),Y(95),X(546),X(trackX+descriptionSlot.w),X(trackX+descriptionSlot.w),'HD',{side:'r'});
     dimH(X(25),X(299),Y(198),Y(169),Y(145),'FLEX',{c:'dts'});dimH(X(299),X(389),Y(198),Y(145),Y(145),'HUG',{c:'dts'});dimH(X(389),X(397),Y(198),null,Y(145),'S5',{dy:15});dimH(X(397),X(487),Y(198),null,Y(145),'HUG',{c:'dts'});
-    at(3.8,.03,.4);rad(X(W),Y(0),7,'tr','R1',22);nb(X(500),Y(80),1);nb(X(283),Y(128),2);nb(X(12),Y(45),4);detailRef(X(45),Y(45),29,'DETAIL A',X(147),Y(86));detailRef(X(487),Y(145),17,'DETAIL B',X(514),Y(208));title(X(256),58,'PLAN · DESKTOP CONFIRMATION','SCALE 1:1 · OPTIONAL MEDIA · SLOT HEIGHTS SCHEMATIC');
-    at(4.1,.03,.4);lines(610,419,['H = 2·B + 2·S1 + H1 + S2 + H2','H1 / HD / H ARE CONTENT-DEPENDENT; THE SHEET SHOWS TWO DESCRIPTION LINES.'],'dts',16);
+    at(3.8,.03,.4);rad(X(W),Y(0),7,'tr','R1',22);nb(X(500),Y(80),1);nb(X(283),Y(128),2);nb(X(12),Y(45),4);detailRef(X(45),Y(45),29,'DETAIL A',545,107);detailRef(X(W-3),Y(H-3),13,'DETAIL B',X(548),Y(190));title(X(256),58,'PLAN · DESKTOP CONFIRMATION','SCALE 1:1 · OPTIONAL MEDIA · SLOT HEIGHTS SCHEMATIC');
+    at(4.1,.03,.4);lines(610,419,['H = 2·B + 2·S1 + H1 + S2 + H2','HUG BOXES SHOW USED SPACE; THE DASHED TRACK SHOWS AVAILABLE WIDTH.', 'H1 / HD / H DEPEND ON CONTENT; TWO DESCRIPTION LINES SHOWN.'],'dts',16);
     sv=svg;
     // Lift the actual plan geometry into separated surface / content / action layers.
     const sc=.5,TX=270,TY=890,gap=30,ia=.94*sc,ib=.17*sc,ic=-.34*sc,id=.47*sc;
     const P=(x,y,z)=>[TX+ia*x+ic*y,TY+ib*x+id*y-z];
     const G=z=>{const g=mk('g',{transform:`matrix(${ia},${ib},${ic},${id},${TX},${TY-z})`});g.style.setProperty('--u',1/Math.sqrt(ia*id-ib*ic));return g};
-    at(6.2,.05,.65);let g=G(0);rr(-28,-28,W+56,H+56,0,'thin',g);g=G(gap);hatch(-28,-28,W+56,H+56,0,g);g=G(gap*2);hatch(-24,-8,W+48,H+48,7,g);
+    at(6.49,.05,.65);let g=G(0);rr(-28,-28,W+56,H+56,0,'thin',g);g=G(gap);hatch(-28,-28,W+56,H+56,0,g);g=G(gap*2);hatch(...shadowFootprint(0,0,W,H),7,g);
     noreg=1;const MG=this.morph=[];const mg=(z,a)=>{const q=mk('g',{});q.style.opacity=0;MG.push({g:q,z,a});return q};
     let q=mg(100,5.25);rr(0,0,W,H,7,'obj',q);rr(1,1,W-2,H-2,6,'thin',q);
-    q=mg(170,5.35);rr(25,25,462,70,0,'slot',q);rr(25,25,40,40,10,'hug',q);xbox(35,35,20,20,q);rr(81,25,406,24,0,'slot',q);rr(81,55,406,40,0,'slot',q);
+    q=mg(170,5.35);rr(25,25,462,70,0,'slot',q);rr(25,25,40,40,10,'hug',q);xbox(35,35,20,20,q);rr(trackX,trackY,trackW,trackH,0,'ph',q);mediaTextSlots.forEach(slot=>drawMediaTextSlot(slot,0,0,q,false));
     q=mg(240,5.45);rr(299,111,90,34,8,'hug',q);rr(397,111,90,34,8,'hug',q);slotLabel(299,111,90,34,'CANCEL',null,q);slotLabel(397,111,90,34,'ACTION',null,q);
     noreg=0;this.iso=[ia,ib,ic,id,TX,TY];this.flat=[k,0,0,k,PX,PY];
-    at(7,.035,.4);[['VIEWPORT',0,-28,-28,885],['MODAL SCRIM',30,-28,-28,850],['DROP SHADOW',60,-24,-8,815],['BORDER + GLASS',100,0,0,778],['BODY / MEDIA / SLOTS',170,25,25,731],['FOOTER CONTROLS',240,299,111,683]].forEach(([label,z,x,y,ly])=>{const p=P(x,y,z);line(205,ly,p[0],p[1],'lead');line(180,ly,205,ly,'lead');tx(171,ly+4,label,'dts',{'text-anchor':'end'})});title(340,674,'EXPLODED AXONOMETRIC · SCHEMATIC','');lines(60,992,['PORTAL FIXED AT THE VIEWPORT OR CALLER CONTAINER.','EACH NESTED MODAL ADDS ITS OWN BACKDROP ABOVE THE PARENT.']);
+    at(7,.035,.4);[['VIEWPORT',0,-28,-28,885],['MODAL SCRIM',30,-28,-28,850],['DROP SHADOW',60,-shadowSide,0,815],['BORDER + GLASS',100,0,0,778],['BODY / MEDIA / SLOTS',170,25,25,731],['FOOTER CONTROLS',240,299,111,683]].forEach(([label,z,x,y,ly])=>{const p=P(x,y,z);line(205,ly,p[0],p[1],'lead');line(180,ly,205,ly,'lead');tx(171,ly+4,label,'dts',{'text-anchor':'end'})});title(340,674,'EXPLODED AXONOMETRIC · SCHEMATIC','');lines(60,980,['A CUSTOM PORTAL CONTAINER SELECTS THE DOM MOUNT.', 'THE POPUP CENTERS IN ITS FIXED CONTAINING BLOCK (USUALLY THE VIEWPORT).', 'NESTED MODALS ADD A BACKDROP ABOVE THE PARENT.']);
     at(7.7,0,1);rr(20,20,1660,1020,16,'border');
     at(8,.008,.35);tx(50,58,'NOTES:','nth');tx(112,58,'(UNLESS OTHERWISE SPECIFIED)','nt');
-    [['CONTENT HAS NO AUTOMATIC CLOSE CONTROL.','OUTSIDE PRESS DISMISSAL DEFAULTS OFF.'],['ENABLED CANCEL RECEIVES INITIAL FOCUS.','FOOTER ARROWS LOOP; TAB VISITS EACH CONTROL.'],['PENDING ACTION LOCKS DISMISSAL AND PEERS.','RESOLUTION CLOSES; REJECTION RETAINS THE FRAME.'],['MEDIA: BESIDE TEXT AT BP; ABOVE BELOW BP.','PHONE ACTION ORDER IS REVERSED IN THE DOM.'],['BODY DIRECTLY IN CONTENT SCROLLS ALONE.','WITHOUT BODY, THE CONTENT LAYOUT SCROLLS.'],['ALL WIDTHS MARKED HUG ARE CALLER-DEFINED.','ROOT 16 PX; ONE PRODUCTION DEMO AUDITED.']].forEach((ls,i)=>{const n=[1, 2, 3, 4, 5, 0][i];if(n)nb(56,84+i*36,n);lines(n?73:50,88+i*36,ls,'nt',13)});
+    [['CONTENT HAS NO AUTOMATIC CLOSE CONTROL.','OUTSIDE PRESS DISMISSAL DEFAULTS OFF.'],['DEFAULT FOCUS: FIRST ENABLED CANCEL, THEN BASE UI.','CALLER initialFocus OVERRIDES THIS SELECTION.'],['PENDING ACTION BLOCKS DISMISSAL AND ITS PEERS.','SUCCESS CLOSES UNLESS PREVENTED; ERRORS STAY OPEN.'],['MEDIA: BESIDE TEXT AT BP; ABOVE BELOW BP.','PHONE ACTION ORDER IS REVERSED IN THE DOM.'],['BODY DIRECTLY IN CONTENT SCROLLS ALONE.','WITHOUT BODY, THE CONTENT LAYOUT SCROLLS.'],['ALL WIDTHS MARKED HUG ARE CALLER-DEFINED.','ROOT 16 PX · INSPECTOR DEMO.']].forEach((ls,i)=>{const n=[1, 2, 3, 4, 5, 0][i];if(n)nb(56,84+i*36,n);lines(n?73:50,88+i*36,ls,'nt',13)});
     // Shadow footprint uses the two light-theme drop-shadow layers.
-    at(8.25,.012,.4);title(260,345,'SHADOW ENVELOPE','NOMINAL EXTENTS · NO HARD BLUR CUTOFF');hatch(122,375,280,106,9);rr(122,375,280,106,9,'env');rr(146,383,232,58,7,'obj');slotLabel(146,383,232,58,'SURFACE FOOTPRINT');dimH(122,146,510,481,441,'E2');dimV(375,383,427,402,378,'E1',{side:'r'});dimV(441,481,427,378,402,'E3',{side:'r'});lines(74,548,['E1 / E2 / E3 TAKE MAXIMUM OF BOTH LAYERS.','BORDER B IS REAL; SHADOW ADDS NO LAYOUT SIZE.']);
+    at(8.25,.012,.4);title(260,345,'SHADOW ENVELOPE','NOMINAL EXTENTS · NO HARD BLUR CUTOFF');const sx=146,sy=383,sw=232,sh=58;
+    const [ex,ey,ew,eh]=shadowFootprint(sx,sy,sw,sh);
+    hatch(ex,ey,ew,eh,7);rr(ex,ey,ew,eh,7,'env');rr(sx,sy,sw,sh,7,'obj');
+    slotLabel(sx,sy,sw,sh,'SURFACE FOOTPRINT · SHORTENED');
+    dimH(ex,sx,510,ey+eh,sy+sh,'E2');dimV(ey,sy,427,ex+ew,sx+sw,'E1',{side:'r'});dimV(sy+sh,ey+eh,427,sx+sw,ex+ew,'E3',{side:'r'});lines(74,548,['E1 / E2 / E3 TAKE MAXIMUM OF BOTH LAYERS.','BORDER B IS REAL; SHADOW ADDS NO LAYOUT SIZE.']);
     // Footer detail shows actual control height and symbolic widths, including pending indicator.
     at(8.45,.012,.4);title(871,476,'FOOTER · IDLE / PENDING','SCALE 1.5:1 · HUG WIDTHS ARE SCHEMATIC');
-    const fx=652,fy=522;rr(fx,fy,156,51,12,'hug');slotLabel(fx,fy,156,51,'CANCEL · HUG');rr(fx+168,fy,225,51,12,'hug');line(fx+280.5,fy-7,fx+280.5,fy+58,'cl');classicLoader(fx+268.5,fy+13.5,24);dimV(fy,fy+51,fx-27,fx,fx,'H3',{side:'l'});dimH(fx+156,fx+168,fy-17,fy,fy,'S5');dimH(fx+268.5,fx+292.5,fy+73,fy+37.5,fy+37.5,'I2');nb(1080,fy+26,3);lines(635,625,['PENDING: I2 CENTERED; HIDDEN CHILDREN RETAIN HUG WIDTH.','LOADER: LOCAL / PROVIDER / FALLBACK. PEERS DISABLED, STILL FOCUSABLE.','IDLE LABEL PAD: S6 · OPTIONAL ICON GAP: S7 · FRAME: ARIA-BUSY.']);
+    const fx=652,fy=522;rr(fx,fy,156,51,12,'hug');slotLabel(fx,fy,156,51,'CANCEL · HUG');rr(fx+168,fy,225,51,12,'hug');line(fx+280.5,fy-7,fx+280.5,fy+58,'cl');classicLoader(fx+268.5,fy+13.5,24);dimV(fy,fy+51,fx-27,fx,fx,'H3',{side:'l'});dimH(fx+156,fx+168,fy-17,fy,fy,'S5');dimH(fx+268.5,fx+292.5,fy+73,fy+37.5,fy+37.5,'I2');nb(1080,fy+26,3);lines(635,610,['FOOTER ARROWS LOOP. TAB VISITS EACH CONTROL.','PENDING: I2 CENTERED; HIDDEN CHILDREN RETAIN HUG WIDTH.','BUILT-IN ACTION / CANCEL STAY FOCUSABLE; EXPLICIT CLOSE IS DISABLED.','LOADER: LOCAL / PROVIDER / FALLBACK. FRAME: ARIA-BUSY.']);
     // Media construction: shared center icon box and explicit independent radii.
     at(8.7,.014,.4);title(665,684,'DETAIL A · MEDIA','SCALE 2.4:1 · DECORATIVE');rr(617,736,96,96,24,'hug');xbox(641,760,48,48);line(606,784,724,784,'cl');line(665,725,665,843,'cl');dimH(617,713,715,736,736,'Z1');dimH(641,689,864,808,808,'I1');callout(629,784,577,822,'S8',-1);rad(713,736,24,'tr','R2',18);
     // Compact responsive plan. Width intentionally schematic, kept independent of text.
-    at(8.9,.01,.4);title(1040,698,'PHONE COMPOSITION','BELOW BP · PROPORTIONAL');const mx=926,my=732,mw=228;rr(mx,my,mw,220,7,'obj');rr(mx+94,my+18,40,40,10,'hug');xbox(mx+104,my+28,20,20);rr(mx+18,my+72,mw-36,24,0,'slot');slotLabel(mx+18,my+72,mw-36,24,'TITLE · HUG');rr(mx+18,my+102,mw-36,24,0,'slot');slotLabel(mx+18,my+102,mw-36,24,'DESCRIPTION · HUG / WRAPS');rr(mx+18,my+142,mw-36,26,8,'hug');slotLabel(mx+18,my+142,mw-36,26,'ACTION · FILL');rr(mx+18,my+176,mw-36,26,8,'hug');slotLabel(mx+18,my+176,mw-36,26,'CANCEL · FILL');nb(mx+mw+19,my+24,4);callout(mx+120,my+64,mx+mw+9,my+79,'S9 + S3',1);dimV(my+142,my+202,mx-25,mx+18,mx+18,'H2');lines(927,986,['MEDIA / TEXT HUG; TRACK LIMITS WRAPPING.','H2 = N·H3 + (N−1)·S5 (PHONE).']);
+    at(8.9,.01,.4);title(1040,698,'PHONE COMPOSITION','BELOW BP · PROPORTIONAL');const mx=926,my=732,mw=228;rr(mx,my,mw,220,7,'obj');rr(mx+94,my+18,40,40,10,'hug');xbox(mx+104,my+28,20,20);const phoneTrackW=mw-36, phoneTitleW=96, phoneDescriptionW=166;
+    rr(mx+18,my+72,phoneTrackW,54,0,'ph');
+    rr(mx+(mw-phoneTitleW)/2,my+72,phoneTitleW,24,0,'slot');slotLabel(mx+(mw-phoneTitleW)/2,my+72,phoneTitleW,24,'TITLE · HUG');
+    rr(mx+(mw-phoneDescriptionW)/2,my+102,phoneDescriptionW,24,0,'slot');slotLabel(mx+(mw-phoneDescriptionW)/2,my+102,phoneDescriptionW,24,'DESCRIPTION · HUG');rr(mx+18,my+142,mw-36,26,8,'hug');slotLabel(mx+18,my+142,mw-36,26,'ACTION · FILL');rr(mx+18,my+176,mw-36,26,8,'hug');slotLabel(mx+18,my+176,mw-36,26,'CANCEL · FILL');nb(mx+mw+19,my+24,4);callout(mx+120,my+64,mx+mw+9,my+79,'S9 + S3',1);dimV(my+142,my+202,mx+mw+24,mx+mw-18,mx+mw-18,'H2',{side:'r'});lines(927,986,['MEDIA / TEXT CENTERED; TRACK LIMITS WRAPPING.','SHOWN: H2 = 2·H3 + S5 (TWO MD ACTIONS).']);
     // Actual border inner radius; no fictional padded body corner.
     at(9.1,.015,.4);title(810,684,'DETAIL B · EDGE','SCALE 4:1');const cx=776,cy=749;mk('path',{d:`M${cx},${cy+60}V${cy+28}A28,28 0 0 1 ${cx+28},${cy}H${cx+86}`,class:'obj',style:'fill:none'});mk('path',{d:`M${cx+4},${cy+60}V${cy+28}A24,24 0 0 1 ${cx+28},${cy+4}H${cx+86}`,class:'thin'});line(cx+15,cy+28,cx+42,cy+28,'cl');line(cx+28,cy+15,cx+28,cy+42,'cl');dimH(cx,cx+4,cy+78,cy+60,cy+60,'B');lines(760,858,['R1 = 7 · R4 = R1 − B = 6','BODY HAS NO INSET SURFACE.'],'dts',15);
     // Viewport centering and height limit.
     at(9.3,.012,.4);title(731,915,'VIEWPORT / SCROLL CONSTRAINT','PROPORTIONAL · FULL-BLEED SCRIM');hatch(558,943,190,72);rr(612,952,82,54,4,'obj');line(653,935,653,1023,'cl');line(550,979,757,979,'cl');dimV(943,952,780,748,694,'V1',{side:'r'});lines(809,954,['CENTER: 50% / 50%','MH = DVH − 2·V1','BODY: FLEX 1'],'dts',17);nb(766,1009,5);
-    // Four separately sourced radii, at 2.4:1, are visible without pretending the controls are concentric.
-    at(9.45,.01,.35);title(245,575,'RADIUS FAMILY · SCALE 2.4:1','');[['R1',7],['R2',10],['R3',8],['R4',6]].forEach(([label,r],i)=>{const x=83+i*104,y=638,s=2.4;mk('path',{d:`M${x},${y}V${y-r*s}A${r*s},${r*s} 0 0 1 ${x+r*s},${y-2*r*s}H${x+50}`,class:'obj',style:'fill:none'});tx(x+26,y+17,label,'dt',{'text-anchor':'middle'})});
+    // Without media the shared Dialog header returns to a full-width text stack.
+    at(9.45,.01,.35);title(260,589,'HEADER · MEDIA OMITTED','0.75:1 · ONE COLUMN ACROSS WC');const ax=86,ay=615,aw=(W-50)*.75;
+    rr(ax,ay,aw,18,0,'slot');slotLabel(ax,ay,aw,18,'TITLE SLOT · FILL','l');
+    rr(ax,ay+22.5,aw,15,0,'slot');slotLabel(ax,ay+22.5,aw,15,'DESCRIPTION SLOT · FILL / WRAPS','l');
     // Tables use source dimensions, measured line-height, and explicit variable caller content.
     at(8.6,.002,.3);let yy=70,xx=1260;
     yy=table(xx,yy,'SPACING',[
       ['B','surface border','1'],['S1','layout padding','24'],['S2','layout / body gap','16'],['S3','header row gap','6'],['S4','media → text (≥BP)','16'],['S5','footer control gap','8'],['S6','button inline pad','14; icon-facing side: 12'],['S7','button icon → label','10'],['S8','media icon inset','(Z1 − I1) ÷ 2 = 10'],['S9','media margin (<BP)','8; plus grid row gap S3']]);
     yy=table(xx,yy,'SIZE / CONTENT-DRIVEN GEOMETRY',[
-      ['W','surface width','min(512, containing width − 32)'],['WC','layout inner width','W − 2·B − 2·S1'],['Z1 / I1','media / icon','40 / 20'],['I2','button / loader icon','16 (default md)'],['H3','button height','34 (default md)'],['HT / HD','title / description','24·title lines / 20·description lines'],['H1','desktop media header','max(Z1, HT + S3 + HD)'],['H2','footer (N controls)','H3; <BP: N·H3 + (N−1)·S5'],['H','shown composition','2·B + 2·S1 + H1 + S2 + H2'],['N','footer controls','caller-defined; 2 shown'],['T1','MD button hit','Button width × 34'],['BP','responsive breakpoint','sm ≥ 40rem (640px); JS phone ≤639px']]);
+      ['W','surface width','min(512, containing width − 32)'],['WC','layout inner width','W − 2·B − 2·S1'],['Z1 / I1','media / icon','40 / 20'],['I2','button / loader icon','16 (default md)'],['H3','button height','34 (default md)'],['HT / HD','title / description','24·title lines / 20·description lines'],['H1','desktop media header','max(Z1, HT + S3 + HD)'],['H2','footer, row / stack','max(hᵢ) / Σhᵢ + max(0,N−1)·S5'],['hᵢ','control i height','H3 for each default md button'],['H','shown composition','2·B + 2·S1 + H1 + S2 + H2'],['N','footer controls','caller-defined; 2 shown'],['T1','MD button hit','Button width × 34'],['BP','responsive breakpoint','sm ≥ 40rem (640px); JS phone ≤639px']]);
     yy=table(xx,yy,'RADII / LAYERS',[
       ['R1','popup surface','7'],['R2','media','10'],['R3','button','8 (default md)'],['R4','inner border edge','R1 − B = 6'],['A1','scrim opacity','50%; nested 25%'],['F1 / F2','glass / scrim blur','12 / 8']]);
-    yy=table(xx,yy,'SHADOW · LIGHT THEME / TWO LAYERS',[
-      ['Key','Y / BL / SP','Offset / blur / spread'],['SH1','Lift','8 / 16 / −6'],['SH2','Ambient','16 / 32 / −8'],['E1','nominal top','max(BL + SP − Y) = 8'],['E2','nominal side','max(BL + SP) = 24'],['E3','nominal bottom','max(BL + SP + Y) = 40']]);
+    yy=table(xx,yy,'SHADOW · LIGHT / DARK',shadowRows);
     yy=table(xx,yy,'VIEWPORT / CALLER POLICY',[
       ['V1','viewport reserve','16'],['MH','popup max-height','100dvh − 2·V1'],['MH2','inner frame limit','MH − 2·B'],['T2','Extra target minimum','No component minimum'],['KO','external clear space','Caller-defined beyond reserve']]);
-    at(9.7,.015,.4);lines(1260,941,['SOURCE: ALERT-DIALOG MODULES · DIALOG SHARED / VARIANTS','BUTTON VARIANTS · GLOBALS.CSS · LIVE DESKTOP / PHONE AUDIT'],'source',14);
+    yy=table(xx,yy,'SHARED DIALOG MOTION · TOKEN DEFAULTS',[
+  ['M1','popup enter','300 ms · scale .96 → 1, blur 4 → 0'],['M2','popup exit','200 ms · blur 0 → 8, opacity → 0'],
+  ['M3','frame height','450 ms · measured resize'],['M4','backdrop exit','150 ms · opacity → 0'],
+  ['RM','reduced motion','1 ms · scale 1, blur 0, offset 0']]);
+    at(9.7,.015,.4);lines(50,295,['SOURCE: ALERT-DIALOG / DIALOG / BUTTON MODULES AND GLOBAL TOKENS.','DESKTOP AND PHONE DEMOS MEASURED.'],'source',14);
     window.drawingAudit={sourceDate:'2026-11-14',maxWidth:512,padding:24,media:40,icon:20,tableBottom:yy-29,unknowns:['product touch target policy','external clear space beyond viewport reserve']};
 
   },
@@ -202,12 +250,13 @@ kit.scene('drawing', {
       s.fillOpacity = eo(seg(v, .55, 1));
     }
     this.plan.style.opacity=1-eo(seg(t,5,5.65))*(1-eo(seg(t,7.75,8.75)));
+    this.planShell.style.opacity=1-eio(seg(t,5.25,5.62))*(1-eo(seg(t,7.75,8.75)));
     const F = this.flat, I = this.iso;
     this.morph.forEach((m, j) => {
       const v = eio(seg(t, m.a, m.a + 1.5)), M = F.map((f, n) => lerp(f, I[n], v));
       M[5] -= m.z * v;
-      m.g.style.opacity = eo(seg(t, m.a + 0.05, m.a + 0.5));
-      const pp=eio(seg(t,m.a,m.a+.7));m.strokes=m.strokes||[...m.g.querySelectorAll('.obj,.thin,.hug')];for(const el of m.strokes){el.setAttribute('pathLength','1');el.style.strokeDasharray=pp>=1?'':'1 2';el.style.strokeDashoffset=pp>=1?'':String(1-pp)}
+      m.g.style.opacity = j === 0 ? eio(seg(t, m.a, m.a + .37)) : eo(seg(t, m.a + .05, m.a + .5));
+      const pp=j === 0 ? 1 : eio(seg(t,m.a,m.a+.7));m.strokes=m.strokes||[...m.g.querySelectorAll('.obj,.thin,.hug')];for(const el of m.strokes){el.setAttribute('pathLength','1');el.style.strokeDasharray=pp>=1?'':'1 2';el.style.strokeDashoffset=pp>=1?'':String(1-pp)}
       const fo = eo(seg(t, m.a + 0.55, m.a + 1.25)); if (fo !== m.fo) { m.fo = fo; m.fills = m.fills || m.g.querySelectorAll('.obj,.well,.hug'); m.fills.forEach(e => { e.style.fillOpacity = fo; }); }
       m.g.setAttribute('transform', 'matrix(' + M.join(',') + ')');
       m.g.style.setProperty('--u', 1 / Math.sqrt(Math.abs(M[0] * M[3] - M[1] * M[2])));
@@ -220,22 +269,7 @@ kit.scene('drawing', {
   const SC = SCENES[cfg.scene] || SCENES[ids[0]];
   SC.init(kit);
   window.R = t => SC.render(t, kit);
-  window.R(0);
-  window.__READY__ = true;
 </script>
-<style>
-html,body{width:100%;height:100%;overflow:hidden;background:#fff;color:#111;font-family:Helvetica,Arial,sans-serif;color-scheme:light}
-#stage{transform-origin:0 0}#controls{position:fixed;bottom:0;left:0;right:0;display:flex;align-items:center;gap:16px;padding:12px 24px;background:#fff;border-top:1px solid #ddd;font-size:11px;letter-spacing:.06em}
-#controls button{background:#fff;color:#111;border:1px solid #999;border-radius:4px;padding:7px 12px;font:inherit;cursor:pointer}#controls input{flex:1;accent-color:#111}#time{font-variant-numeric:tabular-nums;min-width:68px}
-@media(prefers-reduced-motion:reduce){#controls button{transition:none}}
-</style><div id="controls"><button id="play" aria-label="Play or pause animation">PLAY</button><button id="replay">REPLAY</button><input id="seek" type="range" aria-label="Animation time" min="0" max="11" step="0.01" value="0"><output id="time">0.00 / 11 s</output></div>
-<script>
-const exportMode=new URLSearchParams(location.search).has('render');if(exportMode)document.getElementById('controls').hidden=true;
-const resize=()=>{if(exportMode){stage.style.transform='none';document.getElementById('controls').style.display='none';return}const scale=Math.min(innerWidth/1920,(innerHeight-58)/1080);stage.style.transform='translate('+((innerWidth-1920*scale)/2)+'px,'+((innerHeight-58-1080*scale)/2)+'px) scale('+scale+')'};addEventListener('resize',resize);resize();
-let clock=0,playing=false,last=0;const seek=document.getElementById('seek'),play=document.getElementById('play'),time=document.getElementById('time');
-function show(){R(clock);seek.value=clock;time.textContent=clock.toFixed(2)+' / 11 s';play.textContent=playing?'PAUSE':'PLAY'}
-play.onclick=()=>{if(clock>=11)clock=0;playing=!playing;last=performance.now();show()};document.getElementById('replay').onclick=()=>{clock=0;playing=true;last=performance.now();show()};seek.oninput=()=>{clock=Number(seek.value);playing=false;show()};
-function tick(now){if(playing){clock=Math.min(11,clock+(now-last)/1000);if(clock>=11)playing=false;show()}last=now;requestAnimationFrame(tick)}
-if(matchMedia('(prefers-reduced-motion:reduce)').matches)clock=11;show();requestAnimationFrame(tick);
-</script></body>
+<script src="motion-player.js"></script>
+</body>
 </html>

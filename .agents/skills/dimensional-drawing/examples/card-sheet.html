@@ -5,11 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Card · Dimensional Drawing</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;600;700&display=swap">
 <style>
 /* Layout: one Apple-style dimensional drawing sheet (notes · section · plan · tables · details · layouts · title block), black on white, single light theme by design. */
-:root{--paper:#ececec;--sheet:#ffffff;--ink:#111;--ink2:#444;--ink3:#7a7a7a;--fill:#f3f3f3;--fill2:#e6e6e6;--f:'Arimo','Helvetica Neue',Helvetica,Arial,sans-serif;color-scheme:light}
+:root{--paper:#ececec;--sheet:#ffffff;--ink:#111;--ink2:#444;--ink3:#7a7a7a;--fill:#f3f3f3;--fill2:#e6e6e6;--f:Helvetica,Arial,sans-serif;color-scheme:light}
 body{background:var(--paper);color:var(--ink);font-family:var(--f)}
 .wrap{max-width:1760px;margin:0 auto;padding-block:24px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .scroll{overflow-x:auto;background:var(--sheet);box-shadow:0 1px 3px rgba(0,0,0,.12)}
@@ -82,6 +80,17 @@ svg{display:block;width:100%;min-width:1100px;height:auto}
 </style>
 
 <style>body{margin:0}</style>
+<style>
+@media print {
+  @page { size: A3 landscape; margin: 8mm }
+  body { margin: 0; background: white }
+  .wrap { box-sizing: border-box; display: flex; flex-direction: column; height: 279mm; max-width: none; padding: 0 }
+  .sheetwrap { display: contents }
+  .tb, .foot { flex: none }
+  .scroll { flex: 1; min-height: 0; overflow: visible; box-shadow: none }
+  #sheet { width: 100%; height: 100%; min-width: 0 }
+}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -91,11 +100,11 @@ svg{display:block;width:100%;min-width:1100px;height:auto}
       <div class="v" style="color:var(--ink2)">Architecture only: slots, spacing, radii and layers. Content is out of scope.</div>
     </div>
     <div><div class="lbl">Dwg no.</div><div class="v">UI-CARD-001</div></div>
-    <div><div class="lbl">Rev</div><div class="v">B · 2026-10-23</div></div>
+    <div><div class="lbl">Rev</div><div class="v">C · 2026-11-30</div></div>
     <div><div class="lbl">Sheets</div><div class="v">1</div></div>
     <div><div class="lbl">Units</div><div class="v">CSS px @ 1×</div></div>
     <div><div class="lbl">Scale</div><div class="v">1:1 unless noted</div></div>
-    <div><div class="lbl">Source</div><div class="v">Card Showcase · 20 instances</div></div>
+    <div><div class="lbl">Source</div><div class="v">Card Showcase · 20 instances<br>Specimen · 2026-10-23</div></div>
     <div class="notes">
       <div><span class="nh">NOTES:<span>(UNLESS OTHERWISE SPECIFIED)</span></span><ol>
         <li>Do not scale from screen. Read the numbers.</li>
@@ -117,8 +126,8 @@ svg{display:block;width:100%;min-width:1100px;height:auto}
       <div><div class="lbl">R2 · r-well</div><div class="v">R1 − B − S6</div></div>
     </div>
   </header>
-  <div class="sheetwrap"><div class="scroll"><svg id="sh1" viewBox="0 0 1700 1060" role="img" aria-label="Single sheet, architecture: plan view with variable dimensions, shadow envelope, exploded view, nested corner, radius and body well details, variable tables"></svg></div>
-  <div class="foot"><span>2026-10-23 &nbsp;|&nbsp; UI component reference</span><span><b>Card, architecture</b> &nbsp;|&nbsp; 1</span></div></div>
+  <div class="sheetwrap"><div class="scroll"><svg id="sheet" viewBox="0 0 1700 1060" role="img" aria-label="Single sheet, architecture: plan view with variable dimensions, shadow envelope, exploded view, nested corner, radius and body well details, variable tables"></svg></div>
+  <div class="foot"><span>2026-11-30 &nbsp;|&nbsp; UI component reference</span><span><b>Card, architecture</b> &nbsp;|&nbsp; 1</span></div></div>
 </div>
 
 <script>
@@ -160,10 +169,9 @@ function titleBlock(n,name){const TBX=1226,TBY=930;
 const W=600,H=228;
 const VAR={
  spacing:[['S1','card-pad','14'],['S2','well-pad','12'],['S3','stack-gap','12'],['S4','gap-min','12'],['S5','lead-gap','8'],['S6','well-inset','4']],
- size:[['B','border','1'],['Z1','lead-size','16'],['H3','action-h','36'],['H4','trail-h','22'],['H1','header-min','2·S1+H3 = 64'],['H2','footer-h','2·S1+H3 = 64'],['W','card-w','420–680']],
+ size:[['B','border','1'],['Z1','lead-size','16'],['H3','action-h','36'],['H4','trail-h','22'],['H1','header-min','2·S1+H3 = 64'],['H2','footer-h','2·S1+H3 = 64'],['W','card-w','420–680'],['T1','touch goal','44 · specimen brief']],
  radius:[['R1','r-card','16'],['R2','r-well','R1−B−S6 = 11'],['R3','r-trail','10'],['R4','r-pill','h ÷ 2']],
- shadow:[['Y','shadow-y','32'],['BL','shadow-blur','72'],['SP','shadow-spread','−16'],['E1','env-top','BL+SP−Y = 24'],['E2','env-side','BL+SP = 56'],['E3','env-bottom','BL+SP+Y = 88']],
- keep:[['T1','touch-min','44'],['H3','action-h','36'],['S4','gap-min','12']]
+ shadow:[['Y','shadow-y','32'],['BL','shadow-blur','72'],['SP','shadow-spread','−16'],['E1','env-top','BL+SP−Y = 24'],['E2','env-side','BL+SP = 56'],['E3','env-bottom','BL+SP+Y = 88']]
 };
 
 /* card plan drawn at scale k with origin (ox,oy); returns coordinate helpers */
@@ -176,12 +184,17 @@ function cardPlan(ox,oy,k,opt){opt=opt||{};const X=v=>ox+v*k,Y=v=>oy+v*k;
  sl(39,23,446,20,2,'slot','Title slot · flex','l');sl(497,22,88,22,10,'hug','Trail');
  sl(18,78,564,40,2,'slot','Content slot · fill');sl(18,130,564,20,2,'slot','Content slot · fill');
  sl(15,179,408,32,2,'slot','Meta slot · flex · wraps','l');sl(435,177,150,36,18,'hug','Action');
- if(opt.cl!==false){mk('line',{x1:X(-16),y1:Y(33),x2:X(616),y2:Y(33),class:'cl'});mk('line',{x1:X(-16),y1:Y(195),x2:X(616),y2:Y(195),class:'cl'})}
+ mk('rect',{x:X(435),y:Y(173),width:150*k,height:44*k,rx:22*k,class:'env'});
+ if(opt.cl!==false){
+  const centerline=(y,segments)=>mk('path',{d:segments.map(([a,b])=>`M${X(a)},${Y(y)}H${X(b)}`).join(' '),class:'cl'});
+  centerline(33,[[-16,11],[35,38],[489,493],[589,616]]);
+  centerline(195,[[-16,11],[427,431],[589,616]]);
+ }
  return {X:X,Y:Y}}
 
 /* =================== SHEET 1 · ARCHITECTURE =================== */
-begin('sh1');
-notes([[1,'TITLE SLOT FLEXES (MIN-WIDTH 0) AND WRAPS. HEADER GROWS PAST H1.'],[2,'BODY WELL INSET S6 FROM CONTAINER. WELL RADIUS R2 = R1 − B − S6 (DERIVED).'],[3,'TRAIL AND ACTION SLOTS HUG THEIR CONTENT AND NEVER SHRINK.'],[4,'META SLOT WRAPS BEFORE THE ACTION MOVES.'],[5,'DO NOT CLIP THE SHADOW: KEEP E1 ABOVE, E2 EACH SIDE, E3 BELOW.'],[6,'WIDTH W BETWEEN 420 MIN AND 680 MAX. HEIGHT HUGS CONTENT.'],[7,'ACTION HIT AREA 44 MIN ON TOUCH LAYOUTS (H3 DRAWN).']]);
+begin('sheet');
+notes([[1,'TITLE SLOT FLEXES (MIN-WIDTH 0) AND WRAPS. HEADER GROWS PAST H1.'],[2,'BODY WELL INSET S6 FROM CONTAINER. WELL RADIUS R2 = R1 − B − S6 (DERIVED).'],[3,'TRAIL AND ACTION SLOTS HUG THEIR CONTENT AND NEVER SHRINK.'],[4,'META SLOT WRAPS BEFORE THE ACTION MOVES.'],[5,'DO NOT CLIP THE SHADOW: KEEP E1 ABOVE, E2 EACH SIDE, E3 BELOW.'],[6,'WIDTH W BETWEEN 420 MIN AND 680 MAX. HEIGHT HUGS CONTENT.'],[7,'T1 IS THE SPECIMEN TOUCH GOAL. H3 IS THE DRAWN ACTION.']]);
 {const k=1.1,PX=660,PY=290;const {X,Y}=cardPlan(PX,PY,k);
  nb(X(474),Y(33),1);nb(X(575),Y(33),3);nb(X(412),Y(195),4);nb(X(560),Y(195),3);nb(X(574),Y(195),7);
  const ty=Y(-30);dimH(X(1),X(15),ty,Y(0),Y(25),'S1',{dx:-9});dimH(X(15),X(31),ty,null,Y(25),'Z1',{dy:-12});dimH(X(31),X(39),ty,null,Y(23),'S5',{dx:9});dimH(X(39),X(485),ty,null,Y(23),'FLEX','dts');
@@ -207,21 +220,26 @@ notes([[1,'TITLE SLOT FLEXES (MIN-WIDTH 0) AND WRAPS. HEADER GROWS PAST H1.'],[2
  g=G(gap);R2(g,16,48,568,H-32,16,'hs',{fill:HAT});
  g=G(gap*2);R2(g,0,0,600,H,16,'obj');L2(g,1,65,599,65,'ph');L2(g,1,163,599,163,'ph');
  g=G(gap*3);R2(g,5,65,590,98,11,'well');R2(g,497,22,88,22,10,'hug');
- g=G(gap*4);R2(g,15,25,16,16,0,'thin');R2(g,39,23,446,20,2,'slot');R2(g,18,78,564,40,2,'slot');R2(g,18,130,564,20,2,'slot');R2(g,15,179,408,32,2,'slot');R2(g,435,177,150,36,18,'hug');
+ g=G(gap*4);R2(g,15,25,16,16,0,'thin');L2(g,15,25,31,41,'thin');L2(g,31,25,15,41,'thin');R2(g,39,23,446,20,2,'slot');R2(g,18,78,564,40,2,'slot');R2(g,18,130,564,20,2,'slot');R2(g,15,179,408,32,2,'slot');R2(g,435,177,150,36,18,'hug');
  const LX=225;
  [[0,[-20,H+20],'L0 · Canvas','Page background'],[gap,[16,H+16],'L1 · Shadow','Footprint · Y · BL · SP'],[gap*2,[0,H],'L2 · Container','R1 · B · header / body / footer'],[gap*3,[5,163],'L3 · Inset surfaces','Well R2 · trail R3'],[gap*4,[15,211],'L4 · Slots','Title · content · meta · action']].forEach(([z,[x,y],t,st])=>{
   const p1=P(x,y,z);mk('circle',{cx:p1[0],cy:p1[1],r:1.8,class:'dot'});mk('polyline',{points:p1[0]+','+p1[1]+' '+(LX+10)+','+p1[1]+' '+LX+','+p1[1],class:'lead'});
   tx(LX-4,p1[1]-2,t,'vt',{'text-anchor':'end'});tx(LX-4,p1[1]+11,st,'dts',{'text-anchor':'end'})});
  title(410,TY+150,'Exploded view','Axonometric · z gaps not to scale');}
-/* Detail C · nested corner 4.5:1 (sheet 1) */
-{const K=4.5,CX=670,CY=880;const P=(u,v)=>[CX+u*K,CY-v*K];
- const arc=(o,r)=>{const a1=P(o,36),a2=P(o,16),a3=P(16,o),a4=P(36,o);return 'M'+a1+' L'+a2+' A'+r*K+' '+r*K+' 0 0 0 '+a3+' L'+a4};
- mk('path',{d:arc(0,16),class:'obj',fill:'none'});mk('path',{d:arc(1,15),class:'thin'});mk('path',{d:arc(5,11),class:'thin'});
- const cc=P(16,16);mk('path',{d:'M'+(cc[0]-8)+','+cc[1]+' h16 M'+cc[0]+','+(cc[1]-8)+' v16',class:'thin'});
- [[16,'R1',205],[11,'R2',250]].forEach(([r,l,dg],i)=>{const a=dg*Math.PI/180,ex=cc[0]+r*K*Math.cos(a),ey=cc[1]-r*K*Math.sin(a);mk('line',{x1:cc[0],y1:cc[1],x2:ex,y2:ey,class:'dl','marker-end':A});tx(i?(cc[0]+ex)/2+8:(cc[0]+ex)/2-6,i?(cc[1]+ey)/2+2:(cc[1]+ey)/2-6,l,'dt',{'text-anchor':i?'start':'end'})});
- dimH(P(0,0)[0],P(1,0)[0],P(0,32)[1],P(0,36)[1],P(1,36)[1],'B',{dx:-10});dimH(P(1,0)[0],P(5,0)[0],P(0,32)[1],null,P(5,36)[1],'S6',{dx:12});
- tx(cc[0]+12,cc[1]-12,'SHARED CENTER','dts');tx(P(10,30)[0],P(10,30)[1],'R2 = R1 − B − S6','dt');
- title(CX+81,CY+30,'Detail C · nested corner','Scale 4.5:1');}
+/* Detail C follows the actual side wall beside the inset well. */
+{
+  const k=4.5, x=u=>670+u*k, y=v=>880+(v-32)*k;
+  for (const edge of [0,1]) mk('line',{x1:x(edge),y1:y(-3),x2:x(edge),y2:y(33),class:'thin'});
+  mk('path',{d:`M${x(5)} ${y(33)} V${y(11)} A${11*k} ${11*k} 0 0 1 ${x(16)} ${y(0)} H${x(37)}`,class:'thin'});
+  const centerX=x(16),centerY=y(11),arm=11*k/Math.SQRT2;
+  mk('path',{d:`M${centerX-5} ${centerY}h10 M${centerX} ${centerY-5}v10`,class:'cl'});
+  mk('line',{x1:centerX,y1:centerY,x2:centerX-arm,y2:centerY-arm,class:'dl','marker-end':A});
+  tx(centerX+7,centerY+4,'R2','dt');
+  dimH(x(0),x(1),y(37),y(33),y(33),'B',{below:true,dx:-12});
+  dimH(x(1),x(5),y(37),null,y(33),'S6',{below:true,dx:14});
+  tx(x(14),y(25),'R2 = R1 − B − S6','dt');
+  title(x(18),y(46),'Detail C · side wall and well','Scale 4.5:1 · upper left of body');
+}
 /* Radius details 3:1 */
 {const q=2.4,y0=790,items=[['R1','Container',16],['R2','Well',11],['R3','Trail slot',10],['R4','Pill (h = H3)',18]];
  items.forEach(([c,n,r],i)=>{const x0=950+i*108,L=30;const P=(u,v)=>[x0+u*q,y0-v*q];

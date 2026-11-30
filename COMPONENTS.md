@@ -48,6 +48,7 @@ For rolling numeric readouts, see [Number Animation](content/docs/number-animati
 
 For removable tags, animated counts, dots, and interactive labels, see [Badge](content/docs/badge.mdx#api).
 Badge text uses Morph’s measured `current` sizing for smooth width changes, including custom button and link roots.
+The built-in dot and a direct `BadgeDot` both center on the first line of a wrapping label.
 For inline messages with titles, descriptions, and controlled dismissal, see [Alert](content/docs/alert.mdx#api).
 
 For custom application frames, see [Sidebar Layout's header slots](content/docs/sidebar-layout.mdx#api).
@@ -64,6 +65,8 @@ For an application menu bar whose menus reuse every Dropdown Menu row, with a sl
 For notification counts, status dots, and actions that replace badges on hover, see
 [Sidebar's badge and action composition](content/docs/sidebar.mdx#menu-badges-and-actions).
 Sidebar also closes mobile navigation after ordinary links and supports configurable, scoped shortcuts.
+For actions over selected text, [Selection Toolbar](content/docs/selection-toolbar.mdx#api) wraps controls at its viewport width cap. Use a flex wrapper to keep a separator with the following action.
+For document heading navigation, see [Table of Contents](content/docs/table-of-contents.mdx#api) and [Table of Contents Lines](content/docs/table-of-contents-lines.mdx#api). Both follow the document's text direction, and line-based rows grow to fit wrapped titles.
 For externally controlled feedback, errors held by hover or keyboard focus, and manual action resets, see [Action Button](content/docs/action-button.mdx#api).
 For the same feedback controls around a persistent on/off state, see [Action Toggle](content/docs/action-toggle.mdx#api).
 For independent icon/background fills, custom rendering, and state-aware styling, see [Toggle](content/docs/toggle.mdx#api).

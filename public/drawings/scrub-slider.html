@@ -62,12 +62,23 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
 @media(max-width:760px){.wrap{padding:12px}.tb{grid-template-columns:1fr 1fr}.tb .big{grid-column:1/-1;grid-row:auto}.tb .notes{grid-template-columns:1fr;gap:0}.tb .figs{grid-template-columns:repeat(2,1fr);gap:16px}.figs>div:nth-child(odd){border-left:0;padding-left:0}h1{font-size:32px}.foot{flex-wrap:wrap}}
 @media print{@page{size:A3 landscape;margin:8mm}body{background:#fff}.wrap{max-width:none;padding:0}.tb{margin-bottom:8px}.scroll{overflow:visible}svg{min-width:0}.foot{padding-top:6px}.tb>div{padding:8px 12px}.tb .figs{padding:8px 12px}.tb .notes{line-height:1.6}h1{font-size:32px}}
 </style>
+<style>
+@media print {
+  @page { size: A3 landscape; margin: 8mm }
+  body { margin: 0; background: white }
+  .wrap { box-sizing: border-box; display: flex; flex-direction: column; height: 279mm; max-width: none; padding: 0 }
+  .wrap > .tb, .wrap > .foot { flex: none }
+  .wrap > .scroll { flex: 1; min-height: 0; width: 100% !important; height: auto !important; overflow: visible; box-shadow: none }
+  .scroll .ground, .scroll .dw-cam { height: 100% }
+  .wrap #sheet { display: block; width: 100%; min-width: 0; height: 100% }
+}
+</style>
 </head>
 <body><main class="wrap">
 <header class="tb">
  <div class="big"><div><div class="lbl">UI component · dimensional drawing</div><h1>Scrub slider</h1></div><div class="v scope">Card and inline rulers, lens geometry, controls and layers.<br>Sliding or fixed indicator; two sizes; three surface variants.</div></div>
  <div><div class="lbl">Dwg no.</div><div class="v">UI-SCRUB-001</div></div>
- <div><div class="lbl">Rev</div><div class="v">A · 2026-11-14</div></div>
+ <div><div class="lbl">Rev</div><div class="v">D · 2026-12-01</div></div>
  <div><div class="lbl">Sheets</div><div class="v">1 of 1</div></div>
  <div><div class="lbl">Units</div><div class="v">CSS px · root 16 px</div></div>
  <div><div class="lbl">Scale</div><div class="v">As noted · do not scale</div></div>
@@ -76,7 +87,7 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
  <div class="figs"><div><div class="lbl">W · root width</div><div class="v">FILL</div></div><div><div class="lbl">H1 · card · sm / md</div><div class="v">48 / 60</div></div><div><div class="lbl">H2 · inline · sm / md</div><div class="v">24 / 28</div></div><div><div class="lbl">S7 · tick pitch · sm / md</div><div class="v">5 / 6</div></div><div><div class="lbl">S8 · lens reach</div><div class="v">5·s7</div></div><div><div class="lbl">H3 · ruler · sm / md</div><div class="v">14 / 16</div></div><div><div class="lbl">R1 · card · sm / md</div><div class="v">10 / 14</div></div></div>
 </header>
 <div class="scroll"><svg id="sheet" viewBox="0 0 1700 1060" role="img" aria-labelledby="drawing-title drawing-desc"></svg></div>
-<footer class="foot"><span>2026-11-14 &nbsp;|&nbsp; UI component reference</span><span>Scrub slider, architecture &nbsp;|&nbsp; 1</span></footer>
+<footer class="foot"><span>2026-12-01 &nbsp;|&nbsp; UI component reference</span><span>Scrub slider, architecture &nbsp;|&nbsp; 1</span></footer>
 </main>
 <script>
 (()=>{
@@ -113,11 +124,26 @@ function stepperChevron(x,y,size,direction){
   mk('path',{d,transform,class:'stepper-chevron',fill:'none',stroke:'var(--ink2)','stroke-width':2,'stroke-linecap':'round','stroke-linejoin':'round'});
 }
 function hatch(x,y,w,h){return mk('rect',{x,y,width:w,height:h,fill:HAT,class:'hs'})}
-function ruler(x,y,w,k=1,active=true,small=false){
-const pitch=small?5:6,rh=small?14:16,heights=small?[3,5,7]:[4,6,8],peak=small?9:10;
-for(let j=0;j<=Math.floor(w/(pitch*k));j++){const d=j*pitch-w/(2*k),rest=heights[j%10===0?2:j%5===0?1:0];const lens=active&&Math.abs(d)<5*pitch?.5*(1+Math.cos(Math.PI*d/(5*pitch))):0;const ht=rest+lens*(peak-rest);rr(x+j*pitch*k-.5*k,y+(rh-ht)*k,k,ht*k,0,'hug')}
-if(active)rr(x+w/2-k,y,2*k,rh*k,k,'obj');}
-function content(x,y,k,active){const cy=(active?21:30),base=cy-10;rr(x+16*k,y+base*k,135*k,20*k,0,'slot');slotLabel(x+16*k,y+base*k,135*k,20*k,'LABEL SLOT · FLEX');
+const selectedTick=50; // Specimen: min 0, max 100, step 1.
+const rulerLevel=tick=>tick%10===0?2:tick%5===0?1:0;
+function ruler(x,y,w,k=1,active=true,small=false,layout='card'){
+ const pitch=small?5:6, height=small?14:16, levels=small?[3,5,7]:[4,6,8];
+ const restInk=[.14,.22,.32], peak=small?9:10;
+ const fade=(layout==='inline'?12:32)*k;
+ const step=pitch*k, offset=selectedTick-w/2/step;
+ for(let tickIndex=Math.max(0,Math.ceil(offset));tickIndex<=Math.min(100,Math.floor(offset+w/step));tickIndex++){
+   const tickX=w/2+(tickIndex-selectedTick)*step, level=rulerLevel(tickIndex);
+   const distance=Math.abs(tickX-w/2)/(5*pitch*k);
+   const lens=active && distance<1 ? .5*(1+Math.cos(Math.PI*distance)) : 0;
+   const tickHeight=(levels[level]+lens*(peak-levels[level]))*k;
+   const edge=Math.min(1,tickX/fade,(w-tickX)/fade);
+   const ink=(restInk[level]+lens*(.46-restInk[level]))*(active?1:.55);
+   const tick=mk('g',{opacity:edge*ink});
+   mk('rect',{x:x+tickX-.5*k,y:y+height*k-tickHeight,width:k,height:tickHeight,class:'dot'},tick);
+ }
+ if(active)rr(x+w/2-k,y,2*k,height*k,k,'obj');
+}
+function content(x,y,k,active){const cy=(active?21:30),base=cy-10;rr(x+16*k,y+base*k,135*k,20*k,0,'slot');slotLabel(x+16*k,y+base*k,135*k,20*k,'LABEL SLOT · HUG');
 for(const [xx,direction] of [[260,'left'],[348,'right']]){rr(x+xx*k,y+base*k,20*k,20*k,5*k,'hug');stepperChevron(x+(xx+3)*k,y+(base+3)*k,14*k,direction)}
 rr(x+284*k,y+base*k,60*k,20*k,0,'slot');slotLabel(x+284*k,y+base*k,60*k,20*k,'VALUE + UNIT');}
 function card(x,y,k,active,labels){rr(x,y,384*k,60*k,14*k,'obj');content(x,y,k,active);ruler(x+16*k,y+38*k,352*k,k,active)}
@@ -141,6 +167,7 @@ const PX=560,PY=180,K=1.5,W=384,H=60;
 card(PX,PY,K,true,true);
 section('dims');
 dimH(PX,PX+W*K,130,PY,PY,'W · FILL');
+dimH(PX+151*K,PX+260*K,157,PY+11*K,PY+11*K,'S11 + FREE SPACE');
 dimV(PY,PY+H*K,PX-30,PX,PX,'H1');
 dimH(PX,PX+16*K,307,PY+H*K,PY+H*K,'S1',{dx:-12,dy:12});
 dimH(PX+16*K,PX+368*K,307,PY+H*K,PY+H*K,'WR = W − 2·S1');
@@ -150,26 +177,39 @@ dimV(PY+54*K,PY+60*K,1178,1136,1136,'S3',{side:'r'});
 rad(PX+W*K,PY,14*K,'tr','R1',24);nb(545,196,1);nb(545,246,2);
 line(PX-10,PY+30*K,PX+W*K+10,PY+30*K,'cl');
 detailRef(PX+192*K,PY+48*K,21,'DETAIL A',1040,357);detailRef(PX+W*K-34,PY+26,17,'DETAIL B',PX+W*K+9,PY+28);
-lines(590,348,['CONTENT CENTRE: H1 ÷ 2 − S2; RULER BASELINE: H1 − S3.', 'LABEL / VALUE WIDTHS FOLLOW CONTENT; NO TEXT WIDTH IS SPECIFIED.']);
+lines(590,348,['CONTENT CENTRE: H1 ÷ 2 − S2; RULER BASELINE: H1 − S3.', 'SPECIMEN: 0–100 AT STEP 1; SELECTED TICK 50 AT RULER CENTRE.']);
 section('detail');
 title(854,398,'DETAIL A · TICK LENS','SCALE 5:1 · MD · ACTIVE INDICATOR AT CENTRE');
 const lx=620,ly=506,ls=5,centre=830;
 line(lx-15,ly,lx+440,ly,'cl');
-for(let i=-7;i<=7;i++){const x=centre+i*30;const level=i%10===0?2:i%5===0?1:0;const rest=[4,6,8][level];const lens=Math.abs(i)>=5?0:.5*(1+Math.cos(Math.PI*Math.abs(i)/5));const h=rest+lens*(10-rest);rr(x-2.5,ly-h*ls,5,h*ls,0,'hug')}
+for(let i=-7;i<=7;i++){const x=centre+i*30;const level=rulerLevel(selectedTick+i);const rest=[4,6,8][level];const lens=Math.abs(i)>=5?0:.5*(1+Math.cos(Math.PI*Math.abs(i)/5));const h=rest+lens*(10-rest);rr(x-2.5,ly-h*ls,5,h*ls,0,'hug')}
 rr(centre-5,ly-80,10,80,5,'obj');
 line(centre,ly-100,centre,ly+17,'cl');
 dimH(centre-150,centre,540,ly,ly,'S8 = 5·S7');dimH(centre,centre+150,540,ly,ly,'S8');
 dimH(centre+150,centre+180,570,ly,ly,'S7');dimV(ly-80,ly,1115,centre+5,centre+5,'H3');
-callout(centre-2.5,ly-40,740,445,'B2',-1);callout(centre-150,ly-30,680,434,'H4 / H5 / H6',-1);
-{const _p=sv;sv=mk('g',{opacity:.5},_p);lines(590,602,['L(d) = ½·(1 + cos(π·|d| / S8)) WHEN |d| < S8; ELSE 0.', 'TICK HEIGHT = REST + L·(H7 − REST). POSITION = (TICK − OFFSET)·S7.'],'dt',18);sv=_p;}nb(1160,461,3);
+callout(centre-2.5,ly-40,740,445,'B2',-1);callout(centre-150,ly-30,680,434,'H5',-1);
+const stripX=1034, stripY=570, stripScale=2.5;
+tx(1109,538,'RESTING TICKS · 2.5:1','dts',{'text-anchor':'middle'});
+for(let index=0;index<=10;index++){
+  const h=index%10===0?8:index%5===0?6:4, x=stripX+index*6*stripScale;
+  rr(x-stripScale/2,stripY-h*stripScale,stripScale,h*stripScale,0,'hug');
+}
+for(const [index,code] of [[0,'H6'],[5,'H5'],[8,'H4']]){
+  tx(stripX+index*6*stripScale,stripY+15,code,'dts',{'text-anchor':'middle'});
+}
+lines(590,602,['L(d) = ½·(1 + cos(π·|d| / S8)) WHEN |d| < S8; ELSE 0.', 'TICK HEIGHT = REST + L·(H7 − REST). POSITION = (TICK − OFFSET)·S7.'],'dt',18);nb(1160,461,3);
 section('shadow');
-title(256,327,'SHADOW ENVELOPE','LIGHT / OUTLINE-GHOST · NOMINAL EXTENTS');
-hatch(150,355,220,41);rr(150,355,220,41,9,'env');rr(154,357,212,33,8,'obj');slotLabel(154,357,212,33,'ROOT FOOTPRINT · SHORTENED');
-callout(150,375,112,376,'E2',-1);callout(260,355,330,347,'E1',1);callout(300,396,340,402,'E3',1);
+title(273,327,'SHADOW AND KEYBOARD FOCUS','LIGHT OUTLINE-GHOST CARD · FOCUSED INLINE ROOT');
+hatch(108,355,176,41);rr(108,355,176,41,9,'env');rr(112,357,168,33,8,'obj');
+slotLabel(112,357,168,33,'SHORTENED ROOT');
+callout(108,375,93,376,'E2',-1);callout(202,355,227,347,'E1',1);callout(226,396,239,402,'E3',1);
+rr(355,356,109,32,9,'hug');rr(357,358,105,28,7,'obj');
+slotLabel(357,358,105,28,'INLINE · MD');
+callout(463,372,480,358,'F1',1);
 section('layers');
 title(290,421,'EXPLODED AXONOMETRIC','PROPORTIONAL · VERTICAL SEPARATION NOT A CSS VALUE');
-const layerData=[['CANVAS',0],['OPTIONAL EDGE SHADOW',38],['ROOT SURFACE / CLIP',76],['RULER + INDICATOR',114],['CONTENT / CONTROLS',152],['RANGE INPUT / FOCUS',190]];
-for(const [label,z] of layerData){const g=mk('g',{'data-lift':z,transform:`matrix(.76,.14,-.28,.5,260,${750-z})`});
+const layerData=[['CANVAS',0,-12,30],['OPTIONAL EDGE SHADOW',38,-1,30],['ROOT SURFACE / CLIP',76,0,30],['RULER + INDICATOR',114,16,46],['CONTENT / CONTROLS',152,16,21],['RANGE INPUT / FOCUS',190,0,30]];
+for(const [label,z,x,y] of layerData){const g=mk('g',{'data-lift':z,transform:`matrix(.76,.14,-.28,.5,260,${750-z})`});
  const save=sv;sv=g;
  if(z===0)rr(-12,-12,408,84,0,'slot');
  if(z===38){rr(-1,-1,386,62,15,'env');}
@@ -178,22 +218,44 @@ for(const [label,z] of layerData){const g=mk('g',{'data-lift':z,transform:`matri
  if(z===152)content(0,0,1,true);
  if(z===190)rr(0,0,384,60,0,'slot');
  sv=save;[...g.querySelectorAll(':not(.stepper-chevron)')].forEach(e=>e.setAttribute('vector-effect','non-scaling-stroke'));
- const yy=750-z+30;line(185,yy,243,yy,'lead');tx(179,yy-3,label,'dts',{'text-anchor':'end'});
+ const endX=260+.76*x-.28*y,endY=750-z+.14*x+.5*y;
+ line(185,endY,endX,endY,'lead');tx(179,endY+4,label,'dts',{'text-anchor':'end'});
 }
 lines(50,836,['LAYER GAPS ARE EXPLANATORY; NO SCRIM OR PORTAL.', 'RANGE INPUT IS INVISIBLE; POINTERS BELONG TO ROOT.', 'OUTLINE-GHOST ADDS SHADOW; CARD ADDS FILL; PLAIN ADDS NEITHER.']);nb(57,892,5);
 section('inline');
 title(851,669,'INLINE / FIXED INDICATOR','SCALE 1.5:1 · SM · NO CHEVRONS · W IS CALLER-SET');
 const ix=630,iy=704,iw=228;
-rr(ix,iy,iw,36,10.5,'slot');ruler(ix,iy+7.5,168,1.5,false,true);rr(ix+82.5,iy+18,3,10.5,1.5,'obj');rr(ix+180,iy+3,48,30,0,'slot');slotLabel(ix+180,iy+3,48,30,'VALUE');
+rr(ix,iy,iw,36,10.5,'slot');ruler(ix,iy+7.5,168,1.5,false,true,'inline');rr(ix+82.5,iy+18,3,10.5,1.5,'obj');rr(ix+180,iy+3,48,30,0,'slot');slotLabel(ix+180,iy+3,48,30,'VALUE');
 dimH(ix,ix+168,771,iy+36,iy+36,'FLEX');dimH(ix+168,ix+180,771,iy+36,iy+36,'S6',{dy:14});dimH(ix+180,ix+228,771,iy+36,iy+36,'MIN W2');dimV(iy,iy+36,ix-30,ix,ix,'H2');
-lines(905,716,['RULER = FLEX', 'VALUE = HUG, MIN W2', 'INLINE GAP = S6', 'LABEL = SR-ONLY'],'dts',17);nb(1160,718,6);
+lines(905,716,['RULER = FLEX', 'VALUE = HUG, MIN W2', 'INLINE GAP = S6', 'SELECTED TICK AT CENTRE', 'LABEL = SR-ONLY', 'S10 = 12 PX EACH END'],'dts',17);nb(1160,718,6);
 section('details2');
-title(790,837,'DETAIL B · STEPPER','SCALE 4:1 · MD');
-rr(703,868,80,80,20,'hug');rr(715,880,56,56,0,'slot');stepperChevron(715,880,56,'right');dimH(703,783,965,948,948,'Z1');dimV(868,948,678,703,703,'Z1');callout(715,880,650,854,'I1',-1);rad(783,868,20,'tr','R3',18);
-lines(825,892,['ICON INSET = (Z1 − I1) ÷ 2', 'OPTIONAL PAIR; GAP S4 TO VALUE.', 'BUTTON HIT = Z1 × Z1.', 'THE STEPPER HAS ITS OWN HIT AREA; SEE T1.'],'dts',20);
+title(735,837,'DETAIL B · STEPPER','SCALE 4:1 · MD');
+rr(703,868,80,80,20,'hug');rr(715,880,56,56,0,'slot');stepperChevron(715,880,56,'right');dimH(703,783,965,948,948,'Z1');dimV(868,948,678,703,703,'Z1');callout(715,880,650,854,'I1',-1);rad(783,948,20,'br','R3',12);
+title(1022,837,'EDITING · CARD','SCALE 1:1 · DIRECT NUMERIC ENTRY');
+const editX=867,editY=871,editW=310;
+rr(editX,editY,editW,60,14,'obj');rr(editX+16,editY+20,77,20,0,'slot');
+slotLabel(editX+16,editY+20,77,20,'LABEL · HUG');
+for(const [offset,dir] of [[120,'left'],[274,'right']]){
+ const parent=sv;sv=mk('g',{opacity:.25},parent);
+ rr(editX+offset,editY+20,20,20,5,'hug');stepperChevron(editX+offset+3,editY+23,14,dir);
+ sv=parent;
+}
+rr(editX+144,editY+20,83,20,0,'slot');slotLabel(editX+144,editY+20,83,20,'EDIT SLOT');
+line(editX+219,editY+23,editX+219,editY+37,'thin');
+rr(editX+229,editY+20,41,20,0,'slot');slotLabel(editX+229,editY+20,41,20,'UNIT');
+lines(editX,955,['CLICK CARD / INLINE VALUE TO EDIT; UNIT STAYS.',
+ 'OPTIONAL STEPPERS DIM AND IGNORE POINTERS.', 'INLINE RULER SCRUBS ON PRESS.'],'dts',14);
 section('edge');
-title(268,947,'EDGE / FADE MAP','SCALE 0.9:1 · RULER FOOTPRINT');
-rr(90,969,316.8,22,0,'slot');hatch(90,969,36,22);hatch(370.8,969,36,22);dimH(90,126,1015,991,991,'S9');dimH(370.8,406.8,1015,991,991,'S9');tx(249,985,'FIXED MODE: NO EDGE SCROLL','sl',{'text-anchor':'middle'});nb(438,980,4);
+title(249,914,'POINTER ZONES AND TICK FADE','SCALE 0.9:1 · MD CARD · WR = 352');
+const mapX=90,mapWidth=352*.9,mapRight=mapX+mapWidth;
+const zone=40*.9,fade=32*.9;
+rr(mapX,963,mapWidth,19,0,'slot');
+hatch(mapX,963,zone,19); hatch(mapRight-zone,963,zone,19);
+dimH(mapX,mapX+zone,950,963,963,'S9'); dimH(mapRight-zone,mapRight,950,963,963,'S9');
+tx(mapX+mapWidth/2,976,'EDGE SCROLL · SLIDING INDICATOR','sl',{'text-anchor':'middle'});nb(438,974,4);
+ruler(mapX,991,mapWidth,.9,true);
+dimH(mapX,mapX+fade,1025,1006,1006,'S10'); dimH(mapRight-fade,mapRight,1025,1006,1006,'S10');
+tx(mapX+mapWidth/2,1025,'TICK FADE · BOTH INDICATORS','sl',{'text-anchor':'middle'});
 section('tables');
 let yy=66,xx=1240;
 yy=table(xx,yy,'SPACING · SM / MD',[
@@ -203,10 +265,10 @@ yy=table(xx,yy,'SIZE / DERIVED GEOMETRY · SM / MD',[
 ['W','root width','FILL; measured demo: 384'],['WR','card ruler width','W − 2·S1 = 352 at md demo'],['W2','inline value min','32'],['H1','card height','48 / 60'],['H2','inline height','24 / 28'],['H3','ruler / active head','14 / 16'],['H4','minor tick rest','3 / 4'],['H5','fifth tick rest','5 / 6'],['H6','tenth tick rest','7 / 8'],['H7','lens peak','9 / 10'],['Z1','Stepper side · SM/MD','16 / 20'],['I1','stepper icon box','12 / 14'],['B1','tick width','1'],['B2','indicator width','2'],['T1','Stepper hit · SM/MD','16 × 16 / 20 × 20'],['B','layout border','0; edge is shadow']
 ]);
 yy=table(xx,yy,'RADIUS / SHADOW · offset / blur / spread',[
-['R1','card radius','10 / 14 (sm / md)'],['R2','inline radius','7'],['R3','stepper radius','5'],['R4','head radius','B2 ÷ 2 = 1'],['SH0','Ring','0 / 0 / 1 · Y / BL / SP'],['SH1','Lift','1 / 2 / −1'],['SH2','Ambient','2 / 4 / 0'],['E1','nominal top extent','max(BL+SP−Y) = 2'],['E2','nominal side extent','max(BL+SP) = 4'],['E3','nominal bottom','max(BL+SP+Y) = 6']
+['R1','card radius','10 / 14 (sm / md)'],['R2','inline radius','7'],['R3','stepper radius','5'],['R4','head radius','B2 ÷ 2 = 1'],['F1','keyboard ring outset','2 on root; card and inline'],['SH0','Ring','0 / 0 / 1 · Y / BL / SP'],['SH1','Lift','1 / 2 / −1'],['SH2','Ambient','2 / 4 / 0'],['E1','nominal top extent','max(BL+SP−Y) = 2'],['E2','nominal side extent','max(BL+SP) = 4'],['E3','nominal bottom','max(BL+SP+Y) = 6']
 ]);
 yy=table(xx,yy,'STATE / TIMING',[
-['D1','drag threshold','3 px'],['D2','ruler rise / blur','4 px / 2 px'],['D3','hover / active tick layer','55% / 100% opacity'],['D4','rest head height','H3 ÷ 2 = 7 / 8 (sm / md)'],['D5','fast / slow duration','150 / 300 ms; reduced: 1 ms'],['D6','nudge preview','1000 ms'],['D7','edge speed','30·depth²·min(1+1.5t,8) ticks/s']
+['D1','drag threshold','3 px from card / value; inline ruler: 0'],['D2','ruler rise / blur','4 px / 2 px'],['D3','hover / active tick layer','55% / 100% opacity'],['D4','rest head height','H3 ÷ 2 = 7 / 8 (sm / md)'],['D5','fast / slow duration','150 / 300 ms; reduced: 1 ms'],['D6','nudge preview','1000 ms'],['D7','edge speed','30·depth²·min(1+1.5t,8) ticks/s']
 ]);
 section('source');
 lines(590,1005,['SOURCE: SCRUB-SLIDER.TSX / .VARIANTS.TS / -GEOMETRY.TS + GLOBAL TOKENS.', 'MEASURED: 1800 PX VIEWPORT · LIGHT · 16 PX ROOT · FONTS READY.'],'source',15);

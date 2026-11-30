@@ -24,6 +24,9 @@ controls switch between content panels. Direct `Button` children default to
 other components receive the joining classes but must forward them to their button and set
 their own variant, size, shape, and press behavior.
 
+Grouped buttons use their own boxes for hit testing. At the 1px join, the later control owns
+the overlap at rest. Keyboard focus can raise the earlier control and give it that shared pixel.
+
 ## Fields
 
 Fields can join the group alongside Buttons: `Input`, `Select`, `AlignedSelect`,

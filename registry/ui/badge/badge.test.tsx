@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { CircleX, Hash, Star } from "lucide-react";
-import { Badge, BadgeIconsProvider } from "./badge";
+import { Badge, BadgeDot, BadgeIconsProvider } from "./badge";
 
 describe("Badge", () => {
   it("defaults to the small size", () => {
@@ -76,6 +76,28 @@ describe("Badge", () => {
     // one line tall.
     expect(badge).toHaveClass("items-start");
     expect(badge.querySelector("[aria-hidden]")).toHaveClass("h-[1lh]");
+  });
+
+  it("uses the same first-line alignment for automatic and composed dots", () => {
+    render(
+      <>
+        <Badge data-testid="automatic" size="lg" wrap dot>Automatic dot</Badge>
+        <Badge data-testid="composed" size="lg" wrap><BadgeDot />Composed dot</Badge>
+      </>,
+    );
+
+    const automatic = screen.getByTestId("automatic");
+    const composed = screen.getByTestId("composed");
+    const automaticDot = automatic.querySelector('[data-slot="badge-dot"]');
+    const composedDot = composed.querySelector('[data-slot="badge-dot"]');
+    expect(automatic).toHaveAttribute("data-wrap");
+    expect(composedDot?.parentElement).toBe(composed);
+    expect(composedDot).toHaveClass(
+      "size-(--badge-dot-size)",
+      "group-data-[size=lg]/badge:[--badge-dot-size:--spacing(2)]",
+      "group-data-[wrap]/badge:mt-[calc((1lh_-_var(--badge-dot-size))/2)]",
+    );
+    expect(automaticDot?.className).toBe(composedDot?.className);
   });
 
   it("supports a pill shape alongside the current rounded shape", () => {

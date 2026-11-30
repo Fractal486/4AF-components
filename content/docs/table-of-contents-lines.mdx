@@ -14,9 +14,14 @@ Compact heading navigation drawn as lines. Pass `items` in document order as
 `level` defaults to `2` and controls indentation. It does not discover headings for you.
 
 Each heading gets a line, with two shorter lines between consecutive headings. The active
-heading's line extends and darkens, as does a hovered or keyboard-focused one. During ordinary
+heading's line extends and darkens, as does a hovered or keyboard-focused one. When labels
+are visible, the highlighted label shifts 4px toward inline end. During ordinary
 scrolling, the active entry is the last heading whose top has passed the scroll viewport's top
 edge, or the first item before any heading has passed it.
+
+Rows start at 28px high and grow to contain wrapped labels. The primary rule aligns with the
+first line of the label. The two shorter rules sit below the label at the next heading's
+indent. Indentation, rule clipping, and label motion follow the document's writing direction.
 
 Clicking scrolls smoothly, or without smooth motion under reduced motion, and keeps the clicked
 entry active until scrolling resumes. Clicking does not update the URL fragment or move focus
@@ -30,8 +35,8 @@ as scrolling reaches or leaves that end. The nav carries `data-overflow-top` and
 `data-overflow-bottom` while each edge has more.
 
 `labels="hover"` hides the headings until the list is hovered or keyboard-focused, leaving only
-the lines; `always` (default) shows them. On devices with a coarse primary pointer the headings
-always show.
+the lines. Revealing the list can show a resting label beside its 24px rule.
+`always` (default) shows the labels. On devices with a coarse primary pointer the labels always show.
 
 `rootRef` is the document's scroll root. Pass it when the article scrolls inside a container
 rather than the page.

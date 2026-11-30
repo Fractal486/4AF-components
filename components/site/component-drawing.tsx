@@ -46,12 +46,8 @@ export function ComponentDrawing({ title, svg, sheetUrl, filmUrl, filmBorder }: 
       >
         <span className="relative block aspect-[1660/1020]" style={{ width: `${PREVIEW_BORDER * 100}%` }}>
           {filmUrl && !reduceMotion ? (
-            <Film key={filmUrl} src={filmUrl} border={filmBorder ?? DEFAULT_FILM_BORDER} />
-          ) : (
-            <span className="absolute top-1/2 left-1/2 block -translate-1/2" style={{ width: `${100 / SHEET_BORDER}%` }}>
-              <Sheet svg={svg} />
-            </span>
-          )}
+            <Film key={filmUrl} src={filmUrl} border={filmBorder ?? DEFAULT_FILM_BORDER} svg={svg} />
+          ) : <SheetPreview svg={svg} />}
         </span>
       </DialogTrigger>
       <DialogPortal>
@@ -93,6 +89,14 @@ function Sheet({ svg }: { svg: string }) {
       // Generated from our own sheet by scripts/build-drawings.mjs.
       dangerouslySetInnerHTML={{ __html: svg }}
     />
+  );
+}
+
+function SheetPreview({ svg }: { svg: string }) {
+  return (
+    <span className="absolute top-1/2 left-1/2 block -translate-1/2" style={{ width: `${100 / SHEET_BORDER}%` }}>
+      <Sheet svg={svg} />
+    </span>
   );
 }
 
@@ -148,8 +152,9 @@ function SheetLink({ href }: { href: string }) {
 }
 
 /** Plays once, the first time it is visible: the docs sit behind a tab, or below the demo. */
-function Film({ src, border: [x, y, width, height] }: { src: string; border: FilmBorder }) {
+function Film({ src, border: [x, y, width, height], svg }: { src: string; border: FilmBorder; svg: string }) {
   const ref = useRef<HTMLVideoElement>(null);
+  const [hasFrame, setHasFrame] = useState(false);
 
   useEffect(() => {
     const video = ref.current;
@@ -158,7 +163,7 @@ function Film({ src, border: [x, y, width, height] }: { src: string; border: Fil
       if (!entry?.isIntersecting || !video.isConnected || prefersReducedMotion()) return;
       observer.disconnect();
       video.src = src;
-      void video.play().catch(() => {});
+      void video.play().catch(() => setHasFrame(false));
     }, { threshold: 0.5 });
     observer.observe(video.closest("button") ?? video);
     return () => observer.disconnect();
@@ -166,19 +171,24 @@ function Film({ src, border: [x, y, width, height] }: { src: string; border: Fil
 
   // Scale and position the complete video so its measured closing border fills the parent.
   return (
-    <video
-      ref={ref}
-      aria-hidden
-      muted
-      playsInline
-      preload="none"
-      className="absolute block max-w-none object-fill mix-blend-multiply dark:mix-blend-screen dark:invert"
-      style={{
-        left: `${(-x / width) * 100}%`,
-        top: `${(-y / height) * 100}%`,
-        width: `${(1920 / width) * 100}%`,
-        height: `${(1080 / height) * 100}%`,
-      }}
-    />
+    <>
+      {!hasFrame && <SheetPreview svg={svg} />}
+      <video
+        ref={ref}
+        aria-hidden
+        muted
+        playsInline
+        preload="none"
+        onPlaying={() => setHasFrame(true)}
+        onError={() => setHasFrame(false)}
+        className={cn("absolute block max-w-none object-fill mix-blend-multiply dark:mix-blend-screen dark:invert", !hasFrame && "opacity-0")}
+        style={{
+          left: `${(-x / width) * 100}%`,
+          top: `${(-y / height) * 100}%`,
+          width: `${(1920 / width) * 100}%`,
+          height: `${(1080 / height) * 100}%`,
+        }}
+      />
+    </>
   );
 }

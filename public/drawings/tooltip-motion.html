@@ -31,6 +31,7 @@
 .dw-svg .env { fill:none; stroke:var(--main); stroke-width:.8; stroke-dasharray:10 3 2 3 }
 .dw-svg .nb { fill:var(--ground); stroke:var(--main); stroke-width:.9 }
 </style>
+<link rel="stylesheet" href="motion-player.css">
 </head>
 <body>
 <div id="stage"></div>
@@ -129,29 +130,31 @@ kit.scene('drawing', {
     at(3.3,.02,.5);title(870,258,'DETAIL A · PADDING / LINE BOX','SCALE 3:1 IN HEIGHT · WIDTH SCHEMATIC');
     lines(600,467,['H1 = 2·S2 + N·L1 · SINGLE TEXT LINE: 24 NOMINAL', 'B = 0 · THE EDGE RING IS SHADOW, NOT A LAYOUT BORDER.']);
     sv=svg;
-    // True-scale plan stays small; content and trigger widths intentionally remain schematic.
+    // Fade this neighboring view before the camera follows the enlarged detail.
+    this.smallPlan=mk('g',{},svg);sv=this.smallPlan;
     at(3.1,.018,.45);title(870,58,'PLAN · TOP / CENTER','SCALE 1:1 IN HEIGHT · WIDTHS ARE HUG');
     rr(770,125,200,24,7,'obj');rr(780,129,180,16,0,'slot');slotLabel(780,129,180,16,'CONTENT SLOT · HUG');
     rr(820,157,100,34,5,'slot');slotLabel(820,157,100,34,'TRIGGER SLOT');
     line(870,100,870,208,'cl');dimH(770,970,100,125,125,'W');dimV(149,157,1005,970,920,'S3',{side:'r'});dimV(125,149,738,770,770,'H1');
-    callout(908,155,1070,185,'NO ARROW',1);detailRef(780,132,16,'DETAIL A',692,201);detailRef(894,133,16,'DETAIL B',942,168);nb(1026,127,2);
+    tx(1020,204,'S3 · ARROWLESS GAP','dts');detailRef(780,132,16,'DETAIL A',692,201);detailRef(894,133,16,'DETAIL B',942,168);nb(1026,127,2);
+    sv=svg;
     // Morph copies of the enlarged detail into a separated paint stack.
     const sc=1.85,TX=260,TY=808,ia=.94*sc,ib=.17*sc,ic=-.34*sc,id=.47*sc;
     const P=(x,y,z)=>[TX+ia*x+ic*y,TY+ib*x+id*y-z];
     const G=z=>{const g=mk('g',{transform:'matrix('+[ia,ib,ic,id,TX,TY-z].join(',')+')'});g.style.setProperty('--u',1/Math.sqrt(ia*id-ib*ic));return g};
-    at(5.9,.03,.7);rr(-14,-10,208,44,0,'ph',G(0));
-    at(6,.03,.7);hatch(-16,-6,212,56,12,G(42));
+    at(6.34,.03,.7);rr(-14,-10,208,44,0,'ph',G(0));
+    at(6.43,.03,.7);hatch(-16,-6,212,56,12,G(42));
     noreg=1;this.morph=[];const mg=(z,a)=>{const g=mk('g',{});g.style.opacity=0;this.morph.push({g,z,a});return g};
     let q=mg(88,5.0);rr(0,0,W,H,7,'obj',q);rr(-1,-1,W+2,H+2,8,'thin',q);
     q=mg(136,5.12);rr(0,0,W,H,7,'well',q);
     q=mg(184,5.24);rr(10,4,W-20,16,0,'slot',q);
     noreg=0;this.flat=[k,0,0,k,PX,PY];this.iso=[ia,ib,ic,id,TX,TY];
-    at(6.7,.02,.5);[[0,'ANCHOR / CANVAS'],[42,'DROP SHADOW'],[88,'RING + SURFACE'],[136,'GLASS MATERIAL'],[184,'CONTENT SLOT']].forEach(([z,l])=>{const p=P(0,H,z);line(212,p[1],p[0],p[1],'lead');tx(202,p[1]+4,l,'dts',{'text-anchor':'end'})});
+    at(6.7,.02,.5);[[0,-14,34,'ANCHOR / CANVAS'],[42,-16,38,'DROP SHADOW'],[88,-1,17,'RING + SURFACE'],[136,0,17,'GLASS MATERIAL'],[184,10,20,'CONTENT SLOT']].forEach(([z,x,y,l])=>{const p=P(x,y,z);line(212,p[1],p[0],p[1],'lead');tx(202,p[1]+4,l,'dts',{'text-anchor':'end'})});
     at(7.1,.02,.5);title(310,590,'EXPLODED · FLOATING ANNOTATION','PROPORTIONAL AXONOMETRIC · SCHEMATIC LIFT Z1');
     at(8.25,.01,.4);lines(65,905,['PORTAL → POSITIONER → POPUP · Z-INDEX Z2', 'GLASS AND RING SHARE ONE BOX; LAYERS SEPARATED FOR STUDY.', 'NO SCRIM AND NO ARROW PART ARE RENDERED.']);
     at(7.8,0,1);rr(20,20,1660,1020,16,'border');
     at(8,.003,.4);tx(50,58,'NOTES:','nth');tx(112,58,'(UNLESS OTHERWISE SPECIFIED)','nt');
-    const ns=[['CONTENT WIDTH IS INTRINSIC, CAPPED BY MW.','N TEXT LINES GROW HEIGHT; CUSTOM CHILDREN MAY GROW IT.'],['DEFAULT TOP / CENTER, S3 FROM THE ANCHOR.','COLLISIONS CAN CHANGE THE RESOLVED SIDE / ALIGNMENT.'],['NO ARROW IS IN THE COMPOSED ANATOMY.','CURSOR TRACKING MOVES THE ANCHOR, NOT A POINTER TIP.'],['LONG WORDS WRAP ANYWHERE; TEXT WRAP IS PRETTY.','NO FIXED HEIGHT OR MAX-HEIGHT IS SET BY THE WRAPPER.'],['GROUP TRIGGERS SHARE ONE POPUP AND PAYLOAD.','SIZE / POSITION CHANGE IMMEDIATELY ON HANDOFF.'],['KEYBOARD FOCUS ANCHORS TO THE TRIGGER.','TRIGGER GEOMETRY AND TOUCH TARGET ARE CALLER-OWNED.']];
+    const ns=[['CONTENT WIDTH IS INTRINSIC, CAPPED BY MW.','N TEXT LINES GROW HEIGHT; CUSTOM CHILDREN MAY GROW IT.'],['DEFAULT TOP / CENTER, S3 FROM THE ANCHOR.','COLLISIONS CAN CHANGE THE RESOLVED SIDE / ALIGNMENT.'],['NO ARROW IS IN THE COMPOSED ANATOMY.','CURSOR TRACKING MOVES THE ANCHOR, NOT A POINTER TIP.'],['LONG WORDS WRAP ANYWHERE; TEXT WRAP IS PRETTY.','NO FIXED HEIGHT OR MAX-HEIGHT IS SET BY THE WRAPPER.'],['GROUP TRIGGERS SHARE ONE POPUP.','EACH TRIGGER SUPPLIES ITS OWN PAYLOAD.'],['KEYBOARD FOCUS ANCHORS TO THE TRIGGER.','TRIGGER GEOMETRY AND TOUCH TARGET ARE CALLER-OWNED.']];
     ns.forEach((ss,i)=>{const n=[1, 2, 3, 4, 0, 0][i];if(n)nb(56,88+i*38-4,n);lines(n?72:50,88+i*38,ss,'nt',14)});
     at(8.15,.012,.45);title(280,345,'SHADOW ENVELOPE','SCALE 2:1 IN HEIGHT · NOMINAL LIGHT-THEME EXTENTS');
     // Nominal blur+spread envelope is a comparison construction, not a hard Gaussian cutoff.
@@ -165,12 +168,14 @@ kit.scene('drawing', {
     dimH(wx,wx+330,wy-24,wy,wy,'W ≤ MW');dimV(wy,wy+84,wx-28,wx,wx,'H1');dimV(wy+6,wy+30,wx+355,wx+330,wx+330,'L1',{side:'r'});
     lines(1010,600,['H1 = 2·S2 + N·L1','N = 3 → 56 NOMINAL','MW = MIN(M1, AW)','C ≤ MW − 2·S1'],'dt',19);nb(1000,681,4);
     // Four side placements, all without arrow; central trigger and cursor glyph are slots.
-    at(8.45,.01,.4);title(875,728,'PLACEMENT / CURSOR ANCHOR','SCHEMATIC · FOUR PREFERRED SIDES · DEFAULT TRACKING NONE');
-    rr(618,760,340,210,0,'thin');hatch(618,760,10,210);rr(755,846,66,36,0,'slot');slotLabel(755,846,66,36,'TRIGGER');
+    at(8.45,.01,.4);title(875,728,'PLACEMENT / CURSOR ANCHOR','FOUR PHYSICAL POSITIONS · DEFAULT TRACKING NONE');
+    rr(618,760,340,210,0,'thin');hatch(618,760,10,210);rr(755,846,66,36,0,'slot');tx(788,877,'TRIGGER','sl',{'text-anchor':'middle'});
     [[738,812,100,24],[738,892,100,24],[650,852,95,24],[831,852,100,24]].forEach(([x,y,w,h])=>rr(x,y,w,h,7,'obj'));
-    dimV(836,846,855,838,821,'S3',{side:'r'});line(788,786,788,942,'cl');line(638,864,941,864,'cl');nb(967,808,3);
-    callout(623,946,682,989,'V1',1);callout(788,864,1004,808,'ANCHOR',1);
-    lines(1008,848,['TRACK: NONE / X / Y / BOTH','POINTER AXES ARE OPTIONAL.','KEYBOARD: TRIGGER ANCHOR.','FLIP / SHIFT: COLLISION ENGINE.','NO VIEWPORT SCRIM.'],'dts',18);
+    dimV(836,846,855,838,821,'S3',{side:'r'});line(788,786,788,867,'cl');line(788,881,788,942,'cl');line(638,864,788,864,'cl');line(821,864,941,864,'cl');nb(967,808,3);
+    callout(623,946,682,989,'V1',1);mk('circle',{cx:788,cy:864,r:1.8,class:'dot'});
+    mk('polyline',{points:'788,864 818,864 825,882 891,920 901,920',class:'lead'});
+    tx(905,924,'ANCHOR','dt');
+    lines(1008,848,['TRACK: NONE / X / Y / BOTH','KEYBOARD: TRIGGER ANCHOR.','INLINE-START / INLINE-END:','LTR → LEFT / RIGHT','RTL → RIGHT / LEFT','LOGICAL HORIZONTAL SHIFT: 0.'],'dts',18);
     // Ring corner: concentric geometry with shadow spread, not a nested child radius.
     at(8.65,.012,.4);title(302,975,'CORNER · RING CONSTRUCTION','R2 = R1 + Q · OUTER SHADOW RING, NOT A BORDER');
     mk('path',{d:'M65 1021 V1007 A21 21 0 0 1 86 986 H130',class:'thin'});mk('path',{d:'M62 1021 V1007 A24 24 0 0 1 86 983 H130',class:'thin'});
@@ -180,14 +185,14 @@ kit.scene('drawing', {
     yy=table(1250,yy,'SPACING / TEXT GEOMETRY',[
       ['S1','padding-x','10'],['S2','padding-y','4'],['S3','side offset','8 · caller can override'],['F1','text size / weight','12 / 500'],['L1','nominal line-height','12 × 1.3333 ≈ 16'],['N','text line count','content / wrapping dependent'],['H1','text-only height','2·S2 + N·L1 ≈ 8 + 16·N']]);
     at(8.35,.0025,.4);yy=table(1250,yy,'SIZE / RADIUS / CONSTRAINTS',[
-      ['C','content width','HUG · no fixed width'],['W','popup width','fit-content; capped by MW'],['M1','theme width cap','20rem = 320 at 16px root'],['AW','available width','positioning engine supplies it'],['MW','maximum width','min(M1, AW)'],['R1','popup radius','7'],['B','layout border','0'],['Q','Ring · both themes','0 / 0 / 1'],['R2','outer ring radius','R1 + Q = 8 (nominal)']]);
+      ['C','content width','HUG · no fixed width'],['W','popup width','fit-content; capped by MW'],['M1','theme width cap','20rem = 320 at 16px root'],['AW','available width','positioning engine supplies it'],['MW','maximum width','min(M1, AW)'],['R1','popup radius','7'],['B','layout border','0'],['Q','ring spread','1 in both themes'],['R2','outer ring radius','R1 + Q = 8 (nominal)']]);
     at(8.5,.0025,.4);yy=table(1250,yy,'SHADOW · LIGHT / DARK',[
       ['Key','Y / BL / SP','Offset / blur / spread'],['SH1','Drop · light','10 / 24 / −8'],['SH2','Drop · dark','14 / 30 / −12'],['E1','nominal top','BL + SP − Y = 6 / 4'],['E2','nominal sides','BL + SP = 16 / 18'],['E3','nominal bottom','BL + SP + Y = 26 / 32'],['G1','backdrop blur','12']]);
     at(8.65,.0025,.4);yy=table(1250,yy,'PLACEMENT / CALLER OWNERSHIP',[
       ['V1','collision padding','5 · primitive default'],['Z1','layer separation','Schematic'],['Z2','positioner z-index','50'],['T1','trigger hit area','Caller element'],['MH','max height','No wrapper cap']]);
     at(8.8,.0025,.4);yy=table(1250,yy,'HOVER / POPUP TIMING',[
-      ['D1','hover delay','600 ms'],['D2','close delay','0 ms'],['D3','animation duration','150 ms enter / exit; reduced motion 1 ms'],['K1','scale','0.90 → 1 / 1 → 0.95'],['S4','toward-anchor shift','16 → 0 / 0 → 4'],['G2','content blur','5 → 0 / 0 → 3'],['A1','opacity','0% → 100% / 100% → 0%']]);
-    at(8.9,.01,.4);lines(1250,yy-5,['INSTANT HANDOFF / CURSOR TRACKING: NO TRANSITION.'],'dts');
+      ['D1','cold hover delay','600 ms by default'],['D2','close delay','0 ms'],['D3','animation duration','150 ms enter / exit; reduced motion 1 ms'],['D4','group handoff window','400 ms default; instant reopen within timeout'],['K1','scale','0.90 → 1 / 1 → 0.95'],['S4','physical side shift','16 → 0 / 0 → 4'],['G2','content blur','5 → 0 / 0 → 3'],['A1','opacity','0% → 100% / 100% → 0%']]);
+    at(8.9,.01,.4);lines(1250,yy-14,['CURSOR UPDATES IMMEDIATELY; D3 APPLIES UNLESS INSTANT.'],'dts',14);
     at(9,.01,.4);lines(622,1015,['SOURCE: TOOLTIP + VARIANTS · CN · GLOBALS.CSS', 'LOCAL POSITIONER DEFAULTS · LIVE OPEN / FONT-READY MEASUREMENTS'],'source',13);
 
   },
@@ -198,6 +203,7 @@ kit.scene('drawing', {
     const z = Math.exp(lerp(Math.log(c0.z), Math.log(c1.z), p)), cx = lerp(c0.cx, c1.cx, p), cy = lerp(c0.cy, c1.cy, p);
     this.cam.transform = 'translate(' + (960 - cx * z) + 'px,' + (540 - cy * z) + 'px) scale(' + z + ')';
     this.plan.style.opacity=1-eo(seg(t,5,5.65))*(1-eo(seg(t,8.4,9.1)));
+    this.smallPlan.style.opacity=1-eio(seg(t,4.7,5.15))+eio(seg(t,8.4,9.1));
     for (const it of this.reg) {
       let v = clamp01((t - it.a) / (it.b - it.a)); v = Math.round(v * 400) / 400;
       if (v === it.last) continue; it.last = v; const s = it.e.style;
@@ -226,21 +232,7 @@ kit.scene('drawing', {
   const SC = SCENES[cfg.scene] || SCENES[ids[0]];
   SC.init(kit);
   window.R = t => SC.render(t, kit);
-  window.R(0);
-  window.__READY__ = true;
 </script>
-<style>
-html,body{width:100%;height:100%;overflow:hidden;background:#fff;color:#111;font-family:Helvetica,Arial,sans-serif;color-scheme:light}
-#stage{transform-origin:0 0}#controls{position:fixed;bottom:0;left:0;right:0;display:flex;align-items:center;gap:16px;padding:12px 24px;background:#fff;border-top:1px solid #ddd;font-size:11px;letter-spacing:.06em}
-#controls button{background:#fff;color:#111;border:1px solid #999;border-radius:4px;padding:7px 12px;font:inherit;cursor:pointer}#controls input{flex:1;accent-color:#111}#time{font-variant-numeric:tabular-nums;min-width:68px}
-@media(prefers-reduced-motion:reduce){#controls button{transition:none}}
-</style><div id="controls"><button id="play" aria-label="Play or pause animation">PLAY</button><button id="replay">REPLAY</button><input id="seek" type="range" aria-label="Animation time" min="0" max="11" step="0.01" value="0"><output id="time">0.00 / 11 s</output></div>
-<script>
-const resize=()=>{const scale=Math.min(innerWidth/1920,(innerHeight-58)/1080);stage.style.transform='translate('+((innerWidth-1920*scale)/2)+'px,'+((innerHeight-58-1080*scale)/2)+'px) scale('+scale+')'};addEventListener('resize',resize);resize();
-let clock=0,playing=false,last=0;const seek=document.getElementById('seek'),play=document.getElementById('play'),time=document.getElementById('time');
-function show(){R(clock);seek.value=clock;time.textContent=clock.toFixed(2)+' / 11 s';play.textContent=playing?'PAUSE':'PLAY'}
-play.onclick=()=>{if(clock>=11)clock=0;playing=!playing;last=performance.now();show()};document.getElementById('replay').onclick=()=>{clock=0;playing=true;last=performance.now();show()};seek.oninput=()=>{clock=Number(seek.value);playing=false;show()};
-function tick(now){if(playing){clock=Math.min(11,clock+(now-last)/1000);if(clock>=11)playing=false;show()}last=now;requestAnimationFrame(tick)}
-if(matchMedia('(prefers-reduced-motion:reduce)').matches)clock=11;show();requestAnimationFrame(tick);
-</script></body>
+<script src="motion-player.js"></script>
+</body>
 </html>

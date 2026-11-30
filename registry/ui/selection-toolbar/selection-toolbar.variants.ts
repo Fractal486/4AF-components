@@ -21,6 +21,9 @@ import { cva } from "class-variance-authority";
 export const selectionToolbarButtonVariants = cva(
   [
     "h-6 rounded-[4px] px-2.5",
+    // Keep the taller target, but stop it at the control's inline edges. With a
+    // 2px gap, a square 40px target would intercept presses on the next icon.
+    "after:absolute after:top-1/2 after:left-1/2 after:h-10 after:w-full after:-translate-1/2",
     // The optical shave the button scale applies at `sm`, rescaled: 2px off whichever side
     // the icon is on, measured from this bar's padding rather than `sm`'s.
     "data-[icon-start]:ps-2 data-[icon-end]:pe-2",
@@ -60,7 +63,9 @@ export const selectionToolbarButtonVariants = cva(
  * only 4px, so clipping here would shave the ring on the first and last action.
  */
 export const selectionToolbarVariants = cva([
-  "z-50 flex w-fit max-w-[calc(100vw-2rem)] items-center gap-0.5 rounded-[8px] material-glass p-1",
+  // Consecutive rows leave room for the eight-pixel hit extension on both
+  // sides. Each row remains tight along the inline axis.
+  "z-50 flex w-fit max-w-[calc(100vw-2rem)] flex-wrap items-center gap-x-0.5 gap-y-4 rounded-[8px] material-glass p-1",
   "text-foreground outline-none",
   // A faint ring and soft lift shared by transient floating annotations.
   "shadow-overlay-subtle",

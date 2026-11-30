@@ -52,6 +52,8 @@
 .rule{stroke:#ccc;stroke-width:.55}.white-label{font:400 9px var(--f);fill:#fff;letter-spacing:.08em}
 
 #stage{--sans:Helvetica,Arial,sans-serif} .ground{position:absolute;inset:0;background:var(--sheet)} .dw-cam{position:absolute;left:0;top:0;width:1700px;height:1060px;transform-origin:0 0} .dw-svg{position:absolute;left:0;top:0;width:1700px;height:1060px;min-width:0;overflow:visible}</style>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="motion-player.css">
 </head>
 <body>
 <div id="stage"></div>
@@ -84,7 +86,7 @@
 <script id="scene-js">// Adapted from dimensional-drawing-motion/templates/scene-dialog.js.
 // Same pure-time pen registration, log-zoom camera and flat-to-axonometric lift.
 const {seg,lerp,eo,eio,clamp01}=kit;
-const DW_CAM=[{t:0,cx:765,cy:186,z:4.2},{t:1.9,cx:780,cy:190,z:3.9},{t:3.65,cx:865,cy:330,z:1.95},{t:4.25,cx:865,cy:330,z:1.9},{t:5.7,cx:320,cy:772,z:2.15},{t:7.05,cx:320,cy:772,z:2.1},{t:8.9,cx:850,cy:530,z:.98},{t:11,cx:850,cy:530,z:.97}];
+const DW_CAM=[{t:0,cx:765,cy:186,z:4.2},{t:1.9,cx:780,cy:190,z:3.9},{t:3.65,cx:865,cy:330,z:1.95},{t:4.45,cx:855,cy:330,z:1.65},{t:5.95,cx:382,cy:795,z:1.65},{t:7.05,cx:320,cy:772,z:2.1},{t:8.9,cx:850,cy:530,z:.98},{t:11,cx:850,cy:530,z:.97}];
 kit.scene('sidebar-layout',{init(kit){
 const ground=kit.h('<div class="ground"><div class="dw-cam"><svg id="sheet" class="dw-svg" viewBox="0 0 1700 1060" width="1700" height="1060"></svg></div></div>');kit.stage.append(ground);this.cam=ground.querySelector('.dw-cam').style;
 const NS='http://www.w3.org/2000/svg';let sv,A,HAT,uid=0,root;
@@ -132,13 +134,14 @@ mk('title',{id:'drawing-title'}).textContent='Sidebar layout dimensional drawing
 mk('desc',{id:'drawing-desc'}).textContent='Application frame with caller navigation, wrapping header, content scroller, portal rail, responsive layout and independent scroll ownership.';
 section('plan');
 const PX=540,PY=160, PW=640,PH=330,NW=154,HH=48,RW=130,IX=PX+NW;
+const slot={x:NW,y:HH,w:PW-NW-RW,h:PH-HH};
 rr(PX,PY,PW,PH,0,'obj');rr(PX,PY,NW,PH,0,'well');
 rr(IX,PY,PW-NW,HH,0,'obj');
 rr(IX+12,PY+8.5,30,30,6,'hug');panelLeftIcon(IX+20,PY+16.5,14);
 rr(IX+50,PY+14,155,20,0,'slot');slotLabel(IX+50,PY+14,155,20,'TITLE SLOT · TRUNCATES');
 rr(PX+PW-130,PY+9,118,30,0,'slot');slotLabel(PX+PW-130,PY+9,118,30,'ACTIONS · HUG');
-rr(IX,PY+HH,PW-NW-RW,PH-HH,0,'well');
-rr(IX+18,PY+HH+24,PW-NW-RW-36,200,0,'slot');slotLabel(IX+18,PY+HH+24,PW-NW-RW-36,200,'CHILDREN SLOT · FILL');
+rr(PX+slot.x,PY+slot.y,slot.w,slot.h,0,'well');
+slotLabel(PX+slot.x,PY+slot.y,slot.w,slot.h,'CHILDREN SLOT · FILL · P/G = 0');
 rr(PX+PW-RW,PY+HH,RW,PH-HH,0,'slot');
 lines(PX+PW-RW+14,PY+HH+52,['PORTAL RAIL','CALLER WIDTH','OWN SCROLL','OPTIONAL FOOTER'],'sl',18);
 rr(PX+14,PY+20,NW-28,34,0,'slot');slotLabel(PX+14,PY+20,NW-28,34,'NAV HEADER · HUG');
@@ -168,24 +171,26 @@ title(265,608,'EXPLODED COMPOSITION','AXONOMETRIC · SEPARATION IS DIAGRAMMATIC'
 const layerSpecs=[['PROVIDER · CLIPS',0],['NAV + INSET',42],['HEADER + BODY ROW',84],['SCROLLER + PORTAL RAIL',126]];
 for(const [label,z] of layerSpecs){
  const g=mk('g',{'data-layer':z,transform:'matrix(.47,.085,-.17,.235,260,'+(798-z)+')'});
- mk('rect',{x:0,y:0,width:640,height:330,rx:0,class:z===0?'slot':'obj'},g);
+ if(z===0)mk('rect',{x:0,y:0,width:PW,height:PH,class:'ph'},g);
  if(z===42){mk('rect',{x:0,y:0,width:154,height:330,class:'well'},g);mk('rect',{x:154,y:0,width:486,height:330,class:'slot'},g)}
  if(z===84){mk('rect',{x:154,y:0,width:486,height:48,class:'hug'},g);mk('rect',{x:154,y:48,width:486,height:282,class:'slot'},g)}
- if(z===126){mk('rect',{x:154,y:48,width:356,height:282,class:'well'},g);mk('rect',{x:510,y:48,width:130,height:282,class:'slot'},g);mk('rect',{x:174,y:75,width:316,height:220,class:'slot'},g)}
+ if(z===126){mk('rect',{x:slot.x,y:slot.y,width:slot.w,height:slot.h,class:'well'},g);mk('rect',{x:PW-RW,y:HH,width:RW,height:PH-HH,class:'slot'},g)}
  g.querySelectorAll('*').forEach(e=>e.setAttribute('vector-effect','non-scaling-stroke'));
- const ly=798-z;line(218,ly,258,ly,'lead');tx(208,ly+4,label,'dts',{'text-anchor':'end'});
+ const x=z>=84?NW:0, y=z===126?PH:0;
+ const px=260+.47*x-.17*y, py=798-z+.085*x+.235*y;
+ const ly=798-z;mk('polyline',{points:`218,${ly} ${px-18},${ly} ${px},${py}`,class:'lead'});tx(208,ly+4,label,'dts',{'text-anchor':'end'});
 }
 lines(65,957,['RAIL IS A SIBLING OF SCROLL ROOT, NEVER INSIDE ITS VIEWPORT.', 'LIFTED LAYERS SHOW DOM OWNERSHIP, NOT CSS Z-INDEX.'],'dts',17);
 section('header-detail');
 title(860,605,'DETAIL A · WRAPPING HEADER','SCALE 1:1 FIXED PARTS · HUG AND FLEX WIDTHS SCHEMATIC');
 const HX=635,HY=661,HW=518;
-rr(HX,HY,HW,48,0,'obj');rr(HX+12,HY+8.5,30,30,6,'hug');panelLeftIcon(HX+20,HY+16.5,14);
+rr(HX,HY,HW,48,0,'obj');rr(HX+7,HY+3.5,40,40,0,'ph');rr(HX+12,HY+8.5,30,30,6,'hug');panelLeftIcon(HX+20,HY+16.5,14);
 rr(HX+50,HY+14,210,20,0,'slot');slotLabel(HX+50,HY+14,210,20,'TITLE / CUSTOM SLOT');
 rr(HX+346,HY+9,160,30,0,'slot');slotLabel(HX+346,HY+9,160,30,'ACTIONS · WRAP');
 dimH(HX,HX+12,HY-17,HY,HY,'S1',{dx:-8});dimH(HX+12,HX+42,HY-17,HY,HY,'Z1');dimH(HX+42,HX+50,HY-17,HY,HY,'S2',{dx:10});
 dimV(HY,HY+48,HX-34,HX,HX,'H1');
 callout(HX+280,HY+24,HX+286,HY+78,'AUTO MARGIN → END',1);
-lines(595,768,['Z1 = 30; I1 = 14; ICON INSET = (Z1 − I1) ÷ 2 = 8.', 'COLLAPSECONTROL: DEFAULT TRIGGER / REPLACEMENT / NULL.', 'HEADERCONTENT ?? TITLE · ACTIONS CONTAINER ALWAYS EXISTS.'],'dts',17);
+lines(595,768,['Z1 = 30; I1 = 14; ICON INSET = 8. DASHED HIT BOX T1 = 40.', 'COLLAPSECONTROL: DEFAULT TRIGGER / REPLACEMENT / NULL.', 'HEADERCONTENT ?? TITLE · ACTIONS CONTAINER ALWAYS EXISTS.'],'dts',17);
 section('responsive');
 title(826,850,'RESPONSIVE / EMPTY RAIL','SCHEMATIC · VIEWPORT BREAKPOINTS, NOT CONTAINER QUERIES');
 rr(583,885,250,88,0,'obj');rr(583,885,250,31,0,'well');
@@ -194,14 +199,14 @@ slotLabel(583,916,250,57,'EMPTY RAIL → CONTENT FILLS WI');nb(820,960,4);
 rr(903,885,245,88,0,'obj');rr(903,885,245,47,0,'well');
 rr(915,891,18,15,3,'hug');rr(941,891,100,15,0,'slot');rr(1007,911,129,15,0,'slot');
 slotLabel(903,936,245,32,'MOBILE BODY · WC');nb(1160,947,6);
-lines(584,995,['DEFAULT MOBILE DRAWER: WN = 0 IN FLOW.', 'NAV OVERLAYS; NON-SPLIT NONE RETAINS WN.'],'dts',14);
+lines(584,995,['DEFAULT MOBILE DRAWER: WN = 0 IN FLOW.', 'NAV OVERLAYS; NON-SPLIT NONE RETAINS WN.','DRAWER CAP: 85VW OR 85% OF ITS CONTAINER.'],'dts',14);
 lines(903,995,['BELOW BP2: HEADER PY = S4.', 'BELOW BP1: ACTION GAP = 4.'],'dts',14);
 section('tables');
 let yy=70;const xx=1265;
 yy=table(xx,yy,'SPACING / FIXED SLOTS',[
- ['S1','header pad-x','12'],['S2','header column gap','8'],['S3','header row gap','4'],['S4','header pad-y','4 below BP2; 0 from BP2'],['S5','inset margin','8 top / right / bottom; left 0'],['S6','actions gap','4 below BP1; 8 from BP1'],['Z1','default trigger','30 × 30'],['I1','trigger icon','14 × 14'],['B','header bottom rule','1'],['P / G','content pad / gap','0 / 0 default; caller overrides']]);
+ ['S1','header pad-x','12'],['S2','header column gap','8'],['S3','header row gap','4'],['S4','header pad-y','4 below BP2; 0 from BP2'],['S5','inset margin','8 top / right / bottom; left 0'],['S6','actions gap','4 below BP1; 8 from BP1'],['Z1 / T1','trigger / hit box','30 × 30 / 40 × 40'],['I1','trigger icon','14 × 14'],['B','header bottom rule','1'],['P / G','content pad / gap','0 / 0 default; caller overrides']]);
 yy=table(xx,yy,'LAYOUT / DERIVED GEOMETRY',[
- ['W','shell width','parent width · FILL'],['H','shell height','100svh (caller may override)'],['WN','nav flow width','caller / variant / collapse state'],['WI','inset width','W − WN − S5 (inset); else W−WN'],['WR','portal rail width','Caller-defined; empty = 0'],['WC','content width','WI − WR'],['H1','header height','≥ 48; grows to wrapped rows'],['HC','body height','H − 2·S5 − H1; default S5=0'],['WT','base nav width','16rem = 256; caller-overridable'],['WIc','icon width','3rem = 48'],['WM','mobile nav width','18rem = 288; max 85vw'],['BP1','actions breakpoint','sm ≥ 40rem (640px)'],['BP2','header breakpoint','md ≥ 48rem (768px)']]);
+ ['W','shell width','parent width · FILL'],['H','shell height','100svh (caller may override)'],['WN','nav flow width','caller / variant / collapse state'],['WI','inset width','W − WN − S5 (inset); else W−WN'],['WR','portal rail width','Caller-defined; empty = 0'],['WC','content width','WI − WR'],['H1','header height','≥ 48; grows to wrapped rows'],['HC','body height','H − 2·S5 − H1; default S5=0'],['WT','base nav width','16rem = 256; caller-overridable'],['WIc','icon width','3rem = 48'],['WM','single / split mobile width','18rem / 21rem = 288 / 336 before cap'],['BP1','actions breakpoint','sm ≥ 40rem (640px)'],['BP2','header breakpoint','md ≥ 48rem (768px)']]);
 yy=table(xx,yy,'RADII / INSET HAIRLINE · offset / blur / spread',[
  ['R1','inset surface','10; default surface 0'],['R2','default trigger','6'],['SH0','Ring','0 / 0 / 1 · Y / BL / SP'],['SH1','Lift','1 / 2 / −1'],['SH2','Ambient','2 / 4 / 0'],['E1','nominal top','max(BL + SP − Y) = 2'],['E2','nominal side','max(BL + SP) = 4'],['E3','nominal bottom','max(BL + SP + Y) = 6'],['V1','safe-area padding','No built-in shell inset']]);
 yy=table(xx,yy,'CALLER / SCROLL CONTRACT',[
@@ -213,7 +218,7 @@ mk('path',{d:'M1450,908 V922 A12,12 0 0 0 1462,934 H1496',class:'thin'});
 callout(1296,928,1360,920,'R1',1);callout(1454,930,1515,920,'R2',1);
 lines(xx,950,['NO SHELL GRID TRACKS OR BUILT-IN PAGE FOOTER.', 'HEADER / FOOTER INSIDE NAV BELONG TO SIDEBAR.', 'INSET SHADOW IS CONDITIONAL; RAIL HAS NO BOX.'],'dts',15);
 section('sources');
-tx(50,1000,'SOURCE AUDIT','vt');lines(50,1017,['sidebar-layout.tsx · sidebar.provider / structure / controls · scroll-area + variants', 'button.variants.ts · globals.css · 2 non-test JSX uses in inspector demos'],'source',13);
+tx(50,1000,'SOURCE AUDIT','vt');lines(50,1017,['sidebar-layout.tsx · sidebar.provider / structure / controls · scroll-area + variants', 'button.variants.ts · globals.css · inspector sidebar demos'],'source',13);
 window.drawingAudit={component:'sidebar-layout',headerMin:48,headerPadX:12,trigger:30,icon:14,callerRail:'Caller-sized',demoScale:.9,sourceDate:'2026-11-14',reservedDocsLink:{x:1500,y:990,width:150,height:45}};
 
 this.reg=[];const times={'plan':[.1,.03,.6],'plan-labels':[2.25,.014,.5],'notes':[8.1,.01,.42],'envelope':[8.25,.018,.4],'exploded':[5.55,.015,.5],'header-detail':[8.3,.01,.4],'responsive':[8.5,.01,.38],'tables':[8.5,.0013,.35],'sources':[8.9,.02,.4],'corner':[8.6,.012,.4]};
@@ -232,8 +237,7 @@ const visible=1-eio(seg(t,4.35,5.1))+eio(seg(t,7.1,8.25));for(const g of this.pl
   const SC = SCENES[cfg.scene] || SCENES[ids[0]];
   SC.init(kit);
   window.R = t => SC.render(t, kit);
-  window.R(0);
-  window.__READY__ = true;
 </script>
+<script src="motion-player.js"></script>
 </body>
 </html>

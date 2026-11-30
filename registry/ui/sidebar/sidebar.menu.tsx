@@ -213,7 +213,7 @@ export function SidebarMenuCollapsibleTrigger({
             size="icon-sm"
             pressScale={false}
             data-slot="sidebar-menu-chevron-button"
-            className="absolute top-0 right-1 h-8 w-6 cursor-default rounded-[6px] p-0 text-muted-foreground hover:text-foreground peer-data-[size=sm]/menu-button:h-7 peer-data-[size=lg]/menu-button:h-12 group-data-[collapsible=icon]:hidden"
+            className="absolute top-0 right-1 h-8 w-6 cursor-default rounded-[6px] p-0 text-muted-foreground after:hidden hover:text-foreground peer-data-[size=sm]/menu-button:h-7 peer-data-[size=lg]/menu-button:h-12 group-data-[collapsible=icon]:hidden"
           >
             <ChevronDown aria-hidden="true" data-slot="sidebar-menu-chevron"
               className="size-4 -rotate-90 transition-[rotate] duration-(--duration-chevron) ease-out [[data-panel-open]_&]:rotate-0" />
@@ -285,7 +285,9 @@ export function SidebarMenuAction({
         nested && "top-1 right-[7px]",
         "text-muted-foreground outline-none hover:bg-transparent hover:text-foreground",
         "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0",
-        "after:absolute after:-inset-2 md:after:hidden",
+        // Center the drawer target within the shortest row and keep it clear
+        // of a separate chevron button at the inline end.
+        "after:hidden after:size-7 [[data-slot=sidebar][data-mobile=true]_&]:after:block",
         "peer-data-[size=sm]/menu-button:top-1",
         "peer-data-[size=default]/menu-button:top-1.5",
         "peer-data-[size=lg]/menu-button:top-2.5",

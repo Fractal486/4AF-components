@@ -243,17 +243,18 @@ function SelectionToolbarDemo({
               {labels && "Copy"}
             </SelectionToolbarActionButton>
 
-            <SelectionToolbarSeparator />
-
-            <HighlightToggle
-              spans={spans}
-              tone={tone}
-              labels={labels}
-              onChange={(next) => {
-                setSpans(next);
-                release();
-              }}
-            />
+            <div className="flex items-center gap-0.5">
+              <SelectionToolbarSeparator />
+              <HighlightToggle
+                spans={spans}
+                tone={tone}
+                labels={labels}
+                onChange={(next) => {
+                  setSpans(next);
+                  release();
+                }}
+              />
+            </div>
 
             {/* An exclusive run: the colour the highlighter uses, which is a setting
                 rather than an action, so it holds across selections. `fillIcon` fills
@@ -275,18 +276,19 @@ function SelectionToolbarDemo({
               ))}
             </SelectionToolbarToggleGroup>
 
-            <SelectionToolbarSeparator />
-
-            <SelectionToolbarButton
-              size={size}
-              variant="destructive"
-              aria-label={named("Clear")}
-              disabled={spans.length === 0}
-              onAction={() => setSpans([])}
-            >
-              <Eraser />
-              {labels && "Clear"}
-            </SelectionToolbarButton>
+            <div className="flex items-center gap-0.5">
+              <SelectionToolbarSeparator />
+              <SelectionToolbarButton
+                size={size}
+                variant="destructive"
+                aria-label={named("Clear")}
+                disabled={spans.length === 0}
+                onAction={() => setSpans([])}
+              >
+                <Eraser />
+                {labels && "Clear"}
+              </SelectionToolbarButton>
+            </div>
           </>
         }
       >

@@ -31,6 +31,7 @@
 .dw-svg .env { fill:none; stroke:var(--main); stroke-width:.8; stroke-dasharray:10 3 2 3 }
 .dw-svg .nb { fill:var(--ground); stroke:var(--main); stroke-width:.9 }
 </style>
+<link rel="stylesheet" href="motion-player.css">
 </head>
 <body>
 <div id="stage"></div>
@@ -63,10 +64,15 @@
 <script id="scene-js">const { seg, lerp, eo, eio, clamp01 } = kit;
 const DW_NS = 'http://www.w3.org/2000/svg';
 const DW_CAM = [
- {t:0,cx:703,cy:179,z:4.4},{t:2.3,cx:706,cy:187,z:4.2},
- {t:4.2,cx:710,cy:298,z:2.4},{t:5.0,cx:712,cy:301,z:2.35},
- {t:7.15,cx:331,cy:758,z:2.35},{t:7.7,cx:335,cy:761,z:2.3},
- {t:9.4,cx:850,cy:530,z:.998},{t:13,cx:850,cy:530,z:.988}];
+  {t:0,cx:703,cy:179,z:4.4},
+  {t:2.3,cx:706,cy:187,z:4.2},
+  {t:4.2,cx:820,cy:300,z:1.88},
+  {t:5.05,cx:820,cy:320,z:1.7},
+  {t:6.7,cx:375,cy:747,z:1.85},
+  {t:7.7,cx:376,cy:750,z:1.95},
+  {t:9.4,cx:850,cy:530,z:0.998},
+  {t:13,cx:850,cy:530,z:0.988}
+];
 kit.scene('select', {
   init(kit) {
     kit.css('.dw-svg .dt{font-size:11px;fill:var(--main);paint-order:stroke;stroke:var(--ground);stroke-width:4px;stroke-linejoin:round}' +
@@ -125,29 +131,62 @@ function cross(x,y,w,h,p){mk('rect',{x,y,width:w,height:h,class:'thin'},p);line(
 function lines(x,y,items,c='dts',step=15){items.forEach((s,i)=>tx(x,y+i*step,s,c))}
 function hatch(x,y,w,h,r=0){return mk('rect',{x,y,width:w,height:h,rx:r,fill:HAT,class:'hs'})}
 // Lucide glyphs (24-unit paths) drawn at icon size.
-const GLYPH={down:['m6 9 6 6 6-6'],right:['m9 18 6-6-6-6'],check:['M20 6 9 17l-5-5'],filter:['M3 6h18','M7 12h10','M10 18h4'],x:['M18 6 6 18','m6 6 12 12'],search:['m21 21-4.3-4.3']};
-function gl(name,x,y,s=14,p){const g=mk('g',{transform:'translate('+x+','+y+') scale('+(s/24)+')'},p);for(const d of GLYPH[name])mk('path',{d,class:'thin',style:'fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round'},g);if(name==='search')mk('circle',{cx:11,cy:11,r:8,class:'thin',style:'fill:none;stroke-width:2'},g);return g}
-function field(x,y,w,h=30,r=6,icon=14,plain=false){rr(x,y,w,h,r,plain?'slot':'obj');const pad=plain?0:15;rr(x+pad,y+(h-14)/2,w-2*pad-icon-8,14,0,'slot');slotLabel(x+pad,y,w-2*pad-icon-8,h,'VALUE SLOT · FLEX');gl('down',x+w-pad-icon,y+(h-icon)/2,icon)}
+const GLYPH={up:['m6 15 6-6 6 6'],down:['m6 9 6 6 6-6'],right:['m9 18 6-6-6-6'],check:['M4 12l5 5L20 6'],filter:['M3 6h18','M7 12h10','M10 18h4'],x:['M18 6 6 18','m6 6 12 12'],search:['m21 21-4.3-4.3']};
+function gl(name,x,y,s=14,p){const g=mk('g',{class:'component-glyph',transform:'translate('+x+','+y+') scale('+(s/24)+')'},p);for(const d of GLYPH[name])mk('path',{d,class:'thin',style:'fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round'},g);if(name==='search')mk('circle',{cx:11,cy:11,r:8,class:'thin',style:'fill:none;stroke-width:2'},g);return g}
+function field(x,y,w,h=30,r=6,icon=14,open=false){rr(x,y,w,h,r,'obj');const pad=15;rr(x+pad,y+(h-14)/2,w-2*pad-icon-8,14,0,'slot');slotLabel(x+pad,y,w-2*pad-icon-8,h,'VALUE SLOT · FLEX');gl(open?'up':'down',x+w-pad-icon,y+(h-icon)/2,icon)}
 // An option row: optional leading icon slot, flexible label, and the reserved check slot (drawn only when selected).
 function row(x,y,w,h=30,selected=false,label=true,icons=false,p,text='LABEL SLOT · FLEX',checked=selected){if(selected)rr(x,y,w,h,3,'hug',p);if(icons)rr(x+10,y+(h-14)/2,14,14,0,'slot',p);rr(x+(icons?32:10),y+(h-12)/2,w-(icons?64:42),12,0,'slot',p);if(label)slotLabel(x+(icons?32:10),y,w-(icons?64:42),h,text,null,p);if(checked)gl('check',x+w-24,y+(h-14)/2,14,p)}
-function panel(x,y,{count=7,search=false,footer=false,label=true,timeline=false,sub=-1}={}){const H=10+count*30+(search?38:0)+(footer?33:0);if(timeline)at(.3,0,1.7);rr(x,y,224,H,7,'obj');if(search){gl('search',x+15,y+12,14);rr(x+37,y+12,172,14,0,'slot');line(x+1,y+38,x+223,y+38);if(label)slotLabel(x+37,y,172,38,'SEARCH · FILL','l')}
-for(let i=0;i<count;i++){if(timeline)at(2.1+i*.13,.012,.5);const ry=y+5+(search?38:0)+i*30;if(i===sub){rr(x+5,ry,214,30,3,'hug');rr(x+15,ry+9,150,12,0,'slot');if(label)slotLabel(x+15,ry,150,30,'SUB TRIGGER');gl('right',x+195,ry+8,14)}else row(x+5,ry,214,30,i===1,label)}
-if(footer){const fy=y+H-34;line(x+1,fy,x+223,fy);rr(x+5,fy+5,214,24,3,'hug');if(label)slotLabel(x+5,fy+5,214,24,'ACTION SLOT · FILL')}
-return H}
+// Local coordinates are relative to the main panel. The child anchors on row five.
+const mainPanel={x:0,y:0,w:224,h:228,rows:6,search:38};
+const childPanel={x:mainPanel.w-5+8,y:5+mainPanel.search+4*30-4,w:200,h:100,rows:3,search:0};
+const openPanels=[mainPanel,childPanel];
+function drawOpenPanels(x,y,part,labels,parent) {
+  const plan=part==='plan';
+  for (const panel of openPanels) {
+    const main=panel===mainPanel, left=x+panel.x, top=y+panel.y;
+    if (plan) at(main ? 0.3 : 3.05,0,main?1.7:.5);
+    if (part==='canvas') { rr(left,top,panel.w,panel.h,0,'slot',parent); continue; }
+    if (part==='shadow') {
+      mk('rect',{x:left-24,y:top-8,width:panel.w+48,height:panel.h+48,rx:7,class:'hs',fill:HAT},parent);
+      continue;
+    }
+    if (plan || part==='shell') {
+      rr(left,top,panel.w,panel.h,7,'obj',parent);
+      if (panel.search) line(left+1,top+panel.search,left+panel.w-1,top+panel.search,'thin',parent);
+    }
+    if (part==='viewport') rr(left+5,top+5+panel.search,panel.w-10,panel.h-10-panel.search,3,'well',parent);
+    if (panel.search && (plan || part==='slots')) {
+      rr(left+15,top+12,panel.w-30,14,0,'slot',parent);
+      if (labels) slotLabel(left+15,top,panel.w-30,panel.search,'SEARCH · FILL','l',parent);
+    }
+    for (let i=0; i<panel.rows; i++) {
+      const rowX=left+5, rowY=top+5+panel.search+i*30, width=panel.w-10;
+      const subTrigger=main && i===4, checked=!main && i===0;
+      if (plan) at(main?2.1+i*.13:3.1+i*.08,.012,.5);
+      if ((plan || part==='viewport') && (subTrigger || checked)) rr(rowX,rowY,width,30,3,'hug',parent);
+      if (!(plan || part==='slots')) continue;
+      if (subTrigger) {
+        rr(rowX+10,rowY+9,width-42,12,0,'slot',parent);
+        if (labels) slotLabel(rowX+10,rowY,width-42,30,'SUB TRIGGER',null,parent);
+        gl('right',rowX+width-24,rowY+8,14,parent);
+      } else row(rowX,rowY,width,30,false,labels,false,parent,'LABEL SLOT · FLEX',checked);
+    }
+  }
+}
 // Notes and source qualifications.
 at(8.15,.004,.45);tx(50,58,'NOTES:','nth');tx(112,58,'(UNLESS OTHERWISE SPECIFIED)','nt');
-const nd=[['DEFAULT FIELD FILLS ITS PARENT; WIDTH IS CALLER-SET.','W0 IS THE MEASURED DEMO, NOT A FIXED COMPONENT WIDTH.'],['PANEL WIDTH FITS ITS ROWS AND THE TRIGGER MINIMUM.','CONTENT MODE USES A 200 PX FLOOR; BOTH CAP TO MW.'],['ACTIVE ROW AND SELECTED CHECK ARE INDEPENDENT.','CHECK SLOT IS RESERVED EVEN WHEN UNSELECTED.'],['SEARCH AND FOOTER ARE OPTIONAL PINNED REGIONS.','ONLY THE LIST SCROLLS; N ROWS SET THE SHORT HEIGHT.'],['NESTED PANELS OPEN BESIDE THEIR PARENT ROW.','BASE POSITIONING MAY FLIP OR SHIFT AT COLLISIONS.'],['SIZE FLOWS FROM ROOT TO TRIGGER AND ALL OPTIONS.','XS IS FIXED; SM / MD ROWS HAVE MINIMUM HEIGHTS.']];
+const nd=[['DEFAULT FIELD FILLS ITS PARENT; WIDTH IS CALLER-SET.','W0 IS THE MEASURED DEMO, NOT A FIXED COMPONENT WIDTH.'],['TRIGGER MODE USES TRIGGER WIDTH AS ITS FLOOR.','CONTENT MODE USES 200. THE FLOOR WINS IF MW IS SMALLER.'],['ACTIVE ROW AND SELECTED CHECK ARE INDEPENDENT.','CHECK SLOT IS RESERVED EVEN WHEN UNSELECTED.'],['SEARCH AND FOOTER ARE OPTIONAL PINNED REGIONS.','ONLY THE LIST SCROLLS; N ROWS SET THE SHORT HEIGHT.'],['NESTED PANELS OPEN BESIDE THEIR PARENT ROW.','BASE POSITIONING MAY FLIP OR SHIFT AT COLLISIONS.'],['SIZE FLOWS FROM ROOT TO TRIGGER AND ALL OPTIONS.','XS IS FIXED; SM / MD ROWS HAVE MINIMUM HEIGHTS.']];
 nd.forEach((ls,i)=>{nb(56,84+i*34,i+1);lines(72,88+i*34,ls,'nt',13)});
 at(8.3,.009,.5);title(245,328,'SHADOW ENVELOPE','SCALE 1:1 · LIGHT THEME · HEIGHT SHORTENED');hatch(114,365,272,108,10);rr(114,365,272,108,10,'env');rr(138,373,224,60,7,'obj');slotLabel(138,373,224,60,'PANEL FOOTPRINT');dimH(114,138,494,473,433,'E2');dimV(365,373,416,386,362,'E1',{side:'r'});dimV(433,473,416,362,386,'E3',{side:'r'});lines(65,526,['ENVELOPE = MAXIMUM OF TWO SHADOW LAYERS.','NOMINAL BLUR EXTENT; CSS HAS NO HARD SHADOW EDGE.']);
 // Primary plan.
 const planParent=sv;if(MOTION){sv=mk('g',{});SELF.plan=sv}
-at(-.45,0,1.2);field(600,154,224);at(.65,.08,.4);dimH(600,824,115,154,154,'W0 (DEMO)');at(1,.05,.4);dimV(154,184,566,600,600,'H1');
-panel(600,190,{timeline:true,count:6,search:true,sub:4});at(3.05,.035,.4);title(712,58,'PLAN · OPEN SELECT','SCALE 1:1 · DEFAULT SM · N = 6 · SEARCH + SUB PANEL');
-rr(832,348,200,100,7,'obj');[[0,true],[1,false],[2,false]].forEach(([i,c])=>row(837,353+i*30,190,30,false,true,false,null,'LABEL SLOT · FLEX',c));callout(828,375,868,330,'S6',1);dimV(190,228,566,600,600,'H4');nb(585,209,4);
+at(-.45,0,1.2);field(600,154,224,30,6,14,true);at(.65,.08,.4);dimH(600,824,115,154,154,'W0 (DEMO)');at(1,.05,.4);dimV(154,184,566,600,600,'H1');
+drawOpenPanels(600,190,'plan',true);at(3.05,.035,.4);title(712,58,'PLAN · OPEN SELECT','SCALE 1:1 · DEFAULT SM · N = 6 · SEARCH + SUB PANEL');
+at(3.35,.03,.4);dimH(819,827,330,353,349,'S6',{dy:-5});dimV(190,228,566,600,600,'H4');nb(585,209,4);
 line(712,141,712,437,'cl');dimV(184,190,860,824,824,'S5',{side:'r'});nb(893,187,5);
 dimV(190,418,536,600,600,'H4 + H3 (N = 6)');dimV(233,263,860,824,819,'H2',{side:'r'});dimV(263,293,860,819,819,'H2',{side:'r'});
 dimH(600,605,448,418,413,'B+S1',{dx:-25,dy:12});dimH(605,819,448,413,413,'ROW · FILL');dimH(819,824,448,413,418,'S1+B',{dx:25,dy:12});rad(824,190,7,'tr','R1',24);nb(585,278,3);nb(585,167,1);detailRef(808,278,20,'DETAIL A',900,304);detailRef(605,412,15,'DETAIL C',900,470);nb(855,483,2);
-at(8.45,.04,.4);lines(574,481,['W0 = 224 MEASURED; N = 6 WITH SEARCH (H4).','PANEL W MAY EXCEED THE TRIGGER FOR LONG ROWS.','SUB PANEL: RIGHT / START; S6 GAP, S7 ALIGN OFFSET.'],'dts',16);
+at(8.45,.04,.4);lines(574,481,['W0 = 224 MEASURED; N = 6 WITH SEARCH (H4).','SEARCH HOLDS THE LAST UNFILTERED WIDTH WU.','CHILD WN: RIGHT / START; S6 GAP, S7 ALIGN OFFSET.'],'dts',16);
 sv=planParent;
 // Row detail with source gaps and fixed check reservation.
 at(8.5,.007,.45);title(1090,58,'DETAIL A · OPTION ROW','SCALE 1.2:1 · FIXED ICONS, FLEXIBLE LABEL');
@@ -155,22 +194,51 @@ const dx=960,dy=140,k=1.2;rr(dx,dy,256.8,36,3.6,'hug');rr(dx+12,dy+9.6,16.8,16.8
 dimH(dx,dx+12,115,140,140,'S2',{dx:-10});dimH(dx+12,dx+28.8,100,140,140,'I1');dimH(dx+28.8,dx+38.4,115,140,140,'S3',{dx:12});dimH(dx+228,dx+244.8,115,140,140,'I2');dimV(dy,dy+36,1240,1217,1217,'H2');
 lines(961,208,['S2 · I1 · S3 · FLEX · S3 · I2 · S2','NO LEADING ICON → OMIT I1 AND ITS S3.','END SLOT CAN REPLACE I2; INDICATOR=FALSE OMITS IT.','SINGLE AND MULTIPLE BOTH USE A TRAILING CHECK.'],'dts',17);
 // Search/footer variant at 1:1, does not imply it is enabled by default.
-at(8.55,.005,.45);{const _p=sv;sv=mk('g',{transform:'translate(0,330)'},_p);title(1100,298,'SELECT SORT · FOOTER ACTIONS','SCALE 1:1 · MULTIPLE · VALUE SET');
+at(8.55,.005,.45);{const _p=sv;sv=mk('g',{transform:'translate(0,330)'},_p);title(1100,298,'SELECT SORT · BOTTOM SEARCH + FOOTER','SCALE 1:1 · DEFAULT SURFACE · MULTIPLE');
 {// Sort trigger with a value set: filled, solid edge; ListFilter + selected labels + chevron.
- rr(975,330,150,30,6,'hug');gl('filter',987,338);rr(1007,338,82,14,0,'slot');slotLabel(1007,330,82,30,'LABELS');gl('down',1099,338);
- // Panel: rows with checks, then the footer actions.
- rr(975,370,170,164,7,'obj');[[0,true],[1,false],[2,true],[3,false]].forEach(([i,c])=>row(980,375+i*30,160,30,false,true,false,null,'LABEL',c));
- line(976,500,1144,500);rr(980,505,77,24,3,'slot');rr(1063,505,77,24,3,'slot');rr(987,511,12,12,0,'slot');rr(1004,512,46,10,0,'slot');slotLabel(1004,505,46,24,'ACTION');gl('x',1069,511,12);rr(1086,512,48,10,0,'slot');slotLabel(1086,505,48,24,'CLEAR');
- dimV(500,534,959,975,975,'H5');nb(1160,515,4);
- lines(975,580,['FOOTER: H5 = B + 2·S1 + H7; CLEAR IS LAST.','ACTIONS SHARE THE ROW EVENLY.','SORT TRIGGER: DASHED UNSET, FILLED ONCE SET.'],'dts',16);}sv=_p;}
+ const panelTop=370, triggerHeight=30, sideOffset=6, triggerTop=panelTop-sideOffset-triggerHeight;
+ rr(975,triggerTop,150,triggerHeight,6,'hug');gl('filter',987,triggerTop+8);rr(1007,triggerTop+8,82,14,0,'slot');slotLabel(1007,triggerTop,82,triggerHeight,'LABELS');gl('up',1099,triggerTop+8);
+ // The later-painted footer targets extend into the lower edge of the bottom search.
+ const searchTop=panelTop+1+2*4+3*30, footerTop=searchTop+38, actionY=footerTop+5;
+ const targetTop=actionY-8,targetBottom=targetTop+40,clipBottom=panelTop+170;
+ rr(975,panelTop,200,171,7,'obj');
+ for(const [i,checked] of [[0,true],[1,false],[2,true]])row(980,375+i*30,190,30,false,true,false,null,'LABEL',checked);
+ line(976,searchTop,1174,searchTop);
+ rr(990,searchTop+11,170,16,0,'slot');slotLabel(990,searchTop,170,38,'SEARCH · FILL');
+ line(976,footerTop,1174,footerTop);
+ for(const actionX of [980,1077]){
+   hatch(actionX,targetTop,93,footerTop-targetTop);
+   hatch(actionX,clipBottom,93,targetBottom-clipBottom);
+   rr(actionX,targetTop,93,40,0,'ph');
+   rr(actionX,actionY,93,24,3,'slot');
+ }
+ rr(995,actionY+6,12,12,0,'slot');rr(1012,actionY+7,46,10,0,'slot');slotLabel(1012,actionY,46,24,'ACTION');
+ gl('x',1092,actionY+6,12);rr(1109,actionY+7,46,10,0,'slot');slotLabel(1109,actionY,46,24,'CLEAR');
+ dimV(searchTop,footerTop,950,975,975,'H4');dimV(footerTop,footerTop+33,950,975,975,'H5');
+ dimV(targetTop,targetBottom,1205,1170,1170,'T2',{side:'r'});
+ nb(1190,footerTop+16,4);
+ lines(975,566,['H6 = H3 + H4 + H5 · THREE OPTIONS SHOWN.',
+   'HATCH: T2 REACHES 3 PX INTO BOTTOM SEARCH.',
+   'POPUP CLIPS THE LOWER 4 PX OF T2 · 36 PX REMAINS.',
+   'DEFAULT SORT: DASHED WHEN EMPTY, FILLED WHEN SET.'],'dts',16);}sv=_p;}
 // Axonometric separated layers, with a pure-time matrix morph in the film.
 sv=planParent;
-const iso=[.658,.119,-.238,.329,320,820];
+const iso=[.57,.103,-.206,.285,307,820];
 function layer(z,a){let g;if(MOTION){g=mk('g',{});SELF.morph.push({g,z,a});g.style.opacity=0}else{g=mk('g',{transform:'matrix('+[iso[0],iso[1],iso[2],iso[3],iso[4],iso[5]-z].join(',')+')'})}return g}
 if(MOTION){SELF.morph=[];SELF.flat=[1,0,0,1,600,190];SELF.iso=iso;noreg=1}
-let g=layer(0,5.0);rr(0,0,224,220,0,'slot',g);g=layer(35,5.05);mk('rect',{x:-24,y:-8,width:272,height:268,rx:7,class:'hs',fill:HAT},g);g=layer(70,5.15);rr(0,0,224,220,7,'obj',g);rr(1,1,222,218,6,'thin',g);g=layer(110,5.25);rr(5,5,214,210,3,'well',g);rr(5,35,214,30,3,'hug',g);g=layer(150,5.35);for(let i=0;i<7;i++)row(5,5+i*30,214,30,false,false,false,g);
+for (const [part,z,start] of [
+  ['canvas',0,5.0],['shadow',35,5.05],['shell',70,5.15],['viewport',110,5.25],['slots',150,5.35]
+]) drawOpenPanels(0,0,part,false,layer(z,start));
 if(MOTION)noreg=0;
-at(7.05,.035,.4);for(const [i,label,z] of [[0,'CANVAS',0],[1,'DROP SHADOW',35],[2,'BORDER + GLASS',70],[3,'SCROLL VIEWPORT + ACTIVE ROW',110],[4,'LABEL + CHECK SLOTS',150]]){const ly=820+220*.329-z;line(220,ly,267.64,ly,'lead');tx(210,ly+3,label,'dts',{'text-anchor':'end'})}
+at(7.05,.035,.4);
+for(const [label,z,x,y] of [
+  ['CANVAS',0,0,mainPanel.h],['DROP SHADOW',35,-24,mainPanel.h+33],['BORDER + GLASS',70,0,mainPanel.h-7],
+  ['SCROLL VIEWPORT + ACTIVE ROW',110,5,mainPanel.h-8],
+  ['LABEL + CHECK SLOTS',150,15,5+mainPanel.search+(mainPanel.rows-1)*30+21]
+]){
+  const ly=iso[5]+iso[1]*x+iso[3]*y-z;
+  line(220,ly,iso[4]+iso[0]*x+iso[2]*y,ly,'lead');tx(210,ly+3,label,'dts',{'text-anchor':'end'});
+}
 title(250,595,'EXPLODED AXONOMETRIC','PROPORTIONAL SCHEMATIC · VERTICAL SEPARATION NOT TO SCALE');at(8.65,.04,.4);lines(65,946,['PORTALED SURFACE; NO SCRIM.','SCROLLBAR OVERLAYS LIST; DOES NOT TAKE ROW WIDTH.']);
 // Corner detail: actual radius differs from the exact concentric construction.
 at(8.6,.008,.45);title(711,584,'DETAIL C · NESTED CORNER','SCALE 4:1 · SOLID SOURCE; DASH-DOT REFERENCE');
@@ -179,17 +247,22 @@ const cx=579,cy=670;mk('path',{d:`M${cx},${cy-12} V${cy+28} A28,28 0 0 0 ${cx+28
 at(8.7,.006,.4);nb(889,846,6);title(711,784,'TRIGGER SIZE FAMILY','SCALE 1:1 · ALL WIDTHS SCHEMATIC');for(const [i,name,h,r,ic] of [[0,'XS',24,6,14],[1,'SM',30,6,14],[2,'MD',34,8,16]]){tx(550,830+i*54,name,'dts');field(600,813+i*54,224,h,r,ic);dimV(813+i*54,813+i*54+h,861,824,824,'H1',{side:'r'})}lines(555,999,['BOXED: S4 PAD-X; PLAIN: NO BORDER / PAD, GAP = 6.','SORT ICON-ONLY: SQUARE H1. TEXT SORT: HUG WIDTH.']);
 // Nested placement and viewport constraints.
 
-sv=planParent;at(8.9,.01,.4);tx(50,994,'SOURCE AUDIT','vt');lines(50,1013,['Nine registry modules: root, context, shared, utils, trigger, content, sub, item, variants.','Scroll Area / Input / Button / CheckMark + globals; all size and width branches reviewed.'],'source',13);
+sv=planParent;at(8.9,.01,.4);tx(50,980,'TRIGGER SURFACES · ALL SIZES','vt');
+lines(50,996,['DEFAULT · FILLED FIELD AND BORDER.',
+  'OUTLINE-GHOST · SHADOW EDGE AND HOVER / OPEN WASH.',
+  'GHOST · HOVER / OPEN FILL.  PLAIN · NO EDGE OR SIDE PADDING.'],'dts',14);
 // Tables; reserved footer link zone starts at y=990.
 at(8.4,.001,.35);let yy=70;const xx=1270;yy=table(xx,yy,'SPACING / BORDERS',[
 ['B','popup / field border','1; plain field: 0'],['S1','viewport / footer pad','4'],['S2','option pad-x','10'],['S3','row / field gap','8 (plain field: 6)'],['S4','field / search pad-x','14 (+ B for field edge)'],['S5','panel side offset','6'],['S6','nested side offset','8'],['S7','nested align offset','−4'],['S8','option pad-y','4 / 6 / 6 (xs / sm / md)'],['S9','sort text pad-x','10 / 12 / 14'],['S10','group label pad','x:10; top:8; bottom:4']]);
 yy=table(xx,yy,'SIZE / WIDTH POLICIES',[
-['W0','measured demo width','224 (caller max-w-56)'],['W','popup width','HUG; ≥ anchor or ≥ 200; ≤ MW'],['WT','caller trigger width','Fills parent by default'],['H1','trigger height','24 / 30 / 34 (xs / sm / md)'],['H2','row height','24 fixed / ≥30 / ≥34'],['H3','plain popup height','2·B + 2·S1 + N·H2 = 220 px (7 rows)'],['H4','search region','38 including hairline'],['H5','footer region','B + 2·S1 + H7 = 33'],['H6','composed height','H3 + H4 + H5 = 171 px (3 rows)'],['H7','footer button','24'],['I1','leading / trigger icon','14 / 14 / 16'],['I2','reserved check slot','14 at every size'],['N','visible option count','Caller-defined']]);
+['W0','measured demo width','224 (caller max-w-56)'],[
+ 'W','root popup width','max(WF, WU) while search width is locked'
+],['WU','search width floor','Unfiltered positioner offsetWidth (CSS px)'],['WF','width from current rows','max(floor, min(row fit, MW))'],['WN','nested popup width','max(200, row fit); no width ceiling'],['WT','caller trigger width','Fills parent by default'],['H1','trigger height','24 / 30 / 34 (xs / sm / md)'],['H2','row height','24 fixed / ≥30 / ≥34'],['H3','plain popup height','2·B + 2·S1 + N·H2 = 220 px (7 rows)'],['H4','search region','38 including hairline'],['H5','footer region','B + 2·S1 + H7 = 33'],['H6','composed height','H3 + H4 + H5 = 171 px (3 rows)'],['H7','footer button','24'],['I1','leading / trigger icon','14 / 14 / 16'],['I2','reserved check slot','14 at every size'],['N','visible option count','Caller-defined']]);
 yy=table(xx,yy,'RADII / VIEWPORT',[
-['R1','popup corner','7'],['R2','option / footer corner','3'],['R3','trigger corner','6 / 6 / 8'],['R4','concentric reference','R1 − B − S1 = 2 (not source)'],['MW','width cap','--available-width'],['MH','list height cap','min(available-height, 288)'],['V1','collision padding','5 px · Base UI default'],['T1','Option hit area','Row width × H2']]);
+['R1','popup corner','7'],['R2','option / footer corner','3'],['R3','trigger corner','6 / 6 / 8'],['R4','concentric reference','R1 − B − S1 = 2 (not source)'],['MW','available width','--available-width'],['MH','list height cap','min(available-height, 288)'],['V1','collision padding','5 px · Base UI default'],['T1','option hit area','Row width × H2'],['T2','footer action target','max(button width, 40) × 40 before clip']]);
 yy=table(xx,yy,'SHADOW · LIGHT LIFT / AMBIENT',[
 ['Key','Y / BL / SP','Offset / blur / spread'],['SH1','Lift','8 / 16 / −6'],['SH2','Ambient','16 / 32 / −8'],['E1','nominal top','max(BL+SP−Y) = 8'],['E2','nominal side','max(BL+SP) = 24'],['E3','nominal bottom','max(BL+SP+Y) = 40']]);
-if(!MOTION)document.querySelectorAll('#sheet g *').forEach(e=>e.setAttribute('vector-effect','non-scaling-stroke'));
+if(!MOTION)document.querySelectorAll('#sheet g :is(rect,path,line,circle,polyline,polygon):not(.component-glyph *, .search-icon *)').forEach(e=>e.setAttribute('vector-effect','non-scaling-stroke'));
 window.drawingAudit={component:'select',demoWidth:224,defaultRow:30,plainHeight:220,composedHeight:171,tableBottom:yy-31,unknowns:['caller trigger width','minimum touch policy'],sourceDate:'2026-11-14'};
 
 at(8.0,0,1.2);rr(20,20,1660,1020,16,'border');
@@ -229,21 +302,7 @@ at(8.0,0,1.2);rr(20,20,1660,1020,16,'border');
   const SC = SCENES[cfg.scene] || SCENES[ids[0]];
   SC.init(kit);
   window.R = t => SC.render(t, kit);
-  window.R(0);
-  window.__READY__ = true;
 </script>
-<style>
-html,body{width:100%;height:100%;overflow:hidden;background:#fff;color:#111;font-family:Helvetica,Arial,sans-serif;color-scheme:light}
-#stage{transform-origin:0 0}#controls{position:fixed;bottom:0;left:0;right:0;display:flex;align-items:center;gap:16px;padding:12px 24px;background:#fff;border-top:1px solid #ddd;font-size:11px;letter-spacing:.06em}
-#controls button{background:#fff;color:#111;border:1px solid #999;border-radius:4px;padding:7px 12px;font:inherit;cursor:pointer}#controls input{flex:1;accent-color:#111}#time{font-variant-numeric:tabular-nums;min-width:68px}
-@media(prefers-reduced-motion:reduce){#controls button{transition:none}}
-</style><div id="controls"><button id="play" aria-label="Play or pause animation">PLAY</button><button id="replay">REPLAY</button><input id="seek" type="range" aria-label="Animation time" min="0" max="11" step="0.01" value="0"><output id="time">0.00 / 11 s</output></div>
-<script>
-const resize=()=>{const scale=Math.min(innerWidth/1920,(innerHeight-58)/1080);stage.style.transform='translate('+((innerWidth-1920*scale)/2)+'px,'+((innerHeight-58-1080*scale)/2)+'px) scale('+scale+')'};addEventListener('resize',resize);resize();
-let clock=0,playing=false,last=0;const seek=document.getElementById('seek'),play=document.getElementById('play'),time=document.getElementById('time');
-function show(){R(clock);seek.value=clock;time.textContent=clock.toFixed(2)+' / 11 s';play.textContent=playing?'PAUSE':'PLAY'}
-play.onclick=()=>{if(clock>=11)clock=0;playing=!playing;last=performance.now();show()};document.getElementById('replay').onclick=()=>{clock=0;playing=true;last=performance.now();show()};seek.oninput=()=>{clock=Number(seek.value);playing=false;show()};
-function tick(now){if(playing){clock=Math.min(11,clock+(now-last)/1000);if(clock>=11)playing=false;show()}last=now;requestAnimationFrame(tick)}
-if(matchMedia('(prefers-reduced-motion:reduce)').matches)clock=11;show();requestAnimationFrame(tick);
-</script></body>
+<script src="motion-player.js"></script>
+</body>
 </html>

@@ -327,12 +327,18 @@ describe("Sidebar button geometry", () => {
         <SidebarMenuButton size="sm">Compact</SidebarMenuButton>
         <SidebarMenuButton>Default</SidebarMenuButton>
         <SidebarMenuButton size="lg">Large</SidebarMenuButton>
+        <SidebarMenuAction aria-label="More" />
       </SidebarProvider>,
     );
 
     expect(screen.getByRole("button", { name: "Compact" })).toHaveClass("rounded-[6px]");
     expect(screen.getByRole("button", { name: "Default" })).toHaveClass("rounded-[8px]");
     expect(screen.getByRole("button", { name: "Large" })).toHaveClass("rounded-[8px]");
+    expect(screen.getByRole("button", { name: "More" })).toHaveClass(
+      "after:size-7",
+      "after:hidden",
+      "[[data-slot=sidebar][data-mobile=true]_&]:after:block",
+    );
   });
 });
 
@@ -349,6 +355,7 @@ describe("SidebarMenuCollapsible", () => {
     const page = screen.getByRole("button", { name: "Folders" });
     const toggle = screen.getByRole("button", { name: "Toggle section" });
     expect(page).not.toContainElement(toggle);
+    expect(toggle).toHaveClass("after:hidden");
     await user.click(toggle);
     expect(page).toHaveAttribute("aria-expanded", "false");
     expect(selectPage).not.toHaveBeenCalled();

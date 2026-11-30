@@ -78,6 +78,8 @@ It sets `aria-pressed`, which is why it is a separate component, as Toggle is fr
 It is not optimistic. By default the label stays while the loader runs; `labels.pending` replaces
 the pending label, and `pendingDelay` can defer the indicator (default 0ms). On failure it
 shows the error for `revertAfter` milliseconds (default 2000) and keeps its previous state.
+The user can retry while the error is visible, including while hover or keyboard focus pauses its
+countdown. After success, the next press requests the opposite of the committed value.
 `onPressedChange` fires only on success, even if the toggle has unmounted while waiting.
 `onError` also reports failures after unmount; unmounting does not cancel the action. An explicit
 feedback reset ignores those callbacks for the old request.

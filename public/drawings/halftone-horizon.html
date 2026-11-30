@@ -79,17 +79,28 @@ svg{display:block;width:100%;min-width:1100px;height:auto}
 </style>
 
 <style>body{margin:0}</style>
+<style>
+@media print {
+  @page { size: A3 landscape; margin: 8mm }
+  body { margin: 0; background: white }
+  .wrap { box-sizing: border-box; display: flex; flex-direction: column; height: 279mm; max-width: none; padding: 0 }
+  .wrap > .tb, .wrap > .foot { flex: none }
+  .wrap > .scroll { flex: 1; min-height: 0; width: 100% !important; height: auto !important; overflow: visible; box-shadow: none }
+  .scroll .ground, .scroll .dw-cam { height: 100% }
+  .wrap #sheet { display: block; width: 100%; min-width: 0; height: 100% }
+}
+</style>
 </head>
 <body>
 <div class="wrap">
 <header class="tb"><div class="big"><div><div class="lbl">UI component · dimensional drawing</div><h1>Halftone Horizon</h1></div><div class="v">Field geometry, dot growth and canvas registration</div></div>
 <div><div class="lbl">Dwg no.</div><div class="v">UI-HH-001</div></div>
-<div><div class="lbl">Rev</div><div class="v">A</div></div>
+<div><div class="lbl">Rev</div><div class="v">D · 2026-12-01</div></div>
 <div><div class="lbl">Sheets</div><div class="v">1 of 1</div></div>
 <div><div class="lbl">Units</div><div class="v">CSS px unless noted</div></div>
 <div><div class="lbl">Scale</div><div class="v">Schematic</div></div>
 <div><div class="lbl">Source</div><div class="v">halftone-horizon.tsx · variants.ts</div></div>
-<div class="notes"><div><span class="nh">NOTES <span>(UNLESS OTHERWISE SPECIFIED)</span></span><ol><li>Read dimensions from the tables. Do not scale the views.</li><li>The field uses normalized depth from the dark edge to the light edge.</li></ol></div>
+<div class="notes"><div><span class="nh">NOTES <span>(UNLESS OTHERWISE SPECIFIED)</span></span><ol><li>Read dimensions from the tables. Do not scale the views.</li><li>Field depth runs from the selected edge to the opposite edge.</li></ol></div>
 <div><ol start="3"><li>Grays distinguish paper, ink and coverage. Grain and drift are omitted.</li><li>FILL follows the host. The dashed content slot represents optional children.</li><li>The caller sets the host dimensions.</li></ol></div></div>
 <div class="figs"><div><div class="lbl">W × H · host</div><div class="v">Caller-sized</div></div>
 <div><div class="lbl">S1 · dot pitch</div><div class="v">7 px</div></div>
@@ -98,7 +109,7 @@ svg{display:block;width:100%;min-width:1100px;height:auto}
 <div><div class="lbl">C · curvature</div><div class="v">1</div></div>
 <div><div class="lbl">L3 · full growth</div><div class="v">0.556</div></div>
 </div></header><div class="scroll"><svg id="sheet" viewBox="0 0 1700 1060" role="img" aria-labelledby="drawing-title"></svg></div>
-<div class="foot"><span>2026-11-21 | UI component reference</span><span><b>Halftone Horizon, architecture</b> | 1</span></div></div>
+<div class="foot"><span>2026-12-01 | UI component reference</span><span><b>Halftone Horizon, architecture</b> | 1</span></div></div>
 <script>
 (function(){
 const NS='http://www.w3.org/2000/svg';let sv,A,HAT,uid=0;
@@ -128,6 +139,7 @@ function detailRef(cx,cy,r,lbl,lx,ly){mk('circle',{cx:cx,cy:cy,r:r,class:'ph'});
 begin('sheet');
 mk('title',{id:'drawing-title'}).textContent='Halftone Horizon — field, cell geometry and layer registration';
 const defs=sv.querySelector('defs');
+const x=490,y=145,w=710,h=335,pitch=7;
 const mid={'text-anchor':'middle'};
 function line(x1,y1,x2,y2,c='thin'){mk('line',{x1,y1,x2,y2,class:c})}
 function label(x,y,s){tx(x,y,s,'dt',mid)}
@@ -139,24 +151,34 @@ function gradient(id,stops) {
 gradient('tone',[[0,'var(--ink)'],[.46,'var(--ink2)'],[.72,'var(--fill2)'],[1,'var(--sheet)']]);
 notes([[1,'The host clips the canvas at its edges.'],[2,'The cell grid stays square as the host resizes.'],[3,'Positive curvature lifts the central bands.'],[4,'Children paint above the canvas.']]);
 line(50,199,421,199);
-heading(50,230,'Layer registration','Exploded view · separation for clarity');
-const plane=(y,fill,cls='thin')=>mk('path',{d:'M148 '+y+' l254 34 -69 54 -254 -34 Z',class:cls,style:'fill:'+fill});
-plane(419,'url(#tone)');
-plane(352,'var(--fill2)');
-plane(285,'var(--sheet)','slot');
+heading(50,230,'Layer registration','Exploded view · root and canvas share bounds');
+const planeBasis=top=>[254/w,34/w,-69/h,54/h,148,top];
+function plane(top,cls,fill) {
+  const basis=planeBasis(top);
+  const group=document.createElementNS(NS,'g');
+  group.setAttribute('transform','matrix('+basis.join(' ')+')');
+  sv.appendChild(group);
+  const outline=mk('rect',{x:0,y:0,width:w,height:h,class:cls,style:fill?'fill:'+fill:null,'vector-effect':'non-scaling-stroke'});
+  group.appendChild(outline);
+  return {group,outline,basis};
+}
+const layers=[plane(419,'thin','url(#tone)'),plane(352,'thin','var(--fill2)'),plane(285,'slot','var(--sheet)')];
 line(148,285,148,419,'cl');line(333,373,333,507,'cl');
-label(236,328,'CONTENT SLOT');nb(319,336,4);
-label(234,397,'CANVAS · FILL');label(235,466,'ROOT GRADIENT');
-tx(50,541,'The ready canvas fades in over the CSS gradient.','tc');
-tx(50,560,'Before first paint or on context loss, the gradient is visible.','tc');
+for(const [top,label] of [[285,'CHILDREN'],[352,'CANVAS'],[419,'ROOT']]){
+  const anchorX=148-69/2,anchorY=top+54/2;
+  line(98,anchorY,anchorX,anchorY,'lead');
+  tx(91,anchorY+4,label,'dt',{'text-anchor':'end'});
+}
+nb(312,338,4);
+tx(50,521,'The dashed plane is available child space.','tc');
+tx(50,541,'The CSS gradient shows before the first canvas paint and in fallback.','tc');
+tx(50,560,'The gradient runs from the local top edge to the local bottom edge.','tc');
 
-const x=490,y=145,w=710,h=335,pitch=7;
-heading(x,61,'Field plan','Dark edge at top · grayscale reference · caller-sized frame');
+heading(x,61,'Field plan','Top direction · quantized grayscale field · 40 tonal bands');
 dimH(x,x+w,116,y,y,'W');dimV(y,y+h,x-22,x,x,'H');
-mk('clipPath',{id:'frame'},defs).appendChild(document.createElementNS(NS,'rect'));
-const clip=defs.querySelector('#frame rect');
-Object.entries({x,y,width:w,height:h}).forEach(([k,v])=>clip.setAttribute(k,v));
-const field=mk('g',{'clip-path':'url(#frame)'});
+const frame=mk('clipPath',{id:'frame'},defs);
+mk('rect',{x,y,width:w,height:h},frame);
+const field=mk('g',{id:'dot-field','clip-path':'url(#frame)'},defs);
 mk('rect',{x,y,width:w,height:h,style:'fill:var(--sheet)'},field);
 // Each contour is a section of the same disc. Sample the undrifted shader
 // level in strips; SVG patterns keep the grid aligned across contours.
@@ -181,33 +203,58 @@ for(let i=39;i>=0;i--){
   mk('circle',{cx:pitch/2,cy:pitch/2,r:(.125+.715*grow*grow)*pitch,class:'ink'+i},pat);
   mk('polygon',{points:x+','+(y-1)+' '+(x+w)+','+(y-1)+' '+contour((i+1)/40).split(' ').reverse().join(' '),fill:'url(#'+id+')'},field);
 }
+mk('use',{href:'#dot-field'});
+mk('use',{href:'#dot-field',transform:'translate('+(-x)+' '+(-y)+')'},layers[1].group);
 rr(x,y,w,h,0,'border');line(x+w/2,y-11,x+w/2,y+h+13,'cl');
 nb(x+12,y+12,1);nb(x+w/2+18,y+h*.56,3);
-detailRef(x+105,y+85,22,'Detail A',x+160,y+36);
-label(x+w/2,517,'LIGHT EDGE');title(x+w/2,554,'Top direction · mirrored about the centerline','Band curvature follows the frame aspect ratio. Cell pitch is in CSS pixels.');
+// A paper under-stroke keeps the reference legible across both ends of the tonal ramp.
+const detailX=x+105,detailY=y+85,detailEndX=x+160,detailEndY=y+36;
+const detailAngle=Math.atan2(detailEndY-detailY,detailEndX-detailX);
+mk('circle',{cx:detailX,cy:detailY,r:22,fill:'none',stroke:'var(--sheet)','stroke-width':3});
+mk('line',{x1:detailX+22*Math.cos(detailAngle),y1:detailY+22*Math.sin(detailAngle),
+           x2:detailEndX,y2:detailEndY,stroke:'var(--sheet)','stroke-width':3});
+detailRef(detailX,detailY,22,'Detail A',detailEndX,detailEndY);
+label(x+w/2,517,'FIELD END');title(x+w/2,554,'Top direction · mirrored about the centerline','Band curvature follows the frame aspect ratio. Cell pitch is in CSS pixels.');
 
 let ty=table(1250,87,'Frame and raster',[
  ['W','host width','Caller-defined'],['H','host height','Caller-defined'],
  ['P','pixel ratio','min(device pixel ratio, 2)'],
  ['BW','buffer width','max(1, round(W × P))'],['BH','buffer height','max(1, round(H × P))']]);
 ty=table(1250,ty,'Cell geometry · CSS px',[
- ['S1','spacing','7 · range 2–64'],['D','dotSize','1 · range 0.1–2'],['M','minDot','0.25 · range 0–1'],
+ ['S1','spacing','7 default · range 2–64'],['D','dotSize','1 · range 0.1–2'],['M','minDot','0.25 · range 0–1'],
  ['R1','initial radius','0.5 × M × D × S1 = 0.875'],['R2','final radius','0.84 × D × S1 = 5.88'],
- ['A','edge softness','max(1/P, 0.12 × S1)']]);
+ ['A','edge softness','max(1/P, 0.12 × S1)'],
+ ['R4','hover falloff scale','110 CSS px'],['S2','max hover gain','0.18 × D × S1 = 1.26 CSS px']]);
 ty=table(1250,ty,'Field geometry · normalized',[
  ['C','curve','1 · range −4 to 4'],['R3','disc radius','6 / max(|C|, 0.01) = 6'],
  ['K','reach','1 · range 0–3'],['F','softness','1.1 · range 0.05–4'],['J','dots','0.7 · range 0.05–1'],
  ['L1','ramp span','0.58 × F / 1.1 = 0.58'],['L2','ramp start','0.44 + 0.3(K − 1) − L1/2 = 0.15'],
  ['L3','full growth level','L2 + J × L1 = 0.556']]);
-heading(1250,ty+4,'Coverage law','At the cell center, sample the curved field level ℓ.');
+heading(1250,ty+4,'Coverage at rest','Sample the curved field level ℓ at the cell center.');
 tx(1250,ty+56,'g = clamp(ℓ / max(L3, 0.02), 0, 1)','dt');
 tx(1250,ty+81,'r = R1 + (R2 − R1) × g²','dt');
-tx(1250,ty+113,'The edge feathers from r − A to r + A.','tc');
+tx(1250,ty+108,'The edge feathers from r − A to r + A.','tc');
+tx(1250,ty+128,'Playground ≤ 767 CSS px: 0.70 × the selected spacing.','tc');
+heading(1250,ty+152,'Pointer response','Field-start cell at g = 0 · nominal silhouette');
+const cell = 70, cellY = ty + 194;
+for (const [index, strength] of [0, 1].entries()) {
+ const cellX = 1250 + index * 95;
+ const radius = cell * (0.125 + 0.18 * strength);
+ rr(cellX,cellY,cell,cell,0,'hug');
+ rr(cellX+cell/2-radius,cellY+cell/2-radius,2*radius,2*radius,radius*(1-strength),'obj');
+ tx(cellX+cell/2,cellY+cell+17,strength?'Pointer center':'Pointer away','dts',mid);
+}
+tx(1430,cellY+6,'Lens strength L peaks at 1 − g.','tc');
+tx(1430,cellY+26,'Distance falloff is Gaussian with scale R4.','tc');
+tx(1430,cellY+50,'Half-side = r + S2 × L','dt');
+tx(1430,cellY+70,'Corner radius = half-side × (1 − L)','dt');
+heading(1250,978,'Intro = 2.4 s (2400 ms)','introFrom ranges from 0 to 2. At 0 the field starts clear. At 1 it starts at rest.');
+tx(1250,1017,'Above 1, the bands start farther in and retreat to rest. A zero duration skips the intro.','tc');
 
 line(50,596,1200,596);
-heading(50,635,'Detail A   /   dot growth','Three samples of one square cell · nominal ink boundary enlarged');
+heading(50,635,'Detail A   /   dot growth','Pointer away · three samples of the nominal ink boundary');
 const size=98;
-[[80,0,'Dark edge'],[280,.5,'Mid-growth'],[480,1,'Full growth']].forEach(([cx,g,caption])=>{
+[[80,0,'Field start'],[280,.5,'Mid-growth'],[480,1,'Full growth']].forEach(([cx,g,caption])=>{
  const cy=759, radius=(.125+.715*g*g)*size,id='sample'+cx;
  const crop=mk('clipPath',{id},defs);
  mk('rect',{x:cx,y:cy,width:size,height:size},crop);
@@ -226,15 +273,26 @@ const size=98;
 });
 tx(50,968,'At full growth the nominal radius exceeds the center-to-corner distance.','tc');
 tx(50,987,'Adjacent cells read as a continuous field as the gaps close.','tc');
-heading(675,635,'Curvature sections','Equal field level · transverse section · dark edge above');
+heading(675,635,'Curvature sections','Equal field level · transverse section · field start above');
 [1,0,-1].forEach((sign,i)=>{
- const top=694+i*98;
- rr(675,top,310,73,0,'well');
- const baseline=top+37;
+ const top=694+i*73;
+ rr(675,top,310,55,0,'well');
+ const baseline=top+27;
  line(675,baseline,985,baseline,'cl');
  mk('path',{d:'M675 '+(baseline+15*sign)+' Q830 '+(baseline-15*sign)+' 985 '+(baseline+15*sign),class:'thin'});
  tx(1010,baseline,'C '+['> 0','= 0','< 0'][i],'dt');
- tx(1010,baseline+19,['Bows toward dark','Nearly level','Bows toward light'][i],'tc');
+ tx(1010,baseline+19,['Bows toward start','Nearly level','Bows toward end'][i],'tc');
+});
+heading(675,933,'Direction','The marked edge starts the field. The palette sets its brightness.');
+const edgeViews = [
+ ['Top · default', 0, 0, 60, 0], ['Right', 60, 0, 60, 25],
+ ['Bottom', 0, 25, 60, 25], ['Left', 0, 0, 0, 25]
+];
+edgeViews.forEach(([name, x1, y1, x2, y2], i) => {
+ const x = 686 + i * 120, y = 971;
+ rr(x,y,60,25,0,'well');
+ mk('line',{x1:x+x1,y1:y+y1,x2:x+x2,y2:y+y2,class:'thin',style:'stroke-width:4'});
+ tx(x+30,y+44,name,'dts',mid);
 });
 })();
 </script></body></html>

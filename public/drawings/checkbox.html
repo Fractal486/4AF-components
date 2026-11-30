@@ -64,12 +64,23 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
 @media(max-width:760px){.wrap{padding:12px}.tb{grid-template-columns:1fr 1fr}.tb .big{grid-column:1/-1;grid-row:auto}.tb .notes{grid-template-columns:1fr;gap:0}.tb .figs{grid-template-columns:repeat(2,1fr);gap:16px}.figs>div:nth-child(odd){border-left:0;padding-left:0}h1{font-size:32px}.foot{flex-wrap:wrap}}
 @media print{@page{size:A3 landscape;margin:8mm}body{background:#fff}.wrap{max-width:none;padding:0}.tb{margin-bottom:8px}.scroll{overflow:visible}svg{min-width:0}.foot{padding-top:6px}.tb>div{padding:8px 12px}.tb .figs{padding:8px 12px}.tb .notes{line-height:1.6}h1{font-size:32px}}
 </style>
+<style>
+@media print {
+  @page { size: A3 landscape; margin: 8mm }
+  body { margin: 0; background: white }
+  .wrap { box-sizing: border-box; display: flex; flex-direction: column; height: 279mm; max-width: none; padding: 0 }
+  .wrap > .tb, .wrap > .foot { flex: none }
+  .wrap > .scroll { flex: 1; min-height: 0; width: 100% !important; height: auto !important; overflow: visible; box-shadow: none }
+  .scroll .ground, .scroll .dw-cam { height: 100% }
+  .wrap #sheet { display: block; width: 100%; min-width: 0; height: 100% }
+}
+</style>
 </head>
 <body><main class="wrap">
 <header class="tb">
  <div class="big"><div><div class="lbl">UI component · dimensional drawing</div><h1>Checkbox</h1></div><div class="v scope">Box geometry, retained SVG mark, label and group slots,<br>focus envelope, state silhouettes and layer construction.</div></div>
  <div><div class="lbl">Dwg no.</div><div class="v">UI-CHECKBOX-001</div></div>
- <div><div class="lbl">Rev</div><div class="v">A · 2026-11-14</div></div>
+ <div><div class="lbl">Rev</div><div class="v">D · 2026-12-01</div></div>
  <div><div class="lbl">Sheets</div><div class="v">1 of 1</div></div>
  <div><div class="lbl">Units</div><div class="v">CSS px · root 16 px</div></div>
  <div><div class="lbl">Scale</div><div class="v">As noted · do not scale</div></div>
@@ -78,7 +89,7 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
  <div class="figs"><div><div class="lbl">Z1 · box</div><div class="v">16</div></div><div><div class="lbl">B · Specified border</div><div class="v">1.5</div></div><div><div class="lbl">R1 · radius</div><div class="v">4</div></div><div><div class="lbl">S1 · label gap</div><div class="v">8</div></div><div><div class="lbl">S2 · group gap</div><div class="v">12</div></div><div><div class="lbl">I1 · indicator</div><div class="v">0.7·(z1−2·b)</div></div><div><div class="lbl">E1 · focus outset</div><div class="v">f1+f2 = 4</div></div></div>
 </header>
 <div class="scroll"><svg id="sheet" viewBox="0 0 1700 1060" role="img" aria-labelledby="drawing-title drawing-desc"></svg></div>
-<footer class="foot"><span>2026-11-14 &nbsp;|&nbsp; UI component reference</span><span>Checkbox, architecture &nbsp;|&nbsp; 1</span></footer>
+<footer class="foot"><span>2026-12-01 &nbsp;|&nbsp; UI component reference</span><span>Checkbox, architecture &nbsp;|&nbsp; 1</span></footer>
 </main>
 <script>(()=>{
 const NS='http://www.w3.org/2000/svg';let sv,A,HAT,uid=0;
@@ -131,7 +142,7 @@ at(2.6,.025,.45);dimH(X(3.45),X(12.55),Y(18),Y(12.55),Y(12.55),'I1');dimH(X(0),X
 at(3.1,.025,.5);detailRef(X(0),Y(0),24,'DETAIL A',X(5),Y(-5));nb(X(18.5),Y(6),1);nb(X(17),Y(13),2);detailRef(X(9),Y(8),58,'DETAIL B',X(12),Y(-2));title(X(W/2),460,'Plan · box and retained indicator',`Scale ${k}:1 · specified geometry · checked mark`);
 // Notes, source provenance and observer caveat.
 at(8,.012,.4);notes([[1,'Fixed box. No size variant; props may override.'],[2,'Indicator remains mounted for the exit stroke.'],[3,'Optional label wraps the box and text slot.'],[4,'Group: vertical flex; shared selection values.'],[5,'Focus and invalid rings do not change layout.'],[0,'Border rounding depends on browser rasterization.']]);
-lines(50,257,['SOURCE: CHECKBOX.TSX + CHECKBOX.VARIANTS.TS','TOKENS: GLOBALS.CSS + REGISTRY/LIB/MOTION.TS','SURVEY: 11 CHECKBOX CALL SITES IN 5 FILES','EXCLUDES TESTS; GROUPS / MARK EXPORTS SEPARATE'], 'dts',16);
+lines(50,257,['SOURCE: CHECKBOX.TSX + CHECKBOX.VARIANTS.TS','TOKENS: GLOBALS.CSS + REGISTRY/LIB/MOTION.TS','CHECKBOXGROUP SHARES VALUES; CHECKBOXMARK DRAWS THE INDICATOR.'], 'dts',16);
 // Focus envelope: no ambient shadow is configured.
 at(8.2,.02,.45);{
 const x=135,y=380,q=7,box=W*q,radius=R1*q,midY=y+box/2;
@@ -152,20 +163,34 @@ let g=lift(55,5.2,I,F);rr(0,0,16,16,4,'obj',g);
 g=lift(110,5.35,I,F);rr(1.5,1.5,13,13,2.5,'well',g);
 g=lift(165,5.5,I,F);rr(3.45,3.45,9.1,9.1,0,'slot',g);tick(3.45,3.45,9.1/24,g);
 at(6.5,.025,.5);[[0,0],[16,0],[16,16],[0,16]].forEach(([x,y])=>{const a=project(x,y,0),b=project(x,y,165);line(...a,...b,'ph')});
-at(6.8,.035,.5);[[0,'L0 · LAYOUT PLANE'],[55,'L1 · ROOT / BORDER'],[110,'L2 · STATE FILL'],[165,'L3 · INDICATOR / MARK']].forEach(([z,s])=>{const a=project(0,16,z);line(555,a[1],a[0],a[1],'lead');tx(545,a[1]+4,s,'dts',{'text-anchor':'end'})});title(715,1014,'Exploded construction','Axonometric · layer separation schematic');
+at(6.8,.035,.5);[
+  [0,-2,16,'L0 · LAYOUT PLANE'],[55,0,10,'L1 · ROOT / BORDER'],
+  [110,1.5,10,'L2 · STATE FILL'],[165,3.45,10,'L3 · INDICATOR / MARK'],
+].forEach(([z,x,y,label])=>{
+  const [endX,endY]=project(x,y,z);
+  line(555,endY,endX,endY,'lead');
+  tx(545,endY+4,label,'dts',{'text-anchor':'end'});
+});title(715,1014,'Exploded construction','Axonometric · layer separation schematic');
 // Border nested corner with a shared center.
 at(8.35,.018,.45);{const x=1030,y=175,q=10;mk('path',{d:`M${x},${y+90} V${y+40} A40 40 0 0 1 ${x+40} ${y} H${x+100}`,class:'thin'});mk('path',{d:`M${x+15},${y+90} V${y+40} A25 25 0 0 1 ${x+40} ${y+15} H${x+100}`,class:'thin'});line(x+34,y+40,x+46,y+40);line(x+40,y+34,x+40,y+46);line(x+40,y+40,x+11.72,y+11.72,'dl');tx(x+50,y+47,'R1','dt');tx(x+51,y+68,'R2','dt');dimH(x,x+15,y+110,y+90,y+90,'B');title(x+50,y+145,'Detail A · corner','Scale 10:1 · R2 = R1 − B');}
 // Mark path geometry in SVG user coordinates; diagram at 4:1.
-at(8.55,.02,.4);{const x=1025,y=385,q=4;rr(x,y,96,96,0,'slot');tick(x,y,q);line(x,y+48,x+96,y+48,'cl');dimH(x,x+96,y-18,y,y,'V1');dimV(y,y+96,x-18,x,x,'V1');title(x+48,y+126,'Detail B · mark','Scale 4:1 · 24 × 24 user units');lines(975,546,['P0 (4.5, 12.75) → P1 (10.5, 18.75)','P2 (20.1, 4.35) · ROUND CAPS / JOINS','DASH: (5, 12) → (19, 12) · K1 STROKE'],'dts',16);}
+at(8.55,.02,.4);{const x=1025,y=385,q=4;rr(x,y,96,96,0,'slot');tick(x,y,q);line(x,y+48,x+96,y+48,'cl');dimH(x,x+96,y-18,y,y,'V1');dimV(y,y+96,x-18,x,x,'V1');title(x+48,y+126,'Detail B · mark','Scale 4:1 · 24 × 24 user units');lines(975,546,['A (4.5, 12.75) → B (10.5, 18.75)','C (20.1, 4.35) · ROUND CAPS / JOINS','DASH: (5, 12) → (19, 12) · K1 STROKE'],'dts',16);}
 // Label and group layout represented by slots only.
 at(8.75,.012,.4);{const x=65,y=675,q=2;rr(x,y,380,40,0,'ph');rr(x,y+4,32,32,8,'obj');rr(x+48,y,332,40,0,'slot');slotLabel(x+48,y,332,40,'LABEL SLOT · HUG');dimH(x+32,x+48,y-18,y+4,y,'S1');dimV(y,y+40,x-16,x,x,'H1',{side:'l'});nb(x+398,y+20,3);title(250,y+72,'Optional label row','Scale 2:1 · width HUG · centered box');
-[0,64,128].forEach((v,i)=>{rr(x,y+130+v,32,32,8,i===0?'well':'obj');rr(x+48,y+126+v,210,40,0,'slot');slotLabel(x+48,y+126+v,210,40,'LABEL SLOT · HUG')});dimV(y+166,y+190,x+285,x+258,x+258,'S2',{side:'r'});nb(x+312,y+166,4);title(245,1002,'Group · shared values','Scale 2:1 · parent may show indeterminate state');}
+[0,64,128].forEach((v,i)=>{rr(x,y+130+v,32,32,8,i===0?'well':'obj');if(i===0)tick(x,y+130+v,32/24);rr(x+48,y+126+v,210,40,0,'slot');slotLabel(x+48,y+126+v,210,40,'LABEL SLOT · HUG')});dimV(y+166,y+190,x+285,x+258,x+258,'S2',{side:'r'});nb(x+312,y+166,4);title(245,1002,'Group · shared values','Scale 2:1 · parent may show indeterminate state');}
 // State strip, styling schematic. No content width dimensions.
 at(8.9,.02,.4);
-['UNCHECKED','CHECKED','INDETERMINATE','DISABLED'].forEach((name,i)=>{
-  const x=990+(i%2)*115, y=670+Math.floor(i/2)*130;
+['UNCHECKED','CHECKED','INDETERMINATE','DISABLED','INVALID','INVALID + FOCUS'].forEach((name,i)=>{
+  const x=990+(i%2)*115, y=640+Math.floor(i/2)*105;
   const control=name==='DISABLED' ? mk('g',{opacity:.5}) : sv;
-  rr(x,y,48,48,12,name==='UNCHECKED' ? 'obj' : 'hug',control);
+  const invalid=name.startsWith('INVALID');
+  if(invalid){
+    const offset=name==='INVALID + FOCUS' ? 6 : 0;
+    const spread=6+offset;
+    rr(x-spread,y-spread,48+2*spread,48+2*spread,12+spread,'hug',control);
+    if(offset)rr(x-offset,y-offset,48+2*offset,48+2*offset,12+offset,'obj',control);
+  }
+  rr(x,y,48,48,12,name==='UNCHECKED'||invalid ? 'obj' : 'hug',control);
   const markScale=27.3/24;
   if(name==='CHECKED'||name==='DISABLED') tick(x+10.35,y+10.35,markScale,control);
   if(name==='INDETERMINATE') {
@@ -174,15 +199,15 @@ at(8.9,.02,.4);
   }
   tx(x+24,y+68,name,'dts',{'text-anchor':'middle'});
 });
-title(1070,940,'State silhouettes','Scale 3:1 · invalid changes ring / border');
+title(1070,940,'State silhouettes','Scale 3:1 · invalid ring F1; focus adds F2');
 // Wider value column preserves formulas.
 at(8.1,.001,.3);let yy=table(1250,85,'Size / spacing',[
-['Z1','box size','16'],['B','Specified border','1.5'],['B′','Measured border','1 (Chromium, DPR 1 + 2)'],['I1','Specified indicator','0.7·(Z1−2·B) = 9.1'],['I1′','Measured indicator','0.7·(16−2·B′) ≈ 9.8'],['S1','label gap','8'],['S2','group gap','12'],['S3','indicator inset','(Z1−I1) ÷ 2 = 3.45'],['H1','label line box','20 (font 13)'],['W','row width','HUG; caller content'],['T1','Box hit area','16 × 16; label adds area']]);
+['Z1','box size','16'],['B','Specified border','1.5'],['B′','Measured border','1 / 1.5 (browser display scale 1× / 2×)'],['I1','Specified indicator','0.7·(Z1−2·B) = 9.1'],['I1′','Measured indicator','0.7·(16−2·B′) ≈ 9.8 / 9.1'],['S1','label gap','8'],['S2','group gap','12'],['S3','indicator inset','(Z1−I1) ÷ 2 = 3.45'],['H1','label line box','20 (font 13)'],['W','row width','HUG; caller content'],['T1','Box hit area','16 × 16; label adds area']]);
 yy=table(1250,yy,'Radius / focus envelope',[
 ['R1','outer radius','4'],['R2','inner radius','R1−B = 2.5'],['R3','focus outer radius','R1+E1 = 8'],['F1','focus ring width','2'],['F2','focus ring offset','2'],['E1','focus outset','F1+F2 = 4 (all sides)'],['SH','ambient shadow','none']]);
 yy=table(1250,yy,'Mark / response',[
 ['V1','SVG viewBox','24 × 24 user units'],['K1','mark stroke','3.5 user units; round'],['K2','rendered stroke','K1·I1 ÷ 24 ≈ 1.33'],['D1','check in','200 ms + 80 ms delay'],['D2','check out','150 ms'],['P1','press scale','0.95 (default renderer)'],['O1','disabled opacity','50%']]);
-at(9,.01,.35);lines(1250,890,['MEASURED /DOCS/CHECKBOX AFTER FONTS + HYDRATION.','16 PX ROOT; 16 × 16 BOX; 8 PX GAP; 20 PX ROW.','THE PLAN SHOWS THE SPECIFIED GEOMETRY.','MEASURED BORDER ROUNDING IS LISTED AS B′.','THE CALLER CONTROLS LABEL WRAPPING AND TARGET OVERRIDES.','REDUCED MOTION: JS ZERO; CSS TOKENS 1 ms.'],'dts',17);
+at(9,.01,.35);lines(1250,890,['MEASURED /DOCS/CHECKBOX AFTER FONTS + HYDRATION.','16 PX ROOT; 16 × 16 BOX; 8 PX GAP; 20 PX ROW.','THE PLAN SHOWS THE SPECIFIED GEOMETRY.','B′: CHROMIUM DISPLAY SCALE; PAGE DPR ALONE CAN DIFFER.','THE CALLER CONTROLS LABEL WRAPPING AND TARGET OVERRIDES.','REDUCED MOTION: JS ZERO; CSS TOKENS 1 ms.'],'dts',17);
 
 document.querySelectorAll('.iso *').forEach(el=>{if(!el.classList.contains('mark'))el.classList.add('iso-stroke')});
 })();</script></body></html>

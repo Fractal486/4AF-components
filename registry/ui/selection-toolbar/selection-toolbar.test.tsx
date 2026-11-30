@@ -318,6 +318,26 @@ describe("SelectionToolbar", () => {
     expect(amber).toHaveAttribute("aria-pressed", "false");
   });
 
+  it("limits the taller hit area to the width of each adjacent icon", () => {
+    render(
+      <SelectionToolbar actions={
+        <SelectionToolbarToggleGroup>
+          <SelectionToolbarToggle value="one" size="icon-sm" aria-label="One" />
+          <SelectionToolbarToggle value="two" size="icon-sm" aria-label="Two" />
+        </SelectionToolbarToggleGroup>
+      }>
+        <p data-testid="prose">Select me</p>
+      </SelectionToolbar>,
+    );
+
+    selectText("prose");
+    expect(screen.getByRole("toolbar")).toHaveClass("flex-wrap", "gap-y-4");
+    expect(screen.getByRole("group")).toHaveClass("flex-wrap", "max-w-full", "gap-y-4");
+    for (const name of ["One", "Two"]) {
+      expect(screen.getByRole("button", { name })).toHaveClass("after:w-full", "after:h-10");
+    }
+  });
+
   it("runs an async action in place and leaves the bar up to show how it went", async () => {
     const action = vi.fn(() => Promise.resolve());
     render(

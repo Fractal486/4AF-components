@@ -90,7 +90,11 @@ it("switches between the film and static sheet as the device preference changes"
   expect(restored).not.toHaveAttribute("src");
   intersections.get(restored.closest("button")!)!(true);
   expect(restored).toHaveAttribute("src", drawing.filmUrl);
+  expect(screen.getByRole("img", { name: "Button dimensional drawing" })).toBeVisible();
+  fireEvent.playing(restored);
   expect(screen.queryByRole("img", { name: "Button dimensional drawing" })).not.toBeInTheDocument();
+  fireEvent.error(restored);
+  expect(screen.getByRole("img", { name: "Button dimensional drawing" })).toBeVisible();
 });
 
 it("keeps paint and use references local to the enlarged drawing", async () => {

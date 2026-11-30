@@ -31,6 +31,7 @@
 .dw-svg .env { fill:none; stroke:var(--main); stroke-width:.8; stroke-dasharray:10 3 2 3 }
 .dw-svg .nb { fill:var(--ground); stroke:var(--main); stroke-width:.9 }
 </style>
+<link rel="stylesheet" href="motion-player.css">
 </head>
 <body>
 <div id="stage"></div>
@@ -131,43 +132,58 @@ function hatch(x,y,w,h,r=0){return mk('rect',{x,y,width:w,height:h,rx:r,fill:HAT
 function field(x,y,w,h,pad,r,icon,label='VALUE SLOT · FLEX',plain=false){
  rr(x,y,w,h,r,plain?'slot':'obj');const iy=y+(h-icon)/2;calendarIcon(x+w-pad-icon-(plain?0:1),iy,icon);
  rr(x+pad+(plain?0:1),y+(h-14)/2,Math.max(10,w-2*pad-icon-10),14,0,'slot');slotLabel(x+pad,y,w-2*pad-icon-10,h,label);}
-function panel(x,y,k=1,{alternate=false,footer=true,labels=true,timeline=false}={}){
+function panel(x,y,k=1,{alternate=false,footer=true,labels=true,timeline=false,layer='all'}={}){
  const X=v=>x+v*k,Y=v=>y+v*k;const rect=(a,b,w,h,r,c)=>rr(X(a),Y(b),w*k,h*k,r*k,c);
  const txt=(a,b,s,c='sl',anchor='middle')=>tx(X(a),Y(b),s,c,{'text-anchor':anchor});
- const height=footer?337:304;if(timeline)at(-.55,0,1.95);rect(0,0,252,height,7,'obj');
- if(!alternate){
+ const height=footer?337:304;
+ const controls=layer==='all'||layer==='controls';
+ if(timeline)at(-.55,0,1.95);
+ if(layer==='all')rect(0,0,252,height,7,'obj');
+ if(controls&&!alternate){
   for(const [a,d] of [[9,'m15 18-6-6 6-6'],[213,'m9 18 6-6-6-6']]){
    if(timeline) at(a===9?.12:2.35,.075,.55);
    rect(a,9,30,30,6,'hug');
    mk('path',{d,transform:'translate('+X(a+8)+' '+Y(17)+') scale('+(14*k/24)+')',class:'thin',style:'stroke-width:2;stroke-linecap:round;stroke-linejoin:round'});
   }
  }
- if(timeline)at(.68,.18,.5);rect(66,10,120,28,6,'slot');if(labels)txt(126,27,'CAPTION · HUG');
+ if(controls){
+  if(timeline)at(.68,.18,.5);rect(66,10,120,28,6,'hug');
+  mk('path',{d:'m7 10 5-5 5 5 M7 14l5 5 5-5',transform:'translate('+X(166)+' '+Y(17)+') scale('+(14*k/24)+')',class:'thin',style:'stroke-width:2;stroke-linecap:round;stroke-linejoin:round'});
+  if(labels)txt(115,27,'CAPTION · HUG');
+ }
  if(alternate){
    for(let col=0;col<2;col++){let cx=7+col*121;rect(cx,53,117,238,0,'well');
      for(let row=0;row<7;row++)rect(cx+2,67+row*30,113,28,5,row===3?'hug':'slot');
      hatch(X(cx),Y(53),117*k,28*k);hatch(X(cx),Y(263),117*k,28*k);
    }
  }else{
-   for(let col=0;col<7;col++){if(timeline)at(2.2+col*.055,.08,.42);rect(7+col*34,53,34,16,0,'slot');if(labels)txt(24+col*34,64,'WD')}
-   for(let row=0;row<6;row++)for(let col=0;col<7;col++){
+   if(controls)for(let col=0;col<7;col++){if(timeline)at(2.2+col*.055,.08,.42);rect(7+col*34,53,34,16,0,'slot');if(labels)txt(24+col*34,64,'WD')}
+   if(layer!=='controls')for(let row=0;row<6;row++)for(let col=0;col<7;col++){
      const a=7+col*34,b=72+row*37;if(timeline)at(2.53+row*.14+col*.025,.03,.48);rect(a,b,34,34,0,'faint');
      {const st=row===2&&col===3?'sel':row===4&&col===4?'today':(row===5&&col>=5)||(row===0&&col<=1)?'off':'';if(st==='sel'){const _p=sv;sv=mk('g',{opacity:.9},_p);rect(a+2,b+2,30,30,5,'dot');sv=_p;}else if(st==='today')rect(a+2,b+2,30,30,5,'thin');else{rect(a+2,b+2,30,30,5,'slot');if(st==='off')line(X(a+9),Y(b+17),X(a+25),Y(b+17),'thin');}}
    }
  }
- if(footer){if(timeline)at(3.42,.045,.48);line(X(1),Y(303),X(251),Y(303),'thin');rect(5,308,75,24,3,'hug');rect(166,308,81,24,3,'slot');if(labels){txt(42.5,323,'NAV · HUG');txt(206.5,323,'ACTION · HUG')}}
+ if(controls&&footer){if(timeline)at(3.42,.045,.48);line(X(1),Y(303),X(251),Y(303),'thin');rect(5,308,92,24,3,'hug');rect(166,308,81,24,3,'slot');
+   mk('path',{d:'M9 14 4 9l5-5 M4 9h10a6 6 0 0 1 0 12h-2',transform:'translate('+X(13)+' '+Y(313)+') scale('+(14*k/24)+')',class:'thin',style:'stroke-width:2;stroke-linecap:round;stroke-linejoin:round'});
+   if(labels){txt(61,323,'NAV · HUG');txt(206.5,323,'ACTION · HUG')}}
  return{X,Y};
 }
+function panelLayer(group,layer){
+ const parent=sv;sv=group;
+ panel(0,0,1,{layer});
+ sv=parent;
+}
+
 
 at(8.18,.003,.42);
 // NOTES — left column.
 tx(50,58,'NOTES:','nth');tx(112,58,'(UNLESS OTHERWISE SPECIFIED)','nt');
 const notesData=[
- ['BOXED TRIGGERS MATCH W; PLAIN IS HUG.', 'VALUE FLEXES AND TRUNCATES. DEFAULT SIZE: SM.'],
- ['ONE MONTH IN ALL THREE SELECTION MODES.', 'N WEEK ROWS; H6 CHANGES WITH THE MONTH.'],
+ ['BOXED WT FITS ITS PARENT UP TO 252; PLAIN HUGS.', 'VALUE FLEXES AND TRUNCATES. DEFAULT SIZE: SM.'],
+ ['PICKER: ONE MONTH. WEEK NUMBERS ADD A COLUMN.', 'N WEEK ROWS; H6 CHANGES WITH THE MONTH.'],
  ['CELL IS THE HIT AREA; MARK IS INSET S5.', 'NO EXTRA HIT-AREA LAYER ON DAY BUTTONS.'],
  ['ALTERNATE PICKER RETAINS H2 WHEN OPENED.', 'TWO SCROLLING COLUMNS; EDGE FADE IS S12.'],
- ['FOOTER IS CONDITIONAL; OMIT H3 IF ABSENT.', 'R5 IS SOURCE GEOMETRY; R6 IS REFERENCE ONLY.'],
+ ['H3 IS THE ACTION STRIP; HC IS CALENDAR STATUS.', 'THE TWO FOOTERS ARE INDEPENDENT.'],
  ['ANCHOR: BOTTOM / START; GAP S7.', 'COLLISION HANDLING MAY FLIP OR SHIFT PANEL.']
 ];
 notesData.forEach((ls,i)=>{const yy=88+i*32;nb(56,yy-4,i+1);lines(72,yy,ls,'nt',13)});
@@ -182,15 +198,15 @@ slotLabel(sx,sy,sw,sh,'PANEL FOOTPRINT · HEIGHT SHORTENED');
 dimH(sx-21.6,sx,sy+sh+58,sy+sh+36,sy+sh,'E2');
 dimV(sy-7.2,sy,sx+sw+50,sx+sw+22,sx+sw,'E1',{side:'r'});
 dimV(sy+sh,sy+sh+36,sx+sw+50,sx+sw,sx+sw+22,'E3',{side:'r'});
-lines(75,508,['E1 / E2 / E3 USE MAXIMUM OF BOTH LAYERS.', 'BLUR HAS NO HARD EDGE; ENVELOPE IS A CONVENTION.']);
+lines(75,508,['LIGHT EXTENTS USE THE MAXIMUM OF BOTH DROPS.', 'BLUR HAS NO HARD EDGE; ENVELOPE IS A CONVENTION.']);
 
 sv=mk('g',{},svg);this.plan=sv;at(4.05,.08,.45);
 // Primary plan — all true fixed geometry at 1:1; HUG widths schematic.
 title(710,58,'PLAN · OPEN DATE PICKER','SCALE 1:1 · SM TRIGGER · N = 6 · OPTIONAL ACTION SHOWN');
 const px=580,py=180;at(2.1,.075,.5);field(px,144,252,30,12,6,14);nb(846,159,1);
 const {X,Y}=panel(px,py,1,{timeline:true});callout(px+141,py+160,px+300,py+172,'SELECTED',1);callout(px+175,py+237,px+300,py+245,'TODAY · INSET RING',1);callout(px+209,py+274,px+300,py+285,'DISABLED · STRUCK',1);at(4.05,.08,.4);nb(846,487,5);nb(565,316,2);
-at(3.8,0,.5);line(X(126),Y(-50),X(126),Y(352),'cl');
-at(3.65,.035,.45);dimH(X(0),X(252),110,144,144,'W');
+at(3.8,0,.5);for(const [start,end] of [[-50,-26],[-15,19],[30,56],[67,352]])line(X(126),Y(start),X(126),Y(end),'cl');
+at(3.65,.035,.45);dimH(X(0),X(252),110,144,144,'WT');
 at(3.9,.025,.4);dimV(174,180,877,832,832,'S7',{side:'r'});nb(917,177,6);
 at(3.95,.015,.38);dimV(Y(0),Y(337),508,X(0),X(0),'H6 (REF)');
 at(1.55,.06,.45);dimV(Y(1),Y(53),542,X(0),X(7),'H1');
@@ -209,49 +225,54 @@ dimH(X(245),X(252),550,Y(337),Y(337),'S1+B',{dx:24,dy:14});
 at(4.2,.025,.4);rad(X(252),Y(0),7,'tr','R1',26);
 detailRef(X(126),Y(163),24,'DETAIL A',914,391);
 detailRef(X(7),Y(330),14,'DETAIL C',605,595);
-at(8.45,.055,.4);lines(675,585,['H6 = 2·B + H1 + H2 + S2 + H3', 'NO FOOTER: H6 − H3', 'N = 4 / 5 / 6 → H6 = 263 / 300 / 337'],'dt',17);
+at(8.45,.055,.4);lines(675,585,['H6 = 2·B + H1 + H2 + HC + S2 + H3', 'H4 = 0 IF HIDDEN; H3 = 0 WITHOUT ACTIONS.', 'HC = 0 SHOWN; N = 4 / 5 / 6 → H6 = 263 / 300 / 337'],'dt',17);
 
 sv=svg;at(8.58,.002,.45);
 // Alternate body — enlarged into its own contextual view, no real month/year text.
 title(1095,58,'ALTERNATE BODY','SCALE 0.65:1 · MONTH / YEAR SLOTS');
 const ax=1010,ay=108,ak=.65;panel(ax,ay,ak,{alternate:true,labels:false});
-tx(ax+82,ay+20,'CAPTION · HUG','sl',{'text-anchor':'middle'});nb(1213,ay+100,4);
+tx(ax+75,ay+19,'CAPTION','sl',{'text-anchor':'middle'});nb(1213,ay+100,4);
 dimH(ax+7*ak,ax+245*ak,ay-17,ay,ay,'WG');
 dimV(ay+53*ak,ay+291*ak,ax-26,ax+7*ak,ax+7*ak,'H2');
 callout(ax+126*ak,ay+175*ak,1204,250,'S10',1);
 callout(ax+42*ak,ay+68*ak,972,145,'S12',-1);
-lines(984,350,['COLUMNS: (WG − S10) ÷ 2', 'ROWS: H7 HIGH, R2 CORNERS; GAP S11', 'SIDE PAD S11 · EDGE PAD / FADE S12']);
+lines(984,350,['CAPTION TOGGLES THE MONTH / YEAR COLUMNS.', 'NATIVE DROPDOWN CAPTIONS USE SELECTS.', 'COLUMN WIDTH (WG − S10) ÷ 2 · ROW H7, R2.']);
 
 at(8.48,.013,.45);
 // Detail A — hit cell vs drawn mark, 3:1.
 title(1095,414,'DETAIL A · DAY CELL','SCALE 3:1 · MARK ≠ HIT AREA');
 const dx=1025,dy=465,dk=3;hatch(dx,dy,102,102);rr(dx,dy,102,102,0,'slot');rr(dx+6,dy+6,90,90,15,'obj');
-slotLabel(dx+6,dy+6,90,90,'VALUE SLOT');line(dx-10,dy+51,dx+112,dy+51,'cl');line(dx+51,dy-10,dx+51,dy+112,'cl');
+slotLabel(dx+6,dy+6,90,90,'VALUE SLOT');
+line(dx-10,dy+51,dx+15,dy+51,'cl');line(dx+87,dy+51,dx+112,dy+51,'cl');
+line(dx+51,dy-10,dx+51,dy+46,'cl');line(dx+51,dy+57,dx+51,dy+112,'cl');
 dimH(dx,dx+102,dy-22,dy,dy,'Z1');dimV(dy+6,dy+96,dx+135,dx+96,dx+96,'Z2');
 callout(dx+3,dy+80,987,570,'S5',-1);rad(dx+96,dy+6,15,'tr','R2',19);nb(dx-18,dy+18,3);
-lines(982,600,['HATCH = CELL OUTSIDE THE VISIBLE MARK.', 'DAY HIT = Z1 × Z1 · NAV HIT = 40 × 40.']);
+lines(982,600,['HATCH = CELL OUTSIDE THE VISIBLE MARK.', 'NAV: T1 = 40². DAY: T2 = Z1².', 'FOOTER: H5 SURFACE, T3 PSEUDO-TARGET.', 'PANEL CLIP AND NEIGHBORS LIMIT EFFECTIVE HIT.']);
 
 
 // Lift the same source geometry from the plan into the sheet's exploded view.
 sv=svg;
 const ia=.658,ib=.119,ic=-.238,id=.329,TX=284,TY=795;
 const G=z=>{const g=mk('g',{transform:'matrix('+[ia,ib,ic,id,TX,TY-z].join(',')+')'});g.style.setProperty('--u',1/Math.sqrt(ia*id-ib*ic));return g};
-at(6.25,.08,.7);rr(0,0,252,337,0,'slot',G(0));
-at(6.14,.08,.75);const shadow=rr(0,0,252,337,7,'hs',G(35));shadow.setAttribute('fill',HAT);
+at(6.50,.08,.52);rr(0,0,252,337,0,'slot',G(0));
+at(6.54,.08,.50);const shadow=rr(0,0,252,337,7,'hs',G(35));shadow.setAttribute('fill',HAT);
 noreg=1;const MG=this.morph=[];
 const mg=(z,a)=>{const g=mk('g',{});g.style.opacity=0;MG.push({g,z,a});return g};
 let q=mg(70,5.05);rr(0,0,252,337,7,'obj',q);rr(1,1,250,335,6,'thin',q).style.fill='var(--fill)';
-q=mg(110,5.15);rr(0,0,252,337,7,'obj',q);
-for(let row=0;row<6;row++)for(let col=0;col<7;col++)rr(9+col*34,74+row*37,30,30,5,row===2?'hug':'slot',q);
-rr(66,10,120,28,6,'slot',q);
-q=mg(150,5.25);rr(0,0,252,337,7,'obj',q);rr(66,10,120,28,6,'slot',q);
-for(let row=0;row<6;row++)for(let col=0;col<7;col++)rr(9+col*34,74+row*37,30,30,5,'slot',q);
+panelLayer(mg(110,5.15),'days');
+panelLayer(mg(150,5.25),'controls');
 noreg=0;this.iso=[ia,ib,ic,id,TX,TY];this.flat=[1,0,0,1,px,py];
 for(const [idx,label,z] of [[0,'CANVAS',0],[1,'DROP SHADOW',35],[2,'BORDER + GLASS SURFACE',70],[3,'DAY / RANGE MARKS',110],[4,'SLOTS + CONTROLS',150]]){
- const ly=TY-z;at(6.78+idx*.055,.04,.4);line(259,ly-3,TX,ly,'lead');line(194,ly-3,259,ly-3,'lead');tx(185,ly+1,label,'dts',{'text-anchor':'end'});
+ const ly=TY-z;at(6.78+idx*.055,.04,.4);
+ const [x,y]=z===110?[7,72]:z===150?[9,24]:[0,320];
+ const endX=TX+ia*x+ic*y,endY=ly+ib*x+id*y;
+ const shoulderX=Math.min(259,endX),labelY=z<=70?endY:ly-3;
+ if(z>70)line(shoulderX,labelY,endX,endY,'lead');
+ line(194,labelY,shoulderX,labelY,'lead');
+ tx(185,labelY+4,label,'dts',{'text-anchor':'end'});
 }
 at(7.08,.08,.45);title(248,575,'EXPLODED AXONOMETRIC','PROPORTIONAL SCHEMATIC · LAYER SEPARATION NOT TO SCALE');
-at(8.6,.04,.4);lines(78,930,['PORTAL POSITIONER ANCHORS THE FLOATING SURFACE.','NO SCRIM LAYER. OVERFLOW USES THE PANEL SCROLLER.']);
+at(8.6,.04,.4);
 at(8.75,.006,.45);
 // Corner construction. Show actual source and an explicitly separate concentric reference.
 title(705,652,'DETAIL C · FOOTER CORNER','SCALE 4:1 · SOURCE CURVES + CONCENTRIC REFERENCE');
@@ -284,7 +305,24 @@ lines(532,1020,['PLAIN: HUG WIDTH · B = 0 · S8 = 0 · S9 = 6'],'dts');
 
 sv=svg;at(8.8,.05,.4);
 // Compact sources, viewport schematic and traceability text.
-tx(50,980,'SOURCE AUDIT','vt');lines(50,999,['date-picker.tsx + date-picker.variants.ts + calendar.tsx', 'popover.tsx + popover.variants.ts · button.variants.ts · globals.css', 'Four production JSX uses in two demo files; all size / variant branches reviewed.'],'source',13);
+// A cropped week keeps the trigger width comparable across the two panel widths.
+tx(50,946,'WEEK-NUMBER COLUMN','vt');tx(286,946,'STANDALONE · TWO MONTHS','vt');
+for(const [x,columns] of [[50,7],[155,8]]){
+ const k=.34,cell=34*k,w=(14+34*columns)*k,y=957;
+ rr(x,y,252*k,30*k,2,'slot');rr(x,y+15,w,32,2,'obj');
+ for(let i=0;i<columns;i++)rr(x+7*k+i*cell,y+22,cell,cell,0,columns===8&&i===0?'hug':'slot');
+ tx(x,y+60,columns===7?'7 DAYS · W = 252':'WEEK + 7 · W = 286','dts');
+}
+tx(50,1031,'WT = 252 · PANEL CROP 0.34:1','dts');
+for(const [x,stacked] of [[286,true],[385,false]]){
+ for(let i=0;i<2;i++){
+   const mx=x+(stacked?0:41*i),my=957+(stacked?23*i:0);
+   rr(mx,my,38,20,2,'slot');line(mx+2,my+5,mx+36,my+5);
+   for(let j=1;j<7;j++)line(mx+2+j*4.8,my+7,mx+2+j*4.8,my+17,'faint');
+ }
+ tx(x,1017,stacked?'< 40REM · STACK':'≥ 40REM · ROW','dts');
+}
+tx(286,1031,'SCHEMATIC · MONTH GAP 16','dts');
 at(8.95,.01,.4);title(1095,911,'PLACEMENT / CONSTRAINTS','SCHEMATIC · ANCHORED TO TRIGGER');
 rr(984,938,126,72,0,'thin');hatch(984,938,6,72);rr(1009,950,49,8,1,'slot');rr(1009,964,49,36,2,'obj');
 callout(1009,960,1127,950,'S7',1);callout(987,987,1127,986,'V1',1);
@@ -302,22 +340,23 @@ yy=table(xx,yy,'SPACING',[
  ['S13','action pad-x','10 (leading-icon side: 8)']
 ]);
 at(8.55,.0015,.35);yy=table(xx,yy,'SIZE / DERIVED GEOMETRY',[
- ['W','panel / boxed field','7·Z1 + 2·S1 + 2·B = 252'],['WG','grid width','7·Z1 = 238'],
+ ['WT','boxed trigger','min(parent width, 7·Z1 + 2·S1 + 2·B)'],['W','popup width','min(MW, WG + 2·S1 + 2·B)'],['WG','grid width','7·Z1 = 238; with week numbers: 8·Z1 = 272'],
  ['Z1','day cell / caption','34'],['Z2','visible day mark','Z1 − 2·S5 = 30'],['Z3','nav button','30'],
- ['H1','header region','S1 + Z1 + S3 = 52'],['H2','grid region','H4 + N·(S4+Z1) = 238 at N=6'],
- ['H3','optional footer','B + 2·S6 + H5 = 33'],['H4 / H4′','Weekday line','Specified 16 · measured ≈15.98'],
- ['H5','footer action','24'],['H6','panel height','2·B+H1+H2+S2+H3 = 337'],
+ ['H1','header region','S1 + Z1 + S3 = 52'],['H2','grid region','H4 + N·(S4+Z1) = 238 shown'],
+ ['H3','action strip','B + 2·S6 + H5 = 33 with actions; else 0'],['H4','weekday line','16 (used ≈15.98); 0 with hideWeekdays'],
+ ['HC','calendar status footer','S2 + caller content height; else 0'],
+ ['H5','footer action','24'],['H6','panel height','2·B+H1+H2+HC+S2+H3 = 337 shown'],
  ['H7','caption / picker row','28 / 28'],['H8','trigger height','24 / 30 / 34 (xs / sm / md)'],
- ['I1','field icon','14 / 14 / 16; nav icon: 14'],['N','week rows','4–6; fixedWeeks: 6'],
- ['T1 / T2','Nav hit / day hit','40 × 40 / Z1 × Z1']
+ ['I1','field / control icons','14 / 14 / 16; nav, caption and footer: 14'],['N','week rows','4–6; fixedWeeks: 6'],
+ ['T1/T2/T3','nav / day / footer hit','40² / Z1² / max(HUG,40) × 40']
 ]);
 at(8.7,.002,.35);yy=table(xx,yy,'RADII',[
  ['R1','panel','7'],['R2','day mark / picker row','R3 − 1 = 5'],['R3','cell / nav / caption','6'],
  ['R4','field','6 / 6 / 8 (xs / sm / md)'],['R5','footer action','3 (source)'],['R6','concentric reference','R1 − B − S6 = 2 (not source)']
 ]);
-at(8.8,.002,.35);yy=table(xx,yy,'SHADOW · LIFT / AMBIENT',[
- ['Key','Y / BL / SP','Offset / blur / spread'],['SH1','Lift','8 / 16 / −6'],['SH2','Ambient','16 / 32 / −8'],
- ['E1','nominal top','max(BL + SP − Y) = 8'],['E2','nominal side','max(BL + SP) = 24'],['E3','nominal bottom','max(BL + SP + Y) = 40']
+at(8.8,.002,.35);yy=table(xx,yy,'SHADOW · Y / BLUR / SPREAD',[
+ ['SH1','Light lift','8 / 16 / −6 · 10%'],['SH2','Light ambient','16 / 32 / −8 · 12%'],['SH3','Dark drop','16 / 32 / −12 · 70%'],
+ ['E1','top · light / dark','max(BL + SP − Y) = 8 / 4'],['E2','side · light / dark','max(BL + SP) = 24 / 20'],['E3','bottom · light / dark','max(BL + SP + Y) = 40 / 36']
 ]);
 at(8.9,.002,.35);yy=table(xx,yy,'VIEWPORT / KEEP-OUT',[
  ['V1','collision padding','8'],['V2','width reserve','1rem = 16'],['MW','panel max-width','100vw − 2·V2'],
@@ -360,23 +399,8 @@ at(8.9,.002,.35);yy=table(xx,yy,'VIEWPORT / KEEP-OUT',[
   SC.init(kit);
   window.R = t => SC.render(Math.max(0,Math.min(11,Number(t)||0)), kit);
   window.renderAt = window.R;
-  window.sceneMetadata={duration:11,width:1920,height:1080,fps:60,frames:660,revision:'B'};
-  window.R(0);
-  window.__READY__ = true;
+  window.sceneMetadata={duration:11,width:1920,height:1080,fps:60,frames:660,revision:'E'};
 </script>
-<style>
-html,body{width:100%;height:100%;overflow:hidden;background:#fff;color:#111;font-family:Helvetica,Arial,sans-serif;color-scheme:light}
-#stage{transform-origin:0 0}#controls{position:fixed;bottom:0;left:0;right:0;display:flex;align-items:center;gap:16px;padding:12px 24px;background:#fff;border-top:1px solid #ddd;font-size:11px;letter-spacing:.06em}
-#controls button{background:#fff;color:#111;border:1px solid #999;border-radius:4px;padding:7px 12px;font:inherit;cursor:pointer}#controls input{flex:1;accent-color:#111}#time{font-variant-numeric:tabular-nums;min-width:68px}
-@media(prefers-reduced-motion:reduce){#controls button{transition:none}}
-</style><div id="controls"><button id="play" aria-label="Play or pause animation">PLAY</button><button id="replay">REPLAY</button><input id="seek" type="range" aria-label="Animation time" min="0" max="11" step="0.01" value="0"><output id="time">0.00 / 11 s</output></div>
-<script>
-const exportMode=new URLSearchParams(location.search).has('render');if(exportMode)document.getElementById('controls').hidden=true;
-const resize=()=>{if(exportMode){stage.style.transform='none';document.getElementById('controls').style.display='none';return}const scale=Math.min(innerWidth/1920,(innerHeight-58)/1080);stage.style.transform='translate('+((innerWidth-1920*scale)/2)+'px,'+((innerHeight-58-1080*scale)/2)+'px) scale('+scale+')'};addEventListener('resize',resize);resize();
-let clock=0,playing=false,last=0;const seek=document.getElementById('seek'),play=document.getElementById('play'),time=document.getElementById('time');
-function show(){R(clock);seek.value=clock;time.textContent=clock.toFixed(2)+' / 11 s';play.textContent=playing?'PAUSE':'PLAY'}
-play.onclick=()=>{if(clock>=11)clock=0;playing=!playing;last=performance.now();show()};document.getElementById('replay').onclick=()=>{clock=0;playing=true;last=performance.now();show()};seek.oninput=()=>{clock=Number(seek.value);playing=false;show()};
-function tick(now){if(playing){clock=Math.min(11,clock+(now-last)/1000);if(clock>=11)playing=false;show()}last=now;requestAnimationFrame(tick)}
-if(matchMedia('(prefers-reduced-motion:reduce)').matches)clock=11;show();requestAnimationFrame(tick);
-</script></body>
+<script src="motion-player.js"></script>
+</body>
 </html>

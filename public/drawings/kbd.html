@@ -54,12 +54,23 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
 .rule{stroke:#ccc;stroke-width:.55}.white-label{font:400 9px var(--f);fill:#fff;letter-spacing:.08em}
 @media(max-width:760px){.wrap{padding:12px}.tb{grid-template-columns:1fr 1fr}.tb .big{grid-column:1/-1;grid-row:auto}.tb .notes{grid-template-columns:1fr;gap:0}.tb .figs{grid-template-columns:repeat(2,1fr);gap:16px}.figs>div:nth-child(odd){border-left:0;padding-left:0}h1{font-size:32px}.foot{flex-wrap:wrap}}
 @media print{@page{size:A3 landscape;margin:8mm}body{background:#fff}.wrap{max-width:none;padding:0}.tb{margin-bottom:8px}.scroll{overflow:visible}svg{min-width:0}.foot{padding-top:6px}.tb>div{padding:8px 12px}.tb .figs{padding:8px 12px}.tb .notes{line-height:1.6}h1{font-size:32px}}
-</style></head><body><div class="wrap"><header class="tb">
+</style><style>
+@media print {
+  @page { size: A3 landscape; margin: 8mm }
+  body { margin: 0; background: white }
+  .wrap { box-sizing: border-box; display: flex; flex-direction: column; height: 279mm; max-width: none; padding: 0 }
+  .wrap > .tb, .wrap > .foot { flex: none }
+  .wrap > .scroll { flex: 1; min-height: 0; width: 100% !important; height: auto !important; overflow: visible; box-shadow: none }
+  .scroll .ground, .scroll .dw-cam { height: 100% }
+  .wrap #sheet { display: block; width: 100%; min-width: 0; height: 100% }
+}
+</style>
+</head><body><div class="wrap"><header class="tb">
 <div class="big"><div><div class="lbl">UI component · dimensional drawing</div><h1>Kbd</h1></div><div class="v scope">Semantic keycaps · intrinsic width, size inheritance, glyph slots and sequence separators.</div></div>
-<div><div class="lbl">Dwg no.</div><div class="v">UI-KBD-001</div></div><div><div class="lbl">Rev</div><div class="v">A · 2026-11-14</div></div><div><div class="lbl">Sheets</div><div class="v">1</div></div>
+<div><div class="lbl">Dwg no.</div><div class="v">UI-KBD-001</div></div><div><div class="lbl">Rev</div><div class="v">D · 2026-12-01</div></div><div><div class="lbl">Sheets</div><div class="v">1</div></div>
 <div><div class="lbl">Units</div><div class="v">CSS px @ 1×</div></div><div><div class="lbl">Scale</div><div class="v">As noted · W schematic</div></div><div><div class="lbl">Source</div><div class="v">Kbd / variants / keys<br>Slot + theme tokens</div></div>
 <div class="notes"><div><strong>NOTES: <span>(UNLESS OTHERWISE SPECIFIED)</span></strong><ol><li>Do not scale from screen. Codes refer to source dimensions.</li><li>Slots represent architecture, never actual copy or icon art.</li><li>HUG = content width; FLEX = remainder; FILL = parent width.</li></ol></div><div><ol start="4"><li>Width follows content. Exploded layer spacing is schematic.</li><li>SM plan shows optional glyph and text; widths remain content-dependent.</li><li>Passive keycaps have no built-in interaction target or keyboard listener.</li><li>Colors omitted. No border or shadow; linework represents geometry.</li></ol></div></div>
-<div class="figs"><div><div class="lbl">H1 · text height</div><div class="v">16 / 20</div></div><div><div class="lbl">S1 · pad-x</div><div class="v">4 / 6</div></div><div><div class="lbl">S2 · pad-y</div><div class="v">2</div></div><div><div class="lbl">S4 · group gap</div><div class="v">4</div></div><div><div class="lbl">I1 · glyph</div><div class="v">11 / 12</div></div><div><div class="lbl">R1 · radius</div><div class="v">3</div></div><div><div class="lbl">H2 · icon height</div><div class="v">15 / 16</div></div></div></header><div class="scroll" id="static-sheet"></div><div class="foot"><span>2026-11-14 | UI component reference</span><span>Kbd, architecture | 1</span></div></div><div id="stage" hidden></div><script>
+<div class="figs"><div><div class="lbl">H1 · text height</div><div class="v">16 / 20</div></div><div><div class="lbl">S1 · pad-x</div><div class="v">4 / 6</div></div><div><div class="lbl">S2 · pad-y</div><div class="v">2</div></div><div><div class="lbl">S4 · group gap</div><div class="v">4</div></div><div><div class="lbl">I1 · glyph</div><div class="v">11 / 12</div></div><div><div class="lbl">R1 · radius</div><div class="v">3</div></div><div><div class="lbl">H2 · icon height</div><div class="v">15 / 16</div></div></div></header><div class="scroll" id="static-sheet"></div><div class="foot"><span>2026-12-01 | UI component reference</span><span>Kbd, architecture | 1</span></div></div><div id="stage" hidden></div><script>
   const cfg = window.__CFG__ || { w: 1920, h: 1080, bg: '#ffffff' };
   const stage = document.getElementById('stage');
   stage.style.width = cfg.w + 'px';
@@ -151,7 +162,7 @@ kit.scene('drawing', {
     at(3.3,0,.4);slotLabel(X(17),Y(2),79*k,12*k,'LABEL SLOT · HUG');
     at(2.8,.025,.45);dimH(X(17),X(96),Y(-7),null,Y(2),'HUG');dimH(X(96),X(100),Y(-7),null,Y(0),'S1',{dx:6});
     at(3.1,.02,.45);dimH(X(0),X(100),Y(-16),Y(-10),Y(-10),'W · INTRINSIC / CONTENT DEPENDENT');dimV(Y(0),Y(16),X(-8),X(0),X(0),'H1');dimV(Y(2),Y(14),X(108),X(100),X(100),'L1',{side:'r'});dimV(Y(0),Y(2),X(108),null,X(100),'S2',{side:'r'});dimV(Y(14),Y(16),X(108),null,X(100),'S2',{side:'r'});
-    at(3.4,.03,.5);line(X(-4),Y(8),X(104),Y(8),'cl');rad(X(100),Y(16),3*k,'br','R1',20);detailRef(X(9.5),Y(8),45,'DETAIL A',715,380);nb(585,345,1);nb(1190,345,2);
+    at(3.4,.03,.5);line(X(-4),Y(8),X(44),Y(8),'cl');line(X(70),Y(8),X(104),Y(8),'cl');rad(X(100),Y(16),3*k,'br','R1',20);detailRef(X(9.5),Y(8),45,'DETAIL A',715,380);nb(585,345,1);nb(1190,345,2);
     at(3.9,.02,.4);title(890,88,'PLAN · COMPOSED KEYCAP','SCALE 5.5:1 IN HEIGHT · SM · GLYPH + LABEL · WIDTH SCHEMATIC');
     lines(615,408,['W = MAX(W0, 2·S1 + C + (N−1)·S3)', 'H1 = 2·S2 + L1 = 16 NOMINAL WITH TEXT; CONTENT MAY INCREASE HEIGHT.']);
     sv=svg;
@@ -164,7 +175,7 @@ kit.scene('drawing', {
     q=mg(110,5.12);rr(0,0,W,H,3,'well',q);
     q=mg(165,5.24);xbox(4,2.5,11,11,q);rr(17,2,79,12,0,'slot',q);
     noreg=0;this.flat=[k,0,0,k,PX,PY];this.iso=[ia,ib,ic,id,TX,TY];
-    at(6.7,.02,.5);[[0,'PARENT FLOW'],[55,'ROUNDED BOX'],[110,'TRANSLUCENT FILL'],[165,'GLYPH / LABEL']].forEach(([z,l])=>{const p=P(0,H,z);line(226,p[1],p[0],p[1],'lead');tx(215,p[1]+4,l,'dts',{'text-anchor':'end'})});
+    at(6.7,.02,.5);[[0,-3,19,'PARENT FLOW'],[55,0,13,'ROUNDED BOX'],[110,0,13,'TRANSLUCENT FILL'],[165,4,13.5,'GLYPH / LABEL']].forEach(([z,x,y,l])=>{const p=P(x,y,z);line(226,p[1],p[0],p[1],'lead');tx(215,p[1]+4,l,'dts',{'text-anchor':'end'})});
     at(7.1,.02,.5);title(365,815,'EXPLODED · PAINT ANATOMY','PROPORTIONAL AXONOMETRIC · SCHEMATIC LIFT Z1');
     lines(70,846,['ONE DOM BOX: OUTLINE AND FILL ARE SEPARATED FOR STUDY.', 'NO DEFAULT BORDER, SHADOW, PORTAL OR PRESS ANIMATION.']);
     at(7.8,0,1.0);rr(20,20,1660,1020,16,'border');
@@ -191,7 +202,7 @@ kit.scene('drawing', {
     tx(727.5,672,'SM','dts',{'text-anchor':'middle'});tx(1025,672,'MD','dts',{'text-anchor':'middle'});
     lines(615,704,['EXPLICIT SVG SIZE / WIDTH / HEIGHT CLASSES OVERRIDE THE 1em RULE.', 'TEXT + GLYPH USES THE TALLER CHILD; CUSTOM CONTENT CAN GROW H1.']);
     // A group has no perimeter: phantom line is the layout boundary, never a visual border.
-    at(8.55,.01,.4);title(900,768,'GROUP / SEQUENCE ANATOMY','SCALE 3:1 IN HEIGHT · SM · ALL CONTENT WIDTHS SCHEMATIC');
+    at(8.55,.01,.4);title(900,751,'GROUP / SEQUENCE ANATOMY','SCALE 3:1 IN HEIGHT · SM · ALL CONTENT WIDTHS SCHEMATIC');
     const gx=650,gy=830;rr(gx-6,gy-6,528,60,0,'ph');
     [[0,96],[108,96],[360,156]].forEach(([x,w])=>{rr(gx+x,gy,w,48,9,'well');rr(gx+x+12,gy+6,w-24,36,0,'slot');slotLabel(gx+x+12,gy+6,w-24,36,'KEY SLOT')});
     rr(gx+216,gy+6,132,36,0,'slot');line(gx+222,gy+3,gx+222,gy+45,'ph');line(gx+342,gy+3,gx+342,gy+45,'ph');slotLabel(gx+222,gy+6,120,36,'SEPARATOR · HUG');
