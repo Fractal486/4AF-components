@@ -524,6 +524,44 @@
     scrollbar-gutter: auto;
   }
 
+  /* What shows beyond the hero (under mobile Safari's translucent toolbars, and in the
+     overscroll bounce) is the page's ground, not the sky. The sky is dark in both themes, so
+     the landing page takes the dark theme's `--background` there too. */
+  html:has([data-hero]),
+  html:has([data-hero]) body {
+    background-color: oklch(0.100 0 0);
+  }
+
+  /* Below lg the landing page's bar floats over the hero. As the copy scrolls up beneath it,
+     a blur and a darkening that fade out downward keep the two from overlapping. At rest the
+     sky behind the bar is near-black, so the scrim doesn't show. */
+  @media (width < 64rem) {
+    [data-slot="site-header"][data-overlay]::before {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      top: 0;
+      z-index: -1;
+      height: calc(100% + 1.5rem);
+      pointer-events: none;
+      background: linear-gradient(to bottom, oklch(0.100 0 0 / 0.85) 40%, oklch(0.100 0 0 / 0));
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      mask-image: linear-gradient(to bottom, black 55%, transparent);
+    }
+  }
+
+  /* With a mouse or trackpad the landing page is one fixed screen: no scrolling and no
+     rubber-band, once the window is tall enough for the copy. Touch screens keep scrolling:
+     locked, mobile Safari leaves dark bands under its translucent toolbars. */
+  @media (pointer: fine) and (height >= 32rem) {
+    html:has([data-hero]),
+    html:has([data-hero]) body {
+      overflow: hidden;
+      overscroll-behavior: none;
+    }
+  }
+
   /* Fumadocs' search dialog is Radix, whose scroll lock (react-remove-scroll-bar) adds the
      scrollbar's width to body as `margin-right: …px !important`. The stable gutter above
      already keeps that space, so the margin doubled it and shifted the page left. One more

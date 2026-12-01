@@ -16,7 +16,8 @@ describe("DrawerNav", () => {
   it("lists each labelled group as a section of icon rows and marks the current page", () => {
     render(<DrawerNav nav={NAV} />);
 
-    expect(screen.getByRole("link", { name: "Home" })).toHaveAttribute("href", "/");
+    // The overview is left to the brand in the bar.
+    expect(screen.queryByRole("link", { name: /Home|Overview/ })).not.toBeInTheDocument();
     expect(screen.getByRole("region", { name: "Actions" })).toBeInTheDocument();
     expect(screen.queryByRole("button")).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Button" }).querySelector("svg")).toBeInTheDocument();

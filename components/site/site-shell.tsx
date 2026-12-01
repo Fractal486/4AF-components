@@ -59,6 +59,7 @@ export function SiteShell({
       <div
         ref={headerRef}
         data-slot="site-header"
+        data-overlay={overlay ? "" : undefined}
         className={cn(
           "sticky top-0 z-30 border-b bg-background lg:h-dvh lg:border-b-0",
           !overlay && docsRailHidden && "lg:hidden",

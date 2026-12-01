@@ -12,7 +12,7 @@ const FOCUS = "outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
 /**
  * The navigation in the phone drawer: plain rows. The desktop rail's ruler lives on hover, which
- * touch never has, so the drawer follows the shadcn sidebar instead: a Home row, then each group
+ * touch never has, so the drawer follows the shadcn sidebar instead: each group
  * a section under a static label ("Get Started", "Components" there), each page a menu row with
  * an icon. Sizes,
  * type, and highlights follow its group label and menu buttons.
@@ -40,21 +40,17 @@ export function DrawerNav({
     // The rail's edges: a blurred fade at each end that has more beyond it, from the scroll
     // area's overflow attributes. Masked to the same gradient as the colour, so rows soften
     // progressively as they reach the edge. Each is one row tall; the top one starts under the pinned label (h-8).
+    // They stop short of the 10px scrollbar, so the thumb never blurs or fades under them.
     <div className="group/drawer-nav relative flex min-h-0 flex-1 flex-col">
       <ScrollArea fade={false} className="min-h-0 flex-1" viewportClassName="scroll-pt-8" viewportRef={viewportRef}>
         <nav aria-label="Site" className={className}>
-          {nav.map((group, index) => (
-            // The unlabelled lead group is the overview: a Home row above the first section.
-            <section
-              key={group.label ?? index}
-              aria-label={group.label ?? "Home"}
-              className={cn("flex flex-col p-2", !group.label && "pb-0")}
-            >
-              {group.label ? (
-                <h2 className="sticky top-0 z-10 flex h-8 shrink-0 items-center bg-surface-raised px-2 text-xs font-medium text-foreground/70">
-                  {group.label}
-                </h2>
-              ) : null}
+          {/* The unlabelled lead group is the overview, which the brand in the bar already links
+              to, as the desktop rail leaves it to its brand. */}
+          {nav.filter((group) => group.label).map((group) => (
+            <section key={group.label} aria-label={group.label} className="flex flex-col p-2">
+              <h2 className="sticky top-0 z-10 flex h-8 shrink-0 items-center bg-surface-raised px-2 text-xs font-medium text-foreground/70">
+                {group.label}
+              </h2>
               <div className="flex flex-col gap-1">
                 {group.items.map((item) => (
                   <Link
@@ -70,7 +66,7 @@ export function DrawerNav({
                     )}
                   >
                     <NavIcon href={item.href} />
-                    <span className="truncate">{item.href === "/" ? "Home" : item.title}</span>
+                    <span className="truncate">{item.title}</span>
                   </Link>
                 ))}
               </div>
@@ -80,11 +76,11 @@ export function DrawerNav({
       </ScrollArea>
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-8 h-8 bg-linear-to-b from-surface-raised to-transparent opacity-0 backdrop-blur-[2px] transition-[opacity] duration-(--duration-fast) [mask-image:linear-gradient(to_bottom,black,transparent)] group-has-[[data-overflow-y-start]]/drawer-nav:opacity-100"
+        className="pointer-events-none absolute start-0 end-2.5 top-8 h-8 bg-linear-to-b from-surface-raised to-transparent opacity-0 backdrop-blur-[2px] transition-[opacity] duration-(--duration-fast) [mask-image:linear-gradient(to_bottom,black,transparent)] group-has-[[data-overflow-y-start]]/drawer-nav:opacity-100"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-linear-to-t from-surface-raised to-transparent opacity-0 backdrop-blur-[2px] transition-[opacity] duration-(--duration-fast) [mask-image:linear-gradient(to_top,black,transparent)] group-has-[[data-overflow-y-end]]/drawer-nav:opacity-100"
+        className="pointer-events-none absolute start-0 end-2.5 bottom-0 h-8 bg-linear-to-t from-surface-raised to-transparent opacity-0 backdrop-blur-[2px] transition-[opacity] duration-(--duration-fast) [mask-image:linear-gradient(to_top,black,transparent)] group-has-[[data-overflow-y-end]]/drawer-nav:opacity-100"
       />
     </div>
   );

@@ -146,8 +146,8 @@ function focusEdgeOption(list: HTMLElement | null, edge: "first" | "last") {
 
 /**
  * The scroll area's viewport, rendered as the Select List. The viewport sets the `overflow`
- * shorthand and the List sets `overflowX`/`overflowY`; React warns when both reach one element.
- * The List's longhands already scroll it, so the viewport's shorthand is dropped.
+ * shorthand and the List sets `overflowX`/`overflowY` in overlap mode. Drop the
+ * shorthand to avoid mixing them; viewport classes cover ordinary dropdown placement.
  */
 function renderListViewport({ style, ...props }: ComponentProps<"div">) {
   const listStyle = { ...style };
@@ -494,6 +494,7 @@ export function AlignedSelectContent({
           // Both modes size to the rows, so none truncates while there is room; `trigger`
           // keeps the panel at least the trigger's width. See SelectContent.
           "max-w-(--available-width)",
+          "[&:not([data-side=none])>[data-slot=aligned-select-content]]:max-h-(--available-height)",
           width === "trigger" ? "w-max min-w-(--anchor-width)" : "w-max min-w-50",
         )}
         {...positionerProps}
@@ -501,7 +502,7 @@ export function AlignedSelectContent({
         <BaseSelect.Popup
           data-slot="aligned-select-content"
           className={mergeStateClassName(cn(
-            "overflow-hidden rounded-md border border-border material-glass shadow-overlay-drop",
+            "flex flex-col overflow-hidden rounded-md border border-border material-glass shadow-overlay-drop",
             // Grown out of the selected row, which is the one thing that must not move.
             //
             // Base UI publishes an origin for exactly this case: when the panel overlaps its
@@ -556,7 +557,7 @@ export function AlignedSelectContent({
           {...props}
         >
           {searchable && (
-            <div className="flex h-[38px] items-stretch border-b border-border px-3.5">
+            <div className="flex h-[38px] shrink-0 items-stretch border-b border-border px-3.5">
               <Input
                 ref={inputRef}
                 autoFocus={open}
@@ -603,44 +604,37 @@ export function AlignedSelectContent({
             </div>
           )}
 
-          {/* Base UI needs these once the list is taller than the space it has: overlapping
-              the trigger means the panel can't simply grow downward, so it scrolls, and
-              these are how a pointer user reaches the ends of it. */}
-          <BaseSelect.ScrollUpArrow className="flex h-5 items-center justify-center material-glass text-muted-foreground">
-            <ChevronUp className="size-3.5" />
-          </BaseSelect.ScrollUpArrow>
-
-          {/* The overflow belongs to the List, not to a wrapper around it. Base UI takes
-              `Select.List || popup` as its scroller and scrolls it so the selected row lands
-              on the trigger — with the scroll on a wrapper, the List has nothing to scroll,
-              that step silently does nothing, and the panel gives up and opens beside the
-              trigger instead. It only shows once the offset is large: a section heading or
-              two above the selected row is enough.
-
-              So the scroll area renders its viewport as the List: the List stays the element
-              that scrolls, and the library scrollbar tracks it.
-
-              No fixed cap either. In this mode Base UI sizes the positioner itself, grows it as
-              the list scrolls toward its far end, and gives the popup `height: 100%`. The List
-              follows with an inline `max-height: 100%`, but between them sits the scroll
-              area's root, so the root must take the popup's height too; a cap of its own (an
-              18rem, or `--available-height`, which Base UI measured before growing the panel)
-              leaves blank panel under the list as it grows. */}
-          <ScrollArea
-            data-empty={noResults ? "" : undefined}
-            className="max-h-full data-[empty]:hidden"
-            viewportRef={listRef}
-            viewportClassName="p-1"
-            viewportProps={{ tabIndex: -1, render: renderListViewport }}
-          >
-            <AlignedSelectActiveContext.Provider value={activeItem}>
-              <AlignedSelectActivateContext.Provider value={setActiveItem}>
-                <AlignedSelectDormantContext.Provider value={dormant}>
-                  {children}
-                </AlignedSelectDormantContext.Provider>
-              </AlignedSelectActivateContext.Provider>
-            </AlignedSelectActiveContext.Provider>
-          </ScrollArea>
+          {/* Base UI sizes the overlap popup and scrolls the List to align the selected
+              row. This flex region shrinks below the pinned header, leaving the List as
+              the only scroller. The hover arrows overlay its edges without shifting rows. */}
+          <div className="relative flex min-h-0 flex-col has-[>[data-empty]]:hidden">
+            <ScrollArea
+              data-empty={noResults ? "" : undefined}
+              viewportRef={listRef}
+              viewportClassName="relative overflow-x-hidden overflow-y-auto p-1"
+              viewportProps={{ tabIndex: -1, render: renderListViewport }}
+            >
+              <AlignedSelectActiveContext.Provider value={activeItem}>
+                <AlignedSelectActivateContext.Provider value={setActiveItem}>
+                  <AlignedSelectDormantContext.Provider value={dormant}>
+                    {children}
+                  </AlignedSelectDormantContext.Provider>
+                </AlignedSelectActivateContext.Provider>
+              </AlignedSelectActiveContext.Provider>
+            </ScrollArea>
+            <BaseSelect.ScrollUpArrow
+              data-slot="aligned-select-scroll-up"
+              className="inset-x-0 top-0 z-10 flex h-5 max-h-1/2 items-center justify-center overflow-hidden material-glass text-muted-foreground"
+            >
+              <ChevronUp className="size-3.5" />
+            </BaseSelect.ScrollUpArrow>
+            <BaseSelect.ScrollDownArrow
+              data-slot="aligned-select-scroll-down"
+              className="inset-x-0 bottom-0 z-10 flex h-5 max-h-1/2 items-center justify-center overflow-hidden material-glass text-muted-foreground"
+            >
+              <ChevronDown className="size-3.5" />
+            </BaseSelect.ScrollDownArrow>
+          </div>
 
           {noResults && (
             <div
@@ -654,10 +648,6 @@ export function AlignedSelectContent({
               {emptyMessage}
             </div>
           )}
-
-          <BaseSelect.ScrollDownArrow className="flex h-5 items-center justify-center material-glass text-muted-foreground">
-            <ChevronDown className="size-3.5" />
-          </BaseSelect.ScrollDownArrow>
         </BaseSelect.Popup>
       </BaseSelect.Positioner>
     </BaseSelect.Portal>

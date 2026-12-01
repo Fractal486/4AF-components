@@ -531,7 +531,7 @@ import { Morph } from "@/components/ui/morph";
 <AlignedSelect size="xs" value={city} onValueChange={setCity}>
   <AlignedSelectTrigger variant="ghost" label="City" placeholder="Pick a city"
     className={({ valid }) => valid === false ? "text-destructive" : undefined} />
-  <AlignedSelectContent>
+  <AlignedSelectContent searchable>
     <AlignedSelectItem value="Lisbon">Lisbon</AlignedSelectItem>
     <AlignedSelectItem value="Oslo">Oslo</AlignedSelectItem>
   </AlignedSelectContent>

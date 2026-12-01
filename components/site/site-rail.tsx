@@ -10,6 +10,7 @@ import { ThemeSwitch } from "fumadocs-ui/layouts/shared/slots/theme-switch";
 import type { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import { Tooltip as BaseTooltip } from "@base-ui/react/tooltip";
 import type { NavGroup, NavItem } from "@/lib/site-nav";
+import { LICENSE_HREF } from "@/lib/site";
 import { Kbd } from "@/registry/ui/kbd/kbd";
 import { cn } from "@/registry/lib/cn";
 import { Button } from "@/registry/ui/button/button";
@@ -566,7 +567,12 @@ function RailFooter({ repository }: { repository: string }) {
             <GitHubMark />
           </a>
         </Button>
-        <span className="font-mono text-2xs text-subtle-foreground">MIT-0</span>
+        <Link
+          href={LICENSE_HREF}
+          className="rounded-xs font-mono text-2xs text-subtle-foreground outline-none transition-[color] duration-(--duration-fast) ease-out hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          MIT-0
+        </Link>
       </div>
       <ThemeSwitch />
     </div>

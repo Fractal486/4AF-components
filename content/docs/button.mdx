@@ -24,6 +24,12 @@ Group, Action Button, Action Toggle, Copy Button, and Delete Button accept `shap
 The gap between icon and label is 8px at `xs`/`sm`, 10px at `md`, and 12px at `lg`. Leading and
 trailing icons get a small optical edge adjustment; icon-only buttons have no gap.
 
+An isolated `icon-xs`, `icon-sm`, or `icon` button has a 40 × 40px pointer target.
+Its extension reaches 8px, 5px, or 3px past each painted edge, respectively. Leave the sum
+of the two facing extensions between neighboring buttons to preserve both targets. For
+example, two 34px icon buttons need a 6px gap. For a joined row, Button Group assigns each
+face its own target. [Button Group](/docs/button-group)
+
 The `link` variant uses a `border-strong` underline that transitions to the text color on
 hover, matching documentation links. Its underline offset is 4px.
 

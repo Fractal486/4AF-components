@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode, type TouchEvent } from "react";
 import { AsciiDemo, asciiHorizonEntry, CHARACTER_SETS } from "@/inspector/entries/ascii-horizon";
 import { PixelDemo, pixelHorizonEntry } from "@/inspector/entries/pixel-horizon";
 import { initialValues, type ControlValues } from "@/inspector/schema";
@@ -68,7 +68,11 @@ function milliseconds(time: string) {
  * `max(width, 1.3 × height)`; at a 1440px-wide window it reaches about 110px above the rim.
  * The arch drops no lower than `MAX_HORIZON` of the height, so a very short window still shows it.
  */
-const clearance = (width: number, height: number) => Math.min(140, Math.max(48, 0.08 * Math.max(width, 1.3 * height)));
+const clearance = (width: number, height: number, sky: Sky) =>
+  Math.min(140, Math.max(48, 0.08 * Math.max(width, 1.3 * height))) + (width < PHONE_WIDTH ? PHONE_DROP[sky] : 0);
+/** Phones lower each arch a little further below the tightened copy; the ASCII one less. */
+const PHONE_WIDTH = 640;
+const PHONE_DROP: Record<Sky, number> = { pixel: 48, ascii: 16 };
 const MAX_HORIZON = 0.85;
 
 /**
@@ -76,7 +80,7 @@ const MAX_HORIZON = 0.85;
  * sky's height. Measured with offsets, so the entrance's transforms don't move it.
  */
 function useCopyHorizon(root: HTMLElement | null) {
-  const [horizon, setHorizon] = useState(0);
+  const [horizon, setHorizon] = useState<Record<Sky, number>>({ pixel: 0, ascii: 0 });
   useEffect(() => {
     const copy = root?.querySelector<HTMLElement>("[data-hero-copy]");
     const last = copy?.lastElementChild;
@@ -85,7 +89,9 @@ function useCopyHorizon(root: HTMLElement | null) {
       // The copy's offset parent is the sky's root, which is positioned.
       const bottom = last.offsetParent === root ? last.offsetTop + last.offsetHeight : copy.offsetTop + copy.offsetHeight;
       const height = root.clientHeight;
-      if (height > 0) setHorizon(Math.min(MAX_HORIZON, (bottom + clearance(root.clientWidth, height)) / height));
+      if (height <= 0) return;
+      const at = (sky: Sky) => Math.min(MAX_HORIZON, (bottom + clearance(root.clientWidth, height, sky)) / height);
+      setHorizon({ pixel: at("pixel"), ascii: at("ascii") });
     };
     const resize = new ResizeObserver(measure);
     resize.observe(root);
@@ -161,6 +167,27 @@ export function HeroSky({ className, children }: { className?: string; children:
     if ((event.target as Element).closest(BROWSER_MENU)) event.stopPropagation();
   };
 
+  // Touch has no right click, and a long press competes with scrolling, so a tap on open space
+  // opens the menu too: the tap is replayed as a `contextmenu` at the same point.
+  const touchPress = useRef(false);
+  // A tap that dismisses the menu ends in a click on the sky too; it shouldn't reopen it.
+  const menuOpen = useRef(false);
+  const openAtPress = useRef(false);
+  // Nor does a tap that clears a text selection.
+  const selectionAtPress = useRef(false);
+  const openOnTap = (event: MouseEvent<HTMLElement>) => {
+    if (!touchPress.current || openAtPress.current || selectionAtPress.current) return;
+    if ((event.target as Element).closest(BROWSER_MENU)) return;
+    event.currentTarget.dispatchEvent(
+      new window.MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: event.clientX, clientY: event.clientY }),
+    );
+  };
+
+  // A touch held on the copy selects text; the trigger's long press would open the menu instead.
+  const keepTextSelection = (event: TouchEvent) => {
+    if ((event.target as Element).closest(BROWSER_MENU)) event.stopPropagation();
+  };
+
   const layer = (name: Sky) => {
     const shown = name === sky;
     const revealing = name === incoming;
@@ -180,7 +207,7 @@ export function HeroSky({ className, children }: { className?: string; children:
           <PixelDemo
             key={mounts.pixel}
             {...pixel}
-            horizon={Math.max(pixel.horizon, copyHorizon)}
+            horizon={Math.max(pixel.horizon, copyHorizon.pixel)}
             animate={(shown || revealing) && pixel.animate}
             hover={shown && pixel.hover}
             className="size-full"
@@ -189,7 +216,7 @@ export function HeroSky({ className, children }: { className?: string; children:
           <AsciiDemo
             key={mounts.ascii}
             {...ascii}
-            horizon={Math.max(ascii.horizon, copyHorizon)}
+            horizon={Math.max(ascii.horizon, copyHorizon.ascii)}
             characters={CHARACTER_SETS[ascii.characters]}
             animate={(shown || revealing) && ascii.animate}
             hover={shown && ascii.hover}
@@ -213,11 +240,24 @@ export function HeroSky({ className, children }: { className?: string; children:
 
   return (
     <>
-      <ContextMenu>
-        <ContextMenuTrigger holdFeedback={false} className={cn("relative isolate overflow-hidden", className)}>
+      <ContextMenu
+        onOpenChange={(open) => {
+          menuOpen.current = open;
+        }}
+      >
+        <ContextMenuTrigger
+          holdFeedback={false}
+          onPointerDownCapture={(event) => {
+            touchPress.current = event.pointerType === "touch";
+            openAtPress.current = menuOpen.current;
+            selectionAtPress.current = !(window.getSelection()?.isCollapsed ?? true);
+          }}
+          onClick={openOnTap}
+          className={cn("relative isolate overflow-hidden", className)}
+        >
           {layer("pixel")}
           {layer("ascii")}
-          <div className="contents" onContextMenu={keepBrowserMenu}>
+          <div className="contents" onContextMenu={keepBrowserMenu} onTouchStart={keepTextSelection}>
             {children}
           </div>
         </ContextMenuTrigger>

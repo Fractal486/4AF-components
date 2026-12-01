@@ -40,3 +40,6 @@ export const SKILL_INSTALL_COMMAND = "npx skills add Fractal486/4AF-components -
 
 /** The agents' entry point, copied from the landing page's "For agents" button. */
 export const LLMS_TXT_URL = `${SITE_URL}/llms.txt`;
+
+/** The license paragraph, linked from the landing byline and the rail footer. */
+export const LICENSE_HREF = "/docs/reference/installation#license";

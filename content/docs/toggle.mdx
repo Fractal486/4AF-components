@@ -15,6 +15,9 @@ A Base UI pressed/unpressed control using the Button appearance and sizes. It de
 while pressed. `pressScale={false}` disables press scaling. `shape="pill"` rounds it fully, making the
 square icon sizes circles; the default is `rectangular`. The toggle carries `data-shape`.
 
+Compact icon toggles share Button’s nominal 40 × 40px pointer target. Two 34px icon toggles
+need 6px between their painted edges for both targets to fit. [Button sizing](/docs/button#api)
+
 `fillBackground` is off by default. Enable it to change the background while pressed,
 with or without `fillIcon`. Quiet variants use a neutral fill; primary and destructive
 keep their own palette. The control carries `data-fill-background`, `data-variant`, and `data-size`.
