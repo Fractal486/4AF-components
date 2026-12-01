@@ -2290,6 +2290,45 @@
       ]
     },
     {
+      "name": "lightbox",
+      "type": "registry:ui",
+      "description": "A photo, or several shown as one, that opens full screen when pressed: it zooms out of its place on the page and fits the viewport; there, a press zooms in further and a drag pans. Optional captions; with several photos the frame scrolls between them, on the page and full screen. Closes on Escape or a press outside, shrinking back into its thumbnail. Sizes come from the image when omitted; controlled or uncontrolled.",
+      "docs": "Docs: https://4af.selfsimilar.dev/docs/lightbox (Markdown: https://4af.selfsimilar.dev/docs/lightbox.md)",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://4af.selfsimilar.dev/r/4af-theme.json",
+        "https://4af.selfsimilar.dev/r/cn.json",
+        "https://4af.selfsimilar.dev/r/refs.json",
+        "https://4af.selfsimilar.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/lightbox/lightbox.tsx",
+          "type": "registry:ui",
+          "target": "@ui/lightbox.tsx"
+        },
+        {
+          "path": "registry/ui/lightbox/lightbox.variants.ts",
+          "type": "registry:ui",
+          "target": "@ui/lightbox.variants.ts"
+        },
+        {
+          "path": "registry/ui/lightbox/lightbox.zoom.ts",
+          "type": "registry:ui",
+          "target": "@ui/lightbox.zoom.ts"
+        },
+        {
+          "path": "registry/ui/lightbox/lightbox.popup.tsx",
+          "type": "registry:ui",
+          "target": "@ui/lightbox.popup.tsx"
+        }
+      ]
+    },
+    {
       "name": "dropdown-menu",
       "type": "registry:ui",
       "description": "A Base UI menu with shared trigger payloads, wrapping rows, state-based styling, portal and positioning options, async actions, and searchable nested selection panels.",

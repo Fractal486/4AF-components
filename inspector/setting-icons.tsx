@@ -201,6 +201,13 @@ export const TABS_ORIENTATION_ICONS = {
 } satisfies Record<string, ReactNode>;
 
 /** Which layout an app shell renders: a monitor on its stand, or a phone. Screens shaded. */
+/** Lightbox photos: a framed landscape, wide or tall, or one with dots for multiple. */
+export const PHOTO_ORIENTATION_ICONS = {
+  landscape: <Icon><rect x="1.5" y="3.5" width="13" height="9" rx="1.5" {...FILLED} /><circle cx="5" cy="6.5" r="1" {...SOLID} /><path d="m2.5 11 3.5-2.5 2 1.5 3.5-2.5 2.5 1.5" /></Icon>,
+  portrait: <Icon><rect x="3.5" y="1.5" width="9" height="13" rx="1.5" {...FILLED} /><circle cx="6.5" cy="5" r="1" {...SOLID} /><path d="m4.5 12.5 2.5-2.5 1.5 1.25 3-2.5" /></Icon>,
+  multiple: <Icon><rect x="1.5" y="2.5" width="13" height="9" rx="1.5" {...FILLED} /><circle cx="5" cy="5.5" r="1" {...SOLID} /><path d="m2.5 10 3.5-2.5 2 1.5 3.5-2.5 2.5 1.5" /><path d="M6.5 14h.01M8 14h.01M9.5 14h.01" {...FAINT} /></Icon>,
+} satisfies Record<string, ReactNode>;
+
 export const VIEWPORT_ICONS = {
   desktop: <Icon><rect x="1.5" y="2.5" width="13" height="8.5" rx="1.5" {...FILLED} /><path d="M8 11v2.5M5.5 13.5h5" /></Icon>,
   mobile: <Icon><rect x="4.5" y="1.5" width="7" height="13" rx="1.75" {...FILLED} /><path d="M7 12.5h2" /></Icon>,

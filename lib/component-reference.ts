@@ -337,6 +337,24 @@ import { Button } from "@/components/ui/button";
   </HoverCardContent>
 </HoverCard>`,
   },
+  lightbox: {
+    usage: `import { Lightbox } from "@/components/ui/lightbox";
+
+<Lightbox
+  src="/photos/harbour.webp" alt="Boats moored in the harbour at dusk"
+  width={1600} height={1067} caption="The harbour at dusk" className="w-80"
+/>
+
+<Lightbox src="/photos/portrait.webp" alt="A portrait in window light" open={open} onOpenChange={setOpen} />
+
+<Lightbox
+  loop className="w-96"
+  photos={[
+    { src: "/photos/one.webp", alt: "The first photo", width: 1600, height: 1067 },
+    { src: "/photos/two.webp", alt: "The second photo", caption: "Morning" },
+  ]}
+/>`,
+  },
   input: {
     usage: `import { X } from "lucide-react";
 import { Button } from "@/components/ui/button";

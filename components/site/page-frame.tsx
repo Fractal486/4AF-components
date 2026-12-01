@@ -36,7 +36,7 @@ export function PageFrame({
       <div className={PAGE_FRAME_CONTENT}>{children}</div>
       {toc.length > 0 ? (
         <div className={cn("sticky top-0 max-h-dvh pt-18 pb-8 max-xl:hidden", footer != null && "xl:row-span-2")}>
-          <p className="mb-3 font-mono text-2xs tracking-[0.04em] text-subtle-foreground">
+          <p className="mb-3 text-2xs text-subtle-foreground">
             On this page
           </p>
           <TableOfContents

@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { CopyLine } from "./copy-line";
 
-it("keeps the command visible and allows an immediate retry after a failed copy", async () => {
+it("keeps the command visible and announces clipboard failure and retry success", async () => {
   const user = userEvent.setup();
   const write = vi.spyOn(navigator.clipboard, "writeText")
     .mockRejectedValueOnce(new Error("Permission denied"))

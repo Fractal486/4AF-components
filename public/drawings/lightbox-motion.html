@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lightbox · Motion drawing</title>
+<style>
+:root{color-scheme:light;font:13px Helvetica,Arial,sans-serif;color:#111;background:#fff}
+*{box-sizing:border-box}
+body{margin:0;display:grid;grid-template-rows:minmax(0,1fr) auto;height:100dvh}
+#screen{position:relative;overflow:hidden}
+#stage{position:absolute;width:1920px;height:1080px;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--fit,1));background:#fff;overflow:hidden}
+.dw-cam{position:absolute;left:0;top:0;width:1700px;height:1060px;transform-origin:0 0}
+#stage svg{display:block;width:100%;height:100%}
+nav{display:flex;align-items:center;gap:16px;padding:10px 16px;border-top:1px solid #bbb;background:#fff}
+button{padding:6px 12px;background:white;border:1px solid #888;border-radius:5px;color:inherit;font:inherit;cursor:pointer}
+input{flex:1;min-width:30px;accent-color:#222}
+output{font-variant-numeric:tabular-nums}
+video{width:100%;height:100%;object-fit:contain}
+</style></head>
+<body><main id="screen" aria-label="Lightbox motion drawing"><div id="stage"><div class="dw-cam"></div></div></main>
+<nav aria-label="Film playback"><button id="play">Play</button><input id="seek" aria-label="Film time" type="range" min="0" max="11" step="0.01" value="0"><output id="time">0.0 / 11 s</output></nav>
+<script>
+const duration=11;
+const screenEl=document.getElementById('screen'), stage=document.getElementById('stage'), cam=stage.firstElementChild;
+const play=document.getElementById('play'), seek=document.getElementById('seek'), time=document.getElementById('time');
+const clamp=n=>Math.min(1,Math.max(0,n));
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const ease=t=>t<.5?4*t*t*t:1-((-2*t+2)**3)/2;
+const out=t=>1-(1-t)**3;
+// Keep the lens still through the opening. The docs preview frames the final
+// sheet border (1662px wide), so both 34px buttons must fit inside that width.
+const camera=[
+  [0,838,344,2.06],[1.5,838,344,2.06],[2.9,838,330,1.82],[3.85,838,330,1.80],
+  [6.15,302,650,2.55],[6.9,297,649,2.48],[9.1,850,530,1.015],[11,850,530,1.0]
+];
+new ResizeObserver(()=>stage.style.setProperty('--fit',Math.min(screenEl.clientWidth/1920,screenEl.clientHeight/1080))).observe(screenEl);
+
+// Invert the x coordinate of the component's cubic-bezier(.16,1,.3,1) curve.
+function openingEase(t){
+  if(t===0||t===1)return t;
+  let lo=0,hi=1;
+  for(let i=0;i<16;i++){
+    const u=(lo+hi)/2,one=1-u,x=3*one*one*u*.16+3*one*u*u*.3+u*u*u;
+    if(x<t)lo=u;else hi=u;
+  }
+  return 1-(1-(lo+hi)/2)**3;
+}
+
+function animateSheet(svg){
+  const byId=id=>svg.querySelector('#'+id);
+  const items=[];
+  function register(node,start,span,length){
+    const parts=node.children.length?Array.from(node.querySelectorAll('line,polyline,path,circle,rect,text')):[node];
+    parts.forEach((el,i)=>{
+      const draw=['border','obj','well','hug','thin','ext','dl','lead','nb'].includes(el.getAttribute('class'));
+      if(draw)el.setAttribute('pathLength',1);
+      items.push({el,start:start+span*i/Math.max(1,parts.length-1),length,draw,last:-1});
+    });
+  }
+  register(byId('photo-interior'),.05,.42,.48);
+  register(byId('viewport'),1.4,0,.8);
+  register(byId('caption'),.88,.08,.37);
+  register(byId('plan-dims'),1.92,.98,.46);
+  register(byId('plan-heading'),2.55,.18,.52);
+  register(byId('layer-labels'),5.78,.7,.52);
+  register(svg.querySelector('.border'),7.35,0,1.22);
+  register(byId('sheet-notes'),7.55,.68,.5);
+  register(byId('shadow'),7.68,.78,.48);
+  register(byId('fit-rule'),7.8,.53,.45);
+  register(byId('crop-detail'),7.84,.84,.48);
+  register(byId('corner-detail'),7.92,.83,.44);
+  register(byId('control-detail'),8,.9,.49);
+  register(byId('variables'),8.1,.96,.45);
+
+  const plan=byId('plan');
+  const box=byId('photo-frame').firstElementChild,media=byId('photo-interior'),caption=byId('caption');
+  // The frame marks the visible crop. Its contents retain the source aspect
+  // ratio, including the lettering and strokes that are already in view.
+  const mask=document.createElementNS(svg.namespaceURI,'clipPath');
+  mask.id='film-photo-crop';
+  const maskShape=document.createElementNS(svg.namespaceURI,'use');
+  box.id='film-photo-outline';
+  maskShape.setAttribute('href','#'+box.id);
+  mask.append(maskShape);
+  svg.querySelector('defs').append(mask);
+  const cropGroup=document.createElementNS(svg.namespaceURI,'g');
+  const photoGroup=document.createElementNS(svg.namespaceURI,'g');
+  cropGroup.setAttribute('clip-path','url(#'+mask.id+')');
+  media.before(cropGroup);
+  cropGroup.append(photoGroup);
+  photoGroup.append(media,caption);
+  const arrows=[{node:byId('previous'),from:249,to:33},{node:byId('next'),from:523,to:739}];
+  const row=byId('dot-row');
+  const flat=[1,0,0,1,452,112];
+  const layers=['viewport','scrim','shadow','photo','controls'].map((id,i)=>{
+    const node=byId('layer-'+id),m=node.transform.baseVal.consolidate().matrix;
+    const children=Array.from(node.children);
+    return {node,target:[m.a,m.b,m.c,m.d,m.e,m.f],start:3.98+i*.12,children};
+  });
+
+  // At the first frame both side borders and both controls sit on the page crop.
+  // The drawing follows the selected photo and its independent docks to their open poses.
+  function openGallery(t){
+    const v=openingEase(seg(t,.88,1.33)),h=379.52;
+    const scale=lerp(240/h,1,v),crop=Math.max(0,lerp((640-320/(240/h))/2,-772,v));
+    const w=(640-2*crop)*scale,height=h*scale,y=lerp(240,222,v);
+    box.setAttribute('x',386-w/2);box.setAttribute('y',y-height/2);
+    box.setAttribute('width',w);box.setAttribute('height',height);
+    box.setAttribute('rx',scale*lerp(7/(240/h),7,v));
+    photoGroup.setAttribute('transform','translate(386 '+y+') scale('+scale+') translate(-386 -222)');
+    for(const a of arrows){
+      const size=lerp(30/34,1,v),x=lerp(a.from,a.to,v);
+      a.node.setAttribute('transform','translate('+x+' '+y+') scale('+size+') translate('+(-a.to)+' -222)');
+    }
+    row.setAttribute('transform','translate(0 '+lerp(-105,0,v)+')');
+  }
+
+  return function render(t){
+    let i=0;while(i<camera.length-2&&t>camera[i+1][0])i++;
+    const [a,ax,ay,az]=camera[i],[b,bx,by,bz]=camera[i+1],p=ease(seg(t,a,b));
+    const z=Math.exp(lerp(Math.log(az),Math.log(bz),p));
+    cam.style.transform='translate('+(960-lerp(ax,bx,p)*z)+'px,'+(540-lerp(ay,by,p)*z)+'px) scale('+z+')';
+    openGallery(t);
+    for(const item of items){
+      const v=Math.round(seg(t,item.start,item.start+item.length)*400)/400;
+      if(v===item.last)continue;
+      item.last=v;
+      const style=item.el.style;
+      style.opacity=item.draw?Math.min(1,v*6):out(v);
+      if(item.draw){
+        style.strokeDasharray=v===1?'':'1 2';
+        style.strokeDashoffset=v===1?'':1-ease(v);
+        style.fillOpacity=out(seg(v,.55,1));
+      }
+    }
+    plan.style.opacity=1-.86*ease(seg(t,3.95,4.9))+.86*ease(seg(t,7.1,8.85));
+    for(const {node,target,start,children} of layers){
+      const v=ease(seg(t,start,start+1.9));
+      node.setAttribute('transform','matrix('+flat.map((f,j)=>lerp(f,target[j],v)).join(' ')+')');
+      node.style.opacity=out(seg(t,start+.04,start+.52));
+      for(const child of children)child.style.fillOpacity=out(seg(t,start+.55,start+1.25));
+    }
+  };
+}
+async function init(){
+  // Import the finished sheet so the film and printable drawing always use the same geometry.
+  const frame=document.createElement('iframe');frame.hidden=true;frame.src='lightbox.html';
+  const loaded=new Promise(resolve=>frame.onload=resolve);document.body.append(frame);await loaded;
+  const doc=frame.contentDocument,svg=document.importNode(doc.getElementById('sheet'),true);
+  const css=Array.from(doc.querySelectorAll('style')).map(el=>el.textContent).join('\n');
+  const ink=document.createElement('style');
+  ink.textContent=Array.from(css.matchAll(/(?:^|\n)(:root|\.[a-z][\w-]*)\s*\{([^{}]*)\}/g),m=>
+    (m[1]===':root'?'#stage':'#stage '+m[1])+'{'+m[2]+'}').join('\n');
+  document.head.append(ink);cam.append(svg);frame.remove();
+  const render=animateSheet(svg);
+  window.R=render;
+  let t=matchMedia('(prefers-reduced-motion: reduce)').matches?duration:0;
+  let playing=false,started=0;
+  function show(){render(t);seek.value=t;time.textContent=t.toFixed(1)+' / 11 s';play.textContent=playing?'Pause':t===duration?'Replay':'Play'}
+  function tick(now){if(!playing)return;t=Math.min(duration,(now-started)/1000);playing=t<duration;show();if(playing)requestAnimationFrame(tick)}
+  play.onclick=()=>{playing=!playing;if(playing){if(t>=duration)t=0;started=performance.now()-t*1000;requestAnimationFrame(tick)}show()};
+  seek.oninput=()=>{playing=false;t=Number(seek.value);show()};
+  show();window.__READY__=true;
+}
+if(location.protocol==='file:'){
+  const video=document.createElement('video');video.controls=true;video.src='lightbox-motion.mp4';
+  screenEl.replaceChildren(video);document.querySelector('nav').hidden=true;
+}else init();
+</script></body></html>

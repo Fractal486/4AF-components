@@ -1,0 +1,118 @@
+---
+title: Lightbox
+description: A photo, or several shown as one, that opens full screen when pressed, with zoom and captions.
+---
+
+<ComponentReference name="lightbox" />
+
+## API
+
+**Main export:** `Lightbox`. Types: `LightboxProps`, `LightboxPhoto`.
+
+| Prop | Type | Default | Purpose |
+| --- | --- | --- | --- |
+| `src` | `string` | Required | The photo, shown on the page and full screen. |
+| `alt` | `string` | Required | Describes the photo and names the full-screen view. |
+| `width` | `number` | From the image | The photo's width in CSS pixels. |
+| `height` | `number` | From the image | The photo's height in CSS pixels. |
+| `caption` | `ReactNode` | — | Visible text over the photo's lower edge, full screen only. Also the view's accessible description. |
+| `open` | `boolean` | — | Controlled open state. |
+| `defaultOpen` | `boolean` | `false` | Initial open state when uncontrolled. |
+| `onOpenChange` | `(open, details) => void` | — | Called when the full-screen view opens or closes. |
+| `className` | `string` | — | Classes for the photo on the page. |
+| `popupClassName` | `string` | — | Classes for the full-screen photo's frame. |
+| `backdropClassName` | `string` | — | Classes for the dimmed layer behind it. |
+| `ref` | `Ref<HTMLButtonElement>` | — | The photo's button on the page. |
+
+Other props, including `render`, events, and native button attributes, go to the photo's
+button (Base UI `Dialog.Trigger`).
+
+### Multiple photos
+
+Pass `photos` instead of `src`, `alt`, `width`, `height`, and `caption`. The page shows one
+photo at a time in a single frame, and both the frame and the full-screen view move between
+them.
+
+| Prop | Type | Default | Purpose |
+| --- | --- | --- | --- |
+| `photos` | `LightboxPhoto[]` | Required | Each with `src` and `alt`, and optional `width`, `height`, and `caption`. |
+| `index` | `number` | — | The photo showing, controlled. |
+| `defaultIndex` | `number` | `0` | The photo showing first when uncontrolled. |
+| `onIndexChange` | `(index: number) => void` | — | Called when another photo comes into view, on the page or full screen. |
+| `loop` | `boolean` | `false` | Move from the last photo to the first and back. |
+| `ref` | `Ref<HTMLDivElement>` | — | The frame on the page. |
+
+`open`, `defaultOpen`, `onOpenChange`, `className`, `popupClassName`, and `backdropClassName`
+work as above. Other props and native attributes go to the frame, a `div` with
+`role="group"`; `render` is not supported.
+
+The frame takes the first photo's shape, 20rem wide unless `className` sets a width, and crops
+the others to it.
+
+### Parts
+
+Parts expose `data-slot`.
+
+- **On the page:** `lightbox` (the photo's button, or the frame with multiple photos),
+  `lightbox-image`, `lightbox-strip`, `lightbox-slide`, `lightbox-step`, `lightbox-dots`, and
+  `lightbox-dot`.
+- **Full screen:** `lightbox-portal`, `lightbox-backdrop`, `lightbox-popup` (the full-screen
+  layer), `lightbox-dismiss` (the space around the photo), `lightbox-frame` (the photo's frame,
+  which takes `popupClassName`), `lightbox-zoom`, `lightbox-popup-image`, `lightbox-caption`,
+  `lightbox-previous`, `lightbox-next`, `lightbox-dots`, `lightbox-dot`, `lightbox-position`,
+  and `lightbox-close`.
+
+The popup carries `data-zoomed` and `data-dragging` while the photo is zoomed or dragged, and
+`lightbox-zoom` carries them too.
+
+## Behavior
+
+- Pressing the photo opens it full screen. It zooms out of its place on the page and settles
+  at the largest size that fits the viewport with a 1rem margin, never past its own size.
+- Full screen, a press on the photo zooms in at the pointer, to twice the fitted size or the
+  photo's own size, up to 4x. A drag pans the zoomed photo, as far as keeps it covering the
+  screen, and a press without a drag zooms back out. Enter or Space zooms at the centre, and
+  the arrow keys pan.
+- The cursor shows what a press does: zoom in on the photo, grab and grabbing once it is
+  zoomed, and zoom out outside it.
+- Escape or a press outside the photo closes it. Closing shrinks it back into its place on the
+  page, from any zoom, and focus returns to the photo there. If the photo on the page is gone,
+  it fades and blurs in place instead.
+- The corners, hairline, and shadow match the photo on the page at both ends of the zoom, so
+  nothing changes shape as it lands.
+- Focus that a key moves as a side effect, such as Escape returning focus to the photo or the
+  arrow keys stepping between photos, shows no focus ring until Tab.
+- A caption sits over the photo's lower edge on a dark scrim. It fades in as the photo zooms
+  out of the page and fades out as it zooms back, and hides while the photo is zoomed in.
+- With `width` and `height` omitted, the size is read from the image once it loads. Give
+  both to reserve the photo's space before then.
+- Under reduced motion the photo fades in and out without zooming or blurring.
+
+## Multiple photos
+
+- On the page, the frame scrolls between photos by swipe, trackpad, or shift-wheel, snapping
+  to each. Arrows appear on hover or focus, the Left and Right arrow keys step while a photo is
+  focused, and dots follow the scroll as it moves. At either end the arrow that leads nowhere
+  fades out unless `loop` is set.
+- Pressing the frame opens the photo showing. Full screen, previous and next buttons, the Left
+  and Right arrow keys, and a horizontal swipe on touch move between photos. Moving resets the
+  zoom and fades the new photo in.
+- Full screen, the arrows sit at the screen's sides and the dots at its bottom, in the same
+  places for every photo; the photo is sized to keep clear of them. Opening, the page frame's
+  arrows and dots travel out to those places with the photo; closing, they travel back.
+  Zooming in on the photo moves them out past the screen's edges until it zooms back out.
+- The frame follows the view: close on another photo and the frame is already showing it, so
+  the photo shrinks back into place there. A photo cropped in the frame zooms out of and back
+  into exactly the part the frame shows.
+- While zoomed, the arrow keys pan the photo instead of moving between photos.
+
+## Accessibility
+
+The photo on the page is a button labelled `Open {alt} full screen`. The full-screen view is a
+modal dialog named by `alt`; the photo inside it is a Zoom in / Zoom out button, followed by a
+visually hidden Close button.
+
+With multiple photos, the frame is a group labelled with the photo count. Each photo is a
+button labelled `Open {alt} full screen, photo 2 of 5`; only the one showing is in the tab
+order. The arrows are labelled `Previous photo` and `Next photo`. Full screen, the position is
+announced as `Photo 2 of 5` through a polite live region; the dots are decorative.

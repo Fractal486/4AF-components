@@ -69,7 +69,7 @@ function readFragment() {
 /** The demo's box, listed first in the stacked layout's contents so the page can return to it. */
 const DEMO_SECTION_ID = "demo";
 
-const LABEL = "font-mono text-2xs tracking-[0.04em] text-subtle-foreground";
+const LABEL = "text-2xs text-subtle-foreground";
 
 interface PageLink {
   title: string;
@@ -285,6 +285,7 @@ function PlaygroundFrame({
               size="sm"
               iconPosition="start"
               swapLabel={false}
+              greenOnSuccess={false}
               className="min-w-0 cursor-default lg:grow"
             >
               Copy link
@@ -296,6 +297,7 @@ function PlaygroundFrame({
               size="sm"
               iconPosition="start"
               swapLabel={false}
+              greenOnSuccess={false}
               className="min-w-0 cursor-default lg:grow"
             >
               Install command

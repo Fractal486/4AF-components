@@ -59,6 +59,7 @@ For shared hints across several triggers, cursor tracking, and separately compos
 see [Tooltip's shared and composable APIs](content/docs/tooltip.mdx#shared-tooltips).
 For smoothly resizing anchored panels, shared triggers, and custom portal composition, see [Popover](content/docs/popover.mdx#api). Tall panels use Scroll Area automatically.
 For shared link previews, stable placement, loading placeholders, and scrolling content, see [Hover Card](content/docs/hover-card.mdx#api). Hover Card and Popover install the shared `use-popup-height` utility for smooth sizing.
+For photos that open full screen, zooming out of their place on the page, with captions and several photos in one frame (`photos`), see [Lightbox](content/docs/lightbox.mdx#api).
 For shared row-action menus, wrapping labels, custom popup containers, and state-based row styling, see [Dropdown Menu](content/docs/dropdown-menu.mdx#api).
 For right-click and long-press menus at the pointer, with touch hold feedback and the same rows, see [Context Menu](content/docs/context-menu.mdx#api).
 For an application menu bar whose menus reuse every Dropdown Menu row, with a sliding open-menu highlight and instant switching, see [Menubar](content/docs/menubar.mdx#api).
