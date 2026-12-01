@@ -78,7 +78,7 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
 <header class="tb">
  <div class="big"><div><div class="lbl">UI component · dimensional drawing</div><h1>Scramble text</h1></div><div class="v scope">One visual string, progressive reveal and a separate accessible value.<br>Inherited typography; unreserved width; capped interval count.</div></div>
  <div><div class="lbl">Dwg no.</div><div class="v">UI-SCRAMBLE-001</div></div>
- <div><div class="lbl">Rev</div><div class="v">D · 2026-12-01</div></div>
+ <div><div class="lbl">Rev</div><div class="v">E · 2026-12-01</div></div>
  <div><div class="lbl">Sheets</div><div class="v">1 of 1</div></div>
  <div><div class="lbl">Units</div><div class="v">CSS em / px · timing ms</div></div>
  <div><div class="lbl">Scale</div><div class="v">As noted · do not scale</div></div>
@@ -155,7 +155,7 @@ function drawSegments(parent,x,y,width,height){
 drawSegments(sv,565,210,605,110);
 at(1.1,.05,.4);tx(665,270,'REVEALED','sl',{'text-anchor':'middle'});at(3.1,0,.4);tx(990,270,'UNRESOLVED · SYMBOL SLOTS','sl',{'text-anchor':'middle'});
 at(1.5,.035,.4);dimH(565,1170,161,210,210,'W(t) · HUG · CURRENT STRING ADVANCE');dimV(210,320,1205,1170,1170,'H1');
-at(3.4,.04,.45);line(550,287,1183,287,'cl');callout(1024,287,986,344,'BASELINE · CALLER FONT METRICS',-1,'dts');
+at(3.4,.04,.45);line(550,287,1183,287,'cl');callout(889,287,918,339,'BASELINE · CALLER FONT METRICS',1,'dts');
 nb(578,222,1);nb(1100,227,2);nb(801,236,3);
 callout(804,265,820,374,'WHITESPACE SLOT · PRESERVED',1);
 at(3.0,.05,.4);dimH(565,785,195,244,244,'Rk SEGMENTS');dimH(830,1170,195,244,244,'UNREVEALED');
@@ -207,7 +207,7 @@ lines(565,982,['Rk = min(N, k·Q)     Q = max(1, ceil(N / M))', 'K = ceil(N / Q)
 
 // Sources and specimen audit: no content-dependent width number promoted to API.
 at(8.6,.004,.4);tx(50,894,'SOURCE + BROWSER AUDIT','vt');
-lines(50,916,['scramble-text.tsx + reduced-motion.ts; globals.css;', 'Tailwind sr-only; inspector demo and landing preview.', 'Inspector usage and component behavior tests.', 'After fonts / hydration: demo F = 18px, LH ≈ 26px;', 'weight 500; tracking −0.18px; one-line H1 ≈ 25.98px.', 'Measured AX box = 1 × 1px; position absolute.', 'Specimen type is inherited, not a component constant.'],'source',15);
+lines(50,916,['scramble-text.tsx + reduced-motion.ts; globals.css;', 'Tailwind sr-only; inspector demo and landing preview.', 'Inspector usage and component behavior tests.', 'Measured 2026-11-14 after fonts / hydration: F = 18px, LH ≈ 26px;', 'weight 500; tracking −0.18px; one-line H1 ≈ 25.98px.', 'Measured AX box = 1 × 1px; position absolute.', 'Specimen type is inherited, not a component constant.'],'source',15);
 
 at(8.35,.001,.4);let yy=70;const xx=1256;
 yy=table(xx,yy,'LAYOUT / TYPOGRAPHY',[

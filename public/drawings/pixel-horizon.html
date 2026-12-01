@@ -96,7 +96,7 @@ svg{display:block;width:100%;min-width:1100px;height:auto}
 <header class="tb">
 <div class="big"><div><div class="lbl">UI component · dimensional drawing</div><h1>Pixel Horizon</h1></div><div class="v">Tile lattice, circular rim and layer registration</div></div>
 <div><div class="lbl">Dwg no.</div><div class="v">UI-PH-001</div></div>
-<div><div class="lbl">Rev</div><div class="v">D · 2026-12-01</div></div>
+<div><div class="lbl">Rev</div><div class="v">E · 2026-12-01</div></div>
 <div><div class="lbl">Sheets</div><div class="v">1 of 1</div></div>
 <div><div class="lbl">Units</div><div class="v">CSS px unless noted</div></div>
 <div><div class="lbl">Scale</div><div class="v">Schematic</div></div>
@@ -142,7 +142,7 @@ function table(x,y,ttl,rows){const ws=[49,106,225],rh=20;tx(x,y-8,ttl,'vt');
 function detailRef(cx,cy,r,lbl,lx,ly){mk('circle',{cx:cx,cy:cy,r:r,class:'ph'});const a=Math.atan2(ly-cy,lx-cx);mk('line',{x1:cx+r*Math.cos(a),y1:cy+r*Math.sin(a),x2:lx,y2:ly,class:'lead'});tx(lx+(lx<cx?-4:4),ly+4,lbl,'dts',{'text-anchor':lx<cx?'end':'start'})}
 begin('sheet');
 mk('title',{id:'drawing-title'}).textContent='Pixel Horizon — tile geometry, arch profile and layer order';
-mk('desc',{}).textContent='A square mosaic traces a circular arch. Larger details show two tile faces, the radial brightness curve and the three registered rendering layers.';
+mk('desc',{}).textContent='A square mosaic traces a circular arch. Larger details show two tile faces, the radial brightness curve, the three registered rendering layers and the CSS fallback ellipse.';
 const sheet=sv, defs=sheet.querySelector('defs');
 const mid={'text-anchor':'middle'};
 function section(id,draw) {
@@ -239,8 +239,25 @@ section('layer-labels',()=>{
   callout(152,437,109,394,'Canvas',-1);
   callout(139,512,99,476,'Root',-1);
   tx(258,394,'AVAILABLE CHILD SPACE','dts',mid);nb(340,398,4);
-  tx(50,601,'The dashed plane is available space. Children are caller-sized and optional.','tc');
-  tx(50,621,'The root clips the canvas. Its first paint is plain and fallback adds a CSS gradient.','tc');
+  tx(50,274,'The root clips the canvas. Before WebGL paints, it shows the background color.','tc');
+});
+
+section('fallback',()=>{
+  heading(50,595,'CSS fallback','Ellipse radii of 68% W and 96% H');
+  tx(50,635,'Center at (50% W, 123% H), below the host.','tc');
+  const fx=340,fy=592,fw=86,fh=fw*h/w,cx=fx+.50*fw,cy=fy+1.23*fh;
+  const glow=mk('radialGradient',{id:'fallback-glow',gradientUnits:'userSpaceOnUse',cx:0,cy:0,r:1.06,
+    gradientTransform:`translate(${cx} ${cy}) scale(${.68*fw} ${.96*fh})`},defs);
+  const tones=['var(--sheet)','var(--fill2)','var(--ink3)','var(--ink2)','var(--ink)'];
+  tones.forEach((tone,index)=>{
+    const stop=.64+.34*index/(tones.length-1);
+    mk('stop',{offset:stop/1.06,'stop-color':tone},glow);
+  });
+  mk('stop',{offset:1,'stop-color':tones[0]},glow);
+  mk('rect',{x:fx,y:fy,width:fw,height:fh,fill:'url(#fallback-glow)'});
+  rr(fx,fy,fw,fh,0,'border');
+  line(cx,fy+fh,cx,cy+3,'cl');
+  line(cx-4,cy,cx+4,cy);
 });
 
 section('cell-detail',()=>{

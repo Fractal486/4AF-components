@@ -125,13 +125,13 @@ this.planAnnotations = sv = mk('g', {}, svg);
 at(.9,.1,.5);line(PX-32.55,PY-20,PX-32.55,PY+H+20,'ph');line(PX+W+22.95,PY-20,PX+W+22.95,PY+H+20,'ph');
 at(1.2,.06,.5);dimV(PY,PY+H,PX-58,PX,PX,'H1 = F');dimH(PX,PX+W,PY-34,PY,PY,'W · HUG');
 at(1.8,.08,.5);dimH(PX-32.55,PX+W+22.95,PY+H+39,PY+H+18,PY+H+18,'Z1 · OPTIONAL LOADER SLOT');
-at(2.5,.06,.5);rr(PX-195,PY+74,125,60,0,'slot');slotLabel(PX-195,PY+74,125,60,'CONTEXT SLOT');rr(PX+W+72,PY+74,140,60,0,'slot');slotLabel(PX+W+72,PY+74,140,60,'LABEL SLOT · HUG');line(PX-210,PY+104,PX-195,PY+104,'cl');line(PX-70,PY+104,PX+W+72,PY+104,'cl');line(PX+W+212,PY+104,PX+W+230,PY+104,'cl');
+at(2.5,.06,.5);rr(PX-195,PY+74,125,60,0,'slot');slotLabel(PX-195,PY+74,125,60,'CONTEXT SLOT');rr(PX+W+72,PY+74,140,60,0,'slot');slotLabel(PX+W+72,PY+74,140,60,'LABEL SLOT · HUG');line(PX-210,PY+104,PX-195,PY+104,'cl');line(PX-50,PY+104,PX+W+72,PY+104,'cl');line(PX+W+212,PY+104,PX+W+230,PY+104,'cl');
 at(2.9,.04,.5);title(PX+W/2,67,'PLAN · SINGLE GLYPH SPAN','SCALE 16:1 · CORE F = 13 · INK IS SCHEMATIC');
 at(3.1,.04,.5);callout(PX+W-3,PY+H-3,1008,390,'NO PADDING / BORDER',1,'dts');nb(PX-16,PY-34,2);nb(880,189,1);detailRef(PX+W/2,PY+H/2,60,'DETAIL A',1050,154);
 at(3.4,.02,.45);lines(550,479,['ONE UNICODE FRAME, REPLACED IN PLACE. NO WIDTH RESERVATION IN THE ROOT.', 'DASHED BOX = LAYOUT BOX; GLYPH INK AND BASELINE DEPEND ON FONT FALLBACK.', 'X1 SHIFTS THE WHOLE CELL RIGHT; IT DOES NOT RECENTER EACH FRAME.']);
-at(3.8,.04,.45);title(805,542,'DETAIL A · FRAME SEQUENCE','PROPORTIONAL INK SCHEMATIC · FIXED ORDER · N FRAMES');
-at(4,.012,.4);for(let i=0;i<10;i++){let x=550+i*60;frame(x,571,36,51,i);tx(x+18,641,String(i).padStart(2,'0'),'dts',{'text-anchor':'middle'})}
 sv = svg;
+at(8.15,.04,.45);title(805,542,'DETAIL A · FRAME SEQUENCE','PROPORTIONAL INK SCHEMATIC · FIXED ORDER · N FRAMES');
+at(8.25,.012,.4);for(let i=0;i<10;i++){let x=550+i*60;frame(x,571,36,51,i);tx(x+18,641,String(i).padStart(2,'0'),'dts',{'text-anchor':'middle'})}
 // Three logical planes, all belonging to one span; Z separation is explanatory only.
 const iso=[.94*.9,.17*.9,-.34*.9,.47*.9,290,700],flat=[1,0,0,1,PX,PY];
 const P=(x,y,z)=>[iso[4]+iso[0]*x+iso[2]*y,iso[5]+iso[1]*x+iso[3]*y-z];
@@ -147,7 +147,7 @@ at(8.05,.015,.35);tx(50,58,'NOTES:','nth');tx(112,58,'(UNLESS OTHERWISE SPECIFIE
 ['WIDTH HUGS THE CURRENT FRAME STRING.','ALL TEN FRAMES SHARE THE MEASURED ADVANCE.'],
 ['CORE LINE HEIGHT IS ONE EM; NO FIXED SIZE.','THE DEMO USES A 13 PX FONT AND LINE HEIGHT.'],
 ['LOADING FALSE REMOVES THE SPAN AND TIMER.','THE ROOT RESERVES NO SPACE WHILE HIDDEN.'],
-['LABEL PRESENT: NAMED STATUS; OTHERWISE HIDDEN.','NATIVE ARIA PROPS MAY OVERRIDE THESE DEFAULTS.'],
+['STANDALONE LABEL NAMES THE STATUS.','SHARED WRAPPER HIDES IT; CALLER ANNOUNCES.'],
 ['LOADER SLOT CAN RESERVE AN ICON-SIZED BOX.','IT BELONGS TO THE CALLER / SHARED WRAPPER.']
 ].forEach((v,i)=>{const y=93+i*51;const n=[1, 2, 3, 0, 0, 4][i];if(n)nb(56,y-4,n);lines(n?73:50,y,v,'nt',16)});
 at(8.25,.002,.35);let yy=tableWide(1220,76,'GEOMETRY · CORE / OBSERVED',[
@@ -161,7 +161,7 @@ for(let row=0;row<2;row++){let y=727+row*47;tx(550,y+12,row?'REDUCED':'STANDARD'
 at(8.95,.03,.4);nb(508,903,3);title(300,903,'FONT SIZE · CALLER CONTROL','MEASURED CORE CLASSES · NOT BUILT-IN SIZE VARIANTS');
 const samples=[['F = 13','≈9.53 × 13'],['F = 16','≈11.72 × 16'],['F = 20','≈14.66 × 20']];samples.forEach(([a,b],i)=>{const x=86+i*157;rr(x,927,133,46,0,'thin');tx(x+66,945,a,'dt',{'text-anchor':'middle'});tx(x+66,963,b,'tc',{'text-anchor':'middle'})});
 lines(76,997,['WIDTHS ARE BROWSER OBSERVATIONS, NOT PORTABLE FONT METRICS.','SHAPE, ADVANCE AND BASELINE ARE FONT-DEPENDENT.'],'dts',15);
-at(9.05,.025,.4);nb(630,943,4);title(843,887,'COMPOSITION · RESERVED LOADER SLOT','SHARED WRAPPER CENTERS ITS CHILD IN Z1');rr(650,921,50,50,0,'ph');frame(663,925,24,42,0);rr(729,930,180,32,0,'slot');slotLabel(729,930,180,32,'LABEL SLOT · HUG');dimH(650,700,991,971,971,'Z1');lines(941,932,['ROOT: HUG','WRAPPER: SHRINK 0','CHILD: MAX-W / MAX-H','HIDDEN ROOT: NULL'],'dts',17);
+at(9.05,.025,.4);nb(630,943,4);title(843,887,'COMPOSITION · RESERVED LOADER SLOT','SHARED WRAPPER CENTERS ITS CHILD IN Z1');rr(650,921,50,50,0,'ph');const childWidth=50*9.53125/13;frame(675-childWidth/2,921,childWidth,50,0);rr(729,930,180,32,0,'slot');slotLabel(729,930,180,32,'LABEL SLOT · HUG');dimH(650,700,991,971,971,'Z1');lines(941,932,['ROOT: HUG','WRAPPER: SHRINK 0','CHILD: 9.53 × 13 PX','HIDDEN ROOT: NULL'],'dts',17);
 at(9.25,.01,.35);lines(1220,897,['SOURCE: ASCII-LOADER.TSX / .VARIANTS.TS', 'SHARED LOADER UTILITY · GLOBAL TYPE TOKENS', 'DEMO + USAGE REFERENCE · CHROMIUM MEASURED', '2026-11-14 · CSS PX · DO NOT SCALE'],'source',18);
 
   },
@@ -173,7 +173,8 @@ at(9.25,.01,.35);lines(1220,897,['SOURCE: ASCII-LOADER.TSX / .VARIANTS.TS', 'SHA
     this.cam.transform = 'translate(' + (960 - cx * z) + 'px,' + (540 - cy * z) + 'px) scale(' + z + ')';
     const restorePlan = eo(seg(t, 7.8, 8.6));
     this.planAnnotations.style.opacity = 1 - eo(seg(t, 4.9, 5.2)) * (1 - restorePlan);
-    this.planBody.style.opacity = 1 - eo(seg(t, 5.3, 5.65)) * (1 - restorePlan);
+    const transfer = this.morph[2].a;
+    this.planBody.style.opacity = t < transfer ? 1 : restorePlan;
     for (const it of this.reg) {
       let v = clamp01((t - it.a) / (it.b - it.a)); v = Math.round(v * 400) / 400;
       if (v === it.last) continue; it.last = v; const s = it.e.style;
@@ -186,7 +187,7 @@ at(9.25,.01,.35);lines(1220,897,['SOURCE: ASCII-LOADER.TSX / .VARIANTS.TS', 'SHA
     this.morph.forEach((m, j) => {
       const v = eio(seg(t, m.a, m.a + 1.5)), M = F.map((f, n) => lerp(f, I[n], v));
       M[5] -= m.z * v;
-      m.g.style.opacity = eo(seg(t, m.a + 0.05, m.a + 0.5));
+      m.g.style.opacity = j === 2 ? Number(t >= transfer) : eo(seg(t, m.a + 0.05, m.a + 0.5));
       const fo = eo(seg(t, m.a + 0.55, m.a + 1.25)); if (fo !== m.fo) { m.fo = fo; m.fills = m.fills || m.g.querySelectorAll('.obj,.well,.hug'); m.fills.forEach(e => { e.style.fillOpacity = fo; }); }
       m.g.setAttribute('transform', 'matrix(' + M.join(',') + ')');
       m.g.style.setProperty('--u', 1 / Math.sqrt(Math.abs(M[0] * M[3] - M[1] * M[2])));

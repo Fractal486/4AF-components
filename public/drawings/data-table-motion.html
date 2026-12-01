@@ -164,8 +164,8 @@ function bodyFills(x,y,row){
 function bodyControls(x,y,row,labels){
  rr(x+10,y+10,16,16,4,'hug');
  for(const [a,w] of bodyColumns){
-  rr(x+a,y+9,w,18,0,'slot');
-  if(labels)slotLabel(x+a,y+9,w,18,'VALUE SLOT · FLEX');
+  rr(x+a,y+8,w,20,0,'slot');
+  if(labels)slotLabel(x+a,y+8,w,20,'VALUE SLOT · FLEX');
  }
  rr(x+616,y+6,24,24,6,'slot');
  if(row===1)rowMenuIcon(x+621,y+11,14);
@@ -173,21 +173,22 @@ function bodyControls(x,y,row,labels){
 at(-.35,0,1.9);rr(PX,PY,W,H,0,'thin');
 at(.15,.08,.65);line(PX,PY+36,PX+W,PY+36);rr(PX+10,PY+10,16,16,4,'hug');
 at(.5,.075,.55);sortHeading(PX,PY,true);
-at(1.12,.06,.55);dimV(PY,PY+36,PX-25,PX,PX,'H1',{side:'l'});dimH(PX,PX+36,480,PY+H,PY+H,'W1');
+at(1.12,.06,.55);dimV(PY,PY+36,PX-25,PX,PX,'H1',{side:'l'});dimH(PX,PX+36,480,455,455,'W1');
 at(2.35,.025,.5);headingSlots(PX,PY,true);
 for(let row=0;row<5;row++){
  at(2.5+row*.16,.012,.55);const yy=PY+36+row*36;
  bodyFills(PX,yy,row);bodyControls(PX,yy,row,true);
 }
 at(3.35,.03,.55);title(860,58,'PLAN · DATA MODE','HEIGHTS 1:1 · WIDTHS SCHEMATIC · SM · FIVE ROW SLOTS');
-const searchW=360,searchStartPad=36,searchEndPad=37;
+const searchW=360,searchStart=37,searchEnd=38;
 rr(PX,124,searchW,34,8,'obj');searchIcon(PX+12,133,16);
-rr(PX+searchStartPad,133,searchW-searchStartPad-searchEndPad,16,0,'slot');
-slotLabel(PX+searchStartPad,133,searchW-searchStartPad-searchEndPad,16,'SEARCH VALUE · FLEX');
+rr(PX+searchStart,131,searchW-searchStart-searchEnd,20,0,'slot');
+slotLabel(PX+searchStart,131,searchW-searchStart-searchEnd,20,'SEARCH VALUE · FLEX');
 rr(PX+searchW-29,129,24,24,3,'hug');
 line(PX+searchW-21,137,PX+searchW-13,145);
 line(PX+searchW-13,137,PX+searchW-21,145);
-dimH(PX+searchW-searchEndPad,PX+searchW,111,124,124,'S12');
+dimH(PX,PX+searchStart,111,124,131,'S13');
+dimH(PX+searchW-searchEnd,PX+searchW,111,131,124,'S12');
 function chipChevron(x,y){mk('path',{d:'M'+x+' '+y+' l4 4 4 -4',class:'thin'});}
 function filterChip(x,y,selected){
  rr(x,y,166,30,6,selected?'hug':'slot');
@@ -217,7 +218,9 @@ function pageButton(x,y,s,d){
 }
 pageArrows.forEach((d,i)=>pageButton(PX+542+i*navHitW,425,1,d));
 at(3.9,.018,.45);dimH(PX,PX+W,91,124,124,'W · VIEWPORT FILL / WT · TABLE AUTO');
-dimH(PX+36,PX+606,480,386,386,'Σ CW · CONTENT / CALLER');dimH(PX+606,PX+650,480,386,386,'W2');
+// Break the extension lines across the caption and pagination controls.
+for(const x of [PX,PX+36,PX+606,PX+W])line(x,389,x,392,'ext');
+dimH(PX+36,PX+606,480,null,455,'Σ CW · CONTENT / CALLER');dimH(PX+606,PX+W,480,null,455,'W2');
 dimV(124,158,1220,1185,1185,'H3',{side:'r'});dimV(158,170,1250,1185,1185,'S3',{side:'l'});
 dimV(206,242,1220,1185,1185,'H2',{side:'r'});dimV(170,386,484,535,535,'H4 = H1 + N·H2');
 dimV(386,394,1220,1185,1185,'S7',{side:'r'});dimV(410,422,1250,1185,1185,'S3',{side:'l'});
@@ -231,7 +234,8 @@ at(7,.04,.45);title(258,572,'EXPLODED AXONOMETRIC','PROPORTIONAL · SEPARATION N
 const layerSpecs=[['SCROLL VIEWPORT',0],['CELL FILLS + RULES',38],['PINNED HEADER',76],['SLOTS + CONTROLS',114]];
 for(let j=0;j<layerSpecs.length;j++){
  const [name,z]=layerSpecs[j];at(5.8+j*.12,.006,.65);
- const g=layerGroup(z,5.15+j*.12,j);
+ const g=layerGroup(z,5.39+j*.1,j);
+ planRoot.insertBefore(g,planGroup);
  noreg=1;
  sv=g;
  if(j===0)rr(0,0,W,H,0,'slot');
@@ -251,7 +255,7 @@ for(let j=0;j<layerSpecs.length;j++){
  const ax=j===3?205+.47*10-.17*18:205, ay=j===3?ly+.085*10+.235*18:ly;
  line(163,ly,ax,ay,'lead');tx(154,ly+4,name,'dts',{'text-anchor':'end'});
 }
-at(8.3,.01,.45);lines(65,872,['NO SCRIM OR DROP SHADOW ON THE TABLE.', 'STICKY CELL PAINT IS OPAQUE; CONTENT SCROLLS BELOW.', 'PINNED HEADER SEAM: 1 PX UPWARD FILL SHADOW.']);
+at(8.3,.01,.45);lines(65,282,['NO SCRIM OR DROP SHADOW ON THE TABLE.', 'STICKY CELL PAINT IS OPAQUE; CONTENT SCROLLS BELOW.', 'PINNED HEADER SEAM: 1 PX UPWARD FILL SHADOW.'],'dts',13);
 
 // Cell section / density: native table min heights, never a fixed multiline row.
 sv=mk('g',{transform:'translate(-430,-250)'},planRoot);
@@ -310,43 +314,84 @@ callout(920,914,956,906,'START',1);callout(1186,950,1223,975,'END',1);
 lines(913,1008,['HEADER PINS AT TOP 0; SCROLLBAR INSET = HEADER.', 'EDGE FADE EXCLUDES PINNED COLUMNS.']);
 
 // Optional outline corner, distinct from a fabricated nested surface.
-at(9.1,.02,.4);title(690,846,'OUTLINE CORNER / GUTTER','SCALE 4:1 · CORNER AND CHECKBOX');
+at(9.1,.02,.4);title(639,845,'OUTLINE / CHECKBOX','4:1 · CORNER AND MIXED STATE');
 mk('path',{d:'M550,886 V938 A28,28 0 0 0 578,966 H646',class:'obj',style:'fill:none'});
 mk('path',{d:'M554,886 V938 A24,24 0 0 0 578,962 H646',class:'thin'});
 line(564,938,592,938,'cl');line(578,924,578,952,'cl');callout(559,958,525,977,'R1',-1);
-tx(814,876,'ROW ACTION · 2:1','dts',{'text-anchor':'middle'});
-hatch(774,884,80,80);rr(790,900,48,48,12,'slot');rowMenuIcon(800,910,28);dimH(774,854,977,964,964,'T1');
-rr(690,900,64,64,16,'hug');cross(706,916,32,32);dimH(690,754,879,900,900,'Z1');
-lines(660,991,['R2 = R1 − B = 6 (INNER EDGE).', 'CHECKBOX R3 = 4; SORT CONTROL R4 = 6.']);
+// At each shared edge a later compact action paints above its predecessor.
+title(822,845,'COMPACT ACTIONS','1.5:1 · CENTRELINE SAMPLE');
+{
+ const x=791,y=875,k=1.5,w=40*k,mapY=n=>y+n*k;
+ const edge=(a,b)=>line(x,mapY(a),x+w,mapY(b),'ph');
+ hatch(x,y,w,34*k);
+ hatch(x,mapY(34),w,36*k);
+ hatch(x,mapY(70),w,8*k);
+ for(const [offset,ownerEnd,nominalEnd,label] of [[0,34,38,'T4A'],[34,70,74,'T4B']]){
+  const cy=offset===0?18:54;
+  const faceX=x+8*k,faceY=mapY(cy-12);
+  rr(faceX,faceY,24*k,24*k,6*k,'hug');
+  rowMenuIcon(faceX+5*k,faceY+5*k,14*k);
+  rr(x,mapY(cy-20),w,40*k,0,'slot');
+  dimV(mapY(offset),mapY(ownerEnd),x+w+12,x+w,x+w,label,{side:'r'});
+  edge(nominalEnd,nominalEnd);
+ }
+ line(x-8,y,x+w,y,'thin');
+ tx(x-10,y-8,'HEADER','dts',{'text-anchor':'end'});
+ tx(x+w+7,mapY(76),'NEXT','dts');
+ dimH(x,x+w,mapY(89),mapY(78),mapY(78),'T1');
+}
+tx(744,1019,'DASH: NOMINAL','source');
+tx(828,1019,'HATCH: OWNED','source');
+tx(762,1032,'MEASURED 2026-12-01','source');
+rr(690,900,64,64,16,'hug');
+const indicatorSize=4*mixedSize, indicatorInset=(64-indicatorSize)/2;
+const indicatorX=690+indicatorInset, indicatorY=900+indicatorInset;
+rr(indicatorX,indicatorY,indicatorSize,indicatorSize,0,'slot');
+const enlargedMixedMark=mk('g',{transform:`translate(${indicatorX} ${indicatorY}) scale(${indicatorSize/24})`});
+mk('line',{x1:5,y1:12,x2:19,y2:12,class:'thin',style:'stroke-width:3.5;stroke-linecap:round'},enlargedMixedMark);
+dimH(690,754,879,900,900,'Z1');
+dimH(indicatorX,indicatorX+indicatorSize,974,indicatorY+indicatorSize,indicatorY+indicatorSize,'CI′');
+tx(716,893,'MIXED · 1× DPR','dts',{'text-anchor':'middle'});
+lines(550,991,['R2 = R1 − B = 6 · INNER EDGE.', 'CHECKBOX R3 = 4 · SORT R4 = 6.']);
 
 // Placeholder geometry stays in the same columns; empty content spans the viewport.
-at(9.05,.015,.45);title(1460,872,'LOADING / EMPTY','PROPORTIONAL · GUTTERS REMAIN IN COLUMN');
-rr(1280,900,170,64,0,'thin');rr(1470,900,170,64,0,'thin');
-for(let row=0;row<2;row++){const y=906+row*30;rr(1286,y,16,16,4,'hug');rr(1312,y,96,16,0,'well');line(1280,y+24,1450,y+24)}
-rr(1485,919,140,20,0,'slot');slotLabel(1485,919,140,20,'EMPTY SLOT · FILL');
-lines(1280,972,['SKELETONS: H8 HIGH · W3 CYCLES BY COLUMN.', 'EMPTY ROW: H5 MIN; CONTENT MAY GROW.'],'dts',13);
+at(9.05,.015,.45);title(1460,925,'LOADING / EMPTY','PROPORTIONAL · GUTTERS REMAIN IN COLUMN');
+rr(1280,948,170,50,0,'thin');rr(1470,948,170,50,0,'thin');
+for(let row=0;row<2;row++){const y=951+row*25;rr(1286,y,16,16,4,'hug');rr(1312,y,96,16,0,'well');if(!row)line(1280,y+22,1450,y+22)}
+rr(1485,963,140,20,0,'slot');slotLabel(1485,963,140,20,'EMPTY SLOT · FILL');
+lines(1280,1013,['SKELETONS: H8 HIGH · W3 CYCLES.', 'EMPTY ROW: H5 MIN; MAY GROW.'],'dts',13);
 
+// Native footer composition is available when the caller provides children.
+at(8.9,.009,.4);title(195,826,'COMPOSED FOOTER','FOOTER HEIGHT 1:1 · SM / MD');
+{
+ const x=65,y=844,w=300;
+ rr(x,y,w,26,0,'slot');slotLabel(x,y,w,26,'LAST BODY ROW · CROP');
+ rr(x,y+26,w,36,0,'slot');slotLabel(x,y+26,w,36,'FOOTER SLOT');
+ line(x,y+26,x+w,y+26,'thin');
+ dimV(y+26,y+62,x+w+20,x+w,x+w,'H1',{side:'r'});
+ lines(x,921,['FOOTER TOP RULE IF ENABLED. BOTTOM RULE ABSENT.']);
+}
 // A parent column spans its two sorted leaves. Each active leaf carries its priority.
-at(9.05,.006,.42);title(258,922,'GROUPED HEADERS · MULTI-SORT');
-rr(72,936,370,42,0,'thin');line(72,957,442,957);line(257,957,257,978);
-slotLabel(72,936,370,21,'GROUP LABEL · COLSPAN 2');
+at(9.05,.006,.42);title(258,940,'GROUPED HEADERS · MULTI-SORT');
+rr(72,948,370,42,0,'thin');line(72,969,442,969);line(257,969,257,990);
+slotLabel(72,948,370,21,'GROUP LABEL · COLSPAN 2');
 for(const [i,x] of [72,257].entries()){
- rr(x+10,962,109,12,0,'slot');slotLabel(x+10,962,109,12,'LEAF LABEL');
- tx(x+132,971,String(i+1),'dt',{'text-anchor':'middle'});
- mk('path',{d:'M'+(x+143)+' 970 l4 -4 4 4',class:'thin'});
+ rr(x+10,974,109,12,0,'slot');slotLabel(x+10,974,109,12,'LEAF LABEL');
+ tx(x+132,983,String(i+1),'dt',{'text-anchor':'middle'});
+ mk('path',{d:'M'+(x+143)+' 982 l4 -4 4 4',class:'thin'});
 }
 // Compact provenance. Doc-link keep-out x1500–1650,y990–1035 remains clear.
-at(9.2,.01,.45);tx(50,996,'SOURCE AUDIT','vt');lines(50,1014,['Source: Data Table and Table modules, Input, Checkbox and Button.', 'Measurement context: hydrated Data Table playground with fonts loaded.'],'source',13);
+at(9.2,.01,.45);tx(50,1006,'SOURCE AUDIT','vt');lines(50,1020,['Source: Data Table and Table modules, Input, Checkbox and Button.', 'Owned sweep 34/36 at 1800 px · 33/35 at 390 px and 2× DPR · focus checked.'],'source',13);
 
 at(8.5,.001,.4);let yy=70;const xx=1270;
 yy=table(xx,yy,'SPACING · SM / MD',[
  ['S1','cell / gutter pad-x','10 / 12'],['S2','body cell pad-y','6 / 8'],['S3','root stack gap','12'],['S4','toolbar gap','8'],['S5','pagination gap-x / y','16 / 8'],['S6','sort label → icon','6'],['S7','caption gap','8 / 12'],['S8','selection bar start','36 / 40 (= 2·S1 + Z1)'],['S9','bar internal gap','12; action group: 4']]);
 yy=table(xx,yy,'SIZE / CONSTRAINTS',[
- ['W / WT','viewport / table','caller FILL / auto ≥ viewport'],['CW','data column width','Content or caller-sized'],['W1','select gutter min','2·S1 + Z1 = 36 / 40'],['W2','default action gutter','2·S1 + Z2 = 44 / 54'],['H1','header / footer min','36 / 36'],['H2','body row min','36 / 44; content may grow'],['H3','search height','34'],['H4','height, no footer','Σ header heights + Σ body heights'],['N','visible body rows','caller / model; plan shows 5'],['Z1 / Z2','checkbox / action','16 / (24 sm, 30 md)'],['I1','sort / action icon','14'],['H5','empty row min','96; rich content may grow'],['MH','scroll max height','Caller-defined; unset by default']]);
+ ['W / WT','viewport / table','caller FILL / auto ≥ viewport'],['CW','data column width','Content or caller-sized'],['W1','select gutter min','2·S1 + Z1 = 36 / 40'],['W2','default action gutter','2·S1 + Z2 = 44 / 54'],['H1','header / footer min','36 each at SM and MD'],['H2','body row min','36 / 44; content may grow'],['H3','search height','34'],['H4','height, no footer','Σ header heights + Σ body heights'],['N','visible body rows','caller / model; plan shows 5'],['Z1 / Z2','checkbox / action','16 / (24 sm, 30 md)'],['I1','sort / action icon','14'],['H5','empty row min','96; rich content may grow'],['MH','scroll max height','Caller-defined; unset by default']]);
 yy=table(xx,yy,'RADII / RULES',[
  ['B','optional frame / rule','1; independent toggles'],['R1','outline wrapper','7'],['R2','wrapper inner edge','R1 − B = 6'],['R3','checkbox','4'],['R4','sort control','6'],['R5','search / action','8 / 6; clear action: 3'],['E1–E3','shadow envelope','none; no table drop shadow'],['CB / CB′','checkbox border','specified 1.5; 1× Chromium uses 1'],['CI / CI′','checkbox indicator','0.7·(16−2·CB) = 9.1; used ≈9.8 at 1×']]);
 yy=table(xx,yy,'RESPONSIVE / STATE',[
- ['S10','search flex basis','12rem = 192; min=min(W,192)'],['S11','pagination nav gap','4; ownership splits in the middle'],['S12','search end pad · filled','Z2 (sm) + 5 inset + 8 gap = 37'],['H6','caption line','16 nominal; content may wrap'],['H7','pagination height','HUG; controls may wrap'],['T1','Compact row action hit','max(button width, 40) × 40'],['T2','Selection checkbox hit','Z1 × Z1; no table expansion'],['T3W / T3H','Pagination hit w / h','24 + S11 = 28 / 40'],['V1','outer margin','Caller-defined'],['H8 / W3','skeleton h / widths','16 / 96,64,112,80']]);
+ ['S10','search flex basis','12rem = 192; min=min(W,192)'],['S11','pagination nav gap','4; ownership splits in the middle'],['S12','search outer end','1 border + 37 padding = 38 (filled)'],['S13','search outer start','1 border + 36 padding = 37'],['H9','search / body line','20 nominal'],['H6','caption line','16 nominal; content may wrap'],['H7','pagination height','HUG; controls may wrap'],['T1','Compact action target','40 × 40 at SM'],['T4A / T4B','Owned · first / next','34 / 36 at centre · default SM'],['T2','Selection checkbox hit','Z1 × Z1; no table expansion'],['T3W / T3H','Pagination hit w / h','24 + S11 = 28 / 40'],['V1','outer margin','Caller-defined'],['H8 / W3','skeleton h / widths','16 / 96,64,112,80']]);
 window.drawingAudit={sourceDate:'2026-11-14',tableBottom:yy-30,header:36,rows:[36,44],cellPadding:[10,12],width:'caller/content',slots:5};
 
   },
@@ -367,13 +412,9 @@ window.drawingAudit={sourceDate:'2026-11-14',tableBottom:yy-30,header:36,rows:[3
     }
     const F = this.flat, I = this.iso;
     this.morph.forEach((m, j) => {
-      const v = eio(seg(t, m.a + .22, m.a + 1.5)), M = F.map((f, n) => lerp(f, I[n], v));
+      const v = eio(seg(t, m.a, m.a + 1.4)), M = F.map((f, n) => lerp(f, I[n], v));
       M[5] -= m.z * v;
-      m.g.style.opacity = eo(seg(t, m.a - .1, m.a + .22));
-      const progress=eio(seg(t,m.a,m.a+.7));
-      m.strokes=m.strokes||[...m.g.querySelectorAll('.obj,.thin,.hug')];
-      for(const el of m.strokes){el.setAttribute('pathLength','1');el.style.strokeDasharray=progress>=1?'':'1 2';el.style.strokeDashoffset=progress>=1?'':String(1-progress)}
-      const fo = eo(seg(t, m.a + 0.55, m.a + 1.25)); if (fo !== m.fo) { m.fo = fo; m.fills = m.fills || m.g.querySelectorAll('.obj,.well,.hug'); m.fills.forEach(e => { e.style.fillOpacity = fo; }); }
+      m.g.style.opacity = eio(seg(t, 4.85, 5.05));
       m.g.setAttribute('transform', 'matrix(' + M.join(',') + ')');
       m.g.style.setProperty('--u', 1 / Math.sqrt(Math.abs(M[0] * M[3] - M[1] * M[2])));
     });

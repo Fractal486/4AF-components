@@ -64,9 +64,10 @@ even though `alignItemWithTrigger` is enabled. This applies to the demo and inst
 The panel also falls back to an ordinary dropdown near a viewport edge, when there is not
 enough room for alignment, or in Safari while pinch-zoomed.
 
-Row labels line up with the trigger's value because the panel's padding plus a row's padding
-equals the trigger's padding. If you restyle one, restyle the others to match. The selected
-check sits in a reserved slot at the end of the row, so it doesn't indent the labels.
+Each row label starts at the same horizontal position as the trigger's value wrapper. With a
+`label` prefix, that position is the start of the prefix. The panel and row padding add up
+to the trigger padding. If you restyle one, restyle the others to match. The selected check
+sits in a reserved slot at the end of the row.
 
 ## Sections
 

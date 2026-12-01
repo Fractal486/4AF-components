@@ -78,13 +78,13 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
 <header class="tb">
  <div class="big"><div><div class="lbl">UI component · dimensional drawing</div><h1>Text shimmer</h1></div><div class="v scope">Inherited glyph geometry, root text mask and translating highlight.<br>One label, three logical paint planes and a linear sweep.</div></div>
  <div><div class="lbl">Dwg no.</div><div class="v">UI-SHIMMER-001</div></div>
- <div><div class="lbl">Rev</div><div class="v">D · 2026-12-01</div></div>
+ <div><div class="lbl">Rev</div><div class="v">F · 2026-12-01</div></div>
  <div><div class="lbl">Sheets</div><div class="v">1 of 1</div></div>
  <div><div class="lbl">Units</div><div class="v">CSS ch / px · timing s</div></div>
  <div><div class="lbl">Scale</div><div class="v">As noted · do not scale</div></div>
  <div><div class="lbl">Source</div><div class="v">Local component source<br>+ measured browser layout</div></div>
  <div class="notes"><div><strong>Notes: <span>(unless otherwise specified)</span></strong><ol><li>Use variable tables; screen and printed sizes are not authoritative.</li><li>Dimensions use border-box geometry. Slots replace all real content.</li><li>HUG widths are schematic; FLEX takes remaining space; FILL spans its parent.</li></ol></div><div><strong aria-hidden="true">&nbsp;</strong><ol start="4"><li>Baseline: light theme, inherited typography, sweep centered at t = T/2.</li><li>Em values scale with the caller font. Browser geometry may round subpixels.</li><li>Grayscale distinguishes structural layers.</li></ol></div></div>
-<div class="figs"><div><div class="lbl">W · root</div><div class="v">HUG ≤ P</div></div><div><div class="lbl">H · line</div><div class="v">inherited</div></div><div><div class="lbl">S1 · spread</div><div class="v">4ch</div></div><div><div class="lbl">S2 · span</div><div class="v">8ch</div></div><div><div class="lbl">T · cycle</div><div class="v">2.5 s</div></div><div><div class="lbl">D · travel</div><div class="v">2·W</div></div><div><div class="lbl">Q · easing</div><div class="v">linear</div></div></div>
+<div class="figs"><div><div class="lbl">W · root</div><div class="v">HUG ≤ P</div></div><div><div class="lbl">H · root box</div><div class="v">used height</div></div><div><div class="lbl">S1 · spread</div><div class="v">4ch</div></div><div><div class="lbl">S2 · span</div><div class="v">8ch</div></div><div><div class="lbl">T · cycle</div><div class="v">2.5 s</div></div><div><div class="lbl">D · travel</div><div class="v">2·W</div></div><div><div class="lbl">Q · easing</div><div class="v">linear</div></div></div>
 </header>
 <div class="scroll"><svg id="sheet" viewBox="0 0 1700 1060" role="img" aria-labelledby="drawing-title drawing-desc"></svg></div>
 <footer class="foot"><span>2026-12-01 &nbsp;|&nbsp; UI component reference</span><span>Text shimmer, architecture &nbsp;|&nbsp; 1</span></footer>
@@ -145,11 +145,11 @@ function drawGlyphSlots(left,top,width,height,plane,parent){
  }
 }
 at(.35,.08,.65);drawGlyphSlots(555,185,610,110,'plan');
-at(1.35,.025,.5);line(540,272,1180,272,'cl');at(2.7,0,.4);tx(860,242,'GLYPH SLOTS · INHERITED TYPOGRAPHY','dt',{'text-anchor':'middle'});
-at(3.55,.03,.5);dimH(555,1165,140,185,185,'W · HUG ≤ P');dimV(185,295,1200,1165,1165,'H · LH');nb(540,184,2);nb(1183,294,3);
-callout(1165,295,1120,340,'OVERFLOW CLIP',-1);nb(1178,324,4);detailRef(860,242,23,'DETAIL A',930,320);callout(555,185,594,108,'RELATIVE ROOT',1);
-at(3.65,.025,.45);dimH(707,1013,315,295,295,'2·S1 = 8ch');line(860,167,860,306,'ph');tx(860,359,'::AFTER INSET = 0 · W × H · POINTER-EVENTS NONE','dts',{'text-anchor':'middle'});
-lines(555,387,['DEFAULT SPAN · INLINE-BLOCK · ALIGN-TOP · MAX-WIDTH 100%', 'SINGLE LINE; LONG LABELS ELLIPSIZE AT THE AVAILABLE WIDTH.'],'dts',17);
+at(1.35,.025,.5);line(540,272,1180,272,'cl');at(2.7,0,.4);tx(860,180,'GLYPH SLOTS · INHERITED TYPOGRAPHY','dt',{'text-anchor':'middle'});
+at(3.55,.03,.5);dimH(555,1165,140,185,185,'W · HUG ≤ P');dimV(185,295,1200,1165,1165,'H · USED ROOT HEIGHT');nb(540,184,2);nb(1183,294,3);
+callout(1165,295,1120,340,'OVERFLOW CLIP',-1);nb(1178,324,4);detailRef(860,250,23,'DETAIL A',922,305);callout(555,185,594,108,'RELATIVE ROOT',1);
+at(3.65,.025,.45);dimH(707,1013,315,295,295,'2·S1 = 8ch');line(860,188,860,306,'ph');tx(860,359,'::AFTER INSET = 0 · W × H · POINTER-EVENTS NONE','dts',{'text-anchor':'middle'});
+lines(555,387,['DEFAULT SPAN · INLINE-BLOCK · ALIGN-TOP · MAX-WIDTH 100%', 'NOWRAP DEFAULT; LONG LABELS ELLIPSIZE AT THE AVAILABLE WIDTH.'],'dts',17);
 // PLAN_END
 // EXPLODED_START
 at(6.65,.015,.45);nb(443,430,1);title(265,358,'EXPLODED PAINT ORDER','SCHEMATIC · ALL PLANES SHARE THE ROOT BOX');
@@ -171,16 +171,33 @@ tx(572,527,'HIGHLIGHT','dts');tx(572,584,'TRANSPARENT','dts');tx(707,615,'W/2 �
 lines(555,679,['LIGHT: CURRENT COLOR 45% + WHITE 55%', 'DARK: CURRENT COLOR 20% + WHITE 80%', 'AT INK ALPHA 0.2, G2 ALPHA IS 0.64 / 0.84 (LIGHT / DARK).'],'dts',17);
 at(8.3,.004,.4);title(865,765,'ONE LINEAR SWEEP','TRANSLATE PERCENTAGES REFER TO THE OVERLAY’S OWN WIDTH W');
 const trackX=580,trackY=820,trackW=560;line(trackX,trackY,trackX+trackW,trackY);for(let i=0;i<3;i++){let x=trackX+i*trackW/2;line(x,trackY-7,x,trackY+7);rr(x-34,trackY-36,68,18,0,'slot');tx(x,trackY-22,'OVERLAY','sl',{'text-anchor':'middle'});tx(x,trackY+28,['−W','0','+W'][i],'dt',{'text-anchor':'middle'});tx(x,trackY+50,['t = 0','t = T/2','t = T'][i],'dt',{'text-anchor':'middle'})}
-dimH(trackX,trackX+trackW,905,trackY,trackY,'TRAVEL = 2·W');lines(555,936,['X(t) = W·(2t/T − 1), 0 ≤ t ≤ T', 'LOOP: INFINITE · ONCE: ONE ITERATION; REST AT +W', 'OFF / REDUCED / NO MASK SUPPORT: ORDINARY TEXT.'],'dt',20);
-at(8.55,.002,.4);tx(50,942,'SOURCE + MEASUREMENT AUDIT','vt');lines(50,963,['text-shimmer.tsx / .variants.ts; globals.css; theme registry.', 'Inspector demo and shared usage reference.', 'Demo: font 18px; line-height ≈ 26px; 4ch ≈ 48.46px.', 'Demo values are observations, not component constraints.'],'source',15);
+dimH(trackX,trackX+trackW,905,trackY+60,trackY+60,'TRAVEL = 2·W');lines(555,936,['X(t) = W·(2t/T − 1), 0 ≤ t ≤ T', 'LOOP: INFINITE · ONCE: ONE ITERATION; REST AT +W', 'OFF / REDUCED / NO MASK SUPPORT: ORDINARY TEXT.'],'dt',20);
+at(8.55,.002,.4);
+tx(50,912,'USED BOX · CHILD CONTENT','vt');
+lines(50,931,[
+ 'Chromium · 2026-12-01 · same 26 px line-height fixture',
+ 'Plain label: H ≈ 25.98 px; explicit break: H ≈ 51.97 px.',
+ '2em inline child: H ≈ 51.98 px; overlay always fills H.',
+ 'Demo measured 2026-11-14: F = 18 px; LH ≈ 26 px;',
+ '4ch ≈ 48.46 px. Source: text-shimmer.tsx / .variants.ts.'
+],'source',16);
 at(8.4,.001,.35);let yy=70;const xx=1260;
 yy=table(xx,yy,'LAYOUT / INHERITANCE',[
- ['W','root / overlay width','HUG ≤ P; content-dependent'],['P','parent width','Caller-defined'],['H','root / overlay height','LH · inherited'],['F','font-size','Inherited'],['LH','line-height','Inherited'],['LS','letter-spacing','Inherited'],['S0','padding / inset','0 / 0'],['B / R','border / radius','None supplied'],['MW','max-width','100% of parent P']]);
+ ['W','root / overlay width','HUG ≤ P; content-dependent'],['P','parent width','Caller-defined'],['H','root / overlay height','Used root height; LH for a uniform line'],['F','font-size','Inherited'],['LH','line-height','Inherited'],['LS','letter-spacing','Inherited'],['S0','padding / inset','0 / 0'],['B / R','border / radius','None supplied'],['MW','max-width','100% of parent P']]);
 yy=table(xx,yy,'GRADIENT / CLIP',[
  ['S1','half-spread','4ch (CSS variable override)'],['S2','full highlight span','2·S1 = 8ch'],['A','gradient angle','90deg'],['C','highlight center','50% of overlay width = W/2'],['G1','transparent start','C − S1'],['G2','highlight stop','C · resolved highlight token alpha'],['G3','transparent end','C + S1'],['M','root mask','linear-gradient(white, white)'],['MC','mask clip','text; gated by @supports']]);
 yy=table(xx,yy,'TIMING / PLAYBACK',[
  ['T','sweep duration','2.5 s; positive finite override'],['Q','easing','linear'],['X0','start translate','−100% = −W'],['X1','end / rest translate','100% = +W'],['D','travel distance','X1 − X0 = 2·W'],['N','iteration count','infinite; once = 1'],['RM','reduced motion','No overlay; no root mask'],['AX','accessible label','One original text copy']]);
 at(8.8,.002,.4);lines(xx,yy+7,['DURATION IS INDEPENDENT OF MOTION TOKENS.', 'INVALID DURATION FALLS BACK TO T = 2.5 s.', 'STYLE OVERRIDES MAY REPLACE CSS VARIABLES.', 'OFF AND REDUCED MOTION OVERRIDE UTILITIES.', 'FONT FAMILY / WEIGHT REMAIN CALLER-DEFINED.'],'dts',18);
+at(8.85,.008,.4);
+tx(1260,730,'CONSTRAINED LABEL · W = P','vt');
+rr(1260,748,225,38,0,'slot');
+for(let x=1270;x<1430;x+=32)cross(x,756,24,21,sv);
+for(let x=1449;x<1470;x+=8)mk('circle',{cx:x,cy:776,r:2,class:'dot'});
+line(1485,740,1485,794,'thin');
+for(let x=1498;x<1600;x+=32)rr(x,756,24,21,0,'ph');
+tx(1260,806,'ELLIPSIS AT INLINE END','dts');
+tx(1498,806,'CLIPPED CONTINUATION','dts');
 at(8.85,.004,.4);tx(1260,830,'CSS VARIABLE HOOKS','vt');lines(1260,852,['--text-shimmer-duration → T', '--text-shimmer-spread → S1', '--text-shimmer-highlight → highlight color', '--text-shimmer-base → inherited color fallback', '--text-shimmer-mask → M', '--text-shimmer-display → overlay visibility'],'source',18);
 
 })();

@@ -67,7 +67,7 @@ const DW_NS = 'http://www.w3.org/2000/svg';
 const DW_CAM = [
 {t:0,cx:1014,cy:225,z:4.4},{t:2.3,cx:1008,cy:229,z:4.15},
 {t:4.2,cx:809,cy:300,z:1.7},{t:5.2,cx:800,cy:305,z:1.68},
-{t:7.2,cx:334,cy:810,z:1.95},{t:7.7,cx:334,cy:810,z:1.92},
+{t:7.2,cx:334,cy:805,z:1.82},{t:7.7,cx:334,cy:805,z:1.8},
 {t:9.5,cx:850,cy:530,z:.998},{t:13,cx:850,cy:530,z:.988}];
 kit.scene('drawing', {
   init(kit) {
@@ -122,35 +122,89 @@ table=function(x,y,ttl,rows){const ws=[43,125,212],rh=16;tx(x,y-9,ttl,'vt');cons
 function line(x1,y1,x2,y2,c='thin',p){return mk('line',{x1,y1,x2,y2,class:c},p)}
 function cross(x,y,w,h,p){mk('rect',{x,y,width:w,height:h,class:'thin'},p);line(x,y,x+w,y+h,'thin',p);line(x+w,y,x,y+h,'thin',p)}
 function lines(x,y,items,c='dts',step=15){items.forEach((s,i)=>tx(x,y+i*step,s,c))}
-function hatch(x,y,w,h,r=0){return mk('rect',{x,y,width:w,height:h,rx:r,fill:HAT,class:'hs'})}
+function hatch(x,y,w,h,parent){return mk('rect',{x,y,width:w,height:h,fill:HAT,class:'hs'},parent)}
 
-// Layout and slot bounds are proportional where the caller owns geometry.
-const W=420,H=288,PX=600,PY=156,S3=40,F1=28;
-const slots=[{y:8,h:24,label:'HEADER SLOT · CALLER'},
- ...Array.from({length:5},(_,i)=>({y:78+i*36,h:28,label:'CONTENT SLOT · FILL'}))];
-function slotShape(slot,x,y,g){rr(x+16,y+slot.y,W-46,slot.h,0,'slot',g)}
-function planSlot(slot){slotShape(slot,PX,PY);slotLabel(PX+16,PY+slot.y,W-46,slot.h,slot.label)}
+// Measured vertical demo, with the pointer over the viewport.
+const W=384,H=288,R2=14,PX=600,PY=156,S1=2,S3=0,F1=28;
+const contentHeight=1348,offset=65,rowCount=40,rowHeight=32,firstRow=52;
+const trackLength=H-S3,railLength=trackLength-2*S1;
+const sizingLength=Math.min(trackLength,H-2*S1);
+const thumbHeight=Math.max(16,sizingLength*H/contentHeight);
+const thumbTravel=(railLength-thumbHeight)*offset/(contentHeight-H);
+const thumbY=S3+S1+thumbTravel;
+const fadeStart=Math.min(offset,F1),fadeEnd=Math.min(contentHeight-H-offset,F1);
+const rowPositions=Array.from({length:rowCount},(_,i)=>firstRow+i*rowHeight);
+const visibleRows=rowPositions.map(y=>y-offset).filter(y=>y<H&&y+rowHeight>0);
+
+const clipDefs=sv.querySelector('defs');
+let clipCount=0;
+function clippedViewport(parent,x,y) {
+ const id='scroll-area-viewport-'+clipCount++;
+ const previousRegistration=noreg;noreg=1;
+ const clip=mk('clipPath',{id},clipDefs);
+ mk('rect',{x,y,width:W,height:H,rx:R2},clip);
+ noreg=previousRegistration;
+ return mk('g',{'clip-path':'url(#'+id+')'},parent);
+}
+function rowSlot(x,y,parent,label=false){
+ rr(x+16,y,W-32,rowHeight,0,'slot',parent);
+ if(label)slotLabel(x+16,y,W-32,rowHeight,'CONTENT SLOT · FILL',undefined,parent);
+}
 function verticalOverlay(x,y,w,h,inset,thumbY,thumbHeight,g){
  rr(x+w-10,y+inset,10,h-inset,0,'slot',g);
- rr(x+w-8,y+inset+2,5,h-inset-4,2.5,'well',g);
+ rr(x+w-8,y+inset+S1,5,h-inset-2*S1,2.5,'well',g);
  rr(x+w-8,y+thumbY,5,thumbHeight,2.5,'hug',g);
 }
+function fadeBands(x,y,g){
+ hatch(x,y+S3,W,fadeStart,g);
+ hatch(x,y+H-fadeEnd,W,fadeEnd,g);
+}
 function layer(g,z){
- if(z===0)rr(0,0,W,H,14,'slot',g);
- if(z===48){rr(0,0,W,H,14,'obj',g);slots.forEach(slot=>slotShape(slot,0,0,g))}
- if(z===96){rr(0,S3,W,F1,0,'hug',g);rr(0,H-F1,W,F1,0,'hug',g)}
- if(z===144)verticalOverlay(0,0,W,H,S3,90,70,g);
+ if(z===0)rr(0,0,W,H,R2,'slot',g);
+ if(z===48){
+  rr(0,0,W,H,R2,'obj',g);
+  const clip=clippedViewport(g,0,0);
+  visibleRows.forEach(y=>rowSlot(0,y,clip));
+ }
+ if(z===146)fadeBands(0,0,clippedViewport(g,0,0));
+ if(z===180)verticalOverlay(0,0,W,H,S3,thumbY,thumbHeight,clippedViewport(g,0,0));
 }
 const sheetGroup=sv;this.plan=mk('g',{});sv=this.plan;
-at(-.35,0,1.6);mk('path',{d:`M ${PX+W},${PY+H/2} V ${PY+14} Q ${PX+W},${PY} ${PX+W-14},${PY} H ${PX+14} Q ${PX},${PY} ${PX},${PY+14} V ${PY+H-14} Q ${PX},${PY+H} ${PX+14},${PY+H} H ${PX+W-14} Q ${PX+W},${PY+H} ${PX+W},${PY+H-14} Z`,class:'obj'});
-at(2.55,.06,.55);hatch(PX,PY+S3,W,F1);hatch(PX,PY+H-F1,W,F1);
-at(.2,.12,.55);verticalOverlay(PX,PY,W,H,S3,90,70);
-at(.9,.03,.5);dimH(PX+410,PX+420,PY-30,PY+S3,PY+S3,'T1');callout(PX+414.5,PY+113,1095,268,'W1',1);nb(PX+428,PY+118,2);
-at(1.7,.05,.5);planSlot(slots[0]);
-at(2.1,.06,.5);slots.slice(1).forEach(planSlot);
-at(2.55,.06,.55);nb(PX-16,PY+S3+14,3);
-at(2.8,.02,.45);dimH(PX,PX+W,105,PY,PY,'W · CALLER');dimV(PY,PY+H,PX-44,PX,PX,'H · CALLER');dimV(PY,PY+S3,1060,PX+W,PX+W,'S3',{side:'r'});dimV(PY+S3,PY+S3+F1,1060,PX+W,PX+W,'F1',{side:'r'});dimV(PY+H-F1,PY+H,1060,PX+W,PX+W,'F1',{side:'r'});rad(PX,PY,14,'tl','R2',24);detailRef(PX+415,PY+H-8,20,'DETAIL A',1115,480);detailRef(PX+W-52,PY+S3,15,'DETAIL B',PX+W-119,PY-19);
-at(3.25,.05,.45);title(PX+W/2,58,'PLAN · VERTICAL OVERFLOW','SCHEMATIC WIDTH / INSET · DEMO HEIGHT · MID-SCROLL');lines(600,492,['ROOT AND VIEWPORT SHARE THE SAME CLIP.', 'TRACK OVERLAYS CONTENT; IT RESERVES NO WIDTH.', 'HATCH = MASK REGION, NOT A VISIBLE SURFACE.']);nb(995,418,1);
+at(-.35,0,1.6);rr(PX,PY,W,H,R2,'obj');
+const planClip=clippedViewport(sv,PX,PY);
+at(2.55,.06,.55);
+const mask=mk('g',{},planClip);
+fadeBands(PX,PY,mask);
+at(.2,.12,.55);verticalOverlay(PX,PY,W,H,S3,thumbY,thumbHeight,clippedViewport(sv,PX,PY));
+at(.9,.03,.5);dimH(PX+W-10,PX+W,PY-30,PY,PY,'T1');
+callout(PX+W-5.5,PY+thumbY+thumbHeight/2,1030,210,'W1',1);nb(1014,234,2);
+at(2.05,.06,.5);
+visibleRows.forEach(y=>rowSlot(PX,PY+y,planClip,y>=fadeStart&&y+rowHeight<=H-fadeEnd));
+planClip.appendChild(mask);
+at(2.55,.06,.55);nb(PX-16,PY+fadeStart/2,3);
+at(2.8,.02,.45);
+dimH(PX,PX+W,105,PY,PY,'W · CALLER');dimV(PY,PY+H,PX-44,PX,PX,'H · CALLER');
+dimV(PY,PY+fadeStart,1020,PX+W,PX+W,'F2',{side:'r'});
+dimV(PY+H-fadeEnd,PY+H,1020,PX+W,PX+W,'F2',{side:'r'});
+rad(PX,PY,R2,'tl','R2',24);detailRef(PX+W-5,PY+H-8,20,'DETAIL A',1043,466);
+at(3.25,.04,.45);
+title(PX+W/2,58,'PLAN · VERTICAL OVERFLOW','SCALE 1:1 · HOVERED · 65 PX FROM START');
+lines(600,485,['ROOT AND VIEWPORT SHARE A ROUNDED CLIP.', 'PARTIAL ROWS CONTINUE BEYOND BOTH EDGES.', 'HATCH MARKS THE TWO FADE REGIONS.']);
+nb(950,406,1);
+at(3.6,.005,.5);
+{
+ const x=1130,w=88,k=.25,y=PY-offset*k;
+ title(x+w/2,105,'CONTENT EXTENT','VERTICAL SCALE 1:4');
+ rr(x,y,w,contentHeight*k,0,'ph');
+ line(x,y+16*k,x+w,y+16*k,'thin',sv);
+ for(const rowY of rowPositions)line(x,y+rowY*k,x+w,y+rowY*k,'thin',sv);
+ line(x,y+(firstRow+rowCount*rowHeight)*k,x+w,y+(firstRow+rowCount*rowHeight)*k,'thin',sv);
+ rr(x-6,PY,w+12,H*k,4,'thin');
+ dimV(y,PY,1100,x-6,x-6,'Y',{side:'l'});
+ dimV(y,y+contentHeight*k,1244,x+w,x+w,'CH');
+ tx(x+w/2,y+contentHeight*k+16,'SOLID = CLIP','dts',{'text-anchor':'middle'});
+ tx(x+w/2,y+contentHeight*k+31,'DASH = NATURAL CONTENT','dts',{'text-anchor':'middle'});
+}
 sv=sheetGroup;
 at(8,.02,.4);tx(50,58,'NOTES:','nth');
 const notesList=[['CALLER SIZES AND STYLES THE ROOT.', 'NO BUILT-IN PADDING, BORDER OR SHADOW.'],['AXIS BARS MOUNT ONLY WHILE OVERFLOWING.', 'NATIVE SCROLL / TOUCH / KEYBOARD REMAIN.'],['FADES TRACK REMAINING SCROLL DISTANCE.', 'TOP INSET MOVES BOTH MASK AND VERTICAL TRACK.'],['AUTO: HOVER OR SCROLL REVEALS THE BAR.', 'HIDDEN BAR PASSES POINTER EVENTS THROUGH.'],['HORIZONTAL / BOTH WRAP THE CONTENT.', 'VERTICAL MODE OBSERVES CHILD RESIZES.'],['FOCUS OUTLINE IS ON THE UNMASKED ROOT.', 'ONLY DIRECT-CHILD VIEWPORT FOCUS TRIGGERS IT.']];
@@ -168,29 +222,36 @@ lines(65,574,['T1 × T1 CORNER RESERVED ONLY WITH OVERFLOW ON BOTH AXES.', 'ALWA
 at(8.6,.025,.45);title(1082,582,'DETAIL A · TRACK SECTION','SCALE 10:1 · VERTICAL CROSS AXIS');
 rr(1030,640,100,170,0,'slot');rr(1050,640,50,170,25,'well');rr(1050,672,50,106,25,'hug');line(1130,625,1130,835,'cut');
 dimH(1030,1130,619,640,640,'T1');dimH(1030,1050,845,810,810,'S1',{dx:-12,dy:15});dimH(1050,1100,845,810,810,'W1');dimH(1100,1130,845,810,810,'S2',{dx:12,dy:15});rad(1100,672,25,'tr','R1',18);lines(987,891,['DASH = HIT AREA · GREY = RAIL / THUMB', 'OUTER EDGE →  S2 + W1 + S1 = T1', 'HORIZONTAL: ROTATE THIS SECTION 90°']);
-at(8.9,.025,.4);title(780,650,'DETAIL B · TOP INSET','PROPORTIONAL · PINNED TOP REGION');
+at(8.9,.025,.4);title(780,650,'OPTION · TOP INSET','PROPORTIONAL · PINNED TOP REGION');
 rr(654,690,230,203,0,'obj');rr(654,690,230,38,0,'slot');slotLabel(654,690,230,38,'PINNED SLOT · CALLER');hatch(654,728,230,40);hatch(654,853,230,40);verticalOverlay(654,690,230,203,38,116,40);rr(670,781,198,55,0,'slot');slotLabel(670,781,198,55,'CONTENT · SCROLLS');dimV(690,728,628,654,654,'S3',{side:'l'});dimV(728,768,913,884,884,'F2',{side:'r'});dimV(853,893,913,884,884,'F2',{side:'r'});nb(866,708,3);lines(650,936,['F2 = min(REMAINING DISTANCE, F1)', 'X / Y MASKS INTERSECT; RTL FLIPS X.', 'VERTICAL HIT TRACK BEGINS AT S3.']);
 at(9.1,.003,.3);let yy=table(1280,86,'Spacing + geometry',[
- ['T1','Track thickness','10'], ['Hit','Track hit · V / H','T1 × length / length × T1'],['S1','inner / end pad','0.5 spacing = 2 px'],['S2','outer edge pad','3 px'],['W1','rail / thumb','T1 − S1 − S2 = 5 px'],['R1','rail / thumb radius','W1 ÷ 2 = 2.5 px'],['S3','mask / V track inset','default 0; schematic plan 40'],['F1','fade cap','1.75rem = 28 px'],['F2','live fade','min(remaining, F1)']]);
+ ['T1','Track thickness','10'], ['Hit','Track hit · V / H','T1 × length / length × T1'],['S1','inner / end pad','0.5 spacing = 2 px'],['S2','outer edge pad','3 px'],['W1','rail / thumb','T1 − S1 − S2 = 5 px'],['R1','rail / thumb radius','W1 ÷ 2 = 2.5 px'],['S3','mask / V track inset','default and measured plan: 0'],['F1','fade cap','1.75rem = 28 px'],['F2','live fade','min(remaining, F1)']]);
 yy=table(1280,yy,'Caller + runtime dimensions',[
- ['W','root width','Caller-defined'],['H','root height','Caller-defined; demo 288 px'],['R2','root / viewport radius','Caller-defined; demo 14 px'],['L1','thumb length','runtime · inset track / content ratio'],['P1','thumb position','runtime · scroll offset'],['O1','focus outline','2 px; offset −2 px']]);
+ ['W / H','viewport width / height','Caller-defined; measured 384 / 288'],
+ ['R2','root / viewport radius','Caller-defined; measured 14'],
+ ['CH','natural content height','Measured 1348; 40 × 32 + 68'],
+ ['Y','scroll offset','Measured 65 of CH − H = 1060'],
+ ['L2','thumb sizing length','min(track height, H − 2·S1) = 284'],
+ ['L1','thumb length','max(16, L2 · H / CH) ≈ 60.68'],
+ ['P1','travel from rail start','(rail length − L1) · Y/(CH−H) ≈ 13.69'],
+ ['O1','focus outline','2 px; offset −2 px']]);
 yy=table(1280,yy,'Visibility timing',[
  ['D1','auto reveal','--duration-fast = 150 ms'],['D2','auto disappear','--duration-slow = 300 ms'],['RM','reduced motion','D1 / D2 = 1 ms'],['D4','scroll linger','500 ms after the last scroll']]);
-tx(1280,yy+10,'SOURCE REGISTER','vt');lines(1280,yy+35,['registry/ui/scroll-area/', '  scroll-area.tsx · composition / resize', '  scroll-area.variants.ts · geometry', 'app/globals.css · motion / spacing', 'inspector/entries/scroll-area.tsx · demo'],'source',19);lines(1280,yy+157,['NOMINAL PIXELS ASSUME 16PX ROOT FONT.', 'SHEET IS NOT A SCALE MEASUREMENT.', 'L1 / P1 CHANGE WITH LIVE CONTENT.'],'dts',18);
+tx(1280,yy+10,'SOURCE REGISTER','vt');lines(1280,yy+35,['registry/ui/scroll-area/', '  scroll-area.tsx · composition / resize', '  scroll-area.variants.ts · geometry', 'app/globals.css · motion / spacing', 'inspector/entries/scroll-area.tsx · demo'],'source',19);lines(1280,yy+157,['NOMINAL PIXELS ASSUME 16PX ROOT FONT.', 'CHROMIUM · DOCS DEMO · MEASURED 2026-12-01.', 'BASE UI SCROLL AREA VIEWPORT · 16 PX THUMB MIN.'],'dts',18);
 at(9.3,.02,.4);line(50,990,1650,990,'thin');tx(50,1015,'UI-SCROLL-001 · SCROLL AREA · ARCHITECTURE','dts');tx(1650,1015,'ONE SHEET · SOURCE GEOMETRY / CALLER SCHEMATICS','dts',{'text-anchor':'end'});
 
-const ia=.658,ib=.119,ic=-.238,id=.329,TX=310,TY=825;
+const ia=.5828,ib=.1054,ic=-.2108,id=.2914,TX=310,TY=830;
 const P=(x,y,z)=>[TX+ia*x+ic*y,TY+ib*x+id*y-z];
-at(7,.04,.4);title(274,638,'EXPLODED ARCHITECTURE','Z SEPARATION SCHEMATIC · NO SHADOW LAYER');
+at(7,.04,.4);title(274,638,'EXPLODED ARCHITECTURE','Z SEPARATION SCHEMATIC · CALLER SHADOW OMITTED');
 
 at(7.3,.05,.4);lines(65,963,['MASK AFFECTS VIEWPORT; OVERLAY BAR STAYS OPAQUE.']);
 
 noreg=1;this.morph=[];
-for(const z of [0,48,96,144]){const g=mk('g',{});g.style.opacity=0;this.morph.push({g,z,a:5.3+z/480});layer(g,z)}
+for(const z of [0,48,146,180]){const g=mk('g',{});g.style.opacity=0;this.morph.push({g,z,a:5.28+z/1000});layer(g,z)}
 noreg=0;this.iso=[ia,ib,ic,id,TX,TY];this.flat=[1,0,0,1,PX,PY];
 at(7,.02,.4);
-for(const [z,x,y,ly,name] of [[144,W-5,S3+2,688,'OVERLAY TRACK + THUMB'],[96,0,S3+14,745,'VIEWPORT MASK'],[48,0,115,815,'SCROLLING VIEWPORT'],[0,0,220,897,'ROOT CLIP + FOCUS']]){
- const p=P(x,y,z), elbow=z===144?p[0]+16:p[0]-18;
+for(const [z,x,y,ly,name] of [[180,W-5.5,thumbY+thumbHeight/2,670,'OVERLAY TRACK + THUMB'],[146,0,S3+20,715,'VIEWPORT MASK'],[48,0,115,815,'SCROLLING VIEWPORT'],[0,0,220,897,'ROOT CLIP + FOCUS']]){
+ const p=P(x,y,z), elbow=z===180?p[0]+16:p[0]-18;
  mk('polyline',{points:`65,${ly} ${elbow},${ly} ${p[0]},${p[1]}`,class:'lead'});
  mk('circle',{cx:p[0],cy:p[1],r:1.75,class:'dot'});tx(65,ly-5,name,'sl');
 }
@@ -202,7 +263,7 @@ at(7.9,0,1.2);rr(20,20,1660,1020,16,'border');
     const c0 = DW_CAM[i], c1 = DW_CAM[i + 1], p = eio(seg(t, c0.t, c1.t));
     const z = Math.exp(lerp(Math.log(c0.z), Math.log(c1.z), p)), cx = lerp(c0.cx, c1.cx, p), cy = lerp(c0.cy, c1.cy, p);
     this.cam.transform = 'translate(' + (960 - cx * z) + 'px,' + (540 - cy * z) + 'px) scale(' + z + ')';
-    this.plan.style.opacity=1-eio(seg(t,5.4,5.95))*(1-eo(seg(t,8.2,9.15)));
+    this.plan.style.opacity=1-eio(seg(t,5.12,5.28))*(1-eo(seg(t,8.2,9.15)));
     for (const it of this.reg) {
       let v = clamp01((t - it.a) / (it.b - it.a)); v = Math.round(v * 400) / 400;
       if (v === it.last) continue; it.last = v; const s = it.e.style;
@@ -215,8 +276,7 @@ at(7.9,0,1.2);rr(20,20,1660,1020,16,'border');
     this.morph.forEach((m, j) => {
       const v = eio(seg(t, m.a, m.a + 1.5)), M = F.map((f, n) => lerp(f, I[n], v));
       M[5] -= m.z * v;
-      m.g.style.opacity = eo(seg(t, m.a + 0.05, m.a + 0.5));
-      const fo = eo(seg(t, m.a + 0.55, m.a + 1.25)); if (fo !== m.fo) { m.fo = fo; m.fills = m.fills || m.g.querySelectorAll('.obj,.well,.hug'); m.fills.forEach(e => { e.style.fillOpacity = fo; }); }
+      m.g.style.opacity = eio(seg(t, 4.98, 5.12));
       m.g.setAttribute('transform', 'matrix(' + M.join(',') + ')');
       m.g.style.setProperty('--u', 1 / Math.sqrt(Math.abs(M[0] * M[3] - M[1] * M[2])));
     });

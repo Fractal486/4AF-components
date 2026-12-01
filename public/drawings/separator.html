@@ -78,7 +78,7 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
 <header class="tb">
  <div class="big"><div><div class="lbl">UI component · dimensional drawing</div><h1>Separator</h1></div><div class="v scope">Hairline, label composition, alignment and orientation.<br>Intrinsic label geometry within caller-owned extents.</div></div>
  <div><div class="lbl">Dwg no.</div><div class="v">UI-SEP-001</div></div>
- <div><div class="lbl">Rev</div><div class="v">D · 2026-12-01</div></div>
+ <div><div class="lbl">Rev</div><div class="v">F · 2026-12-01</div></div>
  <div><div class="lbl">Sheets</div><div class="v">1 of 1</div></div>
  <div><div class="lbl">Units</div><div class="v">CSS px · root 16 px</div></div>
  <div><div class="lbl">Scale</div><div class="v">As noted · do not scale</div></div>
@@ -134,9 +134,9 @@ dimH(796,820,160,210,194,'S1',{dx:-7});dimH(940,964,160,194,210,'S1',{dx:7});
 dimV(194,226,1230,940,940,'H1',{side:'r'});
 at(2.2,.025,.5);
 dimH(560,1200,110,210,210,'W · FILL');
-line(880,135,880,265,'cl');
+line(880,135,880,191,'cl');line(880,229,880,248,'cl');
 dimH(560,796,260,210,210,'L2 · FLEX');dimH(820,940,260,226,226,'HUG');dimH(964,1200,260,210,210,'L2 · FLEX');
-nb(1185,190,1);detailRef(785,210,18,'DETAIL B',743,310);detailRef(899,210,24,'DETAIL A',953,303);
+nb(1185,190,1);detailRef(785,210,18,'DETAIL B',743,310);detailRef(938,210,14,'DETAIL A',947,297);
 title(880,68,'Horizontal · centered label','SCALE 2:1 · HUG WIDTH IS SCHEMATIC');
 at(2.6,.03,.5);
 line(560,365,1200,365,'cut');dimH(560,1200,337,365,365,'W · FILL');callout(1000,365,1030,400,'B');
@@ -166,6 +166,7 @@ lines(620,928,['LABEL: MIN-WIDTH 0 · MAX-WIDTH 100%','FLEX ITEMS CENTERED · WR
 at(9.1,.012,.35);
 title(1120,712,'Vertical','SCHEMATIC HEIGHT · SCALE 2:1 DETAILS');
 line(1080,760,1080,834,'cut');rr(1020,858,120,32,0,'slot');slotLabel(1020,858,120,32,'LABEL · HUG');line(1080,914,1080,988,'cut');
+for (const [a,b,x,label] of [[760,834,1010,'L2'],[858,890,1004,'H3'],[914,988,1010,'L2']]) dimV(a,b,x,a===858?1020:1080,a===858?1020:1080,label,{side:'l'});
 line(1200,760,1200,988,'cut');dimV(760,988,1250,1200,1200,'H2');
 dimV(834,858,1160,1080,1140,'S1',{side:'r'});dimV(890,914,1160,1140,1080,'S1',{side:'r'});nb(1200,1010,4);
 at(8.7,.003,.3);
@@ -174,7 +175,7 @@ let yy=table(1300,85,'Spacing + size',[
 yy=table(1300,yy,'Hairline density',[
  ['D1','default density','< 2 dppx'],['D2','density band','2 ≤ dppx < 3'],['D3','density step','≥ 3 dppx'],['B','line-thickness','D1: 1 / D2: .5'],['B','line-thickness','D3: .333333']]);
 yy=table(1300,yy,'Composition + constraints',[
- ['L2','center-line','(W − HUG − 2·S1) ÷ 2'],['L3','edge-line','W − HUG − S1'],['R1','radius','0'],['S3','root-padding','0'],['V1','outer clearance','Caller-defined'],['H3','rich-label-h','Content-sized (HUG)']]);
+ ['L2','center-line · horiz.','(W − HUG − 2·S1) ÷ 2'],['L2','center-line · vertical','(H2 − H3 − 2·S1) ÷ 2'],['L3','edge-line · horiz.','W − HUG − S1'],['L3','edge-line · vertical','H2 − H3 − S1'],['R1','radius','0'],['S3','root-padding','0'],['V1','outer clearance','Caller-defined'],['H3','rich-label-h','Content-sized (HUG)']]);
 lines(1300,yy+7,['SOURCE: SEPARATOR.TSX + VARIANTS','ROOT 16 PX · DEFAULT THEME SPACING','TYPE LINE-HEIGHT ROUNDED FOR LEGIBILITY','NO INTERACTION HIT-AREA CONTRACT'], 'dts',18);
 
 const W=320,H=16,k=2,PX=560,PY=194;

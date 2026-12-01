@@ -67,7 +67,7 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
   .wrap #sheet { display: block; width: 100%; min-width: 0; height: 100% }
 }
 </style>
-</head><body><main class="wrap"><header class="tb"><div class="big"><div><div class="lbl">UI component reference</div><h1>Hover card</h1></div><div class="scope">Supplemental preview · anchor, scroll geometry, loading state and layered material.</div></div><div><div class="lbl">DWG NO.</div><div class="v">UI-HOVERCARD-001</div></div><div><div class="lbl">REV</div><div class="v">D · 2026-12-01</div></div><div><div class="lbl">SHEETS</div><div class="v">1 OF 1</div></div><div><div class="lbl">Units</div><div class="v">CSS px @ 1×</div></div><div><div class="lbl">Scale</div><div class="v">As noted</div></div><div><div class="lbl">Source</div><div class="v">Local implementation</div></div><div class="notes"><div><strong>NOTES: <span>(UNLESS OTHERWISE SPECIFIED)</span></strong><ol><li>Do not scale. CSS pixels assume the default 16px root.</li><li>Dimensions use codes; tables define values and formulas.</li><li>Slots show anatomy, never sample content or text widths.</li></ol></div><div><ol start="4"><li>HUG follows content; FLEX shares space; FILL spans its parent.</li><li>The caller sizes the trigger. Exploded layer spacing is schematic.</li><li>Grayscale denotes layers, independent of production color tokens.</li><li>Source dimensions were checked in the live component.</li></ol></div></div><div class="figs"><div><div class="lbl">W0 · default width</div><div class="v">288</div></div><div><div class="lbl">S1 · padding</div><div class="v">16</div></div><div><div class="lbl">S2 · scroll bleed</div><div class="v">6</div></div><div><div class="lbl">S3 · anchor gap</div><div class="v">6</div></div><div><div class="lbl">R1 · radius</div><div class="v">7</div></div><div><div class="lbl">H1 · height</div><div class="v">hug ≤ mh</div></div><div><div class="lbl">V1 · collision</div><div class="v">8</div></div></div></header><div id="static-sheet" class="scroll"></div><footer class="foot"><span>2026-12-01 | UI component reference</span><span>Hover card, architecture | 1</span></footer></main><div id="stage" hidden></div><script>
+</head><body><main class="wrap"><header class="tb"><div class="big"><div><div class="lbl">UI component reference</div><h1>Hover card</h1></div><div class="scope">Supplemental preview · anchor, scroll geometry, loading state and layered material.</div></div><div><div class="lbl">DWG NO.</div><div class="v">UI-HOVERCARD-001</div></div><div><div class="lbl">REV</div><div class="v">F · 2026-12-01</div></div><div><div class="lbl">SHEETS</div><div class="v">1 OF 1</div></div><div><div class="lbl">Units</div><div class="v">CSS px @ 1×</div></div><div><div class="lbl">Scale</div><div class="v">As noted</div></div><div><div class="lbl">Source</div><div class="v">Local source</div></div><div class="notes"><div><strong>NOTES: <span>(UNLESS OTHERWISE SPECIFIED)</span></strong><ol><li>Do not scale. CSS pixels assume the default 16px root.</li><li>Dimensions use codes; tables define values and formulas.</li><li>Slots show anatomy, never sample content or text widths.</li></ol></div><div><ol start="4"><li>HUG follows content; FLEX shares space; FILL spans its parent.</li><li>The caller sizes the trigger. Exploded layer spacing is schematic.</li><li>Grayscale denotes layers, independent of production color tokens.</li><li>Source dimensions were checked in the live component.</li></ol></div></div><div class="figs"><div><div class="lbl">W0 · default width</div><div class="v">288</div></div><div><div class="lbl">S1 · padding</div><div class="v">16</div></div><div><div class="lbl">S2 · scroll bleed</div><div class="v">6</div></div><div><div class="lbl">S3 · anchor gap</div><div class="v">6</div></div><div><div class="lbl">R1 · radius</div><div class="v">7</div></div><div><div class="lbl">H1 · height</div><div class="v">hug ≤ mh</div></div><div><div class="lbl">V1 · collision</div><div class="v">8</div></div></div></header><div id="static-sheet" class="scroll"></div><footer class="foot"><span>2026-12-01 | UI component reference</span><span>Hover card, architecture | 1</span></footer></main><div id="stage" hidden></div><script>
   const cfg = window.__CFG__ || { w: 1920, h: 1080, bg: '#ffffff' };
   const stage = document.getElementById('stage');
   stage.style.width = cfg.w + 'px';
@@ -225,32 +225,48 @@ kit.scene('drawing', {
     const cx=1055,cy=780;mk('path',{d:`M${cx},${cy+78} V${cy+28} A28,28 0 0 1 ${cx+28},${cy} H${cx+104}`,class:'thin'});mk('path',{d:`M${cx+4},${cy+78} V${cy+28} A24,24 0 0 1 ${cx+28},${cy+4} H${cx+104}`,class:'thin'});
     line(cx+22,cy+28,cx+34,cy+28,'cl');line(cx+28,cy+22,cx+28,cy+34,'cl');callout(cx+8.2,cy+8.2,cx+57,cy-15,'R1',1);callout(cx+11,cy+11,cx+62,cy+31,'R2',1);dimH(cx,cx+4,cy+98,cy+78,cy+78,'B',{dx:-10});
     lines(1016,909,['R2 = R1 − B = 6', 'BODY CORNER: SQUARE', 'GLASS BLUR G1 = 12'], 'dts',17);
-    // Capped specimen: the clip includes the bleed; its padding restores the content inset.
-    at(8.55,.008,.4);title(807,800,'PLACEMENT / HEIGHT CLAMP','SCHEMATIC · LOCKSIDE ENABLED');
+    // Capped specimen: the scrollport clips the body; its mask attenuates the last part.
+    at(8.55,.008,.4);title(807,800,'PLACEMENT / HEIGHT CLAMP','SCALE 0.66:1 IN HEIGHT · WIDTH SCHEMATIC');
     const capX=706,capY=868,capWidth=176,capHeight=150,naturalHeight=450,capScale=.66;
     const viewportInset=1+16-6,contentInset=1+16;
     const capBottom=capY+capHeight*capScale,capRight=capX+capWidth;
     const clipY=capY+viewportInset*capScale,clipHeight=(capHeight-2*viewportInset)*capScale;
-    const contentY=capY+contentInset*capScale,contentHeight=(capHeight-2*contentInset)*capScale;
+    const contentY=capY+contentInset*capScale,clipBottom=clipY+clipHeight;
+    const intersectingBody=capHeight-2*viewportInset-(contentInset-viewportInset);
+    const fadeHeight=28, opaqueHeight=intersectingBody-fadeHeight;
+    const fadeStart=clipBottom-fadeHeight*capScale;
+    const grad=mk('linearGradient',{id:'hover-card-bottom-fade',x1:'0%',x2:'0%',y1:'0%',y2:'100%'},svg.querySelector('defs'));
+    mk('stop',{offset:'0%',style:'stop-color:var(--ink);stop-opacity:.17'},grad);
+    mk('stop',{offset:`${opaqueHeight/intersectingBody*100}%`,style:'stop-color:var(--ink);stop-opacity:.17'},grad);
+    mk('stop',{offset:'100%',style:'stop-color:var(--ink);stop-opacity:0'},grad);
     rr(635,832,325,148,0,'thin');hatch(635,832,10,148);hatch(950,832,10,148);rr(749,843,90,15,0,'slot');
     rr(capX,capY,capWidth,capHeight*capScale,7,'obj');
     rr(capX+viewportInset,clipY,capWidth-2*viewportInset,clipHeight,0,'well');
-    rr(capX+contentInset,contentY,capWidth-2*contentInset,contentHeight,0,'slot');
+    const contentLeft=capX+contentInset,contentRight=capRight-contentInset;
+    mk('rect',{x:contentLeft,y:contentY,width:contentRight-contentLeft,height:clipBottom-contentY,
+      fill:'url(#hover-card-bottom-fade)'});
+    line(contentLeft,fadeStart,contentRight,fadeStart,'ph');
+    mk('path',{d:`M${contentLeft},${clipBottom} V${contentY} H${contentRight} V${clipBottom}`,class:'slot'});
+    [contentLeft,contentRight].forEach(x=>mk('path',{
+      d:`M${x-4},${clipBottom+4} l8,-8 m-8,12 l8,-8`,class:'thin'
+    }));
     line(794,833,794,976,'cl');dimV(858,capY,904,839,capRight,'S3',{side:'r'});
-    dimV(clipY,clipY+clipHeight,902,capRight-viewportInset,capRight-viewportInset,'CLIP',{side:'r',c:'dts'});
+    dimV(clipY,clipBottom,902,capRight-viewportInset,capRight-viewportInset,'CLIP',{side:'r',c:'dts'});
+    dimV(fadeStart,clipBottom,687,contentLeft,contentLeft,'F',{side:'l'});
     dimV(capY,capBottom,982,capRight,capRight,'MH',{side:'r'});
     callout(640,951,655,965,'V1',1);nb(928,896,5);
-    lines(685,992,[
-      `CAPPED SPECIMEN: H1 = MH = ${capHeight}; NATURAL H2 = ${naturalHeight}.`,
+    lines(685,988,[
+      `2026-12-01 SPECIMEN · H1 = MH = ${capHeight}; NATURAL H2 = ${naturalHeight}.`,
       `SCROLLPORT CLIP: H1 − 2·(B + S1 − S2) = ${capHeight-2*viewportInset}.`,
-      `INSIDE SCROLLPORT PADDING: H1 − 2·(B + S1) = ${capHeight-2*contentInset}.`
+      `SCROLLTOP 0 · ${contentInset-viewportInset} PX TOP PAD + ${intersectingBody} PX OF BODY INSIDE THE CLIP.`,
+      `BODY ALPHA: FIRST ${opaqueHeight} PX OPAQUE; FINAL F = ${fadeHeight} PX FADE TO ZERO.`
     ],'dts',14);
-    at(8.65,.001,.35);let yy=table(1227,63,'Spacing / sizing',[['S1','popup-padding','16'],['S2','bleed / viewport-pad','6 / 6'],['S3','anchor-gap','6 (default)'],['S4','skeleton-gap','12'],['S5','column-stack-gap','8'],['S6','paragraph-gap','6'],['S7','paragraph-top','4'],['B','layout-border','1'],['W0','default-width','288'],['W','popup-width','caller override or W0; ≤ MW'],['C','body-width','W − 2·S1 − 2·B'],['W2','scroll-width','C + 2·S2 = 266 at W0'],['H2','body-height','HUG · caller content'],['H1','popup-height','min(H2 + 2·S1 + 2·B, MH)']]);
+    at(8.65,.001,.35);let yy=table(1227,63,'Spacing / sizing',[['S1','popup-padding','16'],['S2','bleed / viewport-pad','6 / 6'],['S3','anchor-gap','6 (default)'],['S4','skeleton-gap','12'],['S5','column-stack-gap','8'],['S6','paragraph-gap','6'],['S7','paragraph-top','4'],['F','edge fade','min(remaining overflow, 1.75rem)'],['B','layout-border','1'],['W0','default-width','288'],['W','popup-width','caller override or W0; ≤ MW'],['C','body-width','W − 2·S1 − 2·B'],['W2','scroll-width','C + 2·S2 = 266 at W0'],['H2','body-height','HUG · caller content'],['H1','popup-height','min(H2 + 2·S1 + 2·B, MH)']]);
     yy=table(1227,yy,'Skeleton / radii',[['Z1','avatar-diameter','40; optional'],['C2','column-width','C − Z1 − S4; or C'],['H3','skeleton-height','16+4·12+3·S5+S6+S7 = 98'],['L1','bar-widths','96 / 64 / 100% / 80% / 112'],['H4','bar-heights','16 / 12 / 12 / 12 / 12'],['R1','popup-radius','7'],['R2','inner-border-radius','R1 − B = 6'],['R3','avatar-radius','Z1 ÷ 2 = 20']]);
     yy=table(1227,yy,'Placement / material',[['AW','available-width','positioner measurement'],['AH','available-height','positioner measurement'],['MW','width-cap','min(AW or 100vw, 100vw − 32)'],['MH','height-cap','AH or (100dvh − 32)'],['V1','collision-padding','8 (default)'],['T1','trigger / touch size','Caller-defined'],['Z2','layer-lift','Schematic'],['Z3','stacking-index','50'],['G1','backdrop-blur','12']]);
     yy=table(1227,yy,'Shadow · light / dark nominal envelope',shadowRows);
     at(8.9,.002,.4);yy=table(1227,yy,'Hover / popup timing',[
-      ['D1','hover delay','600 ms'],['D2','close delay','0 ms standalone / 300 ms shared trigger'],
+      ['D1','hover delay','600 ms default; 400 ms in inspector'],['D2','close delay','0 ms standalone / 300 ms shared trigger'],
       ['D3','animation duration','300 ms enter / 200 ms exit / 150 ms resize']]);
     lines(1227,yy-15,['SCALE .90 → 1 → .97; BLUR 4 → 0 → 2.', 'REDUCED MOTION: 1 ms; SCALE / BLUR REMOVED.'],'dts',15);
     at(9,.01,.4);lines(55,1006,['SOURCE: HOVER-CARD + POSITION + VARIANTS · SCROLL AREA · SKELETON · GLOBALS.CSS', 'LIVE OPEN / FONT-READY CHECK · DEFAULT W0 / S1 / S2 / B / R1 CONFIRMED; HEIGHT IS CONTENT-DEPENDENT.'],'source',14);

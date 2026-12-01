@@ -68,7 +68,7 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
 }
 </style>
 </head><body><main class="wrap"><header class="tb"><div class="big"><div><div class="lbl">UI component · dimensional drawing</div><h1>Empty</h1></div><div class="v scope">Centered media, header, and action slots,<br>with responsive and compact spacing.</div></div>
-<div><div class="lbl">Dwg no.</div><div class="v">UI-EMP-001</div></div><div><div class="lbl">Rev</div><div class="v">D · 2026-12-01</div></div><div><div class="lbl">Sheets</div><div class="v">1 of 1</div></div><div><div class="lbl">Units</div><div class="v">CSS px · root 16px</div></div><div><div class="lbl">Scale</div><div class="v">As noted · do not scale</div></div><div><div class="lbl">Source</div><div class="v">Local component + browser</div></div>
+<div><div class="lbl">Dwg no.</div><div class="v">UI-EMP-001</div></div><div><div class="lbl">Rev</div><div class="v">F · 2026-12-01</div></div><div><div class="lbl">Sheets</div><div class="v">1 of 1</div></div><div><div class="lbl">Units</div><div class="v">CSS px · root 16px</div></div><div><div class="lbl">Scale</div><div class="v">As noted · do not scale</div></div><div><div class="lbl">Source</div><div class="v">Local component + browser</div></div>
 <div class="notes"><div><strong>Notes: <span>(unless otherwise specified)</span></strong><ol><li>Codes refer to source formulas; drawings are not measuring tools.</li><li>Slots replace content. Gray fills indicate structure, not theme values.</li><li>The assembled view shows the bordered demo. The caller sets its width and actions.</li></ol></div><div><strong>&nbsp;</strong><ol start="4"><li>FILL uses parent width; HUG follows content; FLEX takes remaining space.</li><li>The caller sets the layout. Exploded layer spacing is schematic.</li><li>Borderless by default. Header gap adds to media margin.</li></ol></div></div>
 <div class="figs"><div><div class="lbl">S1 · root padding</div><div class="v">24 / 48</div></div><div><div class="lbl">S2 · stack gap</div><div class="v">16 / 24</div></div><div><div class="lbl">S3 + S4 · media gap</div><div class="v">8 / 16</div></div><div><div class="lbl">Z1 · icon tile</div><div class="v">36 / 40</div></div><div><div class="lbl">W2 · part cap</div><div class="v">384</div></div><div><div class="lbl">R1 · root</div><div class="v">14</div></div><div><div class="lbl">T · entrance</div><div class="v">200 ms</div></div></div></header><div class="scroll" id="sheet-host"></div><footer class="foot"><span>2026-12-01 | UI component reference</span><span>Empty, architecture | 1</span></footer></main><script>
   const cfg = window.__CFG__ || { w: 1920, h: 1080, bg: '#ffffff' };
@@ -160,7 +160,9 @@ kit.scene('drawing', {
     at(1.3,.05,.5);rad(X(244),Y(49),10*k,'tr','R2',18);
     at(2.4,.06,.55);r(49,49,350,111.125,0,'ph');r(91,105,266,26,0,'slot','TITLE SLOT · HUG / WRAPS');r(69,139,310,21.125,0,'slot','DESCRIPTION SLOT · HUG / WRAPS');
     at(2.9,.06,.5);r(49,184.125,350,34,0,'ph');r(155,184.125,138,34,0,'hug','ACTION SLOT · HUG');
-    at(3.2,.03,.5);line(X(224),Y(-15),X(224),Y(H+15),'cl');
+    at(3.2,.03,.5);for(const [a,b] of [[-15,47],[91,109],[127,141],[157,193],[209,H+15]]) {
+      line(X(224),Y(a),X(224),Y(b),'cl');
+    }
     dimH(X(0),X(W),Y(-40),Y(0),Y(0),'W · CALLER WIDTH');
     dimH(X(1),X(49),Y(H+28),Y(H),Y(218.125),'S1');dimH(X(49),X(399),Y(H+28),null,Y(218.125),'W1 · FILL ≤ 384');dimH(X(399),X(447),Y(H+28),null,Y(H),'S1');
     at(3.5,.01,.45);dimV(Y(0),Y(H),X(-55),X(0),X(0),'H · HUG');

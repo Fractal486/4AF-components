@@ -97,7 +97,7 @@ svg{display:block;width:100%;min-width:1100px;height:auto}
 <div class="wrap">
 <header class="tb"><div class="big"><div><div class="lbl">UI component · dimensional drawing</div><h1>ASCII Horizon</h1></div><div class="v">Arc construction, character sampling and canvas registration</div></div>
 <div><div class="lbl">Dwg no.</div><div class="v">UI-AH-001</div></div>
-<div><div class="lbl">Rev</div><div class="v">D · 2026-12-01</div></div>
+<div><div class="lbl">Rev</div><div class="v">F · 2026-12-01</div></div>
 <div><div class="lbl">Sheets</div><div class="v">1 of 1</div></div>
 <div><div class="lbl">Units</div><div class="v">CSS px unless noted</div></div>
 <div><div class="lbl">Scale</div><div class="v">Schematic</div></div>
@@ -142,7 +142,7 @@ begin('sheet');
 mk('title',{id:'drawing-title'}).textContent='ASCII Horizon — arc construction, character sampling and layer registration';
 const mid={'text-anchor':'middle'}, defs=sv.querySelector('defs');
 const x=490,y=145,w=710,h=335,cx=x+w/2;
-const unit=1.15*Math.min(h,1.1*w),outer=.382*unit,inner=.29*unit;
+const unit=1.15*Math.min(h,1.6*w),outer=.382*unit,inner=.29*unit;
 const crown=y+.275*h,cy=crown+outer,drop=.031*unit;
 function rule(x1,y1,x2,y2,c='thin'){return mk('line',{x1,y1,x2,y2,class:c})}
 function heading(x,y,s,sub){tx(x,y,s,'vt');tx(x,y+19,sub,'tc')}
@@ -222,7 +222,7 @@ title(cx,524,'Outer and inner cores','Centerlines show the underlying arcs. Glyp
 
 let ty=table(1250,82,'Frame construction · CSS pixels',[
  ['W','host width','Caller-defined'],['H','host height','Caller-defined'],
- ['U','frame unit','1.15 × min(H, 1.1 × W)'],['H1','crown inset','horizon × H = 0.275 × H by default'],
+ ['U','frame unit','1.15 × min(H, 1.6 × W)'],['H1','crown inset','horizon × H = 0.275 × H by default'],
  ['R1','outer radius','0.382 × U'],['R2','inner radius','0.29 × U'],['S1','center drop','0.031 × U']]);
 
 ty=table(1250,ty,'Character grid · device pixels unless noted',[
@@ -237,19 +237,23 @@ heading(1250,ty+5,'Registration','The grid splits the leftover pixels between op
 tx(1250,ty+55,'At P = 1 and F = 15, each cell occupies 9 × 16 device pixels.','tc');
 tx(1250,ty+77,'The atlas uses the resolved monospace font at F × P.','tc');
 tx(1250,ty+98,'Playground ≤ 767 CSS px: 0.75 × the selected fontSize.','tc');
-heading(1250,ty+135,'Portrait host','H > 1.1 × W · centered core section');
+heading(1250,ty+135,'Portrait host','85 × 136 CSS px · H = 1.6 × W');
 const portraitX=1260,portraitY=ty+177,portraitW=85,portraitH=136;
-const portraitUnit=1.15*Math.min(portraitH,1.1*portraitW);
+const portraitUnit=1.15*Math.min(portraitH,1.6*portraitW);
 const portraitAxis=portraitX+portraitW/2,portraitCrown=portraitY+.275*portraitH;
-rr(portraitX,portraitY,portraitW,portraitH,0,'border');
+const portraitClip=mk('clipPath',{id:'portrait-clip'},defs);
+mk('rect',{x:portraitX,y:portraitY,width:portraitW,height:portraitH},portraitClip);
 rule(portraitAxis,portraitY,portraitAxis,portraitY+portraitH,'cl');
 for(const [radius,center] of [[.382*portraitUnit,portraitCrown+.382*portraitUnit],
                               [.29*portraitUnit,portraitCrown+(.382+.031)*portraitUnit]]){
-  mk('path',{d:`M${portraitAxis-radius} ${center} a${radius} ${radius} 0 0 1 ${2*radius} 0`,class:'thin'});
+  mk('path',{d:`M${portraitAxis-radius} ${center} a${radius} ${radius} 0 0 1 ${2*radius} 0`,
+    'clip-path':'url(#portrait-clip)',class:'thin'});
 }
-tx(1370,portraitY+46,'U = 1.15 × 1.1 × W','dt');
-tx(1370,portraitY+66,'Host width sets both core radii.','tc');
-tx(1370,portraitY+85,'H1 still follows host height.','tc');
+rr(portraitX,portraitY,portraitW,portraitH,0,'border');
+tx(1370,portraitY+33,'U = 1.15 × 1.6 × W','dt');
+tx(1370,portraitY+53,'2 × R1 ≈ 119.49 CSS px.','tc');
+tx(1370,portraitY+73,'Both core arcs clip at the side edges.','tc');
+tx(1370,portraitY+93,'H1 still follows host height.','tc');
 heading(1250,908,'Intro geometry','Both radii and the inner center drop scale together.');
 const introWidth=146,introHeight=59,introTop=938;
 const introUnit=1.15*introHeight,introOuter=.382*introUnit,introInner=.29*introUnit;
@@ -292,6 +296,19 @@ tx(ax,839,'BLANK','sl');tx(ax+330,839,'DENSE','sl',{'text-anchor':'end'});
 tx(ax,884,'i = round(level × (N − 1))','dt');
 tx(ax,919,'Each retained cell reads its glyph from slot i.','tc');
 tx(ax,941,'The glow beneath it is sampled at every pixel.','tc');
+
+heading(437,974,'CSS fallback','Ellipse radii of 42% W and 48% H');
+tx(437,1014,'Center at (50% W, 42% H). Glow ends at 72%.','tc');
+const fallbackX=678,fallbackY=967,fallbackW=114,fallbackH=fallbackW*h/w;
+const fallbackCx=fallbackX+fallbackW*.50,fallbackCy=fallbackY+fallbackH*.42;
+const glow=mk('radialGradient',{id:'fallback-glow',gradientUnits:'userSpaceOnUse',cx:0,cy:0,r:.72,
+  gradientTransform:`translate(${fallbackCx} ${fallbackCy}) scale(${fallbackW*.42} ${fallbackH*.48})`},defs);
+mk('stop',{offset:0,'stop-color':'var(--ink)','stop-opacity':.30},glow);
+mk('stop',{offset:1,'stop-color':'var(--ink)','stop-opacity':0},glow);
+mk('rect',{x:fallbackX,y:fallbackY,width:fallbackW,height:fallbackH,fill:'url(#fallback-glow)'});
+rr(fallbackX,fallbackY,fallbackW,fallbackH,0,'border');
+rule(fallbackCx-3,fallbackCy,fallbackCx+3,fallbackCy);
+rule(fallbackCx,fallbackCy-3,fallbackCx,fallbackCy+3);
 
 heading(832,635,'Arc section','Vertical axis · centers and crown separation');
 const zx=954,zy=881,zr=146,zi=zr*inner/outer,zd=zr*drop/outer;

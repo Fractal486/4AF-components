@@ -136,14 +136,29 @@ const W=800,H=544,k=.85,PX=530,PY=150,X=v=>PX+v*k,Y=v=>PY+v*k;
 const slotGap=10, rowPad=10, rowX=5, rowWidth=W-2*rowX;
 const trailWidth=101, trailX=rowX+rowWidth-rowPad-trailWidth;
 const rowLabelX=rowX+rowPad+16+slotGap, rowLabelWidth=trailX-slotGap-rowLabelX;
-const keyWidth=42, keyX=W-1-12-keyWidth, searchX=43, searchWidth=keyX-slotGap-searchX;
+const searchX=43, searchWidth=701.53, searchTop=.5, searchHeight=48, searchLine=20;
+const searchLineTop=searchTop+(searchHeight-searchLine)/2;
+const keyWidth=32.47, keyX=searchX+searchWidth+slotGap;
 const r=(x,y,w,h,rad,c,label)=>{rr(X(x),Y(y),w*k,h*k,rad*k,c);if(label)slotLabel(X(x),Y(y),w*k,h*k,label)};
+const footerParts=[
+  [7,515,74,24,'ph'],[13,519,28.5,16,'hug'],[45.5,519,29.5,16,'slot'],
+  [99,519,16,16,'hug'],[117,519,16,16,'hug'],[137,519,46,16,'slot'],
+  [731.5,519,33.5,16,'slot'],[769,520,18,14,'hug'],
+];
+function rootFooter(x,y,scale,parent){
+  for(const [left,top,w,h,kind] of footerParts){
+    rr(x+left*scale,y+top*scale,w*scale,h*scale,3*scale,kind,parent);
+  }
+}
 sv=mk('g',{},svg);this.plan=sv;
 at(-.6,0,2);r(0,0,W,H,7,'obj');
-at(.1,.12,.55);searchIcon(X(17),Y(17),16*k);r(searchX,17,searchWidth,16,0,'slot');slotLabel(X(searchX),Y(17),searchWidth*k,16*k,'SEARCH SLOT · FLEX','l');
+at(.1,.12,.55);searchIcon(X(17),Y(16.5),16*k);
+r(searchX,searchTop,searchWidth,searchHeight,0,'ph');
+r(searchX,searchLineTop,searchWidth,searchLine,0,'slot');
+slotLabel(X(searchX),Y(searchLineTop),searchWidth*k,searchLine*k,'SEARCH TEXT LINE · FLEX','l');
 at(.75,.1,.55);line(X(1),Y(49),X(799),Y(49));
 at(1.35,.055,.5);dimH(X(1),X(17),Y(-22),Y(0),Y(17),'S1',{dx:-10});dimH(X(17),X(33),Y(-22),Y(17),Y(17),'I1');dimH(X(33),X(43),Y(-22),Y(17),Y(17),'S3',{dx:14});dimV(Y(1),Y(49),PX-35,PX,PX,'H1');
-at(2.4,.08,.5);r(keyX,17,keyWidth,16,3,'hug','KEY');
+at(2.4,.08,.5);r(keyX,16.5,keyWidth,16,3,'hug','KEY');
 at(2.65,.05,.5);r(5,53,790,453,3,'well');
 const resultRows = [];
 let nextRowTop = 81;
@@ -153,8 +168,9 @@ for (const height of [52, 36, 36, 36, 52, 36, 36, 36]) {
 }
 for(const [i,{top:rowY,height:h}] of resultRows.entries()){at(2.7+i*.12,.018,.5);r(5,rowY,790,h,3,i===0?'hug':'slot');xbox(X(15),Y(rowY+(h-16)/2),16*k,16*k);r(rowLabelX,rowY+8,rowLabelWidth,20,0,'slot','LABEL SLOT · FLEX');if(h===52)r(rowLabelX,rowY+28,rowLabelWidth,16,0,'slot','DESCRIPTION SLOT · FLEX');r(trailX,rowY+(h-16)/2,trailWidth,16,3,'hug','TRAIL · HUG');}
 at(2.7,.05,.5);r(15,61,rowWidth-2*rowPad,16,0,'slot','GROUP LABEL · FILL');
-at(3.65,.05,.5);line(X(1),Y(510),X(799),Y(510));r(13,519,90,16,3,'hug','HINT · HUG');r(120,519,130,16,3,'slot','NAVIGATION · HUG');r(675,519,112,16,3,'hug','ACTION · HUG');
-at(3.9,.018,.5);title(870,58,'PLAN · ROOT SEARCH','SCALE 0.85:1 · MAXIMUM WIDTH · SLOT LENGTHS SCHEMATIC');dimH(PX,X(W),96,PY,PY,'W');dimV(PY,Y(H),PX-75,PX,PX,'H');dimV(Y(49),Y(510),PX-35,PX,PX,'H2 · FILL');dimV(Y(510),Y(543),PX-35,PX,PX,'H3');
+at(3.65,.025,.5);line(X(1),Y(510),X(799),Y(510));rootFooter(PX,PY,k);
+at(3.9,.018,.5);title(870,58,'PLAN · ROOT SEARCH','SCALE 0.85:1 · 800 × 544 SPECIMEN · 2026-12-01');dimH(PX,X(W),96,PY,PY,'W');dimV(PY,Y(H),PX-75,PX,PX,'H');dimV(Y(49),Y(510),PX-35,PX,PX,'H2 · FILL');dimV(Y(510),Y(543),PX-35,PX,PX,'H3');
+dimV(Y(searchTop),Y(searchTop+searchHeight),1240,X(searchX+searchWidth),X(searchX+searchWidth),'T4',{side:'r'});
 const labelCenters=[69,...resultRows.flatMap(({top,height})=>height===52?[top+18,top+36]:[top+18])];
 let guideStart=125;
 for(const center of labelCenters){
@@ -166,7 +182,7 @@ dimV(Y(81),Y(133),1240,X(795),X(795),'H5',{side:'r'});dimV(Y(133),Y(169),1240,X(
 sv=svg;at(8.1,.006,.4);tx(50,58,'NOTES:','nth');tx(112,58,'(UNLESS OTHERWISE SPECIFIED)','nt');[
 ['TOP-ANCHORED DIALOG; FIXED SHELL HEIGHT.','RESULTS SCROLL INSIDE, FOOTER STAYS PUT.'],
 ['ROOT LIST AND CUSTOM PANEL SHARE CHROME.','FIRST ENABLED ROW OPENS ACTIVE.'],
-['TEXT IS FLEX; BADGES / KEYCAPS ARE HUG.','ALL LABELS ARE ANATOMY PLACEHOLDERS.'],
+['TEXT IS FLEX; BADGES / KEYCAPS ARE HUG.','HEADER: LONG DASH = INPUT; SHORT DASH = TEXT LINE.'],
 ['CUSTOM PANEL TABS: FILL OR UNDERLINE.','INDICATOR MEASURES THE ACTIVE TAB.'],
 ['PREVIEW CONTENT IS CALLER-DEFINED.','NO BUILT-IN PREVIEW WIDTH OR SPLIT.'],
 ['DRILLED HEADER ADDS BREADCRUMBS; KEY HIDES BELOW SM.', 'EMPTY / LOADING / ERROR OCCUPY THE RESULTS BODY.']].forEach((a,i)=>{const n=[1, 2, 3, 4, 5, 0][i];if(n)nb(56,84+i*34,n);lines(n?72:50,88+i*34,a,'nt',13)});
@@ -178,16 +194,16 @@ at(6.1,.07,.7);rr(-20,-20,840,584,0,'slot',G(0));hatch(-20,-20,840,584,0,G(32));
 noreg=1;const MG=this.morph=[];const mg=(z,a)=>{const g=mk('g',{});MG.push({g,z,a});return g};
 let q=mg(96,5.05);rr(0,0,W,H,7,'obj',q);line(1,49,799,49,'thin',q);line(1,510,799,510,'thin',q);
 q=mg(136,5.15);rr(5,53,790,453,3,'well',q);rr(5,81,790,52,3,'hug',q);
-q=mg(176,5.25);searchIcon(17,17,16,q);rr(15,61,rowWidth-2*rowPad,16,0,'slot',q);rr(searchX,17,searchWidth,16,0,'slot',q);rr(keyX,17,keyWidth,16,3,'hug',q);for (const {top, height} of resultRows) {
+q=mg(176,5.25);searchIcon(17,16.5,16,q);rr(15,61,rowWidth-2*rowPad,16,0,'slot',q);rr(searchX,searchTop,searchWidth,searchHeight,0,'ph',q);rr(searchX,searchLineTop,searchWidth,searchLine,0,'slot',q);rr(keyX,16.5,keyWidth,16,3,'hug',q);for (const {top, height} of resultRows) {
   rr(rowLabelX,top+8,rowLabelWidth,20,0,'slot',q);
   if (height === 52) rr(rowLabelX,top+28,rowLabelWidth,16,0,'slot',q);
   xbox(15,top+(height-16)/2,16,16,q);
   rr(trailX,top+(height-16)/2,trailWidth,16,3,'hug',q);
 }
-rr(13,519,90,16,3,'hug',q);rr(120,519,130,16,3,'slot',q);rr(675,519,112,16,3,'hug',q);
+rootFooter(0,0,1,q);
 noreg=0;this.flat=[k,0,0,k,PX,PY];this.iso=[ia,ib,ic,id,TX,TY];
 for(const [i,z,label,x,y] of [
-  [0,0,'CANVAS',-20,H+20],[1,32,'SCRIM',-20,H+20],[2,64,'DROP SHADOW',0,H-7],
+  [0,0,'CANVAS',-20,H+20],[1,32,'SCRIM',-20,H+20],[2,64,'SHADOW FOOTPRINT',0,H-7],
   [3,96,'BORDER + GLASS',0,H-7],[4,136,'SCROLL + ACTIVE ROW',5,503],
   [5,176,'SLOTS + CONTROLS',13,527]
 ]){
@@ -198,8 +214,13 @@ for(const [i,z,label,x,y] of [
 at(7,.04,.5);title(260,580,'EXPLODED AXONOMETRIC','PROPORTIONAL SCHEMATIC · NO PHYSICAL DEPTH');
 // Detail A: row structure at 1:1, generous symbolic text widths.
 at(8.45,.005,.4);nb(944,775,3);title(730,705,'DETAIL A · ROW / PREVIEW','SCALE 1:1 · SECOND LINE IS OPTIONAL');rr(530,736,400,52,3,'obj');xbox(540,754,16,16);rr(566,744,245,20,0,'slot');slotLabel(566,744,245,20,'LABEL SLOT · FLEX');rr(566,764,245,16,0,'slot');slotLabel(566,764,245,16,'DESCRIPTION · FLEX');rr(821,754,99,16,3,'hug');slotLabel(821,754,99,16,'TRAIL · HUG');dimV(736,788,506,530,530,'H5');dimH(530,540,810,788,788,'S5',{dx:-10});dimH(540,556,810,788,788,'I1');dimH(556,566,810,788,788,'S3',{dx:13});lines(534,846,['H4 = MAX(36, 2·S6 + CONTENT HEIGHT).','H5 = 2·S6 + L1 + L2 = 52 WITHOUT TALLER TRAIL.','CUSTOM PREVIEW / FORM BODY: PAD S9; CALLER LAYS OUT CONTENT.']);
+at(8.55,.004,.4);
+title(865,659,'ROOT FOOTER · INPUT OWNERSHIP','SCALE 0.85:1 · 800 × 544 SPECIMEN · 2026-12-01');
+callout(X(37),Y(539),X(43),630,'T3 · CLOSE BUTTON',1);
+callout(X(107),Y(527),X(190),617,'H6 · KEYCAPS IN NAVIGATION HINT',1);
+callout(X(764),Y(528),X(734),630,'SELECT HINT · INERT',-1);
 // Tabs and custom panel assembly at 0.5:1.
-at(8.55,.005,.4);title(1112,705,'CUSTOM PANEL','SCALE 0.32:1 · SAME SHELL');rr(994,736,256,174.08,2.24,'obj');line(994,751.68,1250,751.68);rr(1000,741,5.12,5.12,1.92,'hug');rr(1010,741,168,6,0,'slot');rr(1185,740,57,8,2,'hug');line(994,763.52,1250,763.52);for(let i=0;i<3;i++)rr(999+i*39,754,35,7.68,1.92,i===0?'hug':'slot');rr(1000,770,243,122,0,'slot');slotLabel(1000,770,243,50,'CONTENT / PREVIEW SLOT · FILL');rr(1146,817,90,75,2,'obj');for(let i=0;i<3;i++)rr(1149,821+i*15,84,12,1,i===0?'hug':'slot');line(1146,869,1236,869);rr(1150,874,82,12,0,'slot');slotLabel(1150,874,82,12,'SEARCH · FLEX');line(994,899.52,1250,899.52);rr(998,902,38,5.12,1,'hug');rr(1165,902,80,5.12,1,'hug');nb(1260,761,4);nb(1260,830,5);lines(992,934,['BODY PAD S9; LIST PAD S4.','ACTIONS MENU: TOP / END, MW ≥ 280.','SEARCH AT BOTTOM; WIDTH HOLDS WHILE FILTERING.']);
+at(8.55,.005,.4);title(1112,705,'CUSTOM PANEL','SCALE 0.32:1 · SAME SHELL');rr(994,736,256,174.08,2.24,'obj');line(994,751.68,1250,751.68);rr(1000,741,5.12,5.12,1.92,'hug');rr(1010,741,168,6,0,'slot');rr(1185,740,57,8,2,'hug');line(994,763.52,1250,763.52);for(let i=0;i<3;i++)rr(999+i*39,754,35,7.68,1.92,i===0?'hug':'slot');rr(1000,770,243,122,0,'slot');slotLabel(1000,770,243,50,'CONTENT / PREVIEW SLOT · FILL');rr(1146,817,90,75,2,'obj');for(let i=0;i<3;i++)rr(1149,821+i*15,84,12,1,i===0?'hug':'slot');line(1146,869,1236,869);rr(1150,874,82,12,0,'slot');slotLabel(1150,874,82,12,'SEARCH · FLEX');line(994,899.52,1250,899.52);rr(998,901,25,7.68,1,'ph');rr(1000,902.28,7,5.12,1,'hug');rr(1185,901,27,7.68,1,'ph');rr(1220,901,25,7.68,1,'ph');rr(1204,902.28,5,5.12,1,'hug');rr(1235,902.28,8,5.12,1,'hug');nb(1260,761,4);nb(1260,830,5);lines(992,934,['DASHED: BACK, PRIMARY AND ACTIONS BUTTONS.', 'OPTIONAL PRIMARY MAY SUBMIT THE PANEL FORM.', 'ACTIONS MENU: TOP / END, MW ≥ 280.']);
 // Bottom mechanical details.
 at(8.65,.006,.4);title(720,908,'CORNER + TAB DETAILS','SCALE 3:1 CORNER · TAB HEIGHTS 1:1');const cx=543,cy=945;mk('path',{d:`M${cx},${cy+57} V${cy+21} A21,21 0 0 1 ${cx+21},${cy} H${cx+80}`,class:'obj',style:'fill:none'});mk('path',{d:`M${cx+3},${cy+57} V${cy+21} A18,18 0 0 1 ${cx+21},${cy+3} H${cx+80}`,class:'thin'});mk('path',{d:`M${cx+15},${cy+57} V${cy+21} A6,6 0 0 1 ${cx+21},${cy+15} H${cx+80}`,class:'env'});callout(cx+7,cy+6,cx-19,cy-6,'R1',-1);lines(641,952,['R2 = 3 (SOURCE ROW).','R3 = R1 − B − S4 = 2','CONCENTRIC REFERENCE ONLY.'],'dt',17);rr(831,940,88,24,6,'hug');slotLabel(831,940,88,24,'TAB · HUG');rr(831,978,88,28,0,'slot');line(841,1006,909,1006,'cut');dimV(940,964,940,919,919,'H7',{side:'r'});dimV(978,1006,940,919,919,'H8',{side:'r'});
 at(8.75,.005,.4);title(1112,989,'VIEWPORT PLACEMENT','TOP-ANCHORED · CENTERED ON X');rr(994,1008,105,25,0,'thin');rr(1010,1012,73,17,1,'hug');lines(1110,1018,['V1 = 14vh TOP','V2 = 16px SIDES'],'dts',12);
@@ -209,9 +230,9 @@ sv=svg;at(8.45,.001,.35);let yy=70,xx=1290;yy=table(xx,yy,'SPACING',[
 yy=table(xx,yy,'SIZE / DERIVED GEOMETRY',[
 ['W','shell width','min(800, 100% − 32)'],['H','shell height','min(544, 100dvh − 16vh)'],['H1','header region','48 (includes bottom B)'],['H2','body region','H − 2·B − H1 − H3 = 461 shown'],['H3','footer region','B + 2·S8 + H6 ≈ 33; hidden = 0'],['H4 / H5','plain / described row','36 minimum / 52 nominal'],['H6','keycap nominal','16 (glyph-only may be 14)'],['H7 / H8','fill / underline tab','L2+8 = 24 / L2+12 = 28'],['H9 / H10','fill / underline strip','2·S10+H7+B=37 / S10+H8+B=35'],['I1 / I2','icon / return icon','16 / 10'],['L1 / L2','label / meta line','20 / 16 nominal'],['MW','action menu width','≥ 280; otherwise HUG']]);
 yy=table(xx,yy,'RADII / HIT AREAS',[
-['R1','shell','7'],['R2','row / keycap / footer','3'],['R3','concentric reference','R1 − B − S4 = 2'],['R4','tab / back highlight','6'],['T1','back hit box','36 × 32 (16 + 2·8)'],['T2','Result hit area','Row width × row height (≥ H4)']]);
+['R1','shell','7'],['R2','row / keycap / footer','3'],['R3','concentric reference','R1 − B − S4 = 2'],['R4','tab / back highlight','6'],['T1','back hit box','36 × 32 (16 + 2·8)'],['T2','Result hit area','Row width × row height (≥ H4)'],['T3','Close button hit box','≈ 74 × 24; height = H6 + 2·4'],['T4','Search input box','48 high; y = 0.5 from shell top']]);
 yy=table(xx,yy,'SHADOW / PLACEMENT',[
-['Key','Y / BL / SP','Offset / blur / spread'], ['SH1','Lift','8 / 16 / −6'],['SH2','Ambient','16 / 32 / −8'],['E1','nominal top','max(BL+SP−Y) = 8'],['E2','nominal side','max(BL+SP) = 24'],['E3','nominal bottom','max(BL+SP+Y) = 40'],['V1 / V2','top / side reserve','14vh / 16'],['V3','preview geometry','Caller-defined']]);
+['Key','Y / BL / SP','Offset / blur / spread'], ['SH1','Light lift','8 / 16 / −6 · 10%'],['SH2','Light ambient','16 / 32 / −8 · 12%'],['SH3','Dark drop','16 / 32 / −12 · 70%'],['E1','nominal top','Light 8 / dark 4 · max(BL+SP−Y)'],['E2','nominal side','Light 24 / dark 20 · max(BL+SP)'],['E3','nominal bottom','Light 40 / dark 36 · max(BL+SP+Y)'],['V1 / V2','top / side reserve','14vh / 16'],['V3','preview geometry','Caller-defined']]);
 at(8.85,.006,.4);lines(50,1002,['SOURCE: 10 COMMAND-PALETTE MODULES + KBD / SELECT / SCROLL AREA / GLOBAL TOKENS.','BROWSER: 800 × 544; 36 / ≈51.98 ROWS; ≈15.98 KEYCAP. VALUES ROUNDED TO SOURCE.'],'source',14);
 at(8.1,0,1);rr(20,20,1660,1020,16,'border');at(8.5,.05,.4);
 
@@ -230,13 +251,12 @@ at(8.1,0,1);rr(20,20,1660,1020,16,'border');at(8.5,.05,.4);
       if (v >= 1) { s.strokeDasharray = ''; s.strokeDashoffset = ''; } else { s.strokeDasharray = '1 2'; s.strokeDashoffset = 1 - e; }
       s.fillOpacity = eo(seg(v, .55, 1));
     }
-    this.plan.style.opacity=1-eo(seg(t,5,5.65))*(1-eo(seg(t,7.75,8.75)));
+    this.plan.style.opacity=1-eio(seg(t,5.00,5.30))*(1-eo(seg(t,7.75,8.75)));
     const F = this.flat, I = this.iso;
     this.morph.forEach((m, j) => {
       const v = eio(seg(t, m.a, m.a + 1.5)), M = F.map((f, n) => lerp(f, I[n], v));
       M[5] -= m.z * v;
-      m.g.style.opacity = eo(seg(t, m.a + 0.05, m.a + 0.5));
-      const pp=eio(seg(t,m.a,m.a+.7));m.strokes=m.strokes||[...m.g.querySelectorAll('.obj,.thin,.hug')];for(const el of m.strokes){el.setAttribute('pathLength','1');el.style.strokeDasharray=pp>=1?'':'1 2';el.style.strokeDashoffset=pp>=1?'':String(1-pp)}
+      m.g.style.opacity = eio(seg(t, m.a - 0.25, m.a));
       const fo = eo(seg(t, m.a + 0.55, m.a + 1.25)); if (fo !== m.fo) { m.fo = fo; m.fills = m.fills || m.g.querySelectorAll('.obj,.well,.hug'); m.fills.forEach(e => { e.style.fillOpacity = fo; }); }
       m.g.setAttribute('transform', 'matrix(' + M.join(',') + ')');
       m.g.style.setProperty('--u', 1 / Math.sqrt(Math.abs(M[0] * M[3] - M[1] * M[2])));
@@ -248,6 +268,7 @@ at(8.1,0,1);rr(20,20,1660,1020,16,'border');at(8.5,.05,.4);
   const ids = Object.keys(SCENES);
   const SC = SCENES[cfg.scene] || SCENES[ids[0]];
   SC.init(kit);
+  window.sceneMetadata={duration:11,width:1920,height:1080,fps:60,frames:660,revision:'F'};
   window.R = t => SC.render(t, kit);
 </script>
 <script src="motion-player.js"></script>

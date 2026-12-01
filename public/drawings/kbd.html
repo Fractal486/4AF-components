@@ -67,7 +67,7 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
 </style>
 </head><body><div class="wrap"><header class="tb">
 <div class="big"><div><div class="lbl">UI component · dimensional drawing</div><h1>Kbd</h1></div><div class="v scope">Semantic keycaps · intrinsic width, size inheritance, glyph slots and sequence separators.</div></div>
-<div><div class="lbl">Dwg no.</div><div class="v">UI-KBD-001</div></div><div><div class="lbl">Rev</div><div class="v">D · 2026-12-01</div></div><div><div class="lbl">Sheets</div><div class="v">1</div></div>
+<div><div class="lbl">Dwg no.</div><div class="v">UI-KBD-001</div></div><div><div class="lbl">Rev</div><div class="v">E · 2026-12-01</div></div><div><div class="lbl">Sheets</div><div class="v">1</div></div>
 <div><div class="lbl">Units</div><div class="v">CSS px @ 1×</div></div><div><div class="lbl">Scale</div><div class="v">As noted · W schematic</div></div><div><div class="lbl">Source</div><div class="v">Kbd / variants / keys<br>Slot + theme tokens</div></div>
 <div class="notes"><div><strong>NOTES: <span>(UNLESS OTHERWISE SPECIFIED)</span></strong><ol><li>Do not scale from screen. Codes refer to source dimensions.</li><li>Slots represent architecture, never actual copy or icon art.</li><li>HUG = content width; FLEX = remainder; FILL = parent width.</li></ol></div><div><ol start="4"><li>Width follows content. Exploded layer spacing is schematic.</li><li>SM plan shows optional glyph and text; widths remain content-dependent.</li><li>Passive keycaps have no built-in interaction target or keyboard listener.</li><li>Colors omitted. No border or shadow; linework represents geometry.</li></ol></div></div>
 <div class="figs"><div><div class="lbl">H1 · text height</div><div class="v">16 / 20</div></div><div><div class="lbl">S1 · pad-x</div><div class="v">4 / 6</div></div><div><div class="lbl">S2 · pad-y</div><div class="v">2</div></div><div><div class="lbl">S4 · group gap</div><div class="v">4</div></div><div><div class="lbl">I1 · glyph</div><div class="v">11 / 12</div></div><div><div class="lbl">R1 · radius</div><div class="v">3</div></div><div><div class="lbl">H2 · icon height</div><div class="v">15 / 16</div></div></div></header><div class="scroll" id="static-sheet"></div><div class="foot"><span>2026-12-01 | UI component reference</span><span>Kbd, architecture | 1</span></div></div><div id="stage" hidden></div><script>
@@ -203,7 +203,7 @@ kit.scene('drawing', {
     lines(615,704,['EXPLICIT SVG SIZE / WIDTH / HEIGHT CLASSES OVERRIDE THE 1em RULE.', 'TEXT + GLYPH USES THE TALLER CHILD; CUSTOM CONTENT CAN GROW H1.']);
     // A group has no perimeter: phantom line is the layout boundary, never a visual border.
     at(8.55,.01,.4);title(900,751,'GROUP / SEQUENCE ANATOMY','SCALE 3:1 IN HEIGHT · SM · ALL CONTENT WIDTHS SCHEMATIC');
-    const gx=650,gy=830;rr(gx-6,gy-6,528,60,0,'ph');
+    const gx=650,gy=830;rr(gx,gy,516,48,0,'ph');
     [[0,96],[108,96],[360,156]].forEach(([x,w])=>{rr(gx+x,gy,w,48,9,'well');rr(gx+x+12,gy+6,w-24,36,0,'slot');slotLabel(gx+x+12,gy+6,w-24,36,'KEY SLOT')});
     rr(gx+216,gy+6,132,36,0,'slot');line(gx+222,gy+3,gx+222,gy+45,'ph');line(gx+342,gy+3,gx+342,gy+45,'ph');slotLabel(gx+222,gy+6,120,36,'SEPARATOR · HUG');
     dimH(gx+96,gx+108,gy-26,gy,gy,'S4',{dy:-9});dimH(gx+204,gx+216,gy-26,gy,gy,'S4',{dy:-9});dimH(gx+348,gx+360,gy-26,gy,gy,'S4',{dy:-9});dimV(gy,gy+48,gx-26,gx,gx,'H3');

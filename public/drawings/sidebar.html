@@ -87,7 +87,7 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
 <header class="tb">
  <div class="big"><div><div class="lbl">UI component · dimensional drawing</div><h1>Sidebar</h1></div><div class="v scope">Single-column navigation, icon rail, split shell and mobile drawer.<br>Slots, collapse geometry, action hit areas and layers.</div></div>
  <div><div class="lbl">Dwg no.</div><div class="v">UI-NAV-001</div></div>
- <div><div class="lbl">Rev</div><div class="v">E · 2026-12-01</div></div>
+ <div><div class="lbl">Rev</div><div class="v">G · 2026-12-01</div></div>
  <div><div class="lbl">Sheets</div><div class="v">1 of 1</div></div>
  <div><div class="lbl">Units</div><div class="v">CSS px · root 16 px</div></div>
  <div><div class="lbl">Scale</div><div class="v">As noted · do not scale</div></div>
@@ -124,7 +124,7 @@ function line(x1,y1,x2,y2,c='thin',p){return mk('line',{x1,y1,x2,y2,class:c},p)}
 function cross(x,y,w,h,p){rr(x,y,w,h,0,'thin',p);line(x,y,x+w,y+h,'thin',p);line(x+w,y,x,y+h,'thin',p)}
 function lines(x,y,ss,c='dts',step=14){ss.forEach((s,i)=>tx(x,y+i*step,s,c))}
 function hatch(x,y,w,h){return mk('rect',{x,y,width:w,height:h,fill:HAT,class:'hs'})}
-table=function(x,y,ttl,rows){const shell=ttl==='Desktop shell / flow width',ws=shell?[96,63,167]:[40,124,226],rh=16;tx(x,y-9,ttl,'vt');[shell?['Variant / mode','Expanded','Collapsed shell / flow']:['Code','Variable','Value / formula']].concat(rows).forEach((r,i)=>{let xx=x;r.forEach((c,j)=>{rr(xx,y+i*rh,ws[j],rh,0,'thin');tx(xx+5,y+i*rh+11.5,c,i?'tc':'th');xx+=ws[j]})});return y+(rows.length+1)*rh+30};
+table=function(x,y,ttl,rows){const shell=ttl==='Desktop shell / flow width',ws=shell?[96,63,167]:[52,120,218],rh=16;tx(x,y-9,ttl,'vt');[shell?['Variant / mode','Expanded','Collapsed shell / flow']:['Code','Variable','Value / formula']].concat(rows).forEach((r,i)=>{let xx=x;r.forEach((c,j)=>{rr(xx,y+i*rh,ws[j],rh,0,'thin');tx(xx+5,y+i*rh+11.5,c,i?'tc':'th');xx+=ws[j]})});return y+(rows.length+1)*rh+30};
 function row(x,y,w,h=32,label=true,active=false,p){rr(x,y,w,h,h===28?6:8,active?'hug':'slot',p);cross(x+8,y+(h-16)/2,16,16,p);if(label){rr(x+32,y+(h-12)/2,w-64,12,0,'slot',p);slotLabel(x+32,y,w-64,h,'LABEL · FLEX',null,p)}}
 function actionFace(x,y,k=1,p){
  rr(x,y,20*k,20*k,6*k,'obj',p);cross(x+2*k,y+2*k,16*k,16*k,p);
@@ -133,18 +133,28 @@ function actionFace(x,y,k=1,p){
 const plan=mk('g',{id:'plan'});setPlan(plan);sv=plan;
 const PX=573,PY=140,W=256,H=440;
 const bodyY=128,bodyH=268,groupH=200,innerW=W-1,groupW=innerW-16;
+function headerRow(x,y,p){row(x+8,y+8,groupW,32,true,true,p)}
+function headerField(x,y,p){rr(x+8,y+48,groupW,32,8,'well',p);slotLabel(x+8,y+48,groupW,32,'SEARCH SLOT · FILL',null,p)}
+function headerTabs(x,y,p){rr(x+8,y+88,groupW,32,7,'slot',p);slotLabel(x+8,y+88,groupW,32,'TABS SLOT · FILL · OPTIONAL',null,p)}
+function footerRow(x,y,p){row(x+8,y+404,groupW,28,true,false,p)}
+function sublist(x,y,p){
+ line(x+23,y+264,x+23,y+320,'thin',p);
+ row(x+32,y+264,215,28,true,false,p);row(x+32,y+292,215,28,true,false,p);
+}
 at(-.55,0,2);rr(PX,PY,W,H,0,'obj');
-at(.12,.07,.5);row(PX+8,PY+8,239,32,true,true);
-at(.75,.08,.5);rr(PX+8,PY+48,239,32,8,'well');slotLabel(PX+8,PY+48,239,32,'SEARCH SLOT · FILL');
-at(1.3,.06,.45);rr(PX+8,PY+88,239,32,7,'slot');slotLabel(PX+8,PY+88,239,32,'TABS SLOT · FILL · OPTIONAL');
+at(.12,.07,.5);headerRow(PX,PY);
+at(.75,.08,.5);headerField(PX,PY);
+at(1.3,.06,.45);headerTabs(PX,PY);
 at(1.65,.04,.4);dimH(PX,PX+8,PY-20,PY,PY,'S1',{dx:-9});dimH(PX+8,PX+247,PY-20,PY,PY,'FILL');dimH(PX+247,PX+256,PY-20,PY,PY,'S1+B',{dx:18});dimH(PX,PX+W,PY-49,PY-26,PY-26,'W');
 at(2.35,.025,.55);line(PX,PY+bodyY,PX+innerW,PY+bodyY,'ph');rr(PX+8,PY+bodyY+8,groupW,32,8,'slot');slotLabel(PX+8,PY+bodyY+8,groupW,32,'GROUP LABEL · FILL');
 for(let i=0;i<3;i++){at(2.55+i*.14,.018,.5);row(PX+8,PY+168+i*32,groupW,32,true,i===0);if(i===0)actionFace(PX+8+groupW-26,PY+174)}
-at(3.05,.02,.45);line(PX+23,PY+264,PX+23,PY+320);row(PX+32,PY+264,215,28);row(PX+32,PY+292,215,28);
-at(3.35,.03,.45);rr(PX+8,PY+328,239,55,0,'slot');slotLabel(PX+8,PY+328,239,55,'CONTENT · FILL · SCROLL Y');line(PX,PY+396,PX+W,PY+396,'ph');row(PX+8,PY+404,239,28);
+at(3.05,.02,.45);sublist(PX,PY);
+at(3.35,.03,.45);rr(PX+8,PY+328,239,55,0,'slot');slotLabel(PX+8,PY+328,239,55,'CONTENT · FILL · SCROLL Y');line(PX,PY+396,PX+W,PY+396,'ph');footerRow(PX,PY);
 at(3.65,.014,.4);dimV(PY,PY+128,PX-23,PX,PX,'H1 · HUG');dimV(PY+128,PY+396,PX-23,PX,PX,'FLEX');dimV(PY+396,PY+H,PX-23,PX,PX,'H2');dimV(PY,PY+H,PX-60,PX-28,PX-28,'HV · VIEWPORT');
 [[8,40,'H3'],[48,80,'H5'],[88,120,'HT'],[136,168,'H3'],[168,200,'H3'],[264,292,'H4']].forEach(([a,b,l])=>dimV(PY+a,PY+b,PX+W+18,PX+W,PX+W,l,{side:'r'}));
-at(4.05,.03,.4);line(PX+16,PY-8,PX+16,PY+H+10,'cl');detailRef(PX+8+groupW-16,PY+184,24,'DETAIL A',PX+276,PY+245);nb(PX+225,PY+353,2);nb(PX+225,PY+110,3);nb(PX+W+16,PY+44,1);detailRef(PX+56,PY+244,20,'DETAIL B',PX+23,PY+300);title(PX+W/2,PY+H+38,'Expanded · single column','Scale 1:1 width · height proportional');
+at(4.05,.03,.4);line(PX+16,PY-8,PX+16,PY+H+10,'cl');detailRef(PX+8+groupW-16,PY+184,24,'DETAIL A',PX+276,PY+245);nb(PX+225,PY+353,2);nb(PX+225,PY+110,3);nb(PX+W+16,PY+44,1);mk('circle',{cx:PX+23,cy:PY+306,r:12,class:'ph'});
+mk('polyline',{points:`${PX+23},${PY+318} ${PX+23},${PY+325} ${PX+251},${PY+325}`,class:'lead'});
+tx(PX+257,PY+328,'DETAIL B','dts');title(PX+W/2,PY+H+38,'Expanded · single column','Scale 1:1 width · height proportional');
 sv=ROOT;
 at(8.1,.006,.4);tx(50,58,'NOTES:','nth');tx(112,58,'(UNLESS OTHERWISE SPECIFIED)','nt');
 const noteRows=[['W IS A CSS VARIABLE, NOT THE DEMO WIDTH.','DEMO USES 12REM; DEFAULT PROVIDER IS 16REM.'],['HEADER / FOOTER HUG; CONTENT TAKES REST.','CONTENT SCROLLS VERTICALLY; RAIL CLIPS.'],['SEARCH + TABS FOLD TO ZERO IN ICON MODE.','GROUP LABELS COLLAPSE BY NEGATIVE H3 MARGIN.'],['ROW HIT AREAS TOUCH: MENU GAP IS ZERO.','NESTED ROWS FOLD; ACTIONS HIDE IN THE RAIL.'],['SPLIT RAIL STAYS WHILE ITS PANEL CLOSES.','ON MOBILE, ONLY SINGLE-COLUMN NONE STAYS INLINE.'],['JS MOBILE ≤ 767px; MOBILE PROP OVERRIDES.','THE CALLER SETS HEIGHT, LABELS AND ROW COUNT.']];
@@ -160,22 +170,24 @@ at(6,.04,.55);const flow=mk('g',{transform:'matrix('+iso.join(',')+')'});
 line(0,H,W,H,'ph',flow);
 let q=layer(44,5.05);rr(0,0,W,H,0,'obj',q);
 q=layer(88,5.16);rr(0,bodyY,innerW,bodyH,0,'well',q);
-q=layer(132,5.27);rr(0,bodyY,innerW,groupH,0,'ph',q);rr(8,bodyY+8,groupW,groupH-16,0,'slot',q);
-q=layer(176,5.38);rr(8,8,groupW,112,0,'slot',q);rr(8,404,groupW,28,6,'hug',q);
-q=layer(220,5.45);
+q=layer(110,5.27);rr(0,bodyY,innerW,groupH,0,'ph',q);rr(8,bodyY+8,groupW,groupH-16,0,'slot',q);
+q=layer(87,5.38);footerRow(0,0,q);
+q=layer(176,5.38);headerRow(0,0,q);headerField(0,0,q);headerTabs(0,0,q);
+// Keep the header and navigation rows in one projection so their outlines stay apart.
+rr(8,bodyY+8,groupW,32,8,'slot',q);slotLabel(8,bodyY+8,groupW,32,'GROUP LABEL · FILL',null,q);
 for(let i=0;i<3;i++)row(8,168+i*32,groupW,32,true,i===0,q);
 actionFace(8+groupW-26,174,1,q);
-row(32,264,215,28,true,false,q);row(32,292,215,28,true,false,q);
+sublist(0,0,q);
 at(6.9,.025,.4);[
  [0,0,H,'L0 · FLOW WIDTH W × 0'],[44,0,H,'L1 · FIXED SURFACE'],
- [88,0,bodyY+bodyH,'L2 · SCROLL VIEWPORT'],[132,8,bodyY+groupH-8,'L3 · GROUP PAD S1'],
- [176,8,432,'L4 · HEADER / FOOTER'],[220,32,320,'L5 · NAVIGATION ROWS'],
+ [88,0,bodyY+bodyH-28,'L2 · SCROLL VIEWPORT'],[110,8,bodyY+groupH-8,'L3 · GROUP PAD S1'],
+ [87,8,432,'L4 · FOOTER ROW'],[176,8,120,'L4 · HEADER ROWS'],[176,32,320,'L5 · NAVIGATION ROWS'],
 ].forEach(([z,a,b,s])=>{
  const [xx,xy,yx,yy,ox,oy]=iso;
  const x=ox+xx*a+yx*b,y=oy+xy*a+yy*b-z;
  line(205,y,x,y,'lead');mk('circle',{cx:x,cy:y,r:1.8,class:'dot'});tx(199,y-3,s,'dts',{'text-anchor':'end'});
 });
-at(7.2,.03,.4);title(328,886,'Exploded anatomy','Axonometric · demo gap 192 × 0; fixed shell 192 × 709');
+at(7.2,.03,.4);title(328,886,'Exploded anatomy',`Axonometric · flow gap ${W} × 0; fixed shell ${W} × ${H}`);
 // Width-state strip: engineering distinctions between flow reservation and visible shell.
 at(8.5,.008,.4);title(1064,58,'Collapse geometry','Desktop · left-anchored specimens');
 // Single column: the content narrows to icons, or moves off the edge entirely.
@@ -215,7 +227,7 @@ at(8.8,.008,.35);table(909,554,'Desktop shell / flow width',[
  ['Framed / collapsible','W+WI','WI+2·S1 / WI+2·S1'],
  ['Split / none','W+WI','W+WI; no collapse'],
 ]);
-// Detailed row with independent action + badge; no dimensions of text content.
+// Drawer action hit areas in adjacent rows; replacement badge states are below.
 at(9,.008,.45);nb(940,792,4);title(724,679,'Detail A · drawer action ownership','Scale 2:1 · adjacent default and compact rows');
 for(const [y,h,r] of [[724,64,16],[788,56,12]]){
  rr(520,y,390,h,r,'hug');cross(536,y+(h-32)/2,32,32);
@@ -241,12 +253,36 @@ for(const [y,split] of [[950,false],[984,true]]){
 }
 dimH(mobileX,mobileX+mobileRail+mobileW,1030,1012,1012,'WMS · 85% CAP');tx(400,974,'SCRIM 50%','dts');lines(400,993,['BODY: H-DVH','85VW CAP','CONTAINER: INSET-0','85% CAP'],'dts',12);
 // Radii are not fabricated concentric pairs.
-at(9.65,.012,.4);title(735,917,'Radius / framing','Scale 2:1 · independent surfaces');
-for(const [x,r,l] of [[560,10,'R1'],[665,8,'R3'],[770,6,'R2']]){mk('path',{d:`M${x},990 v-${45-r*2} a${r*2},${r*2} 0 0 1 ${r*2},-${r*2} h${45-r*2}`,class:'obj',fill:'none'});tx(x+18,974,l,'dt');tx(x,1014,l==='R1'?'FRAME':l==='R3'?'ROW':'SM / SUB','dts')}
+at(9.35,.006,.42);title(714,919,'Detail A · badge replacement','Scale 1:1 · default row without chevron · badge width schematic');
+const badgeRowY=948,badgeRowW=148;
+for(const [x,coarse] of [[520,false],[692,true]]){
+ const end=x+badgeRowW, padEnd=coarse?64:40, badgeX=end-(coarse?32:4)-20, actionX=end-26;
+ rr(x,badgeRowY,badgeRowW,32,8,'hug');
+ cross(x+8,badgeRowY+8,16,16);
+ rr(x+32,badgeRowY+6,badgeRowW-32-padEnd,20,0,'slot');
+ rr(badgeX,badgeRowY+6,20,20,6,'slot');
+ if(coarse){
+  actionFace(actionX,badgeRowY+6);
+  rr(actionX-4,badgeRowY+2,28,28,0,'ph');
+ }else{
+  rr(actionX,badgeRowY+6,20,20,6,'ph');
+ }
+ tx(x,992,coarse?'COARSE · S12 = 64':'FINE · S11 = 40','dts');
+ tx(x,1005,coarse?'BADGE AND ACTION':'BADGE / ACTION SHARE SLOT','dts');
+ tx(x,1018,'ACTION HIT · Z2 / T1','dts');
+}
+const railX=871;
+rr(railX,badgeRowY,32,32,8,'hug');cross(railX+8,badgeRowY+8,16,16);
+mk('circle',{cx:railX+23,cy:badgeRowY+9,r:3,class:'dot'});
+lines(856,992,['ICON RAIL','S1 BOTH SIDES','Z3 · ROW HIT'],'dts',13);
+tx(520,1031,'FINE: HOVER / FOCUS / OPEN SHOWS ACTION · BADGES IGNORE POINTER HITS','dts');
+// Independent authored radii.
+at(9.65,.012,.4);title(1430,929,'Radius / framing','Scale 2:1 · independent surfaces');
+for(const [x,r,l] of [[1280,10,'R1'],[1395,8,'R3'],[1510,6,'R2']]){mk('path',{d:`M${x},1005 v-${45-r*2} a${r*2},${r*2} 0 0 1 ${r*2},-${r*2} h${45-r*2}`,class:'obj',fill:'none'});tx(x+18,989,l,'dt');tx(x,1023,l==='R1'?'FRAME':l==='R3'?'ROW':'SM / SUB','dts')}
 // Tables beside the geometry. No reference-content widths become component constants.
 at(8.75,.0015,.3);let yy=table(1255,58,'Size / viewport',[['W','wide panel','var(--sidebar-width): 16rem = 256'],['WI','icon / split rail','3rem = 48; single rail overridable'],['WM','mobile nominal','18rem = 288'],['WMS','split mobile','WM + WI = 336'],['HV','desktop shell height','100svh (full-height shell)'],['L0','flow reservation','Gap has width but zero intrinsic height'],['HVi','inset / split-inset','viewport − 2·S1 = viewport − 16'],['HVn','single / none','parent height; split / none keeps fixed shell'],['BP','CSS breakpoint','md ≥ 48rem (768px)'],['H1','header height','2·S1 + Σ child h + (n−1)·S2 + Σ mt'],['H2','footer height','2·S1 + Σ child h + (n−1)·S2'],['H4','small / nested row','28; small rail = 28'],['H3','row / group label','32; rail row default = 32'],['H6','large row','48 → 32 in icon rail'],['H5','search field','32; input styling inherited'],['HT','tabs row','variant / size dependent'],['H7','badge height','20; width HUG, min 20'],['Z2','action / group action','20'],['Z3','rail badge dot','6'],['I1','row / action icon','16'],['T1','Menu action hit area','28 × 28 drawer / Z2 × Z2 inline'],['B','edge / separator','1']]);
-yy=table(1255,yy,'Spacing / construction',[['S1','frame / group pad','8; group bottom → 0 in rail'],['S2','row / header gap','8; content gap → 0 in rail'],['S3','row action inset','right 6; top 4 / 6 / 10 (sm / default / lg)'],['S4','sublist margin-left','14'],['S5','sublist pad-left','10'],['S6','group action inset','14 top / right'],['S7','Rail edge hit','16 × rail height'],['S8','search / tab fold clip','−4 inset; preserves ring'],['S9','framed outer inset','8; inner width W−2·S1'],['S10','menu row gap','0; nested rows also flush'],['mt','header child margin-top','8 for a header row or standalone action']]);
+yy=table(1255,yy,'Spacing / construction',[['S1','frame / group pad','8; group bottom → 0 in rail'],['S2','row / header gap','8; content gap → 0 in rail'],['S3','row action inset','right 6; top 4 / 6 / 10 (sm / default / lg)'],['S4','sublist margin-left','14'],['S5','sublist pad-left','10'],['S6','group action inset','14 top / right'],['S7','Rail edge hit','16 × rail height'],['S8','search / tab fold clip','−4 inset; preserves ring'],['S9','framed outer inset','8; inner width W−2·S1'],['S10','menu row gap','0; nested rows also flush'],['S11 / S12','replacement row pad-end','40 fine / 64 coarse pointer'],['mt','header child margin-top','8 for a header row or standalone action']]);
 yy=table(1255,yy,'Radii / visual elevation',[['R1','framed shell radius','10 (rounded-lg)'],['R2','small / sub / action','6'],['R3','default / lg / rail row','8'],['Key','Y / BL / SP','Offset / blur / spread'],['SH1','Lift','8 / 16 / −6'],['SH2','Ambient','16 / 32 / −8'],['E1','envelope top','max(BL+SP−Y) = 8'],['E2','envelope sides','max(BL+SP) = 24'],['E3','envelope bottom','max(BL+SP+Y) = 40']]);
-lines(1255,yy-4,['FRAMED SHADOW: 0 0 0 1; 0 1 2 −1; 0 2 4 0.','SHADOW ENVELOPE IS NOMINAL, NOT A HARD BOUND.','THE CALLER SETS HEIGHT, ROW COUNT AND LABELS.','SOURCES: SIDEBAR × 8 MODULES; INPUT; TABS;','SCROLL-AREA; BUTTON; GLOBAL RADIUS / SHADOW TOKENS.'],'source',14);
+lines(1255,yy-24,['FRAMED SHADOW: 0 0 0 1; 0 1 2 −1; 0 2 4 0.','SHADOW ENVELOPE IS NOMINAL, NOT A HARD BOUND.','THE CALLER SETS HEIGHT, ROW COUNT AND LABELS.','SOURCES: SIDEBAR × 8 MODULES; INPUT; TABS;','SCROLL-AREA; BUTTON; GLOBAL RADIUS / SHADOW TOKENS.'],'source',14);
 at(8,0,1.1);rr(20,20,1660,1020,16,'border');
 })();</script></body></html>

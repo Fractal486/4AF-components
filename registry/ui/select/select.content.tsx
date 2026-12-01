@@ -307,7 +307,7 @@ export function SelectContent({
   const searchField = searchable ? (
     <div
       className={cn(
-        "relative flex h-[38px] items-stretch px-3.5",
+        "relative flex h-[38px] shrink-0 items-stretch px-3.5",
         searchPosition === "bottom" ? "border-t border-border" : "border-b border-border",
       )}
     >
@@ -384,7 +384,9 @@ export function SelectContent({
             `initial`/`animate` would only play once (the entrance would vanish on the 2nd
             open, until a reload remounted it). Animating on `open` re-runs it every time. */}
         <BaseSelect.Popup
-          className={mergeStateClassName("overflow-hidden rounded-md border border-border material-glass shadow-overlay-drop", className)}
+          // The positioner budgets the whole bordered popup. Only the list shrinks when
+          // the available height leaves less room after the search and footer.
+          className={mergeStateClassName("flex max-h-(--available-height) flex-col overflow-x-hidden overflow-y-auto rounded-md border border-border material-glass shadow-overlay-drop", className)}
           render={
             <motion.div
               // The `min-width` floor lives on the popup — the visible bordered box — not
@@ -484,39 +486,38 @@ export function SelectContent({
           {/* Out of the tab order: the panel moves by arrow keys and scrolls its active row
               into view. */}
           <ScrollArea
-            className={cn("max-h-[min(var(--available-height),18rem)]", noResults && "hidden")}
+            className="max-h-[18rem]"
             viewportClassName="p-1"
             viewportProps={{ tabIndex: -1 }}
           >
             <SelectPanelDormantContext.Provider value={rowRest}>
               <SelectSubSiblingsContext.Provider value={subPanels}>
-                <BaseSelect.List ref={listRef}>{children}</BaseSelect.List>
+                <BaseSelect.List ref={listRef} className={noResults ? "hidden" : undefined}>
+                  {children}
+                </BaseSelect.List>
               </SelectSubSiblingsContext.Provider>
             </SelectPanelDormantContext.Provider>
+            {noResults && (
+              <div
+                // The empty message uses the option row padding inside the same scrollport.
+                className={cn(
+                  "flex items-center justify-center px-2.5 py-1.5 text-center text-muted-foreground",
+                  SIZE[size].row,
+                )}
+              >
+                {emptyMessage}
+              </div>
+            )}
           </ScrollArea>
-          {noResults && (
-            <div
-              // One row tall, exactly: `m-1` mirrors the list's `p-1` and `py-1.5` is the
-              // row's own vertical padding, so an empty panel and a panel holding a single
-              // result come to the same height at every size. The shared row geometry keeps
-              // the empty state aligned with the 24px/30px/34px control scale.
-              className={cn(
-                "m-1 flex items-center justify-center px-2.5 py-1.5 text-center text-muted-foreground",
-                SIZE[size].row,
-              )}
-            >
-              {emptyMessage}
-            </div>
-          )}
           {searchable && searchPosition === "bottom" && searchField}
           {footerRow.length > 0 && (
             <>
               {/* The separator sits outside the footer's padding so the list's bottom
                   inset and the footer's top inset do not stack with its list margins. */}
-              <SelectSeparator className="mx-0 my-0 w-full" />
+              <SelectSeparator className="mx-0 my-0 w-full shrink-0" />
               {/* One button fills the row, as the clear always has; several share it
                   evenly, so a two-action footer reads as a pair rather than as a list. */}
-              <div ref={footerRef} className="flex gap-1 p-1">
+              <div ref={footerRef} className="flex shrink-0 gap-1 p-1">
                 {footerRow.map((action, index) => {
                   const key = action.activeKey ?? selectFooterAction(index);
                   return (

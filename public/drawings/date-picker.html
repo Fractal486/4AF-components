@@ -78,7 +78,7 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
 <header class="tb">
  <div class="big"><div><div class="lbl">UI component · dimensional drawing</div><h1>Date picker</h1></div><div class="v scope">Trigger, calendar, alternate picker, placement and layers.<br>Single, multiple and range selection share one month.</div></div>
  <div><div class="lbl">Dwg no.</div><div class="v">UI-DATE-001</div></div>
- <div><div class="lbl">Rev</div><div class="v">E · 2026-12-01</div></div>
+ <div><div class="lbl">Rev</div><div class="v">G · 2026-12-01</div></div>
  <div><div class="lbl">Sheets</div><div class="v">1 of 1</div></div>
  <div><div class="lbl">Units</div><div class="v">CSS px · root 16 px</div></div>
  <div><div class="lbl">Scale</div><div class="v">As noted · do not scale</div></div>
@@ -200,7 +200,8 @@ dimV(sy+sh,sy+sh+36,sx+sw+50,sx+sw,sx+sw+22,'E3',{side:'r'});
 lines(75,508,['LIGHT EXTENTS USE THE MAXIMUM OF BOTH DROPS.', 'BLUR HAS NO HARD EDGE; ENVELOPE IS A CONVENTION.']);
 
 // Primary plan — all true fixed geometry at 1:1; HUG widths schematic.
-title(710,58,'PLAN · OPEN DATE PICKER','SCALE 1:1 · SM TRIGGER · N = 6 · OPTIONAL ACTION SHOWN');
+title(710,58,'PLAN · OPEN DATE PICKER','SCALE 1:1 · UNCONSTRAINED SM · N = 6 · OPTIONAL ACTION');
+tx(710,87,'W = 252 PX · BROWSER RECORD · 2026-11-14','dts',{'text-anchor':'middle'});
 const px=580,py=180;field(px,144,252,30,12,6,14);nb(846,159,1);
 const {X,Y}=panel(px,py);callout(px+141,py+160,px+300,py+172,'SELECTED',1);callout(px+175,py+237,px+300,py+245,'TODAY · INSET RING',1);callout(px+209,py+274,px+300,py+285,'DISABLED · STRUCK',1);nb(846,487,5);nb(565,316,2);
 for(const [start,end] of [[-50,-26],[-15,19],[30,56],[67,352]])line(X(126),Y(start),X(126),Y(end),'cl');
@@ -223,7 +224,7 @@ dimH(X(245),X(252),550,Y(337),Y(337),'S1+B',{dx:24,dy:14});
 rad(X(252),Y(0),7,'tr','R1',26);
 detailRef(X(126),Y(163),24,'DETAIL A',914,391);
 detailRef(X(7),Y(330),14,'DETAIL C',605,595);
-lines(675,585,['H6 = 2·B + H1 + H2 + HC + S2 + H3', 'H4 = 0 IF HIDDEN; H3 = 0 WITHOUT ACTIONS.', 'HC = 0 SHOWN; N = 4 / 5 / 6 → H6 = 263 / 300 / 337'],'dt',17);
+lines(675,585,['H6 = 2·B + H1 + H2 + HC + S2 + H3', 'H4 = 0 IF HIDDEN; H3 = 0 WITHOUT ACTIONS.', 'HC = 0; N = 4 / 5 / 6 → H6 = 263 / 300 / 337'],'dt',17);
 
 // Alternate body — enlarged into its own contextual view, no real month/year text.
 title(1095,58,'ALTERNATE BODY','SCALE 0.65:1 · MONTH / YEAR SLOTS');
@@ -233,22 +234,33 @@ dimH(ax+7*ak,ax+245*ak,ay-17,ay,ay,'WG');
 dimV(ay+53*ak,ay+291*ak,ax-26,ax+7*ak,ax+7*ak,'H2');
 callout(ax+126*ak,ay+175*ak,1204,250,'S10',1);
 callout(ax+42*ak,ay+68*ak,972,145,'S12',-1);
-lines(984,350,['CAPTION TOGGLES THE MONTH / YEAR COLUMNS.', 'NATIVE DROPDOWN CAPTIONS USE SELECTS.', 'COLUMN WIDTH (WG − S10) ÷ 2 · ROW H7, R2.']);
+lines(984,345,['PICKER ROW H7 · COLUMNS (WG − S10) ÷ 2.']);
+title(1095,366,'NATIVE CAPTION VARIANTS','SCALE 0.5:1 · HD · S10 GAP · MONTH-FIRST');
+for(const [x,month,year,label] of [[985,true,false,'MONTH ONLY'],[1064,false,true,'YEAR ONLY'],[1143,true,true,'BOTH']]){
+  const y=390,w=35,gap=2;
+  for(const [i,isDropdown] of [month,year].entries()){
+    const left=x+i*(w+gap);
+    rr(left,y+(isDropdown?0:3),w,isDropdown?16:10,isDropdown?3:0,isDropdown?'hug':'slot');
+    slotLabel(left,y,28,16,i?'YEAR':'MONTH');
+    if(isDropdown)mk('path',{d:`M${left+28} ${y+7}l2 2 2-2`,class:'thin',style:'fill:none'});
+  }
+  tx(x+w+gap/2,y+28,label,'dts',{'text-anchor':'middle'});
+}
 
 // Detail A — hit cell vs drawn mark, 3:1.
-title(1095,414,'DETAIL A · DAY CELL','SCALE 3:1 · MARK ≠ HIT AREA');
-const dx=1025,dy=465,dk=3;hatch(dx,dy,102,102);rr(dx,dy,102,102,0,'slot');rr(dx+6,dy+6,90,90,15,'obj');
+title(1095,432,'DETAIL A · DAY CELL','SCALE 3:1 · UNCONSTRAINED CELL / HIT AREA');
+const dx=1025,dy=478,dk=3;hatch(dx,dy,102,102);rr(dx,dy,102,102,0,'slot');rr(dx+6,dy+6,90,90,15,'obj');
 slotLabel(dx+6,dy+6,90,90,'VALUE SLOT');
 line(dx-10,dy+51,dx+15,dy+51,'cl');line(dx+87,dy+51,dx+112,dy+51,'cl');
 line(dx+51,dy-10,dx+51,dy+46,'cl');line(dx+51,dy+57,dx+51,dy+112,'cl');
-dimH(dx,dx+102,dy-22,dy,dy,'Z1');dimV(dy+6,dy+96,dx+135,dx+96,dx+96,'Z2');
-callout(dx+3,dy+80,987,570,'S5',-1);rad(dx+96,dy+6,15,'tr','R2',19);nb(dx-18,dy+18,3);
-lines(982,600,['HATCH = CELL OUTSIDE THE VISIBLE MARK.', 'NAV: T1 = 40². DAY: T2 = Z1².', 'FOOTER: H5 SURFACE, T3 PSEUDO-TARGET.', 'PANEL CLIP AND NEIGHBORS LIMIT EFFECTIVE HIT.']);
+dimH(dx,dx+102,dy-11,dy,dy,'Z1');dimV(dy+6,dy+96,dx+135,dx+96,dx+96,'Z2');
+callout(dx+3,dy+80,987,581,'S5',-1);rad(dx+96,dy+6,15,'tr','R2',19);nb(dx-18,dy+18,3);
+lines(982,613,['HATCH = CELL OUTSIDE THE VISIBLE MARK.', 'NAV: T1 = 40². FULL-SIZE DAY: T2 = Z1².', 'FOOTER: H5 SURFACE, T3 PSEUDO-TARGET.', 'PANEL CLIP AND NEIGHBORS LIMIT EFFECTIVE HIT.'],'dts',13);
 
 // Exploded layer stack. No scrim exists in this component.
 title(248,575,'EXPLODED AXONOMETRIC','PROPORTIONAL SCHEMATIC · LAYER SEPARATION NOT TO SCALE');
 const mat=(z)=>'matrix(.658,.119,-.238,.329,284,'+(795-z)+')';
-const layerSpecs=[['CANVAS',0],['DROP SHADOW',35],['BORDER + GLASS SURFACE',70],['DAY / RANGE MARKS',110],['SLOTS + CONTROLS',150]];
+const layerSpecs=[['CANVAS',0],['SHADOW FOOTPRINT',35],['BORDER + GLASS SURFACE',70],['DAY / RANGE MARKS',110],['SLOTS + CONTROLS',150]];
 for(const [label,z] of layerSpecs){
  const g=mk('g',{transform:mat(z)});const c=z===35?'hs':z===0?'slot':'obj';
  if(z<=70)mk('rect',{x:0,y:0,width:252,height:337,rx:z===0?0:7,class:c,...(z===35?{fill:HAT}:{})},g);
@@ -280,11 +292,23 @@ callout(cx+4,cy+46,544,780,'R1',-1);callout(cx+22,cy+33,718,768,'R5',1);
 lines(755,703,['R5 = 3 (SOURCE)', 'R6 = R1 − B − S6 = 2', 'DASH-DOT: R6 REFERENCE', 'R5 IS NOT CONCENTRIC'],'dt',17);
 
 // Range band — row background joins, endpoint marks remain inset.
-title(1095,669,'RANGE CONSTRUCTION','SCALE 2:1 · START / MIDDLE / END SLOTS');
-const rx=991,ry=713;rr(rx,ry,204,68,12,'well');
-for(let i=0;i<3;i++){rr(rx+i*68,ry,68,68,0,'slot');if(i!==1)rr(rx+i*68+4,ry+4,60,60,10,'hug');slotLabel(rx+i*68,ry,68,68,i===0?'START':i===1?'MIDDLE':'END')}
-dimH(rx,rx+68,ry+90,ry+68,ry+68,'Z1');callout(rx+203,ry+10,1210,700,'R3',1);
-lines(985,840,['BAND FILLS CELLS; ENDPOINT MARKS USE R2.', 'ROW-EDGE BAND CORNERS USE R3.', 'HOVER PREVIEW USES THE SAME GEOMETRY.']);
+title(1095,669,'RANGE PREVIEW AND COMMIT','SCALE 1.5:1 · CHOOSING THE SECOND END · 2026-12-01');
+for(const [i,state] of ['pointer','keyboard','committed'].entries()){
+ const x=985,y=704+57*i,cell=51,mark=45,inset=3;
+ rr(x,y,3*cell,cell,9,state==='committed'?'well':'faint');
+ for(let d=0;d<3;d++)rr(x+d*cell,y,cell,cell,0,'slot');
+ rr(x+inset,y+inset,mark,mark,7.5,'dot');
+ const end=x+2*cell+inset;
+ if(state==='pointer')rr(end,y+inset,mark,mark,7.5,'hug');
+ if(state==='keyboard')rr(end,y+inset,mark,mark,7.5,'env');
+ if(state==='committed')rr(end,y+inset,mark,mark,7.5,'dot');
+ lines(1147,y+16, state==='pointer'
+   ? ['POINTER PREVIEW','LIGHT HOVER FILL']
+   : state==='keyboard'
+     ? ['KEYBOARD PREVIEW','FOCUS RING']
+     : ['COMMITTED RANGE','TWO SOLID MARKS'],'dts',14);
+}
+lines(985,885,['SOLID LEFT MARK: COMMITTED START.'],'dts');
 
 // Trigger sizes — 1:1; no content-dependent widths are dimensioned.
 title(700,812,'TRIGGER SIZE FAMILY','SCALE 1:1 · XS / SM / MD · BOXED GEOMETRY');
@@ -295,14 +319,16 @@ lines(532,1020,['PLAIN: HUG WIDTH · B = 0 · S8 = 0 · S9 = 6'],'dts');
 
 // Compact sources, viewport schematic and traceability text.
 // A cropped week keeps the trigger width comparable across the two panel widths.
-tx(50,946,'WEEK-NUMBER COLUMN','vt');tx(286,946,'STANDALONE · TWO MONTHS','vt');
-for(const [x,columns] of [[50,7],[155,8]]){
- const k=.34,cell=34*k,w=(14+34*columns)*k,y=957;
- rr(x,y,252*k,30*k,2,'slot');rr(x,y+15,w,32,2,'obj');
- for(let i=0;i<columns;i++)rr(x+7*k+i*cell,y+22,cell,cell,0,columns===8&&i===0?'hug':'slot');
- tx(x,y+60,columns===7?'7 DAYS · W = 252':'WEEK + 7 · W = 286','dts');
+tx(50,946,'CONSTRAINED WEEK · 280 PX','vt');tx(286,946,'STANDALONE · TWO MONTHS','vt');
+for(const [x,weeks] of [[50,false],[155,true]]){
+ const k=.34,w=248*k,y=963,dayW=(weeks?200:234)/7,dayH=weeks?34:234/7,week=weeks?34:0;
+ rr(x,y,w,25,2,'obj');
+ if(weeks)rr(x+7*k,y+7,week*k,dayH*k,0,'hug');
+ for(let day=0;day<7;day++)rr(x+(7+week+day*dayW)*k,y+7,dayW*k,dayH*k,0,'slot');
+ tx(x,1002,weeks?'WITH WEEK NOS.':'NO WEEK NOS.','dts');
+ tx(x,1016,weeks?'≈28.57 × 34':'≈33.43 × 33.44','dts');
 }
-tx(50,1031,'WT = 252 · PANEL CROP 0.34:1','dts');
+tx(50,1031,'W = 248 · 0.34:1 · 2026-12-01','dts');
 for(const [x,stacked] of [[286,true],[385,false]]){
  for(let i=0;i<2;i++){
    const mx=x+(stacked?0:41*i),my=957+(stacked?23*i:0);
@@ -324,19 +350,21 @@ yy=table(xx,yy,'SPACING',[
  ['S1','calendar side / top','6'],['S2','calendar bottom','12'],['S3','caption → grid','12'],
  ['S4','before each week','3'],['S5','day-mark inset','2'],['S6','footer inset','4'],['S7','anchor gap','6'],
  ['S8','field pad-x','8 / 12 / 12 (xs / sm / md)'],['S9','field value → icon','8 (plain: 6)'],
- ['S10','picker columns gap','4'],['S11','column pad-x / gap','2 / 2'],['S12','column fade / pad-y','28 / 28'],
+ ['S10','picker / caption gap','4 · columns or month and year'],['S11','column pad-x / gap','2 / 2'],['S12','column fade / pad-y','28 / 28'],
  ['S13','action pad-x','10 (leading-icon side: 8)']
 ]);
 yy=table(xx,yy,'SIZE / DERIVED GEOMETRY',[
- ['WT','boxed trigger','min(parent width, 7·Z1 + 2·S1 + 2·B)'],['W','popup width','min(MW, WG + 2·S1 + 2·B)'],['WG','grid width','7·Z1 = 238; with week numbers: 8·Z1 = 272'],
- ['Z1','day cell / caption','34'],['Z2','visible day mark','Z1 − 2·S5 = 30'],['Z3','nav button','30'],
- ['H1','header region','S1 + Z1 + S3 = 52'],['H2','grid region','H4 + N·(S4+Z1) = 238 shown'],
+ ['WT','boxed trigger','min(parent width, 7·Z1 + 2·S1 + 2·B)'],['W','popup width','min(MW, WG + 2·S1 + 2·B)'],['WG','natural grid width','7·Z1 = 238; with week numbers: 8·Z1 = 272'],
+ ['Z1','nominal day / caption','34; day can shrink under width cap'],['Z2','nominal day mark','Z1 − 2·S5 = 30; inset from used cell'],['Z3','nav button','30'],
+ ['H1','header region','S1 + Z1 + S3 = 52'],['H2','grid region','H4 + N·S4 + Σ used week heights'],
  ['H3','action strip','B + 2·S6 + H5 = 33 with actions; else 0'],['H4','weekday line','16 (used ≈15.98); 0 with hideWeekdays'],
  ['HC','calendar status footer','S2 + caller content height; else 0'],
  ['H5','footer action','24'],['H6','panel height','2·B+H1+H2+HC+S2+H3 = 337 shown'],
- ['H7','caption / picker row','28 / 28'],['H8','trigger height','24 / 30 / 34 (xs / sm / md)'],
+ ['H7 / HD','caption control height','28 toggle / picker; 32 native'],['H8','trigger height','24 / 30 / 34 (xs / sm / md)'],
  ['I1','field / control icons','14 / 14 / 16; nav, caption and footer: 14'],['N','week rows','4–6; fixedWeeks: 6'],
- ['T1/T2/T3','nav / day / footer hit','40² / Z1² / max(HUG,40) × 40']
+ ['T1/T2/T3','nav / day / footer hit','40² / used cell box / max(HUG,40) × 40'],
+ ['D1','used day cell, 320 vw','34 × 34 either way · 2026-12-01'],
+ ['D2','used day cell, 280 vw','≈33.43 × 33.44; week nos. ≈28.57 × 34']
 ]);
 yy=table(xx,yy,'RADII',[
  ['R1','panel','7'],['R2','day mark / picker row','R3 − 1 = 5'],['R3','cell / nav / caption','6'],
@@ -351,7 +379,7 @@ yy=table(xx,yy,'VIEWPORT / KEEP-OUT',[
  ['MH','panel max-height','available height; else 100dvh−2·V2']
 ]);
 // Store accessible provenance without external assets or network dependencies.
-window.drawingAudit={width:252,cell:34,mark:30,panelForRows:n=>115+37*n,tableBottom:yy-29,sourceDate:'2026-11-14',revision:'E',reservedDocsLink:{x:1500,y:990,width:150,height:45}};
+window.drawingAudit={width:252,cell:34,mark:30,panelForRows:n=>115+37*n,tableBottom:yy-29,sourceDate:'2026-11-14',specimenDate:'2026-12-01',revision:'G',reservedDocsLink:{x:1500,y:990,width:150,height:45}};
 })();
 </script>
 </body></html>

@@ -18,10 +18,16 @@ description: A destructive action button with deliberate confirmation feedback.
 | `announce` | `"Press again to confirm"` | Screen-reader announcement when the button arms. |
 | `labelEffect` | `"swap"` | How the label animates when the button arms and disarms. `"characters"` morphs shared letters between text labels; JSX labels always swap. The glyph swaps either way. |
 
-A destructive confirmation button. The first press arms it and a later press calls `onDelete`.
-When using Enter, release the key and press it again to confirm.
-Presses within 350ms of arming are ignored so a double-click cannot confirm. Escape, blur, and
-`resetAfter` disarm it; the timeout defaults to 3000ms, and `resetAfter={0}` disables the timeout.
+A destructive confirmation button. Pressing the idle button requests arming and starts a
+350ms guard that ignores repeat presses. After the guard, an armed button calls `onDelete`
+on the next press. When using Enter, release the key and press it again to confirm.
+
+`defaultArmed={true}` and parent-driven changes to `armed` can enter the armed state directly.
+These paths start the reset timeout. They can accept the first press as confirmation when
+there is no active guard from an earlier idle press.
+
+Escape, blur, and `resetAfter` request disarming. The timeout defaults to 3000ms after the
+button enters its armed state. Use `resetAfter={0}` to disable the timeout.
 Parent renders and a new inline `onArmedChange` callback do not restart that timeout. When
 it expires, the latest callback receives `false`.
 

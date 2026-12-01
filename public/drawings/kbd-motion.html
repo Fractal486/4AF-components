@@ -136,9 +136,9 @@ kit.scene('drawing', {
     const G=z=>{const g=mk('g',{transform:'matrix('+[ia,ib,ic,id,TX,TY-z].join(',')+')'});g.style.setProperty('--u',1/Math.sqrt(ia*id-ib*ic));return g};
     at(5.7,.03,.65);rr(-3,-3,106,22,0,'ph',G(0));
     noreg=1;this.morph=[];const mg=(z,a)=>{const g=mk('g',{});g.style.opacity=0;this.morph.push({g,z,a});return g};
-    let q=mg(55,5.0);rr(0,0,W,H,3,'obj',q);
-    q=mg(110,5.12);rr(0,0,W,H,3,'well',q);
-    q=mg(165,5.24);xbox(4,2.5,11,11,q);rr(17,2,79,12,0,'slot',q);
+    let q=mg(55,5.3);rr(0,0,W,H,3,'obj',q);
+    q=mg(110,5.46);rr(0,0,W,H,3,'well',q);
+    q=mg(165,5.38);xbox(4,2.5,11,11,q);rr(17,2,79,12,0,'slot',q);
     noreg=0;this.flat=[k,0,0,k,PX,PY];this.iso=[ia,ib,ic,id,TX,TY];
     at(6.7,.02,.5);[[0,-3,19,'PARENT FLOW'],[55,0,13,'ROUNDED BOX'],[110,0,13,'TRANSLUCENT FILL'],[165,4,13.5,'GLYPH / LABEL']].forEach(([z,x,y,l])=>{const p=P(x,y,z);line(226,p[1],p[0],p[1],'lead');tx(215,p[1]+4,l,'dts',{'text-anchor':'end'})});
     at(7.1,.02,.5);title(365,815,'EXPLODED · PAINT ANATOMY','PROPORTIONAL AXONOMETRIC · SCHEMATIC LIFT Z1');
@@ -168,7 +168,7 @@ kit.scene('drawing', {
     lines(615,704,['EXPLICIT SVG SIZE / WIDTH / HEIGHT CLASSES OVERRIDE THE 1em RULE.', 'TEXT + GLYPH USES THE TALLER CHILD; CUSTOM CONTENT CAN GROW H1.']);
     // A group has no perimeter: phantom line is the layout boundary, never a visual border.
     at(8.55,.01,.4);title(900,751,'GROUP / SEQUENCE ANATOMY','SCALE 3:1 IN HEIGHT · SM · ALL CONTENT WIDTHS SCHEMATIC');
-    const gx=650,gy=830;rr(gx-6,gy-6,528,60,0,'ph');
+    const gx=650,gy=830;rr(gx,gy,516,48,0,'ph');
     [[0,96],[108,96],[360,156]].forEach(([x,w])=>{rr(gx+x,gy,w,48,9,'well');rr(gx+x+12,gy+6,w-24,36,0,'slot');slotLabel(gx+x+12,gy+6,w-24,36,'KEY SLOT')});
     rr(gx+216,gy+6,132,36,0,'slot');line(gx+222,gy+3,gx+222,gy+45,'ph');line(gx+342,gy+3,gx+342,gy+45,'ph');slotLabel(gx+222,gy+6,120,36,'SEPARATOR · HUG');
     dimH(gx+96,gx+108,gy-26,gy,gy,'S4',{dy:-9});dimH(gx+204,gx+216,gy-26,gy,gy,'S4',{dy:-9});dimH(gx+348,gx+360,gy-26,gy,gy,'S4',{dy:-9});dimV(gy,gy+48,gx-26,gx,gx,'H3');
@@ -190,7 +190,7 @@ kit.scene('drawing', {
     const c0 = DW_CAM[i], c1 = DW_CAM[i + 1], p = eio(seg(t, c0.t, c1.t));
     const z = Math.exp(lerp(Math.log(c0.z), Math.log(c1.z), p)), cx = lerp(c0.cx, c1.cx, p), cy = lerp(c0.cy, c1.cy, p);
     this.cam.transform = 'translate(' + (960 - cx * z) + 'px,' + (540 - cy * z) + 'px) scale(' + z + ')';
-    this.plan.style.opacity=1-eo(seg(t,5,5.65))*(1-eo(seg(t,8.4,9.1)));
+    this.plan.style.opacity=1-eio(seg(t,5.13,5.30))*(1-eo(seg(t,8.4,9.1)));
     for (const it of this.reg) {
       let v = clamp01((t - it.a) / (it.b - it.a)); v = Math.round(v * 400) / 400;
       if (v === it.last) continue; it.last = v; const s = it.e.style;
@@ -200,14 +200,12 @@ kit.scene('drawing', {
       s.fillOpacity = eo(seg(v, .55, 1));
     }
     const F = this.flat, I = this.iso;
-    this.morph.forEach((m) => {
+    this.morph.forEach((m, j) => {
       const v = eio(seg(t, m.a, m.a + 1.5)), M = F.map((f, n) => lerp(f, I[n], v));
       M[5] -= m.z * v;
-      m.g.style.opacity = eo(seg(t, m.a + 0.05, m.a + 0.5));
-      const progress=eio(seg(t,m.a,m.a+.7));
-      m.strokes=m.strokes||[...m.g.querySelectorAll('.obj,.thin,.hug,.well')];
-      for(const el of m.strokes){el.setAttribute('pathLength','1');el.style.strokeDasharray=progress>=1?'':'1 2';el.style.strokeDashoffset=progress>=1?'':String(1-progress)}
-      const fo = eo(seg(t, m.a + 0.55, m.a + 1.25)); if (fo !== m.fo) { m.fo = fo; m.fills = m.fills || m.g.querySelectorAll('.obj,.well,.hug'); m.fills.forEach(e => { e.style.fillOpacity = fo; }); }
+      // The box and slots transfer intact; the duplicate paint surface resolves after the lift.
+      m.g.style.opacity = j === 1 ? eo(seg(t, m.a + .2, m.a + .55)) : eio(seg(t, 5.02, 5.13));
+      const fo = j === 0 ? 1 : eo(seg(t, m.a + .55, m.a + 1.25)); if (fo !== m.fo) { m.fo = fo; m.fills = m.fills || m.g.querySelectorAll('.obj,.well,.hug'); m.fills.forEach(e => { e.style.fillOpacity = fo; }); }
       m.g.setAttribute('transform', 'matrix(' + M.join(',') + ')');
       m.g.style.setProperty('--u', 1 / Math.sqrt(Math.abs(M[0] * M[3] - M[1] * M[2])));
     });

@@ -180,7 +180,11 @@ at(8.35,.018,.45);{const x=1030,y=175,q=10;mk('path',{d:`M${x},${y+90} V${y+40} 
 at(8.55,.02,.4);{const x=1025,y=385,q=4;rr(x,y,96,96,0,'slot');tick(x,y,q);line(x,y+48,x+96,y+48,'cl');dimH(x,x+96,y-18,y,y,'V1');dimV(y,y+96,x-18,x,x,'V1');title(x+48,y+126,'Detail B · mark','Scale 4:1 · 24 × 24 user units');lines(975,546,['A (4.5, 12.75) → B (10.5, 18.75)','C (20.1, 4.35) · ROUND CAPS / JOINS','DASH: (5, 12) → (19, 12) · K1 STROKE'],'dts',16);}
 // Label and group layout represented by slots only.
 at(8.75,.012,.4);{const x=65,y=675,q=2;rr(x,y,380,40,0,'ph');rr(x,y+4,32,32,8,'obj');rr(x+48,y,332,40,0,'slot');slotLabel(x+48,y,332,40,'LABEL SLOT · HUG');dimH(x+32,x+48,y-18,y+4,y,'S1');dimV(y,y+40,x-16,x,x,'H1',{side:'l'});nb(x+398,y+20,3);title(250,y+72,'Optional label row','Scale 2:1 · width HUG · centered box');
-[0,64,128].forEach((v,i)=>{rr(x,y+130+v,32,32,8,i===0?'well':'obj');if(i===0)tick(x,y+130+v,32/24);rr(x+48,y+126+v,210,40,0,'slot');slotLabel(x+48,y+126+v,210,40,'LABEL SLOT · HUG')});dimV(y+166,y+190,x+285,x+258,x+258,'S2',{side:'r'});nb(x+312,y+166,4);title(245,1002,'Group · shared values','Scale 2:1 · parent may show indeterminate state');}
+[0,64,128].forEach((v,i)=>{rr(x,y+130+v,32,32,8,i===0?'well':'obj');if(i===0){
+ const size=.7*(W-2*B)*q,inset=(W*q-size)/2;
+ rr(x+inset,y+130+v+inset,size,size,0,'slot');
+ tick(x+inset,y+130+v+inset,size/24);
+ }rr(x+48,y+126+v,210,40,0,'slot');slotLabel(x+48,y+126+v,210,40,'LABEL SLOT · HUG')});dimV(y+166,y+190,x+285,x+258,x+258,'S2',{side:'r'});nb(x+312,y+166,4);title(245,1002,'Group · shared values','Scale 2:1 · parent may show indeterminate state');}
 // State strip, styling schematic. No content width dimensions.
 at(8.9,.02,.4);
 ['UNCHECKED','CHECKED','INDETERMINATE','DISABLED','INVALID','INVALID + FOCUS'].forEach((name,i)=>{
@@ -210,7 +214,7 @@ yy=table(1250,yy,'Radius / focus envelope',[
 ['R1','outer radius','4'],['R2','inner radius','R1−B = 2.5'],['R3','focus outer radius','R1+E1 = 8'],['F1','focus ring width','2'],['F2','focus ring offset','2'],['E1','focus outset','F1+F2 = 4 (all sides)'],['SH','ambient shadow','none']]);
 yy=table(1250,yy,'Mark / response',[
 ['V1','SVG viewBox','24 × 24 user units'],['K1','mark stroke','3.5 user units; round'],['K2','rendered stroke','K1·I1 ÷ 24 ≈ 1.33'],['D1','check in','200 ms + 80 ms delay'],['D2','check out','150 ms'],['P1','press scale','0.95 (default renderer)'],['O1','disabled opacity','50%']]);
-at(9,.01,.35);lines(1250,890,['MEASURED /DOCS/CHECKBOX AFTER FONTS + HYDRATION.','16 PX ROOT; 16 × 16 BOX; 8 PX GAP; 20 PX ROW.','THE PLAN SHOWS THE SPECIFIED GEOMETRY.','B′: CHROMIUM DISPLAY SCALE; PAGE DPR ALONE CAN DIFFER.','THE CALLER CONTROLS LABEL WRAPPING AND TARGET OVERRIDES.','REDUCED MOTION: JS ZERO; CSS TOKENS 1 ms.'],'dts',17);
+at(9,.01,.35);lines(1250,890,['/DOCS/CHECKBOX SPECIMEN · 2026-11-14.','16 PX ROOT; 16 × 16 BOX; 8 PX GAP; 20 PX ROW.','THE PLAN SHOWS THE SPECIFIED GEOMETRY.','B′: CHROMIUM DISPLAY SCALE CHECK · 2026-12-01.','PAGE DPR ALONE CAN DIFFER; LABEL WRAP IS CALLER-OWNED.','REDUCED MOTION: JS ZERO; CSS TOKENS 1 ms.'],'dts',17);
 
 at(7.8,0,1.2);rr(20,20,1660,1020,16,'border');
   },

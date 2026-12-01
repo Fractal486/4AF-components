@@ -68,7 +68,7 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
 </head><body><main class="wrap"><header class="tb">
  <div class="big"><div><div class="lbl">UI component · dimensional drawing</div><h1>Collapsible</h1></div><div class="v scope">Disclosure row, height wrapper and content slots.<br>Plain and card anatomy, gap behavior and nested radii.</div></div>
  <div><div class="lbl">Dwg no.</div><div class="v">UI-COLLAPSE-001</div></div>
- <div><div class="lbl">Rev</div><div class="v" id="drawing-revision">D · 2026-12-01</div></div>
+ <div><div class="lbl">Rev</div><div class="v" id="drawing-revision">F · 2026-12-01</div></div>
  <div><div class="lbl">Sheets</div><div class="v">1 of 1</div></div>
  <div><div class="lbl">Units</div><div class="v">CSS px · root 16 px</div></div>
  <div><div class="lbl">Scale</div><div class="v">As noted · do not scale</div></div>
@@ -125,7 +125,7 @@ kit.scene('drawing', {
     const ln=(x1,y1,x2,y2,c='thin',p)=>mk('line',{x1,y1,x2,y2,class:c},p);
     const r=(x,y,w,h,rx,c,l)=>{rr(X(x),Y(y),w,h,rx,c);if(l)slotLabel(X(x),Y(y),w,h,l)};
     at(-.5,0,1.8);r(0,0,W,H,14,'obj');
-    at(.1,.08,.7);r(4,4,440,36,10,'well');
+    at(.1,.08,.7);r(4,4,440,36,10,'ph');
     at(.6,.08,.6);r(16,12,392,20,0,'slot','LABEL SLOT · FLEX');
     at(1.1,.1,.5);chevron(X(416),Y(14),16,16);
     at(1.6,.05,.45);dimH(X(16),X(408),Y(-24),Y(12),Y(12),'FLEX');dimH(X(408),X(416),Y(-24),Y(12),Y(14),'S4',{dx:-3,dy:-14});dimH(X(416),X(432),Y(-24),Y(14),Y(14),'I1',{dx:12});
@@ -135,7 +135,7 @@ kit.scene('drawing', {
     at(3.2,.03,.45);dimH(X(4),X(16),Y(174),Y(144),Y(134),'S2',{dx:-9});dimH(X(16),X(432),Y(174),Y(134),Y(134),'FILL');dimH(X(432),X(444),Y(174),Y(134),Y(144),'S2',{dx:9});
     dimV(Y(40),Y(44),X(474),X(444),X(432),'S5',{side:'r'});dimV(Y(44),Y(134),X(474),X(432),X(432),'C',{side:'r'});dimV(Y(134),Y(144),X(474),X(432),X(444),'S6',{side:'r'});
     at(3.6,.04,.4);rad(X(0),Y(0),14,'tl','R1',18);rad(X(444),Y(4),10,'tr','R2',20);nb(X(28),Y(29),1);nb(X(28),Y(63),2);detailRef(X(6),Y(6),18,'DETAIL A',X(70),Y(-5));
-    for(const [a,b] of [[-8,150],[274,408],[443,456]])ln(X(a),Y(22),X(b),Y(22),'cl');detailRef(X(425),Y(22),16,'DETAIL B',X(380),Y(54));title(874,405,'Plan · card / open','Scale 1:1 · card spacing · C proportional');
+    for(const [a,b] of [[-8,150],[274,408],[443,456]])ln(X(a),Y(22),X(b),Y(22),'cl');detailRef(X(425),Y(22),16,'DETAIL B',X(380),Y(54));title(874,405,'Plan · card / settled open at rest','Scale 1:1 · dashed trigger bounds · C proportional');
     // Template morph groups: the two physical wrappers remain separate in the exploded view.
     const sc=.8,TX=100,TY=710,ia=.94*sc,ib=.17*sc,ic=-.34*sc,id=.47*sc;
     const P=(x,y,z)=>[TX+ia*x+ic*y,TY+ib*x+id*y-z];
@@ -144,35 +144,45 @@ kit.scene('drawing', {
     g=G(34);let sh=rr(-4,-2,W+8,H+8,14,'hs',g);sh.setAttribute('fill',HAT);
     noreg=1;const MG=this.morph=[];const mg=(z,a)=>{const g=mk('g',{});MG.push({g,z,a});return g};
     let q=mg(72,5.05);rr(0,0,W,H,14,'obj',q);
-    q=mg(120,5.15);rr(4,4,440,36,10,'well',q);rr(4,40,440,104,0,'ph',q);
+    q=mg(120,5.15);rr(4,4,440,36,10,'ph',q);rr(4,40,440,104,0,'ph',q);
     q=mg(172,5.25);rr(16,44,416,90,0,'slot',q);rr(16,12,392,20,0,'slot',q);chevron(416,14,16,16,q);
     noreg=0;this.flat=[1,0,0,1,PX,PY];this.iso=[ia,ib,ic,id,TX,TY];
     at(6.4,.03,.4);[[0,0],[W,0],[0,H],[W,H]].forEach(([x,y])=>{const a=P(x,y,34),b=P(x,y,172);ln(...a,...b,'ph')});
-    at(6.7,.05,.4);[[W+12,H,0,'CANVAS','Normal document flow'],[W+4,H-2,34,'SHADOW','Card only · light envelope'],[W,H-14,72,'ROOT','Surface + S1 padding'],[W-4,106,120,'PANEL / TRIGGER','Height wrapper · padding 0'],[W-16,106,172,'CONTENT / SLOTS','Inner padding + fade / blur']].forEach(([x,y,z,l,s])=>{const a=P(x,y,z);ln(a[0],a[1],a[0]+18,a[1],'lead');tx(a[0]+26,a[1]-2,l,'vt',{'text-anchor':'start'});tx(a[0]+26,a[1]+12,s,'dts',{'text-anchor':'start'})});
+    at(6.7,.05,.4);[[W+12,H,0,'CANVAS','Normal document flow'],[W+4,H-2,34,'SHADOW','Card · light shown'],[W,H-14,72,'ROOT','Surface + S1 padding'],[W-4,106,120,'PANEL / TRIGGER','Dashed layout boundaries'],[W-16,106,172,'CONTENT / SLOTS','Inner padding + fade / blur']].forEach(([x,y,z,l,s])=>{const a=P(x,y,z);ln(a[0],a[1],a[0]+18,a[1],'lead');tx(a[0]+26,a[1]-2,l,'vt',{'text-anchor':'start'});tx(a[0]+26,a[1]+12,s,'dts',{'text-anchor':'start'})});
     title(265,850,'Exploded anatomy','Axonometric · vertical separation schematic');
     // Remaining sheet resolves during the final camera pullback.
     at(7.7,0,1.2);rr(20,20,1660,1020,16,'border');
     at(8,.016,.35);notes([[1,'Label flexes; icon stays I1. Start / end / none.'],[2,'Panel is padding-free; inner box owns spacing.'],[3,'Height + margins reflow neighboring content.'],[4,'Closed DOM retained by keepMounted or hiddenUntilFound.'],[5,'Plain has no surface. Card adds shadow, no border.'],[6,'Custom icon slot does not rotate automatically.'],[0,'W, content height and parent gap are caller-owned.'],[0,'Demo adds G and overrides content top to zero.']]);
     // Shadow envelope, a geometrical bound rather than a blur cutoff.
-    at(8.25,.015,.35);{const sx=90,sy=350,sw=350,sh=100;rr(sx-4,sy-2,sw+8,sh+8,14,'hs').setAttribute('fill',HAT);rr(sx-4,sy-2,sw+8,sh+8,14,'env');rr(sx,sy,sw,sh,14,'obj');dimH(sx-4,sx,sy+sh+25,sy+sh,sy+sh,'E2',{dx:-10});dimV(sy-2,sy,sx+sw+24,sx+sw,sx+sw,'E1',{side:'r'});dimV(sy+sh,sy+sh+6,sx+sw+24,sx+sw,sx+sw,'E3',{side:'r'});slotLabel(sx,sy,sw,sh,'CARD · SHADOW-BORDER');title(265,508,'Shadow envelope','Schematic footprint · light token · see table');}
+    at(8.25,.015,.35);{const sx=90,sy=350,sw=350,sh=100;rr(sx-4,sy-2,sw+8,sh+8,14,'hs').setAttribute('fill',HAT);rr(sx-4,sy-2,sw+8,sh+8,14,'env');rr(sx,sy,sw,sh,14,'obj');dimH(sx-4,sx,sy+sh+25,sy+sh,sy+sh,'E2',{dx:-10});dimV(sy-2,sy,sx+sw+24,sx+sw,sx+sw,'E1',{side:'r'});dimV(sy+sh,sy+sh+6,sx+sw+24,sx+sw,sx+sw,'E3',{side:'r'});slotLabel(sx,sy,sw,sh,'CARD · SHADOW-BORDER');title(265,508,'Shadow envelope','Light footprint shown · dark ring extends 1 px per side');}
     // Plain counterpart; baseline aligns with prose because padding is cancelled by margin.
     at(8.4,.013,.35);{const x=660,y=480;rr(x-8,y,448,32,6,'ph');rr(x,y+6,408,20,0,'slot');slotLabel(x,y+6,408,20,'LABEL SLOT · FLEX');chevron(x+416,y+8,16,16);rr(x,y+40,448,68,0,'slot');slotLabel(x,y+40,448,68,'CONTENT SLOT · FILL');ln(x,y-18,x,y+122,'cl');dimH(x-8,x,y-24,y,y,'S7',{dx:-10});dimV(y,y+32,x-36,x-8,x-8,'H4',{side:'l'});dimV(y+32,y+40,x+474,x+448,x+448,'S9',{side:'r'});title(874,625,'Plain · default variant','Scale 1:1 · shown open; initially closed');nb(x+425,y+55,5);}
     // Concentric corner detail.
-    at(8.6,.02,.35);{const cx=710,cy=875,sc=5;mk('path',{d:`M${cx},${cy-150} V${cy-70} A70,70 0 0 0 ${cx+70},${cy} H${cx+180}`,class:'thin'});mk('path',{d:`M${cx+20},${cy-150} V${cy-70} A50,50 0 0 0 ${cx+70},${cy-20} H${cx+180}`,class:'thin'});ln(cx+62,cy-70,cx+78,cy-70,'cl');ln(cx+70,cy-78,cx+70,cy-62,'cl');dimH(cx,cx+20,cy-165,cy-150,cy-150,'S1');callout(cx+5.33,cy-43.21,cx-18,cy-56,'R1',-1);callout(cx+48.87,cy-24.68,cx+82,cy-46,'R2',1);tx(cx,cy+26,'R2 = R1 − S1 = 10','dt');title(cx+90,cy+58,'Detail A · concentric corner','Scale 5:1 · B = 0 · shadow is not a border');}
+    at(8.6,.02,.35);{
+      const x=710,y=755,r1=70,r2=50,pad=20,c=x+r1,d=y+r1;
+      mk('path',{d:`M${x},${y+150} V${d} A${r1},${r1} 0 0 1 ${c},${y} H${x+180}`,class:'thin'});
+      mk('path',{d:`M${x+pad},${y+150} V${d} A${r2},${r2} 0 0 1 ${c},${y+pad} H${x+180}`,class:'ph'});
+      ln(c-8,d,c+8,d,'cl');ln(c,d-8,c,d+8,'cl');
+      dimH(x,x+pad,y+165,y+150,y+150,'S1');
+      callout(c-r1*Math.SQRT1_2,d-r1*Math.SQRT1_2,x-20,y+4,'R1',-1);
+      callout(c-r2*Math.SQRT1_2,d-r2*Math.SQRT1_2,c+24,y+59,'R2',1);
+      tx(c+27,y+124,'R2 = R1 − S1 = 10','dt');
+      title(x+90,y+209,'Detail A · upper-left corner','Scale 5:1 · B = 0 · dashed trigger bounds');
+    }
     // Trigger icon alternatives and measured padding.
-    at(8.65,.015,.35);{const x=940,y=710;rr(x,y,208,72,20,'well');chevron(x+152,y+20,32,32,undefined,false);rr(x+24,y+16,112,40,0,'slot');slotLabel(x+24,y+16,112,40,'LABEL · FLEX');dimV(y,y+72,x-18,x,x,'H1',{side:'l'});dimH(x,x+24,y+90,y+72,y+56,'S2',{dx:-7});dimH(x+152,x+184,y+90,y+52,y+52,'I1');title(x+104,y+126,'Detail B · trigger','Scale 2:1 · 90° default chevron rotation');tx(x,870,'START · I1 + S4 + FLEX','dts');tx(x,886,'END · FLEX + S4 + I1 (DEFAULT)','dts');tx(x,902,'NONE · CALLER ARRANGES CHILDREN','dts');tx(x,918,'CUSTOM ICON · CALLER SETS ROTATION','dts');nb(x+208,y-14,6);}
+    at(8.65,.015,.35);{const x=940,y=710;rr(x,y,208,72,20,'ph');chevron(x+152,y+20,32,32,undefined,false);rr(x+24,y+16,112,40,0,'slot');slotLabel(x+24,y+16,112,40,'LABEL · FLEX');dimV(y,y+72,x-18,x,x,'H1',{side:'l'});dimH(x,x+24,y+90,y+72,y+56,'S2',{dx:-7});dimH(x+152,x+184,y+90,y+52,y+52,'I1');title(x+104,y+126,'Detail B · trigger','Scale 2:1 · dashed trigger bounds · 90° chevron rotation');tx(x,870,'START · I1 + S4 + FLEX','dts');tx(x,886,'END · FLEX + S4 + I1 (DEFAULT)','dts');tx(x,902,'NONE · CALLER ARRANGES CHILDREN','dts');tx(x,918,'CUSTOM ICON · CALLER SETS ROTATION','dts');nb(x+208,y-14,6);}
     // Tables use separate default and sample quantities; no content width assertions.
     at(8.35,.001,.25);let yy=table(1220,72,'Spacing · card defaults',[
       ['S1','root pad','4'],['S2','trigger / body x','12'],['S3','trigger y','8'],['S4','label ↔ icon','8'],['S5','body top','4'],['S6','body bottom','10'],['S7','plain x / −margin','8 / −8'],['S8','plain trigger y','6'],['S9','plain body top','8'],['G','parent row gap','Caller-defined; demo 4 / 8']]);
     yy=table(1220,yy,'Size / radius',[
       ['W','root width','Caller-defined; demo 448'],['I1','icon box','16'],['L1','single-line text','≈20 (13 × 1.5385)'],['H1','card trigger','2·S3 + max(L1,I1) ≈36'],['H2','card panel','S5 + C + S6 = C+14'],['H3','card root','2·S1 + H1 + H2'],['H4','plain trigger','2·S8 + max(L1,I1) ≈32'],['C','content extent','Content-sized (HUG)'],['B','physical border','0'],['R1','card radius','14'],['R2','card trigger','R1−S1 = 10'],['R3','plain trigger','6']]);
-    yy=table(1220,yy,'Shadow · light envelope · offset / blur / spread',[
-      ['SH0','Ring','0 / 0 / 1 · Y / BL / SP'],['SH1','Lift','1 / 2 / −1'],['SH2','Ambient','2 / 4 / 0'],['E1','top bound','max(BL+SP−Y) = 2'],['E2','side bound','max(BL+SP) = 4'],['E3','bottom bound','max(BL+SP+Y) = 6']]);
+    yy=table(1220,yy,'Card shadow · light / dark',[
+      ['SH0','Ring · both','0 / 0 / 1 · Y / BL / SP'],['SH1','Lift · light','1 / 2 / −1'],['SH2','Ambient · light','2 / 4 / 0'],['E1','top · light / dark','max(BL+SP−Y) = 2 / 1'],['E2','side · light / dark','max(BL+SP) = 4 / 1'],['E3','bottom · light / dark','max(BL+SP+Y) = 6 / 1']]);
     yy=table(1220,yy,'Motion / state',[
       ['D1','hover duration','fast = 150 ms'],['D2','panel / icon / fade','base = 200 ms'],['F1','enter / exit blur','3 → 0 in / 0 → 2 out'],['A1','chevron angle','closed 0° / open 90°']]);
     at(8.7,.015,.35);tx(60,888,'HEIGHT / GAP CONTRACT','vt');tx(60,914,'OPEN: h = measured → auto; overflow visible once settled.','dts');tx(60,934,'CLOSE: h → 0; margin start OR end → −G in a flex column.','dts');tx(60,954,'Inner opacity → 0%; blur → F1. Grid gap is not compensated.','dts');tx(60,974,'Reduced motion: D1 and D2 → 1 ms; layout still reaches zero.','dts');nb(570,934,3);
     at(8.9,.005,.3);tx(60,1010,'SOURCE: COLLAPSIBLE.TSX + VARIANTS · GLOBAL TOKENS · LIVE DEMO MEASURED','dts');tx(1040,1010,'UI-COLLAPSE-001 · REV '+document.getElementById('drawing-revision').textContent.split(' · ')[0],'dts');
-    at(8.7,.02,.35);{const x=1280,y=878;rr(x,y,300,44,14,'obj');rr(x+4,y+4,292,36,10,'well');rr(x+16,y+12,244,20,0,'slot');slotLabel(x+16,y+12,244,20,'LABEL SLOT · FLEX');chevron(x+268,y+14,16,16,undefined,false);dimV(y,y+44,x-24,x,x,'2·S1+H1',{side:'l'});nb(x+312,y+20,4);title(x+150,y+74,'Closed · card','Scale 1:1 · panel absent from layout');}
+    at(8.7,.02,.35);{const x=1280,y=878;rr(x,y,300,44,14,'obj');rr(x+4,y+4,292,36,10,'ph');rr(x+16,y+12,244,20,0,'slot');slotLabel(x+16,y+12,244,20,'LABEL SLOT · FLEX');chevron(x+268,y+14,16,16,undefined,false);dimV(y,y+44,x-24,x,x,'2·S1+H1',{side:'l'});nb(x+312,y+20,4);title(x+150,y+74,'Closed · card','Scale 1:1 · panel absent from layout');}
   },
   render(t) {
     t = t / 0.85;

@@ -78,7 +78,7 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
 <header class="tb">
  <div class="big"><div><div class="lbl">UI component · dimensional drawing</div><h1>Context menu</h1></div><div class="v scope">Pointer anchor, shared menu rows, touch hold and portal layers.<br>Target geometry and content widths belong to the caller.</div></div>
  <div><div class="lbl">Dwg no.</div><div class="v">UI-CONTEXT-001</div></div>
- <div><div class="lbl">Rev</div><div class="v">D · 2026-12-01</div></div>
+ <div><div class="lbl">Rev</div><div class="v">F · 2026-12-01</div></div>
  <div><div class="lbl">Sheets</div><div class="v">1 of 1</div></div>
  <div><div class="lbl">Units</div><div class="v">CSS px · root 16 px</div></div>
  <div><div class="lbl">Scale</div><div class="v">As noted · do not scale</div></div>
@@ -156,7 +156,7 @@ function indicatorOffRows(x,y,w){
     rr(left,y,w,28,3,'thin');
     rr(statusX,y+7,icon,icon,0,'slot');gl('loader',statusX,y+7,icon);
     rr(labelX,y+6,labelW,16,0,'slot');
-    slotLabel(labelX,y+6,labelW,16,'LABEL · FLEX');
+    slotLabel(labelX,y+6,labelW,16,'LABEL LANE');
   }
 }
 const LEADS={active:'copy',check:'bell',radio:'pencil',sub:'folder',action:'loader',item:'trash'};
@@ -164,7 +164,7 @@ function row(x,y,w,kind='item',labels=true,p,slotsOnly=false){
  const old=sv;if(p)sv=p;
  if(!slotsOnly)rr(x,y,w,28,3,kind==='active'?'hug':'thin');
  gl(LEADS[kind]||'copy',x+10,y+7,14);rr(x+32,y+6,w-68,16,0,'slot');
- if(labels)slotLabel(x+32,y+6,w-68,16,'LABEL · FLEX');
+ if(labels)slotLabel(x+32,y+6,w-68,16,'LABEL LANE');
  if(kind==='check'||kind==='radio')gl('check',x+w-24,y+7,14);
  else if(kind==='sub')gl('right',x+w-24,y+7,14);
  else if(kind==='item'){rr(x+w-32,y+7,22,14,2,'hug')}
@@ -204,8 +204,8 @@ at(3.5,.01,.5);dimH(620,844,92,118,190,'W');dimV(190,405,532,620,620,'H = HUG');
 dimV(195,223,578,625,625,'H2');dimV(223,251,578,625,625,'H1');dimV(307,316,578,625,625,'H3');
 dimV(190,195,875,844,839,'B+S1',{side:'r'});dimV(223,229,875,839,829,'S3',{side:'r'});dimV(229,245,908,829,829,'L1',{side:'r'});dimV(245,251,875,829,839,'S3',{side:'r'});
 dimH(620,625,440,405,400,'B+S1',{dx:-23,dy:14});dimH(625,839,440,400,400,'WR = W − 2·(B+S1)');dimH(839,844,440,400,405,'S1+B',{dx:24,dy:14});
-rad(844,190,7,'tr','R1',27);detailRef(628,398,14,'DETAIL C',682,483);detailRef(686,254,21,'DETAIL A',603,289);nb(855,366,3);nb(855,280,4);
-at(4.05,.035,.4);lines(586,508,['H = 2·(B+S1) + N·H1 + G·H2 + K·H3', 'SCHEMATIC: N=6, G=1, K=1 → H=215', 'W=224 DRAWN FOR LEGIBILITY; NOT A WIDTH CONTRACT.'],'dt',17);
+rad(844,190,7,'tr','R1',27);detailRef(628,398,14,'DETAIL C',682,483);detailRef(822,265,11,'DETAIL A',897,274);nb(855,366,3);nb(855,280,4);
+at(4.05,.035,.4);lines(586,508,['H = 2·(B+S1) + N·H1 + G·H2 + K·H3', 'SCHEMATIC: N=6, G=1, K=1 → H=215', 'W=224 DRAWN FOR LEGIBILITY; NOT A WIDTH CONTRACT.', 'BROWSER RECORD · 2026-11-14: 224 × 344.83; ROW ≈ 27.98.'],'dt',17);
 section('submenu');at(8.5,.008,.4);
 title(1100,58,'SUBMENU PLACEMENT','SCHEMATIC · RIGHT / START');rr(968,110,90,88,7,'well');row(973,138,80,'sub',false);rr(1061,134,144,94,7,'obj');
 for(let i=0;i<3;i++)row(1066,139+i*28,134,'check',false);
@@ -250,7 +250,7 @@ lines(955,565,[
 section('exploded');at(7.0,.03,.45);
 title(285,603,'EXPLODED AXONOMETRIC','PROPORTIONAL SCHEMATIC · LAYER SEPARATION NOT TO SCALE');
 const iso=[.752,.136,-.272,.376,315,835];
-const layers=[['CANVAS',0],['SHADOW',35],['BORDER + GLASS',75],['SCROLL / HIGHLIGHT',115],['SLOTS + STATUS',155]];
+const layers=[['CANVAS',0],['SHADOW FOOTPRINT',35],['BORDER + GLASS',75],['SCROLL / HIGHLIGHT',115],['SLOTS + STATUS',155]];
 for(const [label,z] of layers){
  const g=mk('g',{'data-layer':z,transform:'matrix('+[...iso.slice(0,5),iso[5]-z].join(',')+')'});
  if(z===0)mk('rect',{x:0,y:0,width:224,height:215,class:'slot'},g);
@@ -270,12 +270,17 @@ at(7.12,.015,.45);for(const [label,z] of layers){
 }
 at(8.7,.03,.4);lines(76,954,['PORTAL → POSITIONER → POPUP → SCROLL VIEWPORT.', 'LAYER ORDER IS STRUCTURAL; NO SCRIM IS INSERTED.']);
 section('row-detail');at(8.25,.006,.4);
-title(879,622,'DETAIL A · ROW ANATOMY','SCALE 2:1 · SINGLE LINE BASELINE · DEFAULT CHECK TRAIL');
-const rx=618,ry=681;rr(rx,ry,548,56,6,'obj');gl('copy',rx+20,ry+14,28);rr(rx+64,ry+12,394,32,0,'slot');slotLabel(rx+64,ry+12,394,32,'LABEL SLOT · FLEX · WRAPS');gl('check',rx+500,ry+14,28);
-dimH(rx,rx+20,656,ry,ry+14,'S2',{dx:-8});dimH(rx+20,rx+48,656,ry+14,ry+14,'I1',{dy:-13});dimH(rx+48,rx+64,656,ry+14,ry+12,'S4',{dx:9});dimH(rx+500,rx+528,656,ry+14,ry+14,'I1');dimV(ry,ry+56,1196,rx+548,rx+548,'H1');
+title(879,622,'DETAIL A · ROW ANATOMY','SCALE 2:1 · 214 PX RADIO ROW · 2026-12-01');
+const rx=618,ry=681,rw=428,textX=rx+20,textW=61.25,marginW=282.75,checkX=rx+rw-48;
+rr(rx,ry,rw,56,6,'obj');rr(textX,ry+12,textW+marginW,32,0,'slot');
+rr(textX,ry+12,textW,32,0,'thin');slotLabel(textX,ry+12,textW,32,'TEXT');
+slotLabel(textX+textW,ry+12,marginW,32,'CHECK’S AUTO MARGIN');
+gl('check',checkX,ry+14,28);
+dimH(rx,textX,656,ry,ry+12,'S2',{dx:-8});dimH(checkX-16,checkX,656,ry+12,ry+14,'S4',{dx:-11});
+dimH(checkX,checkX+28,656,ry+14,ry+14,'I1',{dx:7});dimV(ry,ry+56,1072,rx+rw,rx+rw,'H1',{side:'r'});
 lines(618,755,[
- 'H1 = 2·S3 + MAX(L1,I1) = 28; LABELS WRAP AND SHORTCUTS HUG.',
- 'DEFAULT CHECK TRAIL AND INDICATOR-OFF STATUS SLOTS USE I1 FOR PENDING / ERROR.'
+ 'AVAILABLE LANE: 172 PX. TEXT HUGS 30.63 PX; AUTO MARGIN USES 141.38 PX.',
+ 'INDICATOR-OFF STATUS SLOTS USE I1 FOR PENDING / ERROR.'
 ]);
 indicatorOffRows(618,798,265);
 section('corner');at(8.45,.006,.4);
@@ -296,9 +301,9 @@ yy=table(xx,yy,'SIZE / CONTENT GEOMETRY',[
 yy=table(xx,yy,'RADII / MATERIAL',[
  ['R1','panel radius','7'],['R2','row radius','3 (source)'],['R3','concentric reference','R1 − B − S1 = 2 (not source)'],['F1','glass backdrop blur','12']]);
 yy=table(xx,yy,'SHADOW · LIFT / AMBIENT',[
- ['Key','Y / BL / SP','Offset / blur / spread'],['SH1','Lift','8 / 16 / −6'],['SH2','Ambient','16 / 32 / −8'],['E1','nominal top','max(BL+SP−Y) = 8'],['E2','nominal side','max(BL+SP) = 24'],['E3','nominal bottom','max(BL+SP+Y) = 40']]);
+ ['Key','Y / BL / SP','Offset / blur / spread'],['SH1','Light lift','8 / 16 / −6 · 10%'],['SH2','Light ambient','16 / 32 / −8 · 12%'],['SH3','Dark drop','16 / 32 / −12 · 70%'],['E1','nominal top','Light 8 / dark 4 · max(BL+SP−Y)'],['E2','nominal side','Light 24 / dark 20 · max(BL+SP)'],['E3','nominal bottom','Light 40 / dark 36 · max(BL+SP+Y)']]);
 yy=table(xx,yy,'PLACEMENT / HOLD',[
  ['V1','collision padding','8'],['AW','available width','positioner; fallback 100vw−16'],['M1','minimum width','min(200,AW)'],['M2','maximum width','min(320,AW)'],['MH','maximum height','available height'],['Q','held target scale','0.98; reduced motion: 1'],['D1/D2','feedback / open delay','120 ms / 500 ms'],['D3','hold cancellation','>10px on either axis']]);
-window.drawingAudit={component:'context-menu',revision:'D',sourceDate:'2026-11-14',tableBottom:yy-30,rowNominal:28,panelFormula:'2*(B+S1)+N*H1+G*H2+K*H3',measured:{panelWidth:224,panelHeight:344.828125,rowHeight:27.984375},reservedDocsLink:{x:1500,y:990,width:150,height:45}};
+window.drawingAudit={component:'context-menu',revision:'F',sourceDate:'2026-11-14',tableBottom:yy-30,rowNominal:28,panelFormula:'2*(B+S1)+N*H1+G*H2+K*H3',measured:{date:'2026-11-14',panelWidth:224,panelHeight:344.828125,rowHeight:27.984375},reservedDocsLink:{x:1500,y:990,width:150,height:45}};
 
 })();</script></body></html>

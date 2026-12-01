@@ -121,7 +121,7 @@ kit.scene('switch', {
 function line(x1,y1,x2,y2,c='thin',p){return mk('line',{x1,y1,x2,y2,class:c},p)}
 function lines(x,y,items,c='dts',step=15){items.forEach((s,i)=>tx(x,y+i*step,s,c))}
 table=function(x,y,ttl,rows){const ws=[43,125,212],rh=16;tx(x,y-9,ttl,'vt');[['Code','Variable','Value / formula']].concat(rows).forEach((r,i)=>{let xx=x;r.forEach((c,j)=>{rr(xx,y+i*rh,ws[j],rh,0,'thin');tx(xx+6,y+i*rh+11.5,c,i?'tc':'th');xx+=ws[j]})});return y+(rows.length+1)*rh+29};
-this.morph=[];function lift(z,a,I,F){noreg=1;const g=mk('g',{});noreg=0;g.style.opacity=0;SCENES.switch.morph.push({g,z,a});SCENES.switch.iso=I;SCENES.switch.flat=F;return g;}
+this.morph=[];function lift(z,a,I,F,handoff){noreg=1;const g=mk('g',{});noreg=0;g.style.opacity=0;SCENES.switch.morph.push({g,z,a,handoff});SCENES.switch.iso=I;SCENES.switch.flat=F;return g;}
 // Canonical geometry shared by the static sheet and pure-time motion scene.
 // Source: switch.tsx, switch.variants.ts, switch-drag.ts, switch-state.ts; globals.css.
 const W=36,H=20,k=10,PX=690,PY=175,X=v=>PX+v*k,Y=v=>PY+v*k;
@@ -129,6 +129,7 @@ const r=(x,y,w,h,rx,c,l)=>{rr(X(x),Y(y),w*k,h*k,rx*k,c);if(l)slotLabel(X(x),Y(y)
 this.plan=sv=mk('g',{},svg);
 at(-.25,.04,1);r(0,0,W,H,10,'well');
 at(.5,.06,.7);r(2,2,16,16,8,'obj');
+this.planAnnotations=sv=mk('g',{},this.plan);
 at(1,.03,.5);dimH(X(2),X(18),Y(23),Y(18),Y(18),'Z1');dimV(Y(0),Y(2),X(-3),X(0),X(2),'S1',{side:'l'});
 at(1.6,.02,.5);line(X(-3),Y(10),X(39),Y(10),'cl');line(X(10),Y(-3),X(10),Y(23),'cl');
 at(2.25,.025,.5);r(18,2,16,16,8,'ph');dimH(X(10),X(26),Y(-4),Y(2),Y(2),'S2 · TRAVEL');dimH(X(0),X(36),Y(-8),Y(0),Y(0),'W');dimV(Y(0),Y(20),X(41),X(36),X(36),'H1');
@@ -177,13 +178,43 @@ dimH(onX,onX+24,DY-18,DY,DY,'S5');
 dimH(onX+24,onX+64,DY-18,null,DY,'I1');
 title(onX+72,DY+107,'On mark','Scale 4:1');
 
-const LX=960;rr(LX,DY,144,80,40,'well');rr(LX+72,DY+8,64,64,32,'obj');rr(LX+80,DY+16,48,48,0,'slot');{const g=mk('g',{transform:'translate('+(LX+80)+','+(DY+16)+') scale(2)'});classicLoader(g);}dimH(LX+80,LX+128,DY-18,DY+16,DY+16,'I3');nb(LX+160,DY+40,4);title(LX+72,DY+107,'Pending loader slot','Scale 4:1 · shows after D2');
+const pendingX=950,slowX=1123;
+title((pendingX+slowX+144)/2,DY-52,'Saving · off → on','Scale 4:1 · one pending operation');
+nb(slowX+98,DY-53,4);
+for(const x of [pendingX,slowX]){
+  rr(x,DY,144,80,40,'dot');
+  rr(x+72,DY+8,64,64,32,'obj');
+}
+mk('line',{x1:pendingX+149,y1:DY+40,x2:slowX-5,y2:DY+40,class:'dl','marker-end':A});
+rr(slowX+80,DY+16,48,48,0,'slot');
+const loaderGroup=mk('g',{transform:`translate(${slowX+80},${DY+16}) scale(2)`});
+classicLoader(loaderGroup);
+dimH(slowX+80,slowX+128,DY-18,DY+16,DY+16,'I3');
+title(pendingX+72,DY+107,'Optimistic on','Immediately · before D2');
+title(slowX+72,DY+107,'Still pending','After D2 · loader appears');
 // Notes and source-grounded tables.
 at(8.0,.009,.4);notes([[1,'The thumb travels between equal end insets.'],[2,'Cap halves retain circular outer edges.'],[3,'Fixed tone removes the unchecked shadow.'],[4,'Pending keeps focus and blocks repeated changes.'],[0,'Exploded spacing is schematic, not CSS z-index.'],[0,'No built-in label; compose with a label slot.'],[0,'Touch minimum and label gap: caller-defined.'],[0,'All widths are geometric; no content widths.']]);
-at(8.35,.002,.35);let ty=table(1240,72,'Size / spacing · root 16px',[['W','track-width','36'],['H1','track-height','20'],['Z1','thumb-size','16'],['S1','edge-inset','(H1−Z1)÷2 = 2'],['S2','thumb-travel','W−Z1−2·S1 = 16'],['S3','hover-extension','1.5'],['S4','press-extension','3.5'],['S5','mark-inset','6'],['C1','cap-half-width','Z1÷2 = 8'],['I1','on-mark-box','10'],['I2','off-mark-box','8; border 1'],['I3','loader-box','12'],['T1','Track hit area','36 × 20; label adds area'],['S6','label-gap','Caller-defined']]);
+at(8.35,.002,.35);let ty=table(1240,42,'Size / spacing · root 16px',[['W','track-width','36'],['H1','track-height','20'],['Z1','thumb-size','16'],['S1','edge-inset','(H1−Z1)÷2 = 2'],['S2','thumb-travel','W−Z1−2·S1 = 16'],['S3','hover-extension','1.5'],['S4','press-extension','3.5'],['S5','mark-inset','6'],['C1','cap-half-width','Z1÷2 = 8'],['I1','on-mark-box','10'],['I2','off-mark-box','8; border 1'],['I3','loader-box','12'],['T1','Track hit area','36 × 20; label adds area'],['S6','label-gap','Caller-defined']]);
 ty=table(1240,ty,'Radius / transformed bridge',[['R1','track-radius','H1÷2 = 10'],['R2','thumb-radius','Z1÷2 = 8'],['B1','bridge-left','Z1÷2−0.5 = 7.5'],['B2','rendered-width','4·(Δ+1)÷4.5'],['Δ','cap-separation','endX−startX'],['B3','rest-width','4÷4.5 ≈ 0.889'],['B4','press-width','4·(S4+1)÷4.5 = 4']]);
 ty=table(1240,ty,'Light thumb shadow · offset / blur / spread',[['F1','focus / invalid ring','2'],['F2','ring offset','0 invalid at rest / 2 focus-visible'],['E1','ring outset','F1+F2 = 2 at rest if invalid / 4 focused'],['SP1','Thumb ring','0 / 0 / 1'],['Y1','Thumb lift','1 / 2 / −1'],['Y2','Thumb ambient','2 / 4 / 0'],['E2','ambient t/side/b','2 / 4 / 6 nominal'],['B','track-border','0']]);
-ty=table(1240,ty,'Motion / state',[['D1','color-duration','200 ms; reduced 1 ms'],['D2','pending-delay','400 ms default'],['D3','snappy spring','visual duration 200 ms · bounce 0.05'],['S7','drag-capture','3 horizontal px'],['S8','commit-midpoint','S2÷2 = 8; strict >'],['O1','disabled-opacity','50%']]);
+ty=table(1240,ty,'Motion / state',[['D1','color-duration','200 ms; reduced 1 ms'],['D2','loader delay','400 ms default; value changes immediately'],['D3','snappy spring','visual duration 200 ms · bounce 0.05'],['D4','failed off → on','200 ms ease-out; reduced: no shake'],['S9','failure x offsets','0, −3, +3, −2, +2, 0 CSS px'],['S7','drag-capture','3 horizontal px'],['S8','commit-midpoint','S2÷2 = 8; strict >'],['O1','disabled-opacity','50%']]);
+// Async rejection restores the previous checked value. S9 translates the whole control.
+at(8.72,.012,.42);{
+ const k=2, trackW=W*k, trackH=H*k, thumb=16*k, inset=2*k;
+ const state=(x,y,on)=>{
+   rr(x,y,trackW,trackH,trackH/2,on?'dot':'hug');
+   rr(x+(on?trackW-inset-thumb:inset),y+inset,thumb,thumb,thumb/2,on?'obj':'dot');
+ };
+ title(532,72,'Failed save · off → on','SCALE 2:1 · ROLLBACK TO OFF');
+ const left=450,right=551,y=116,settledY=184,peak=3*k;
+ state(left,y,true);
+ state(right-peak,y,false);
+ rr(right+peak,y,trackW,trackH,trackH/2,'ph');
+ state(right,settledY,false);
+ for(const [x,top,caption] of [[left,y,'OPTIMISTIC ON'],[right,y,'OFF · SHAKE (−3)'],[right,settledY,'OFF · DATA-ERROR']])
+   tx(x+trackW/2,top+55,caption,'dts',{'text-anchor':'middle'});
+ lines(447,267,['ROLLBACK SETS DATA-ERROR.', 'S9 MOVES TRACK AND THUMB.', 'REDUCED MOTION SKIPS SHAKE.', 'F1 IS FOR VALIDATION OR FOCUS.'],'dts',14);
+}
 at(8.9,.01,.4);{const _p=sv;sv=mk('g',{transform:'translate(-570,-320)'},_p);{title(1460,880,'STATES · REST / HOVER / HOLD','SCALE 2.5:1 · LIGHT THEME / ADAPTIVE THUMB');
  // 36 × 20 track, 16 thumb, 2 inset, at 2.5:1. Hover stretches S3 = 1.5, hold S4 = 3.5.
  const k=2.5,TW=36*k,TH=20*k,D=16*k,IN=2*k,cols=[[1300,0,'REST'],[1415,1.5*k,'HOVER · S3'],[1530,3.5*k,'HOLD · S4']];
@@ -201,11 +232,15 @@ lines(700,748,['SOURCE: SWITCH.TSX / VARIANTS / STATE / DRAG','TOKENS: GLOBALS.C
 // Lift copies from the plan to separated axonometric material planes.
 const sc=8.5,TX=280,TY=850,gap=50,ia=.94*sc,ib=.17*sc,ic=-.34*sc,id=.47*sc;
 const P=(x,y,z)=>[TX+ia*x+ic*y,TY+ib*x+id*y-z];
-function layer(z,a){const g=lift(z,a,[ia,ib,ic,id,TX,TY],[k,0,0,k,PX,PY]);noreg=1;return g;}
-let q=layer(0,4.6);rr(0,0,W,H,10,'ph',q);
-q=layer(gap,4.7);rr(0,0,W,H,10,'well',q);
-q=layer(gap*2,4.8);rr(1,1,18,18,9,'ph',q);
-q=layer(gap*3,4.9);rr(2,2,16,16,8,'obj',q);line(10,2,10,18,'thin',q);
+function layer(z,a,handoff=false){
+  const g=lift(z,a,[ia,ib,ic,id,TX,TY],[k,0,0,k,PX,PY],handoff);
+  noreg=1;
+  return g;
+}
+let q=layer(0,4.86);rr(0,0,W,H,10,'ph',q);
+q=layer(gap,4.68,true);rr(0,0,W,H,10,'well',q);
+q=layer(gap*2,4.92);rr(1,1,18,18,9,'ph',q);
+q=layer(gap*3,4.82,true);rr(2,2,16,16,8,'obj',q);this.bridge=line(10,2,10,18,'thin',q);
 q=layer(gap*4,5);rr(4,4,12,12,0,'slot',q);
 noreg=0;at(6,.015,.4);[[0,0],[W,0],[W,H],[0,H]].forEach(([x,y])=>{let a=P(x,y,0),b=P(x,y,gap*4);line(...a,...b,'ph')});
 at(6.25,.02,.4);[
@@ -220,7 +255,10 @@ at(7.8,0,1.3);rr(20,20,1660,1020,16,'border');
 },
   render(t) {
     t = t / 0.85;
-    this.plan.style.opacity=1-eo(seg(t,5.15,5.7))*(1-eo(seg(t,7.8,8.8)));
+    // Clear rulers before the full track and thumb transfer to their flat moving copies.
+    this.planAnnotations.style.opacity=1-eo(seg(t,4.17,4.48))+eo(seg(t,8.15,8.95));
+    this.plan.style.opacity=1-eo(seg(t,4.49,4.63))+eo(seg(t,7.8,8.8));
+    this.bridge.style.opacity=eo(seg(t,5.15,5.55));
     let i = 0; while (i < DW_CAM.length - 2 && t > DW_CAM[i + 1].t) i++;
     const c0 = DW_CAM[i], c1 = DW_CAM[i + 1], p = eio(seg(t, c0.t, c1.t));
     const z = Math.exp(lerp(Math.log(c0.z), Math.log(c1.z), p)), cx = lerp(c0.cx, c1.cx, p), cy = lerp(c0.cy, c1.cy, p);
@@ -237,8 +275,8 @@ at(7.8,0,1.3);rr(20,20,1660,1020,16,'border');
     this.morph.forEach((m, j) => {
       const v = eio(seg(t, m.a, m.a + 1.5)), M = F.map((f, n) => lerp(f, I[n], v));
       M[5] -= m.z * v;
-      m.g.style.opacity = eo(seg(t, m.a + 0.05, m.a + 0.5));
-      const fo = eo(seg(t, m.a + 0.55, m.a + 1.25)); if (fo !== m.fo) { m.fo = fo; m.fills = m.fills || m.g.querySelectorAll('.obj,.well,.hug'); m.fills.forEach(e => { e.style.fillOpacity = fo; }); }
+      m.g.style.opacity = m.handoff ? eo(seg(t,4.38,4.49)) : eo(seg(t,m.a+.08,m.a+.5));
+      const fo = m.handoff ? 1 : eo(seg(t,m.a+.55,m.a+1.25)); if (fo !== m.fo) { m.fo = fo; m.fills = m.fills || m.g.querySelectorAll('.obj,.well,.hug'); m.fills.forEach(e => { e.style.fillOpacity = fo; }); }
       m.g.setAttribute('transform', 'matrix(' + M.join(',') + ')');
       m.g.style.setProperty('--u', 1 / Math.sqrt(Math.abs(M[0] * M[3] - M[1] * M[2])));
     });

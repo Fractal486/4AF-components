@@ -87,7 +87,7 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
 <header class="tb">
  <div class="big"><div><div class="lbl">UI component · dimensional drawing</div><h1>Sidebar layout</h1></div><div class="v scope">Application shell, wrapping header and independent scroll.<br>Caller navigation and portal rail are compositional slots.</div></div>
  <div><div class="lbl">Dwg no.</div><div class="v">UI-LAYOUT-001</div></div>
- <div><div class="lbl">Rev</div><div class="v">E · 2026-12-01</div></div>
+ <div><div class="lbl">Rev</div><div class="v">G · 2026-12-01</div></div>
  <div><div class="lbl">Sheets</div><div class="v">1 of 1</div></div>
  <div><div class="lbl">Units</div><div class="v">CSS px · root 16 px</div></div>
  <div><div class="lbl">Scale</div><div class="v">As noted · do not scale</div></div>
@@ -169,27 +169,36 @@ detailRef(IX+27,PY+23.5,25,'DETAIL A',835,242);
 lines(594,550,['H1 IS MINIMUM, NOT A FIXED TRACK. HC SHRINKS AS HEADER WRAPS.', 'NAVIGATION SLOT INTERNALS ARE OWNED BY THE SIDEBAR COMPONENT.'],'dts',16);
 section('notes');
 tx(50,58,'NOTES:','nth');tx(112,58,'(UNLESS OTHERWISE SPECIFIED)','nt');
-const noteLines=[['HEADER IS FLEX-WRAP; ACTIONS MAY WRAP.', 'TITLE HAS MIN-WIDTH 0 AND TRUNCATES.'],['SCROLL ROOT: MIN-WIDTH 0, MIN-HEIGHT 0.', 'OVERFLOW STAYS IN THE CONTENT COLUMN.'],['RAIL MOUNT IS DISPLAY: CONTENTS.', 'PORTALLED CHILDREN JOIN THE BODY FLEX ROW.'],['EMPTY RAIL HAS NO BOX AND NO RESERVED WIDTH.', 'SCROLL / FOOTER BEHAVIOR IS CALLER-OWNED.'],['INSET VARIANTS ADD S5 AND R1 AT DESKTOP.', 'JS NAV ≤ 767px; MOBILE PROP OVERRIDES.'],['MOBILE NAV DRAWS OVER THE CONTENT.', 'NON-SPLIT COLLAPSIBLE=NONE STAYS INLINE.']];
+const noteLines=[['HEADER IS FLEX-WRAP; ACTIONS MAY WRAP.', 'TITLE HAS MIN-WIDTH 0 AND TRUNCATES.'],['SCROLL ROOT: MIN-WIDTH 0, MIN-HEIGHT 0.', 'OVERFLOW STAYS IN THE CONTENT COLUMN.'],['RAIL MOUNT IS DISPLAY: CONTENTS.', 'PORTALLED CHILDREN JOIN THE BODY FLEX ROW.'],['EMPTY RAIL HAS NO BOX AND NO RESERVED WIDTH.', 'SCROLL / FOOTER BEHAVIOR IS CALLER-OWNED.'],['INSET PEERS ADD S5 AND R1 AT DESKTOP.', 'JS NAV ≤ 767px; MOBILE PROP OVERRIDES.'],['MOBILE NAV DRAWS OVER THE CONTENT.', 'NON-SPLIT COLLAPSIBLE=NONE STAYS INLINE.']];
 noteLines.forEach((ls,i)=>{nb(56,84+i*40,i+1);lines(72,88+i*40,ls,'nt',14)});
 section('envelope');
-title(244,365,'SURFACE / ENVELOPE','DEFAULT: FLAT · INSET: THREE SHADOW LAYERS');
+title(244,365,'SURFACE / ENVELOPE','DESKTOP INSET PEER · THREE SHADOW LAYERS');
 hatch(85,405,321,96,10);rr(85,405,321,96,10,'env');rr(89,407,313,88,10,'obj');
 slotLabel(89,407,313,88,'INSET SURFACE · R1');
 callout(88,449,68,510,'E1 = 2 · E2 = 4 · E3 = 6',1);
-lines(65,548,['LIGHT: MAXIMUM NOMINAL EXTENT OF THREE LAYERS.', 'DEFAULT SHELL HAS NO DROP SHADOW OR SCRIM.'],'dts',16);
+lines(65,548,['LIGHT: MAXIMUM NOMINAL EXTENT OF THREE LAYERS.', 'DEFAULT / SINGLE NONE: FLAT MAIN COLUMN.'],'dts',16);
 section('exploded');
 title(265,608,'EXPLODED COMPOSITION','AXONOMETRIC · SEPARATION IS DIAGRAMMATIC');
-const layerSpecs=[['PROVIDER · CLIPS',0],['NAV + INSET',42],['HEADER + BODY ROW',84],['SCROLLER + PORTAL RAIL',126]];
-for(const [label,z] of layerSpecs){
+const layerSpecs=[
+ ['PROVIDER · CLIPS',0,PW,PH],
+ ['NAV + INSET',42,115,PH],
+ ['HEADER + BODY ROW',84,PW,PH],
+ ['SCROLLER + PORTAL RAIL',126,slot.x,PH],
+];
+for(const [,z] of layerSpecs){
  const g=mk('g',{'data-layer':z,transform:'matrix(.47,.085,-.17,.235,260,'+(798-z)+')'});
  if(z===0)mk('rect',{x:0,y:0,width:PW,height:PH,class:'ph'},g);
  if(z===42){mk('rect',{x:0,y:0,width:154,height:330,class:'well'},g);mk('rect',{x:154,y:0,width:486,height:330,class:'slot'},g)}
  if(z===84){mk('rect',{x:154,y:0,width:486,height:48,class:'hug'},g);mk('rect',{x:154,y:48,width:486,height:282,class:'slot'},g)}
  if(z===126){mk('rect',{x:slot.x,y:slot.y,width:slot.w,height:slot.h,class:'well'},g);mk('rect',{x:PW-RW,y:HH,width:RW,height:PH-HH,class:'slot'},g)}
  g.querySelectorAll('*').forEach(e=>e.setAttribute('vector-effect','non-scaling-stroke'));
- const x=z>=84?NW:0, y=z===126?PH:0;
+}
+for(const [label,z,x,y] of layerSpecs){
  const px=260+.47*x-.17*y, py=798-z+.085*x+.235*y;
- const ly=798-z;mk('polyline',{points:`218,${ly} ${px-18},${ly} ${px},${py}`,class:'lead'});tx(208,ly+4,label,'dts',{'text-anchor':'end'});
+ const right=z===84;
+ line(right?526:200,py,px,py,'lead');
+ mk('circle',{cx:px,cy:py,r:1.8,class:'dot'});
+ tx(right?534:192,py+4,label,'dts',{'text-anchor':right?'start':'end'});
 }
 lines(65,957,['RAIL IS A SIBLING OF SCROLL ROOT, NEVER INSIDE ITS VIEWPORT.', 'LIFTED LAYERS SHOW DOM OWNERSHIP, NOT CSS Z-INDEX.'],'dts',17);
 section('header-detail');
@@ -202,6 +211,7 @@ dimH(HX,HX+12,HY-17,HY,HY,'S1',{dx:-8});dimH(HX+12,HX+42,HY-17,HY,HY,'Z1');dimH(
 dimV(HY,HY+48,HX-34,HX,HX,'H1');
 callout(HX+280,HY+24,HX+286,HY+78,'AUTO MARGIN → END',1);
 lines(595,768,['Z1 = 30; I1 = 14; ICON INSET = 8. DASHED HIT BOX T1 = 40.', 'COLLAPSECONTROL: DEFAULT TRIGGER / REPLACEMENT / NULL.', 'HEADERCONTENT ?? TITLE · ACTIONS CONTAINER ALWAYS EXISTS.'],'dts',17);
+tx(595,815,'BROWSER SPECIMEN · DEFAULT HEADER AND TRIGGER · 2026-11-14','dts');
 section('responsive');
 title(826,850,'RESPONSIVE / EMPTY RAIL','SCHEMATIC · VIEWPORT BREAKPOINTS, NOT CONTAINER QUERIES');
 rr(583,885,250,88,0,'obj');rr(583,885,250,31,0,'well');
@@ -215,11 +225,11 @@ lines(903,995,['BELOW BP2: HEADER PY = S4.', 'BELOW BP1: ACTION GAP = 4.'],'dts'
 section('tables');
 let yy=70;const xx=1265;
 yy=table(xx,yy,'SPACING / FIXED SLOTS',[
- ['S1','header pad-x','12'],['S2','header column gap','8'],['S3','header row gap','4'],['S4','header pad-y','4 below BP2; 0 from BP2'],['S5','inset margin','8 top / right / bottom; left 0'],['S6','actions gap','4 below BP1; 8 from BP1'],['Z1 / T1','trigger / hit box','30 × 30 / 40 × 40'],['I1','trigger icon','14 × 14'],['B','header bottom rule','1'],['P / G','content pad / gap','0 / 0 default; caller overrides']]);
+ ['S1','header pad-x','12'],['S2','header column gap','8'],['S3','header row gap','4'],['S4','header pad-y','4 below BP2; 0 from BP2'],['S5','desktop inset-peer margin','8 top / right / bottom; left 0'],['S6','actions gap','4 below BP1; 8 from BP1'],['Z1 / T1','trigger / hit box','30 × 30 / 40 × 40'],['I1','trigger icon','14 × 14'],['B','header bottom rule','1'],['P / G','content pad / gap','0 / 0 default; caller overrides']]);
 yy=table(xx,yy,'LAYOUT / DERIVED GEOMETRY',[
- ['W','shell width','parent width · FILL'],['H','shell height','100svh (caller may override)'],['WN','nav flow width','caller / variant / collapse state'],['WI','inset width','W − WN − S5 (inset); else W−WN'],['WR','portal rail width','Caller-defined; empty = 0'],['WC','content width','WI − WR'],['H1','header height','≥ 48; grows to wrapped rows'],['HC','body height','H − 2·S5 − H1; default S5=0'],['WT','base nav width','16rem = 256; caller-overridable'],['WIc','icon width','3rem = 48'],['WM','single / split mobile width','18rem / 21rem = 288 / 336 before cap'],['BP1','actions breakpoint','sm ≥ 40rem (640px)'],['BP2','header breakpoint','md ≥ 48rem (768px)']]);
+ ['W','shell width','parent width · FILL'],['H','shell height','100svh (caller may override)'],['WN','nav flow width','caller / variant / collapse state'],['WI','main width','W − WN − S5; S5 only with inset peer'],['WR','portal rail width','Caller-defined; empty = 0'],['WC','content width','WI − WR'],['H1','header height','≥ 48; grows to wrapped rows'],['HC','body height','H − 2·S5 − H1; default S5=0'],['—','single inset / none','S5 = R1 = 0; no main-column shadow'],['WT','base nav width','16rem = 256; caller-overridable'],['WIc','icon width','3rem = 48'],['WM','single / split mobile width','18rem / 21rem = 288 / 336 before cap'],['BP1','actions breakpoint','sm ≥ 40rem (640px)'],['BP2','header breakpoint','md ≥ 48rem (768px)']]);
 yy=table(xx,yy,'RADII / INSET HAIRLINE · offset / blur / spread',[
- ['R1','inset surface','10; default surface 0'],['R2','default trigger','6'],['SH0','Ring','0 / 0 / 1 · Y / BL / SP'],['SH1','Lift','1 / 2 / −1'],['SH2','Ambient','2 / 4 / 0'],['E1','nominal top','max(BL + SP − Y) = 2'],['E2','nominal side','max(BL + SP) = 4'],['E3','nominal bottom','max(BL + SP + Y) = 6'],['V1','safe-area padding','No built-in shell inset']]);
+ ['R1','inset-peer surface','10; otherwise 0'],['R2','default trigger','6'],['SH0','Ring','0 / 0 / 1 · Y / BL / SP'],['SH1','Lift','1 / 2 / −1'],['SH2','Ambient','2 / 4 / 0'],['E1','nominal top','max(BL + SP − Y) = 2'],['E2','nominal side','max(BL + SP) = 4'],['E3','nominal bottom','max(BL + SP + Y) = 6'],['V1','safe-area padding','No built-in shell inset']]);
 yy=table(xx,yy,'CALLER / SCROLL CONTRACT',[
  ['WR','rail sizing policy','Rail sets its own width'],['HR','rail footer height','Caller composition'],['F','edge fade limit','28; min(overflow distance, F)'],['SB','Vertical scrollbar hit','10 × track length; overlay'],['ST','track / thumb width','5; outer inset 3'],['R3','track / thumb radius','pill; cross-axis ÷ 2'],['MH','content cap','HC; flex min-height = 0']]);
 section('corner');
@@ -227,7 +237,7 @@ nb(1278,901,5);title(1450,875,'RADIUS / INSET DETAIL','SCALE 2:1 · NO NESTED CH
 mk('path',{d:'M1290,900 V914 A20,20 0 0 0 1310,934 H1340',class:'thin'});
 mk('path',{d:'M1450,908 V922 A12,12 0 0 0 1462,934 H1496',class:'thin'});
 callout(1296,928,1360,920,'R1',1);callout(1454,930,1515,920,'R2',1);
-lines(xx,950,['NO SHELL GRID TRACKS OR BUILT-IN PAGE FOOTER.', 'HEADER / FOOTER INSIDE NAV BELONG TO SIDEBAR.', 'INSET SHADOW IS CONDITIONAL; RAIL HAS NO BOX.'],'dts',15);
+lines(xx,950,['NO SHELL GRID TRACKS OR BUILT-IN PAGE FOOTER.', 'HEADER / FOOTER INSIDE NAV BELONG TO SIDEBAR.', 'SH0–SH2 APPLY ONLY WITH A MATCHING INSET PEER.'],'dts',15);
 section('sources');
 tx(50,1000,'SOURCE AUDIT','vt');lines(50,1017,['sidebar-layout.tsx · sidebar.provider / structure / controls · scroll-area + variants', 'button.variants.ts · globals.css · inspector sidebar demos'],'source',13);
 window.drawingAudit={component:'sidebar-layout',headerMin:48,headerPadX:12,trigger:30,icon:14,callerRail:'Caller-sized',demoScale:.9,sourceDate:'2026-11-14',reservedDocsLink:{x:1500,y:990,width:150,height:45}};

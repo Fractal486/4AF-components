@@ -125,19 +125,22 @@ const MG=this.morph=[];function lift(z,a,I,F){noreg=1;const g=mk('g',{class:'mor
 const W=300,H=70,k=1.5,PX=650,PY=175,X=v=>PX+v*k,Y=v=>PY+v*k;
 const r=(x,y,w,h,c,l)=>{rr(X(x),Y(y),w*k,h*k,0,c);if(l)slotLabel(X(x),Y(y),w*k,h*k,l)};
 startPlan();
-at(-.2,.07,.9);line(X(150),Y(-14),X(150),Y(84),'cl');line(X(-14),Y(35),X(314),Y(35),'cl');
+at(-.2,.07,.9);line(X(150),Y(-14),X(150),Y(28),'cl');line(X(150),Y(42),X(150),Y(84),'cl');
+line(X(-14),Y(35),X(109),Y(35),'cl');line(X(191),Y(35),X(314),Y(35),'cl');
 at(.15,.05,.85);r(0,0,W,H,'ph');
 at(.65,.04,.65);r(75,0,150,H,'slot','ACTIVE SLOT · HUG');
 at(2.5,.035,.6);dimH(X(0),X(300),Y(-40),Y(0),Y(0),'W1 = max(wi)');dimV(Y(0),Y(H),X(-28),X(0),X(0),'H1');
 at(2.75,.035,.55);dimH(X(0),X(75),Y(100),Y(H),Y(H),'S1');dimH(X(75),X(225),Y(100),Y(H),Y(H),'Wa · HUG');dimH(X(225),X(300),Y(100),Y(H),Y(H),'S1');
 at(2.3,.035,.5);callout(X(295),Y(8),X(255),Y(-16),'GRID CELL 1 / 1',-1);nb(X(315),Y(50),1);nb(X(68),Y(32),2);
-at(2.65,.025,.5);detailRef(X(150),Y(35),37,'DETAIL C',X(305),Y(126));title(X(150),Y(140),'Plan · widest sizing','Proportional schematic · centered slots; bounds are not a border');
+at(2.65,.025,.5);detailRef(X(225),Y(70),15,'DETAIL C',X(257),Y(84));title(X(150),Y(140),'Plan · widest sizing','Proportional schematic · centered slots; bounds are not a border');
 endPlan();
 // Current mode: hidden sizers leave the grid flow and report intrinsic border-box inline size.
 at(8.25,.018,.45);const CX=650,CY=500;
 rr(CX+45,CY,180,78,0,'slot');slotLabel(CX+45,CY,180,78,'ACTIVE SLOT · HUG');
-rr(CX+45,CY-62,270,28,0,'slot');slotLabel(CX+45,CY-62,270,28,'SIZER · LIFTED FOR CLARITY');line(CX+45,CY-34,CX+45,CY,'ph');
-line(CX+45,CY-10,CX+45,CY+95,'cl');line(CX+135,CY-10,CX+135,CY+95,'cl');
+rr(CX+45,CY-62,180,28,0,'slot');slotLabel(CX+45,CY-62,180,28,'ACTIVE SIZER · LIFTED');
+line(CX+45,CY-34,CX+45,CY,'ph');line(CX+225,CY-34,CX+225,CY,'ph');
+line(CX+45,CY-10,CX+45,CY+95,'cl');
+line(CX+135,CY-10,CX+135,CY+31,'cl');line(CX+135,CY+47,CX+135,CY+95,'cl');
 dimH(CX+45,CX+225,CY+104,CY+78,CY+78,'W2 = Wa');
 callout(CX+45,CY-62,CX+70,CY-82,'TOP 0 · LEFT 0',1);nb(CX+288,CY+12,3);
 title(CX+135,CY+145,'Current sizing','Measured width · sync presence for swap');
@@ -185,7 +188,7 @@ ty=table(1240,ty,'Swap poses and effect timing',[
 ['K0','initial / exit scale','0.25'],['K1','visible scale','1'],['O0','initial / exit opacity','0%'],['O1','visible opacity','100%'],['F0','initial / exit blur','4px'],['F1','visible blur','0px'],['D1','swap spring','visual duration 180 ms · bounce 0'],['D2','width duration','--duration-base = 200 ms'],['C1','ease-out','cubic-bezier(.16,1,.3,1)'],['D3','character duration','450 ms · JS slower preset']]);
 ty=table(1240,ty,'Swap presence and shared sizing',[
 ['P1','swap · widest / fixed','popLayout; retained exit'],['P2','swap · current','sync; grid area 1 / 1'],['M1','size measurement','borderBoxSize.inlineSize'],['M2','entry fallback','offsetWidth if border-box data absent'],['L1','loader sizer','wrapper only; loader unmounted']]);
-lines(1240,ty+3,['SOURCE: REGISTRY/UI/MORPH/MORPH.TSX','TIMING: REGISTRY/LIB/MOTION.TS','WIDTH TOKENS: APP/GLOBALS.CSS','MEASURED: /DOCS/MORPH · ROOT 16PX','DEMO: 20PX ICON; 18PX / ≈26PX TEXT.']);
+lines(1240,ty+3,['SOURCE: REGISTRY/UI/MORPH/MORPH.TSX','TIMING: REGISTRY/LIB/MOTION.TS','WIDTH TOKENS: APP/GLOBALS.CSS','DEMO MEASURED 2026-11-14 · ROOT 16 PX','DEMO: 20PX ICON; 18PX / ≈26PX TEXT.']);
 // Exploded grid stack: hidden reserve geometry and visible slot in the same grid cell.
 const sc=1.1,TX=300,TY=825,gap=48,ia=.94*sc,ib=.17*sc,ic=-.34*sc,id=.47*sc;
 const P=(x,y,z)=>[TX+ia*x+ic*y,TY+ib*x+id*y-z];
@@ -194,7 +197,10 @@ let q=layer(0,4.6);rr(0,0,W,H,0,'ph',q);
 q=layer(gap,4.72);rr(0,0,W,H,0,'slot',q);line(0,0,W,H,'thin',q);line(W,0,0,H,'thin',q);
 q=layer(gap*2,4.84);rr(75,0,150,H,0,'slot',q);
 q=layer(gap*3,4.96);rr(75,0,150,H,0,'slot',q);line(75,0,225,H,'thin',q);line(225,0,75,H,'thin',q);
-at(6.4,.018,.45);[[0,0],[W,0],[W,H],[0,H]].forEach(([x,y])=>{let a=P(x,y,0),b=P(x,y,gap*3);line(...a,...b,'ph')});
+at(6.4,.018,.45);
+for(const [left,right,start,end] of [[0,W,0,gap],[75,225,gap,gap*3]]){
+ for(const [x,y] of [[left,0],[right,0],[right,H],[left,H]])line(...P(x,y,start),...P(x,y,end),'ph');
+}
 at(6.6,.025,.45);[[0,0,'ROOT · RELATIVE GRID'],[gap,0,'SIZER B · HIDDEN'],[gap*2,75,'SIZER A · HIDDEN'],[gap*3,75,'ACTIVE A · VISIBLE']].forEach(([z,x,label])=>{
  const [edgeX,edgeY]=P(x,H,z);
  line(240,edgeY,edgeX,edgeY,'lead');tx(230,edgeY+3,label,'dts',{'text-anchor':'end'});

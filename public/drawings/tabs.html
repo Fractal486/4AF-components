@@ -78,7 +78,7 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
 <header class="tb">
  <div class="big"><div><div class="lbl">UI component · dimensional drawing</div><h1>Tabs</h1></div><div class="v scope">Segment, pill and underline navigation.<br>Orientation, selected layers, corners and overflow.</div></div>
  <div><div class="lbl">Dwg no.</div><div class="v">UI-TABS-001</div></div>
- <div><div class="lbl">Rev</div><div class="v">D · 2026-12-01</div></div>
+ <div><div class="lbl">Rev</div><div class="v">F · 2026-12-01</div></div>
  <div><div class="lbl">Sheets</div><div class="v">1 of 1</div></div>
  <div><div class="lbl">Units</div><div class="v">CSS px · root 16 px</div></div>
  <div><div class="lbl">Scale</div><div class="v">As noted · do not scale</div></div>
@@ -178,7 +178,10 @@ kit.scene('drawing', {
     at(.7,.08,.5);r(12,6,134,20,0,'slot','LABEL SLOT · HUG');
     at(1.3,.03,.5);dimV(Y(0),Y(32),X(-28),X(0),X(0),'H1',{side:'l'});rad(X(0),Y(0),8*k,'tl','R1',22);
     at(1.7,.03,.45);dimH(X(2),X(12),Y(-25),Y(2),Y(6),'S3',{dx:-10});dimH(X(12),X(146),Y(-25),null,Y(6),'HUG');dimH(X(146),X(156),Y(-25),null,Y(2),'S3',{dx:10});
-    at(2.65,.06,.55);r(158,2,154,28,6,'slot','LABEL SLOT · HUG');r(314,2,154,28,6,'slot','LABEL SLOT · HUG');
+    at(2.65,.06,.55);for(const x of [158,314]){
+      r(x,2,chip.w,chip.h,chip.r,'ph');
+      r(x+10,6,134,20,0,'slot','LABEL SLOT · HUG');
+    }
     at(3.0,.02,.5);dimH(X(0),X(W),Y(-63),Y(0),Y(0),'W · HUG / MAX 100%');dimV(Y(2),Y(30),X(W+25),X(W),X(W),'H2',{side:'r'});dimH(X(312),X(314),Y(-25),Y(2),Y(2),'S2');
     at(3.35,.03,.45);[[-12,29],[129,185],[285,341],[441,W+12]].forEach(([a,b])=>line(X(a),Y(16),X(b),Y(16),'cl'));nb(X(390),Y(-20),1);detailRef(X(3),Y(3),17,'DETAIL A',X(-42),Y(-46));
     at(3.6,.04,.5);r(0,48,W,126,0,'slot','PANEL SLOT · FILL · HEIGHT HUG');nb(X(220),Y(-25),3);dimV(Y(32),Y(48),X(-28),X(0),X(0),'S5',{side:'l'});nb(X(430),Y(100),2);title(X(W/2),Y(210),'Horizontal segment · plan','Scale 1.05:1 · md default · all widths schematic');
@@ -228,8 +231,8 @@ kit.scene('drawing', {
       ['R1','segment track','7 / 8'],['R2','default segment tab','R1 − S1 = 5 / 6'],['R4','outline segment tab','R1 − B − S8 = 3 / 4'],['R5','horizontal pill','h ÷ 2 (effective)'],['R6','vertical pill track','16 / 20'],['A1','indicator position','active tab left / top'],['A2','indicator size','active tab width / height']]);
     at(8.9,.001,.3);yy=table(1240,yy,'Shadow · light default chip · offset / blur / spread',[
       ['SH0','Ring','0 / 0 / 1 · Y / BL / SP'],['SH1','Lift','1 / 2 / −1'],['SH2','Ambient','2 / 4 / 0'],['E1','top envelope','max(BL+SP−Y) = 2'],['E2','side envelope','max(BL+SP) = 4'],['E3','bottom envelope','max(BL+SP+Y) = 6']]);
-    at(9,.001,.3);lines(1240,yy+3,['SOURCE: TABS.TSX + TABS.VARIANTS.TS','THEME: GLOBALS.CSS · MOTION.TS','LIVE: MD SEGMENT 32 / 28 PX; ROOT 16PX','HORIZONTAL MARKER WIDTH = A2.width − 2·(S11−L2)','VERTICAL MARKER HEIGHT = A2.height − TOP/BOTTOM PADDING (S12)']);
-    at(8.7,.005,.35);lines(650,995,['INDICATOR: TRANSLATE 450 ms; SIZE 300 ms · LABEL COLOR 300 ms','PANEL: OPACITY + Y 4 → 0, 150 ms · REDUCED MOTION: JS 0 / CSS NONE']);
+    at(9,.001,.3);lines(1240,yy+3,['SOURCE: TABS.TSX + TABS.VARIANTS.TS','THEME: GLOBALS.CSS · MOTION.TS','LIVE 2026-11-14: MD SEGMENT 32 / 28 PX; ROOT 16PX','HORIZONTAL MARKER WIDTH = A2.width − 2·(S11−L2)','VERTICAL MARKER HEIGHT = A2.height − TOP/BOTTOM PADDING (S12)']);
+    at(8.7,.005,.35);lines(650,995,['INDICATOR: TRANSLATE 450 ms; SIZE 300 ms · LABEL COLOR 300 ms','PANEL: OPACITY + Y 4 → 0, 150 ms','REDUCED: PANEL 0 ms · INDICATOR NO TRANSITION · LABEL COLOR 1 ms']);
   },
   render(t) {
     t = t / 0.85;

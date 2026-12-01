@@ -146,15 +146,16 @@ const shadowFootprint = (x, y, w, h) =>
   [x-shadowSide, y-shadowTop, w+2*shadowSide, h+shadowTop+shadowBottom];
 const W=512,H=360,k=1,PX=632,PY=166,X=v=>PX+v*k,Y=v=>PY+v*k;
 const r=(x,y,w,h,rad,c,label)=>{rr(X(x),Y(y),w*k,h*k,rad*k,c);if(label)slotLabel(X(x),Y(y),w*k,h*k,label)};
+this.planShell=mk('g',{},svg);
+at(-.6,0,2.2);rr(PX,PY,W*k,H*k,7*k,'obj',this.planShell);
 sv=mk('g',{},svg);this.plan=sv;
-at(-.6,0,2.2);r(0,0,W,H,7,'obj');
-at(.1,.1,.55);r(25,25,438,24,0,'slot','TITLE SLOT · FLEX · WRAPS');
-at(.65,.1,.55);r(25,55,438,20,0,'slot','DESCRIPTION SLOT · FLEX · WRAPS');
-at(1.2,.06,.5);dimH(X(1),X(25),Y(-24),Y(0),Y(25),'S1',{dx:-7});dimH(X(25),X(463),Y(-24),Y(25),Y(25),'FLEX');dimV(Y(25),Y(49),PX-29,PX,X(25),'L1',{side:'l'});dimV(Y(49),Y(55),PX-29,null,X(25),'S3',{side:'l'});dimV(Y(55),Y(75),PX-29,null,X(25),'L2',{side:'l'});
+at(.1,.1,.55);r(25,25,438,24,0,'slot','TITLE SLOT · FILL · WRAPS');
+at(.65,.1,.55);r(25,55,438,20,0,'slot','DESCRIPTION SLOT · FILL · WRAPS');
+at(1.2,.06,.5);dimH(X(1),X(25),Y(-24),Y(0),Y(25),'S1',{dx:-7});dimH(X(25),X(463),Y(-24),Y(25),Y(25),'FILL');dimV(Y(25),Y(49),PX-29,PX,X(25),'L1',{side:'l'});dimV(Y(49),Y(55),PX-29,null,X(25),'S3',{side:'l'});dimV(Y(55),Y(75),PX-29,null,X(25),'L2',{side:'l'});
 at(2.4,.06,.5);r(465,17,30,30,6,'slot');closeIcon(X(473),Y(25),14);dimH(X(465),X(495),Y(-24),Y(17),Y(17),'Z1');dimH(X(495),X(511),Y(-24),Y(17),Y(0),'S4',{dx:9});
 at(2.65,.07,.6);r(25,91,462,194,0,'well');r(25,91,462,194,0,'slot','CONTENT SLOT · FILL / SCROLL');r(39,109,424,46,0,'slot');r(39,171,424,96,0,'slot');slotLabel(X(39),Y(109),424,46,'CALLER CONTENT · HUG');slotLabel(X(39),Y(171),424,96,'CALLER CONTENT · HUG');
 at(3.1,.07,.5);r(279,301,100,34,8,'hug','ACTION · HUG');r(387,301,100,34,8,'hug','ACTION · HUG');
-at(3.5,.03,.4);line(X(-15),Y(180),X(527),Y(180),'cl');line(X(256),Y(-14),X(256),Y(374),'cl');
+at(3.5,.03,.4);line(X(-15),Y(180),X(527),Y(180),'cl');[[-14,30],[43,58],[71,125],[138,181],[194,212],[225,374]].forEach(([a,b])=>line(X(256),Y(a),X(256),Y(b),'cl'));
 dimH(PX,X(W),Y(-65),Y(-32),Y(-32),'W');title(888,64,'PLAN · STRUCTURED DIALOG','WIDTH 1:1 · HEIGHT / CONTENT SCHEMATIC · SM AND ABOVE');
 dimV(PY,Y(H),PX-92,PX-65,PX-65,'H');dimV(Y(1),Y(25),PX-65,PX,PX,'S1');dimV(Y(25),Y(75),PX-65,null,X(25),'H1');dimV(Y(75),Y(91),PX-65,null,X(25),'S2');dimV(Y(91),Y(285),PX-65,null,X(25),'H2 · FILL');dimV(Y(285),Y(301),PX-65,null,X(25),'S2');dimV(Y(301),Y(335),PX-65,null,X(25),'H3');dimV(Y(335),Y(359),PX-65,null,PX,'S1');
 at(3.9,.015,.4);dimH(X(25),X(279),Y(390),Y(H),Y(335),'FLEX');dimH(X(279),X(379),Y(390),Y(335),Y(335),'HUG');dimH(X(379),X(387),Y(390),Y(335),Y(335),'S5',{dy:15});dimH(X(387),X(487),Y(390),Y(335),Y(335),'HUG');dimH(X(487),X(511),Y(390),Y(335),Y(H),'S1',{dx:8});rad(X(W),Y(H),7,'br','R1',20);nb(1169,226,1);nb(1169,395,2);nb(1169,488,3);detailRef(X(480),Y(32),24,'DETAIL A',1214,205);detailRef(X(0),Y(355),14,'DETAIL B',659,493);nb(1204,600,4);title(888,602,'H = 2·B + 2·S1 + H1 + 2·S2 + H2 + H3','HEADER / FOOTER STAY OUTSIDE THE BODY SCROLLER');
@@ -223,7 +224,7 @@ yy=table(xx,yy,'SHARED DIALOG MOTION · TOKEN DEFAULTS',[
   ['M1','popup enter','300 ms · scale .96 → 1, blur 4 → 0'],['M2','popup exit','200 ms · blur 0 → 8, opacity → 0'],
   ['M3','frame height','450 ms · measured resize'],['M4','backdrop exit','150 ms · opacity → 0'],
   ['RM','shell CSS · reduced','1 ms · scale 1, blur 0, offset 0']]);
-at(8.7,.005,.4);lines(50,1000,['SOURCE: 5 DIALOG MODULES + BUTTON / SCROLL AREA / GLOBAL TOKENS.','BROWSER: 512 × 306 DEMO; HEADER 50, BODY 140, FOOTER 34.','H2 / TOTAL H / ACTION WIDTHS ARE NOT FIXED COMPONENT VALUES.'],'source',14);
+at(8.7,.005,.4);lines(50,1000,['SOURCE: 5 DIALOG MODULES + BUTTON / SCROLL AREA / GLOBAL TOKENS.','2026-11-14 DEMO: 512 × 306; HEADER 50, BODY 140, FOOTER 34.','H2 / TOTAL H / ACTION WIDTHS ARE NOT FIXED COMPONENT VALUES.'],'source',14);
 at(8.1,0,1);rr(20,20,1660,1020,16,'border');
 
   },
@@ -241,13 +242,17 @@ at(8.1,0,1);rr(20,20,1660,1020,16,'border');
       if (v >= 1) { s.strokeDasharray = ''; s.strokeDashoffset = ''; } else { s.strokeDasharray = '1 2'; s.strokeDashoffset = 1 - e; }
       s.fillOpacity = eo(seg(v, .55, 1));
     }
-    this.plan.style.opacity=1-eo(seg(t,5,5.65))*(1-eo(seg(t,7.75,8.75)));
+    // Clear plan annotations while the full contour remains at its measured pose.
+    const handoff = this.morph[0].a;
+    const restore = eo(seg(t,7.75,8.75));
+    this.plan.style.opacity = 1-eio(seg(t,handoff-.45,handoff))*(1-restore);
+    this.planShell.style.opacity = t < handoff ? 1 : restore;
     const F = this.flat, I = this.iso;
-    this.morph.forEach((m, j) => {
+    this.morph.forEach(m => {
       const v = eio(seg(t, m.a, m.a + 1.5)), M = F.map((f, n) => lerp(f, I[n], v));
       M[5] -= m.z * v;
-      m.g.style.opacity = eo(seg(t, m.a + 0.05, m.a + 0.5));
-      const pp=eio(seg(t,m.a,m.a+.7));m.strokes=m.strokes||[...m.g.querySelectorAll('.obj,.thin,.hug')];for(const el of m.strokes){el.setAttribute('pathLength','1');el.style.strokeDasharray=pp>=1?'':'1 2';el.style.strokeDashoffset=pp>=1?'':String(1-pp)}
+      // Existing boundaries transfer at full length while the copies still match the plan.
+      m.g.style.opacity = eio(seg(t,handoff-.2,handoff));
       const fo = eo(seg(t, m.a + 0.55, m.a + 1.25)); if (fo !== m.fo) { m.fo = fo; m.fills = m.fills || m.g.querySelectorAll('.obj,.well,.hug'); m.fills.forEach(e => { e.style.fillOpacity = fo; }); }
       m.g.setAttribute('transform', 'matrix(' + M.join(',') + ')');
       m.g.style.setProperty('--u', 1 / Math.sqrt(Math.abs(M[0] * M[3] - M[1] * M[2])));

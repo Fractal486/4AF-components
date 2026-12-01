@@ -78,13 +78,13 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
 <header class="tb">
  <div class="big"><div><div class="lbl">UI component · dimensional drawing</div><h1>Breadcrumb</h1></div><div class="v scope">Inline trail, collapse, sibling menus, target geometry and wrapping.<br>Two sizes share semantic navigation and list structure.</div></div>
  <div><div class="lbl">Dwg no.</div><div class="v">UI-BREAD-001</div></div>
- <div><div class="lbl">Rev</div><div class="v">E · 2026-12-01</div></div>
+ <div><div class="lbl">Rev</div><div class="v">G · 2026-12-01</div></div>
  <div><div class="lbl">Sheets</div><div class="v">1 of 1</div></div>
  <div><div class="lbl">Units</div><div class="v">CSS px · root 16 px</div></div>
  <div><div class="lbl">Scale</div><div class="v">As noted · do not scale</div></div>
  <div><div class="lbl">Source</div><div class="v">Local component source<br>+ measured browser layout</div></div>
  <div class="notes"><div><strong>Notes: <span>(unless otherwise specified)</span></strong><ol><li>Use variable tables; screen and printed sizes are not authoritative.</li><li>Dimensions use border-box geometry. Slots replace all real content.</li><li>HUG widths are schematic; FLEX takes remaining space; FILL spans its parent.</li></ol></div><div><strong aria-hidden="true">&nbsp;</strong><ol start="4"><li>Baseline: light theme, root 16 px, default spacing and settled motion.</li><li>Nominal dimensions round browser subpixels. Formulas describe the source.</li><li>Grayscale distinguishes structural layers.</li></ol></div></div>
- <div class="figs"><div><div class="lbl">W · list</div><div class="v">parent · fill</div></div><div><div class="lbl">H1 · line</div><div class="v">16 / 20</div></div><div><div class="lbl">S1 · list gap</div><div class="v">4 / 6</div></div><div><div class="lbl">Z1 · ellipsis</div><div class="v">20 / 24</div></div><div><div class="lbl">T1 · hit target</div><div class="v">40</div></div><div><div class="lbl">R1 · link</div><div class="v">4</div></div><div><div class="lbl">S2 · inner gap</div><div class="v">4</div></div></div>
+ <div class="figs"><div><div class="lbl">W · list</div><div class="v">parent · fill</div></div><div><div class="lbl">H1 · line</div><div class="v">16 / 20</div></div><div><div class="lbl">S1 · column gap</div><div class="v">4 / 6</div></div><div><div class="lbl">Z1 · ellipsis</div><div class="v">20 / 24</div></div><div><div class="lbl">T1 · hit target</div><div class="v">40</div></div><div><div class="lbl">R1 · link</div><div class="v">4</div></div><div><div class="lbl">S2 · inner gap</div><div class="v">4</div></div></div>
 </header>
 <div class="scroll"><svg id="sheet" viewBox="0 0 1700 1060" role="img" aria-labelledby="drawing-title drawing-desc"></svg></div>
 <footer class="foot"><span>2026-12-01 &nbsp;|&nbsp; UI component reference</span><span>Breadcrumb, architecture &nbsp;|&nbsp; 1</span></footer>
@@ -212,15 +212,18 @@ lines(65,925,['NO SCRIM, CONTAINER FILL OR ELEVATION IN THE TRAIL.', 'OPTIONAL M
 title(751,725,'EXPANSION / WRAPPING','FIXED GEOMETRY 1:1 · WIDTHS SCHEMATIC');
 trail(530,766,1,false);nb(505,778,5);
 rr(530,812,390,104,0,'ph');rr(542,826,130,20,0,'slot');slotLabel(542,826,130,20,'LINK SLOT · HUG');gly('chevron',678,829,14);rr(698,826,170,20,0,'slot');slotLabel(698,826,170,20,'LINK SLOT · HUG');
-gly('chevron',542,855,14);rr(562,852,170,20,0,'slot');slotLabel(562,852,170,20,'CURRENT · WRAPS');
-dimH(530,920,800,812,812,'W');dimV(846,852,889,868,732,'S1',{side:'r'});nb(505,862,3);
-lines(530,948,['FLEX-WRAP + WRAP-ANYWHERE; NO FIXED BREAKPOINT.', 'DURING EXPANSION: NOWRAP + CLIP, THEN RESTORE.', 'W = AVAILABLE CALLER SPACE; WRAPPED HEIGHT = HUG.']);
+hatch(821,848,20,40);rr(821,848,20,40,0,'env');
+gly('chevron',542,861,14);rr(562,858,255,20,0,'slot');slotLabel(562,858,255,20,'CURRENT · WRAPS');
+rr(821,858,20,20,4,'hug');gly('updown',824,861,14);
+dimH(530,920,800,812,812,'W');dimV(846,858,889,868,841,'S9',{side:'r'});
+dimV(848,888,864,841,841,'T1',{side:'r'});nb(505,868,3);
+lines(530,948,['FLEX-WRAP + WRAP-ANYWHERE; NO FIXED BREAKPOINT.', 'WRAPPED HEIGHT = HUG; W IS THE CALLER’S AVAILABLE SPACE.', 'S9 LEAVES 2 PX BETWEEN THE MD LINK AND ADJACENT TARGET.', '306 PX CHROMIUM SPECIMEN CHECKED 2026-12-01.']);
 // @beat menu
 title(1090,725,'COLLAPSE MENU','SCALE 0.85:1 · THREE SINGLE-LINE ROWS');
 rr(1001,759,20.4,20.4,5.1,'hug');gly('dots',1004.4,762.4,13.6);rr(1001,784.5,170,79.9,5.95,'obj');
 for(let j=0;j<3;j++){rr(1005.25,788.75+j*23.8,161.5,23.8,2.55,j===1?'hug':'slot');slotLabel(1014,788.75+j*23.8,120,23.8,'LABEL · FLEX')}
 dimV(779.4,784.5,1200,1021.4,1171,'S5',{side:'r'});dimH(1001,1171,895,864.4,864.4,'WM');
-lines(980,928,['MENU: CHILD ITEMS BECOME ROWS.', 'SEPARATORS + SIBLING MENUS OMITTED.', 'CURRENT PAGE SETS ARIA-CURRENT.', 'BOTTOM / START; MAY FLIP OR SHIFT.']);nb(1192,834,6);
+lines(980,928,['MENU: CHILD ITEMS BECOME ROWS.', 'SEPARATORS + SIBLING MENUS OMITTED.', 'CURRENT PAGE SETS ARIA-CURRENT.', 'BOTTOM / START; MAY FLIP OR SHIFT.', 'ONE TWO-LINE ROW: HN = 54.']);nb(1192,834,6);
 // @beat separators
 title(245,980,'SEPARATOR FAMILY','24-UNIT GRID · I1 · CHEVRON MIRRORS IN RTL');
 ['slash','chevron','line','dot'].forEach((kind,i)=>{
@@ -231,13 +234,14 @@ title(245,980,'SEPARATOR FAMILY','24-UNIT GRID · I1 · CHEVRON MIRRORS IN RTL')
 // @beat tables
 let yy=70;const xx=1260;
 yy=table(xx,yy,'SPACING / SIZE · SM / MD',[
- ['S1','list gap','4 / 6 (both axes)'],['S2','item / icon gap','4'],['S3','link pad-inline','4; margin-inline: −4'],['S4','margin magnitude','2; block margin: −S4'],['H1','nominal line','16 / 20'],['Z1','ellipsis box','20 / 24'],['Z2','siblings button','16 / 20'],['I1','separator / siblings','12 / 14'],['I2','link / page / dots','14 / 16'],['T1','Ellipsis / sibling hit','40 × 40 / Z2 × 40'],['W / WC','list / occupied span','FILL parent / HUG crumbs + gaps'],['F1','focus ring','2; no offset'],['R1','link / siblings','4'],['R2','ellipsis','6']]);
+ ['S1','column gap','4 / 6'],['S9','wrapped row gap','12; covers maximum hit overhang'],['S2','item / icon gap','4'],['S3','link pad-inline','4; margin-inline: −4'],['S4','margin magnitude','2; block margin: −S4'],['H1','nominal line','16 / 20'],['Z1','ellipsis box','20 / 24'],['Z2','siblings button','16 / 20'],['I1','separator / siblings','12 / 14'],['I2','link / page / dots','14 / 16'],['T1','Ellipsis / sibling hit','40 × 40 / Z2 × 40'],['W / WC','list / occupied span','FILL parent / HUG crumbs + gaps'],['F1','focus ring','2; no offset'],['R1','link / siblings','4'],['R2','ellipsis','6']]);
 yy=table(xx,yy,'MENU · SHARED DEPENDENCY',[
- ['S5','anchor offset','6'],['V1','collision padding','8'],['B','menu border','1'],['S6','menu inset','4'],['S7','row pad-x / pad-y','10 / 6'],['S8','row slot gap','8'],['H2','single-line row','16 + 2·6 = 28 nominal'],['HM','menu height','2·B + 2·S6 + N·H2'],['WM','panel width','HUG; 200–320 if room'],['MW','available width','viewport / collision bounded'],['MH','panel max-height','available height'],['N','visible menu rows','caller-controlled'],['R3','panel radius','7'],['R4','row radius','3; source value'],['R5','concentric ref.','R3 − B − S6 = 2']]);
+ ['S5','anchor offset','6'],['V1','collision padding','8'],['B','menu border','1'],['S6','menu inset','4'],['S7','row pad-x / pad-y','10 / 6'],['S8','row slot gap','8'],['H2','single-line row','16 + 2·6 = 28 nominal'],['HN','natural menu height','2·B + 2·S6 + Σ hᵢ'],['HM','used menu height','min(HN, MH)'],['WM','panel width','HUG; 200–320 if room'],['MW','available width','viewport / collision bounded'],['MH','panel max-height','available height'],['hᵢ','actual height of row i','H2 single-line; grows with wrapping'],['R3','panel radius','7'],['R4','row radius','3; source value'],['R5','concentric ref.','R3 − B − S6 = 2']]);
 yy=table(xx,yy,'MOTION / CONSTRAINTS',[
  ['D1','hover / focus','150 ms; duration-fast'],['D2','expand / collapse','300 ms; duration-slow'],['D3','menu enter / exit','300 / 200 ms'],['RM','reduced motion','expand: immediate; CSS: 1 ms'],['T2','Link hit area','Drawn link width × height'],['V2','trail viewport gap','Caller-defined'],['BP','wrap breakpoint','none; content + W'],['SH','trail shadow','none'],['E','menu easing','ease-panel / ease-out']]);
 
 // @beat corner
+const cornerParent=sv;sv=mk('g',{transform:'translate(0 26)'});
 title(1450,808,'NESTED CORNER · MENU','SCALE 4:1 · SOURCE + CONCENTRIC REFERENCE');
 mk('path',{d:'M1320,837 V897 A28,28 0 0 0 1348,925 H1420',class:'thin'});
 mk('path',{d:'M1324,837 V897 A24,24 0 0 0 1348,921 H1420',class:'thin'});
@@ -249,8 +253,9 @@ callout(1328.2,916.8,1280,927,'R3',-1);callout(1343.5,901.5,1440,881,'R4',1);
 lines(1480,913,['R5 DASH-DOT:', 'R3 − B − S6 = 2'],'dt',17);
 
 lines(1260,963,['MENU ROW R4 IS NOT CONCENTRIC WITH R3.', 'R5 IS REFERENCE ONLY, NOT IMPLEMENTED.']);
-tx(530,999,'SOURCE AUDIT','vt');lines(530,1016,['breadcrumb.tsx + variants · dropdown-menu modules · globals.css', 'Inspector + usage reference reviewed; browser default md measured.'],'source',13);
-window.drawingAudit={component:'breadcrumb',line:[16,20],gap:[4,6],ellipsis:[20,24],target:40,tableBottom:yy-29,sourceDate:'2026-11-14'};
+sv=cornerParent;
+tx(530,1009,'SOURCE AUDIT','vt');lines(530,1023,['breadcrumb.tsx + variants · dropdown-menu modules · globals.css', 'Browser default md specimen measured 2026-11-14.'],'source',12);
+window.drawingAudit={component:'breadcrumb',line:[16,20],columnGap:[4,6],rowGap:12,ellipsis:[20,24],target:40,tableBottom:yy-29,sourceDate:'2026-11-14'};
 
 })();
 </script></body></html>

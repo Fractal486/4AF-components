@@ -26,44 +26,48 @@ function themedColor(hex) {
 const themeColors = (css) => css.replace(/url\([^)]*\)|#[0-9a-f]{6}\b|#[0-9a-f]{3}\b/gi,
   (value) => value.startsWith("#") ? themedColor(value) : value);
 
-/** Area scale of one SVG `transform` attribute: √|det| of its matrix. */
-function transformScale(value) {
-  let scale = 1;
-  for (const [, fn, args] of (value ?? "").matchAll(/(matrix|scale)\(([^)]*)\)/g)) {
-    const n = args.split(/[\s,]+/).filter(Boolean).map(Number);
-    if (fn === "matrix") scale *= Math.sqrt(Math.abs(n[0] * n[3] - n[1] * n[2]));
-    else scale *= Math.sqrt(Math.abs(n[0] * (n[1] ?? n[0])));
-  }
-  return scale;
+const penProperties = ["stroke-width", "stroke-dasharray", "stroke-dashoffset"];
+const penAttributes = [...penProperties, "vector-effect"];
+
+// A non-scaling SVG pen ignores both its local projection and the outer viewBox scale.
+// Express its lengths in terms of the displayed sheet width. The SVG renderer can then
+// keep each dash the same length along a skewed, rotated or anisotropically scaled contour.
+function sheetPenLength(value) {
+  const length = (number) => `calc(${number} * var(--dw-sheet-unit))`;
+  if (/^[\d.,+\s-]+$/.test(value)) return value.replace(/[+-]?(?:\d*\.)?\d+/g, length);
+  return value.replace(/([+-]?(?:\d*\.)?\d+)px\b/g, (_, number) => length(number));
 }
 
-/**
- * Sheets keep exploded and enlarged strokes at a fixed screen width with `non-scaling-stroke`.
- * Inlined in the docs the drawing is scaled down — to a quarter on a phone — so those strokes
- * stayed full width while the rest shrank. Bake the intended width instead: the class's width
- * divided by the scale of every transform above the element, so it scales with the drawing.
- */
-function bakeStrokes(svg, strokeWidths, nonScalingClasses) {
-  for (const el of svg.querySelectorAll("*")) {
-    const byAttribute = el.getAttribute("vector-effect") === "non-scaling-stroke";
-    const byStyle = /vector-effect:\s*non-scaling-stroke/.test(el.getAttribute("style") ?? "");
-    const byClass = [...el.classList].some((c) => nonScalingClasses.has(c));
-    if (!byAttribute && !byStyle && !byClass) continue;
-    el.removeAttribute("vector-effect");
-    let style = (el.getAttribute("style") ?? "").replace(/vector-effect:\s*non-scaling-stroke\s*;?/g, "");
-    let scale = 1;
-    for (let node = el; node && node !== svg; node = node.parentElement) scale *= transformScale(node.getAttribute("transform"));
-    if (Math.abs(scale - 1) > 1e-3) {
-      const own = style.match(/stroke-width:\s*([\d.]+)/)?.[1] ?? el.getAttribute("stroke-width");
-      const fromClass = [...el.classList].map((c) => strokeWidths.get(c)).find((w) => w !== undefined);
-      const width = Number(own ?? fromClass ?? 1);
-      style = style.replace(/stroke-width:\s*[\d.]+(px)?\s*;?/g, "");
-      el.removeAttribute("stroke-width");
-      style = `${style};stroke-width:${+(width / scale).toFixed(4)}`;
+function fitProjectedPens(svg, rules) {
+  const declarations = new WeakMap();
+  function penFor(el) {
+    if (declarations.has(el)) return declarations.get(el);
+    const parent = el === svg ? null : penFor(el.parentElement);
+    const pen = { "stroke-width": "1", ...parent, "vector-effect": "none" };
+    // Presentation attributes precede author rules, then inline styles. The three
+    // pen lengths inherit. vector-effect applies only to the element declaring it.
+    for (const key of penAttributes) {
+      if (el.hasAttribute(key)) pen[key] = el.getAttribute(key);
     }
-    style = style.replace(/^;+|;+$/g, "").replace(/;;+/g, ";");
-    if (style) el.setAttribute("style", style);
-    else el.removeAttribute("style");
+    for (const rule of rules) {
+      if (rule.classes.some((name) => el.classList.contains(name))) Object.assign(pen, rule.paint);
+    }
+    for (const key of penAttributes) {
+      const value = el.style.getPropertyValue(key);
+      if (value) pen[key] = value;
+    }
+    declarations.set(el, pen);
+    return pen;
+  }
+
+  for (const el of svg.querySelectorAll("path, rect, circle, ellipse, line, polyline, polygon, text, use")) {
+    const pen = penFor(el);
+    if (pen["vector-effect"] !== "non-scaling-stroke") continue;
+    for (const key of penProperties) {
+      // pathLength already normalizes dash positions to the length of the projected path.
+      if (key !== "stroke-width" && el.hasAttribute("pathLength")) continue;
+      if (pen[key] && pen[key] !== "none") el.style.setProperty(key, sheetPenLength(pen[key]));
+    }
   }
 }
 
@@ -91,8 +95,7 @@ function renderSheet(slug, document) {
   const scope = `svg[data-drawing="${slug}"]`;
   const rules = [];
   const vars = [];
-  const strokeWidths = new Map();
-  const nonScalingClasses = new Set();
+  const penRules = [];
   // The raw text, not the CSSOM: jsdom drops shorthands such as `font: 400 11px var(--f)`.
   for (const style of document.querySelectorAll("style")) {
     const css = style.textContent.replace(/\/\*[\s\S]*?\*\//g, "").replace(/@media[^{]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g, "");
@@ -107,17 +110,19 @@ function renderSheet(slug, document) {
       }
       // Only rules for the drawing's own classes; print and narrow-screen rules belong to the page.
       if (!selectors.every((s) => /^\.[\w-]+$/.test(s) && used.has(s.slice(1)))) continue;
-      const width = body.match(/stroke-width:\s*([\d.]+)(?:px)?\s*(?:;|$)/);
-      const nonScaling = /vector-effect:\s*non-scaling-stroke/.test(body);
-      for (const s of selectors) {
-        if (width) strokeWidths.set(s.slice(1), Number(width[1]));
-        if (nonScaling) nonScalingClasses.add(s.slice(1));
+      const paint = {};
+      for (const [, key, value] of body.matchAll(/(?:^|;)\s*(stroke-width|stroke-dasharray|stroke-dashoffset|vector-effect)\s*:\s*([^;]+)/g)) {
+        paint[key] = value.trim();
       }
-      const kept = body.replace(/vector-effect:\s*non-scaling-stroke\s*;?/g, "").trim();
-      rules.push(`${selectors.map((s) => `${scope} ${s}`).join(",")}{${themeColors(kept)}}`);
+      if (Object.keys(paint).length) penRules.push({ classes: selectors.map((s) => s.slice(1)), paint });
+      rules.push(`${selectors.map((s) => `${scope} ${s}`).join(",")}{${themeColors(body)}}`);
     }
   }
-  bakeStrokes(svg, strokeWidths, nonScalingClasses);
+  const [, , width, height] = (svg.getAttribute("viewBox") ?? "").trim().split(/[\s,]+/).map(Number);
+  const sheetSize = width > 0 && height > 0
+    ? `container-type:inline-size;aspect-ratio:${width}/${height};--dw-sheet-unit:calc(100cqw / ${width});`
+    : "";
+  if (sheetSize) fitProjectedPens(svg, penRules);
 
   const title = svg.querySelector(":scope > title");
   const label = svg.getAttribute("aria-label")?.trim() || title?.textContent.trim();
@@ -132,7 +137,7 @@ function renderSheet(slug, document) {
 
   const style = document.createElement("style");
   style.textContent = [
-    `${scope}{--dw-ink:var(--foreground);--dw-paper:var(--background);${vars.join(";")}}`,
+    `${scope}{${sheetSize}--dw-ink:var(--foreground);--dw-paper:var(--background);${vars.join(";")}}`,
     ...rules,
   ].join("\n");
   svg.prepend(style);

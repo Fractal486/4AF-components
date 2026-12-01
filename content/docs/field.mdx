@@ -40,6 +40,8 @@ All parts forward props and refs. The Base UI parts (`Field`, `FieldLabel`, `Fie
 
 ## Behavior
 
+- In a default vertical field, the label spans the field width. The text and optional marker
+  hug the start edge. Clicking the empty part of the linked label also activates its control.
 - The label reads `required` (or `aria-required="true"` on custom controls such as Checkbox) from
   the control inside the field, so it is declared once, on the control. It follows the control
   as it changes. Detection runs after mount; pass `required` to `FieldLabel` to draw the marker in

@@ -112,7 +112,7 @@ kit.scene('matrix-loader', {
 function line(x1,y1,x2,y2,c='thin',p){return mk('line',{x1,y1,x2,y2,class:c},p)}
 function lines(x,y,items,c='dts',step=16){items.forEach((s,i)=>tx(x,y+i*step,s,c))}
 function grid(x,y,d,g,cls='hug',p,n=4,dot=false){for(let i=0;i<n*n;i++){const cx=x+(i%n)*(d+g),cy=y+Math.floor(i/n)*(d+g);dot?mk('circle',{cx:cx+d/2,cy:cy+d/2,r:d/2,class:cls},p):rr(cx,cy,d,d,0,cls,p)}}
-table=function(x,y,ttl,rows){const ws=[46,107,216],rh=16;tx(x,y-10,ttl,'vt');[['Code','Variable','Value / formula'],...rows].forEach((r,i)=>{let xx=x;r.forEach((c,j)=>{rr(xx,y+i*rh,ws[j],rh,0,'thin');tx(xx+6,y+i*rh+11.5,c,i?'tc':'th');xx+=ws[j]})});return y+(rows.length+1)*rh+30};
+table=function(x,y,ttl,rows,headings=['Code','Variable','Value / formula'],ws=[46,107,216]){const rh=16;tx(x,y-10,ttl,'vt');[headings,...rows].forEach((r,i)=>{let xx=x;r.forEach((c,j)=>{rr(xx,y+i*rh,ws[j],rh,0,'thin');tx(xx+6,y+i*rh+11.5,c,i?'tc':'th');xx+=ws[j]})});return y+(rows.length+1)*rh+30};
 
 // PLAN · G = 4, SQUARE. Default sm box at 1× device pixel ratio, enlarged 20:1.
 const PX=600,PY=150;
@@ -175,8 +175,24 @@ mk('path',{d:'M620,722.2 C651.2,722.2 636.8,676 668,676 C730.4,676 701.6,722.2 7
 [[620,'0'],[668,'.15·D2'],[764,'.45·D2'],[940,'D2']].forEach(([x,label])=>{line(x,758,x,766);tx(x,782,label,'dt',{'text-anchor':'middle'})});
 tx(604,680,'A2','dt',{'text-anchor':'end'});tx(604,726,'A1','dt',{'text-anchor':'end'});
 
-// PATTERN MAPS · G = 5. Fill darkness = delay order: darkest wakes first.
-at(8.55,.007,.4);nb(1038,817,3);title(640,822,'PATTERN MAPS · G = 5','DELAY AS A FRACTION OF ONE CYCLE · DARK = 0 · PALE = NEAR 1 · NEGATIVE DELAYS WRAP');
+// PATTERN MAPS · G = 5. Swatch strength encodes wrapped delay.
+at(8.55,.007,.4);nb(1038,817,3);title(640,822,'PATTERN MAPS · G = 5','DELAY AS A FRACTION OF ONE CYCLE · NEGATIVE DELAYS WRAP');
+// Scan and Backprop span less than half a cycle. Give that interval most of the contrast.
+function mapInk(phase) {
+ if (phase <= .1) return 1 - phase;
+ if (phase <= .5) return .9 - 1.8 * (phase - .1);
+ return .36 * (1 - phase);
+}
+function mapCell(x, y, size, phase) {
+ const ink = mapInk(phase);
+ rr(x,y,size,size,0,'thin').setAttribute('stroke-opacity', '.28');
+ mk('rect',{x,y,width:size,height:size,class:'mapc','fill-opacity':ink.toFixed(3)});
+}
+[0,.4,.8].forEach((phase,i)=>{
+ const x=1060+i*55;
+ mapCell(x,819,16,phase);
+ tx(x+22,831,phase.toFixed(1),'dt');
+});
 const turn=(r,c,n)=>{const ce=(n-1)/2,dx=c-ce,dy=r-ce;if(!dx&&!dy)return .25;const a=Math.atan2(dx,-dy)/(2*Math.PI);return a<0?a+1:a};
 const MAPS=[
  ['SCAN','c ÷ 10',(r,c)=>c/10],
@@ -197,8 +213,7 @@ MAPS.forEach(([name, rule, delay], mapIndex) => {
    const value = delay(row, col, 5);
    const phase = value - Math.floor(value);
    const x = left + col * 21, y = top + row * 21;
-   rr(x,y,18,18,0,'thin');
-   mk('rect',{x,y,width:18,height:18,class:'mapc','fill-opacity':(0.9 - 0.8*phase).toFixed(3)});
+   mapCell(x,y,18,phase);
   }
  }
  tx(left+51,top+118,name,'dts',{'text-anchor':'middle'});
@@ -229,10 +244,29 @@ yy=table(xx,yy,'TIMING',[
  ['HJ','hash start offset','random negative delay up to D1'],
  ['RM','reduced motion','Same per-dot period D2']]);
 yy=table(xx,yy,'PATTERNS · D1 DEFAULT',[
-['SCAN','1.2 s','columns, left to right'],['HASH','1.2 s','independent dot loops'],['ATTN','1.8 s','rows ↓ · linear · 16% to 100% at 0.12·D1'],['BKPR','2.8 s','columns, forward then back'],['BCN','2.4 s','rotates around the centre'],['CMPL','2.0 s','rows, bottom to top'],['DRFT','3.2 s','soft diagonal wave'],['GRAD','2.4 s','rows descend, fading'],['HLX','2.6 s','two arcs wind round'],['VIDX','2.4 s','crisp diagonals']]);
+['SCAN','1.2 s','columns, left to right'],['HASH','1.2 s','independent dot loops'],['ATTN','1.8 s','rows ↓ · linear · 16% to 100% at 0.12·D1'],['BKPR','2.8 s','columns, forward then back'],['BCN','2.4 s','rotates around the centre'],['CMPL','2.0 s','rows, bottom to top'],['DRFT','3.2 s','soft diagonal wave'],['GRAD','2.4 s','rows descend, fading'],['HLX','2.6 s','two arcs wind round'],['VIDX','2.4 s','crisp diagonals']],['Pattern','Default period','Motion'],[57,96,216]);
 yy=table(xx,yy,'OWNERSHIP',[
-['T1','hit target','none; noninteractive display'],['S2','external spacing','Caller-defined'],['INK','active fill','foreground (Ink) / white (ramps)'],['BL','ramp glow blur','0.9 × Z1; color palettes only']]);
-tx(1262,yy+2,'SOURCE AUDIT','vt');lines(1262,yy+22,['matrix-loader.tsx + matrix-loader.variants.ts', 'globals.css keyframes · no behavior primitive', 'Measured default: G = 4, 14 × 14, square 2 × 2.'],'source',15);
+['T1','hit target','none; noninteractive display'],['S2','external spacing','Caller-defined'],['INK','active fill','foreground (Ink) / white (ramps)'],['σ','glow blur','0.9 × Z1; standard deviation']]);
+tx(1262,yy+2,'SOURCE AUDIT','vt');lines(1262,yy+22,['matrix-loader.tsx + matrix-loader.variants.ts', 'globals.css keyframes · no behavior primitive', '2026-11-14: G = 4, 14 × 14, square 2 × 2.'],'source',15);
+
+at(8.9,.005,.4);
+tx(1262,862,'EMBER · GLOW FOOTPRINT','vt');
+lines(1262,880,['5:1 · SM · G = 4 · SCAN AT 180 ms · 1× DPR'],'dts');
+const glowX=1302,glowY=930,glowScale=5;
+const glowRect=(x,y,w,h,cls)=>rr(glowX+x*glowScale,glowY+y*glowScale,w*glowScale,h*glowScale,0,cls);
+glowRect(-7,-7,28,28,'ph');
+glowRect(-2,-3,19,20,'env');
+glowRect(0,0,14,14,'thin');
+grid(glowX,glowY,2*glowScale,2*glowScale,'hug');
+lines(1422,907,[
+ 'F1 · FILTER REGION (DASHED)',
+ '28 × 28 · 200% OF ROOT · ±7 PX',
+ 'E0 · PAINTED PIXELS (DASH-DOT)',
+ '19 × 20; 16 × 20 AT ΔRGB > 3',
+ 'W0 × H1 · CSS BOX (SOLID) · 14 × 14',
+ 'INK PAINT FOOTPRINT: 14 × 14',
+ 'CHROMIUM · 2026-12-01 · LIGHT THEME'
+],'dts',18);
 
 at(7.7,0,1.4);rr(20,20,1660,1020,16,'border');
   },

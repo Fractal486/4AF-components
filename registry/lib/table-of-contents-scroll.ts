@@ -30,21 +30,38 @@ export function useTableOfContentsEdgePadding(
   items: readonly unknown[],
 ): TocEdgePadding {
   const [padding, setPadding] = useState<TocEdgePadding>(NO_EDGE_PADDING);
+  const appliedPadding = useRef(padding);
+
+  useLayoutEffect(() => {
+    appliedPadding.current = padding;
+  }, [padding]);
 
   useLayoutEffect(() => {
     const nav = navRef.current;
     if (!nav) return;
+    const list = nav.querySelector<HTMLElement>(":scope > ul, :scope > ol");
+
+    const rows = Array.from(
+      (list ?? nav).querySelectorAll<HTMLElement>(list ? ":scope > [data-toc-id]" : "[data-toc-id]"),
+    );
+    const first = rows[0];
+    const last = rows.at(-1);
 
     const measure = () => {
-      const rows = Array.from(nav.querySelectorAll<HTMLElement>("[data-toc-id]"));
-      const hasOverflow = nav.scrollHeight > nav.clientHeight + TOC_SCROLL_EPSILON;
-      const first = rows[0];
-      const last = rows.at(-1);
+      const navStyle = getComputedStyle(nav);
+      const viewport = list
+        ? nav.clientHeight - (parseFloat(navStyle.paddingBlockStart) || 0) -
+          (parseFloat(navStyle.paddingBlockEnd) || 0)
+        : nav.clientHeight;
+      // Remove only the centering space applied after the last commit. This preserves
+      // any independent inset, including the first-row inset used by Lines.
+      const { start, end } = appliedPadding.current;
+      const natural = list ? list.offsetHeight - start - end : nav.scrollHeight;
       const next =
-        hasOverflow && first && last
+        natural > viewport + TOC_SCROLL_EPSILON && first && last
           ? {
-              start: Math.max((nav.clientHeight - first.offsetHeight) / 2, 0),
-              end: Math.max((nav.clientHeight - last.offsetHeight) / 2, 0),
+              start: Math.max((viewport - first.offsetHeight) / 2, 0),
+              end: Math.max((viewport - last.offsetHeight) / 2, 0),
             }
           : NO_EDGE_PADDING;
       setPadding((current) =>
@@ -56,7 +73,8 @@ export function useTableOfContentsEdgePadding(
     const observer =
       typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure);
     observer?.observe(nav);
-    for (const row of nav.querySelectorAll<HTMLElement>("[data-toc-id]")) observer?.observe(row);
+    if (list) observer?.observe(list);
+    for (const row of rows) observer?.observe(row);
     return () => observer?.disconnect();
   }, [items, navRef]);
 
@@ -99,6 +117,7 @@ export function useTableOfContentsEdgeFade(
   useEffect(() => {
     const nav = navRef.current;
     if (!nav) return;
+    const list = nav.querySelector(":scope > ul, :scope > ol");
 
     const measure = () => {
       const scrollable = nav.scrollHeight > nav.clientHeight + TOC_SCROLL_EPSILON;
@@ -118,7 +137,8 @@ export function useTableOfContentsEdgeFade(
     const observer =
       typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure);
     observer?.observe(nav);
-    for (const row of nav.querySelectorAll<HTMLElement>("[data-toc-id]")) observer?.observe(row);
+    if (list) observer?.observe(list, { box: "border-box" });
+    else for (const row of nav.querySelectorAll("[data-toc-id]")) observer?.observe(row);
     return () => {
       nav.removeEventListener("scroll", measure);
       observer?.disconnect();

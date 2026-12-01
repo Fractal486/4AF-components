@@ -78,7 +78,7 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
 <header class="tb">
  <div class="big"><div><div class="lbl">UI component · dimensional drawing</div><h1>Blur text</h1></div><div class="v scope">Inherited text metrics, no-wrap word groups and staggered CSS entrances.<br>One accessible string, a visual run and em-scaled blur / rise.</div></div>
  <div><div class="lbl">Dwg no.</div><div class="v">UI-BLUR-001</div></div>
- <div><div class="lbl">Rev</div><div class="v">D · 2026-12-01</div></div>
+ <div><div class="lbl">Rev</div><div class="v">F · 2026-12-01</div></div>
  <div><div class="lbl">Sheets</div><div class="v">1 of 1</div></div>
  <div><div class="lbl">Units</div><div class="v">CSS em / px · timing ms</div></div>
  <div><div class="lbl">Scale</div><div class="v">As noted · do not scale</div></div>
@@ -129,17 +129,17 @@ tx(50,58,'NOTES:','nth');tx(112,58,'(UNLESS OTHERWISE SPECIFIED)','nt');
 const noteRows=[['ONE ACCESSIBLE COPY, TWO TEXT BRANCHES.','SR-ONLY LABEL + ARIA-HIDDEN VISUAL RUN.'],['ROOT PRESERVES SPACES AND LINE BREAKS.','FONT, LINE-HEIGHT AND WIDTH ARE CALLER-OWNED.'],['CHARACTER MODE KEEPS EACH WORD TOGETHER.','GRAPHEME SEGMENTS NEVER WRAP MID-WORD.'],['ASCII SPACES / TABS / NEWLINES SKIP THE INDEX.','NO-BREAK SPACE DOES NOT SPLIT A WORD.'],['CSS STARTS ON FIRST PAINT; ONE ENTRANCE.','CHANGING TEXT REMOUNTS THE VISUAL RUN.'],['REDUCED MOTION SHOWS ALL TEXT AT ONCE.','NO MOTION RUNTIME OR CLIENT STATE.']];
 noteRows.forEach((ls,i)=>{const n=[1, 2, 3, 4, 5, 0][i];if(n)nb(56,84+i*35,n);lines(n?74:50,88+i*35,ls,'nt',13)});
 // PLAN_START
-at(3.45,.004,.4);title(862,65,'PLAN · CHARACTER MODE / WRAPPED TEXT','SCHEMATIC · SLOT WIDTHS ARE NOT GLYPH ADVANCES');
+at(3.45,.004,.4);title(862,65,'PLAN · WRAPPED PARAGRAPH / CHARACTER MODE','SCHEMATIC SLOT COMPOSITION · 5 WORDS · 20 GRAPHEMES');
 at(-.45,0,1.2);rr(555,170,610,210,0,'slot');
 const wordSlots=[[582,190,4],[884,190,3],[650,255,6],[620,320,3],[869,320,4]];
 function word(x,y,n,phase){at(phase,.025,.45);rr(x-6,y-8,n*37+6,48,0,'ph');for(let j=0;j<n;j++){rr(x+j*37,y,27,31,0,'thin');line(x+j*37,y,x+j*37+27,y+31);line(x+j*37+27,y,x+j*37,y+31)}}
 wordSlots.forEach(([x,y,n],i)=>word(x,y,n,.2+i*.52));
 at(1.4,.02,.4);line(540,230,1180,230,'cl');
 at(2.6,.015,.4);line(540,295,1180,295,'cl');line(540,360,1180,360,'cl');
-at(3.45,.012,.4);dimH(555,1165,130,170,170,'W · ROOT / CALLER-DEFINED');dimV(170,380,1210,1165,1165,'H · LINE BOXES');dimV(230,295,1188,1165,1165,'LH');
+at(3.45,.012,.4);dimH(555,1165,130,170,170,'W · PARAGRAPH / CALLER-DEFINED');dimV(170,380,1210,1165,1165,'H · PARAGRAPH HEIGHT');dimV(230,295,1188,1165,1165,'LH');
 nb(540,170,2);nb(578,183,3);nb(832,214,4);detailRef(635,207,37,'DETAIL A',727,163);
 tx(860,410,'DASHED WORD GROUPS · HUG · INLINE-BLOCK / NOWRAP','dts',{'text-anchor':'middle'});
-lines(555,435,['ROOT: DEFAULT SPAN; CALLER MAY CHOOSE A HEADING OR PARAGRAPH.', 'ALL WORDS SHARE ONE SEQUENCE INDEX; NEW LINES DO NOT RESET IT.'],'dts',17);
+lines(555,435,['ILLUSTRATED ROOT: AS = P. THE DEFAULT INLINE SPAN FRAGMENTS.', 'ALL WORDS SHARE ONE SEQUENCE INDEX; NEW LINES DO NOT RESET IT.'],'dts',17);
 // PLAN_END
 // Same two words, grouped by the element that owns each entrance.
 at(8.15,.004,.4);
@@ -171,6 +171,14 @@ at(7.1,.015,.4);for(const [name,z] of layers){const y=665-z;line(126,y,150,y);co
 line(150,455,150,716,'ph');
 at(8.15,.005,.4);lines(52,756,['SR-ONLY IS A SIBLING OF THE VISUAL RUN.', 'IT RETAINS THE COMPLETE STRING ONCE.', 'WORD MODE APPLIES THE ENTRANCE TO THE WHOLE WORD.', 'NO PANEL, BORDER, RADIUS OR SHADOW IS ADDED.'],'dts',18);
 // EXPLODED_END
+at(8.35,.007,.4);
+title(265,846,'DEFAULT ROOT · INLINE FRAGMENTS','SCHEMATIC · SAME SPAN IN TWO LINE BOXES');
+for(const y of [875,913])rr(64,y,402,30,0,'ph');
+rr(72,883,97,14,0,'thin');slotLabel(72,883,97,14,'CALLER TEXT');
+rr(178,878,280,24,0,'slot');slotLabel(178,878,280,24,'SPAN FRAGMENT 1');
+rr(64,916,168,24,0,'slot');slotLabel(64,916,168,24,'SPAN FRAGMENT 2');
+rr(241,921,117,14,0,'thin');slotLabel(241,921,117,14,'CALLER TEXT');
+
 at(8.1,.003,.45);title(862,500,'DETAIL A · SEGMENT ENTRANCE','EM-BASED BLUR AND RISE · TRANSFORM DOES NOT CHANGE LINE FLOW');
 const samples=[[596,'INITIAL / DELAY'],[820,'IN FLIGHT'],[1044,'REST']];
 const flightBlur=mk('filter',{id:'flight-blur',x:'-30%',y:'-30%',width:'160%',height:'160%'},sv.querySelector('defs') || sv.ownerSVGElement.querySelector('defs'));
@@ -194,10 +202,10 @@ const tx0=605,tx1=1155,ty=837;line(tx0,ty,tx1,ty,'thin');
 [[0,'0'],[.5,'P'],[1,'P + T']].forEach(([p,l])=>{const x=tx0+(tx1-tx0)*p;line(x,ty-5,x,ty+7);tx(x,ty-12,l,'dt',{'text-anchor':'middle'})});
 [['i = 0',0],['i',.25],['i = N−1',.5]].forEach(([l,p],j)=>{const y=ty+28+j*29,x=tx0+p*(tx1-tx0);tx(tx0-15,y+5,l,'dt',{'text-anchor':'end'});rr(x,y-5,(tx1-tx0)/2,15,0,'hug');line(x,y-9,x,y+13,'thin')});
 lines(555,968,['dᵢ = D + i·S; S = P/(N−1); E = D + (N−1)·S + T', 'DEFAULT LAST FINISH: E = 0 + 300 + 300 = 600 ms.'],'dt formula',21);
-at(8.55,.002,.4);tx(50,960,'SOURCE / BROWSER AUDIT','vt');lines(50,981,['blur-text.tsx; cn.ts; globals.css; registry + demo + tests.', 'Inspector demo, shared usage examples and behavior tests.', 'Live demo: F = 36px; LH ≈ 40px; W = 448px; 3 lines.', 'Observed values are caller choices, not component constraints.'],'source',14);
+at(8.55,.002,.4);tx(50,960,'SOURCE / BROWSER AUDIT','vt');lines(50,981,['blur-text.tsx; cn.ts; globals.css; registry + demo + tests.', 'Inspector paragraph measured 2026-11-14:', 'F = 36 px; LH ≈ 40 px; W = 448 px; 3 lines.', 'Inspector composition: 7 words; 36 graphemes.'],'source',14);
 at(8.4,.001,.35);let yy=70;const xx=1260;
 yy=table(xx,yy,'LAYOUT / TYPOGRAPHY',[
- ['W','root width','Element / caller'],['H','root height','Content-sized'],['F','font-size','Inherited'],['LH','line-height','Inherited'],['S0','word spacing','Preserved text'],['R / B','radius / border','None supplied'],['SH','shadow','None supplied'],['CL','overflow / clip','No clipping rule supplied']]);
+ ['W','paragraph width','Block / caller'],['H','paragraph height','Content-sized; inline root fragments'],['F','font-size','Inherited'],['LH','line-height','Inherited'],['S0','word spacing','Preserved text'],['R / B','radius / border','None supplied'],['SH','shadow','None supplied'],['CL','overflow / clip','No clipping rule supplied']]);
 yy=table(xx,yy,'ENTRANCE / PER SEGMENT',[
  ['BL0','initial blur','0.22em = 0.22·F'],['Y0','initial translate-y','0.45em = 0.45·F'],['A','segment opacity','0% … 100% during entrance'],['A0','initial opacity','0%'],['A1','rest opacity','100% (underlying style)'],['T','duration','--duration-slow = 300 ms'],['Q','easing','ease-out: 0, 0, .58, 1'],['FM','fill mode','backwards (during delay)'],['RM','reduced motion','animation: none']]);
 yy=table(xx,yy,'STAGGER / GLOBAL SEQUENCE',[

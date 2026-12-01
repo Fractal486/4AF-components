@@ -68,9 +68,9 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
 }
 </style>
 </head><body><main class="wrap"><header class="tb"><div class="big"><div><div class="lbl">UI component · dimensional drawing</div><h1>Skeleton</h1></div><div class="v scope">Caller-shaped placeholders, typography-driven lines,<br>and content-preserving loading wrappers.</div></div>
-<div><div class="lbl">Dwg no.</div><div class="v">UI-SKL-001</div></div><div><div class="lbl">Rev</div><div class="v">D · 2026-12-01</div></div><div><div class="lbl">Sheets</div><div class="v">1 of 1</div></div><div><div class="lbl">Units</div><div class="v">CSS px · root 16px</div></div><div><div class="lbl">Scale</div><div class="v">As noted · do not scale</div></div><div><div class="lbl">Source</div><div class="v">Local component + browser</div></div>
+<div><div class="lbl">Dwg no.</div><div class="v">UI-SKL-001</div></div><div><div class="lbl">Rev</div><div class="v">F · 2026-12-01</div></div><div><div class="lbl">Sheets</div><div class="v">1 of 1</div></div><div><div class="lbl">Units</div><div class="v">CSS px · root 16px</div></div><div><div class="lbl">Scale</div><div class="v">As noted · do not scale</div></div><div><div class="lbl">Source</div><div class="v">Local component + browser</div></div>
 <div class="notes"><div><strong>Notes: <span>(unless otherwise specified)</span></strong><ol><li>Codes refer to source formulas; drawings are not measuring tools.</li><li>Slots replace content. Gray fills indicate structure, not theme values.</li><li>Caller-sized assembly shows one example layout sized by the caller.</li></ol></div><div><strong>&nbsp;</strong><ol start="4"><li>FILL uses parent width; HUG follows content; FLEX takes remaining space.</li><li>The caller sets the layout. Exploded layer spacing is schematic.</li><li>Square by default. No border, shadow, sheen, or internal padding.</li></ol></div></div>
-<div class="figs"><div><div class="lbl">R0 · default</div><div class="v">0</div></div><div><div class="lbl">H2 · text bar</div><div class="v">0.8em</div></div><div><div class="lbl">L · row</div><div class="v">1lh</div></div><div><div class="lbl">W4 · last line</div><div class="v">0.6·W3</div></div><div><div class="lbl">N · lines</div><div class="v">1–50</div></div><div><div class="lbl">T1 · pulse</div><div class="v">2 s</div></div><div><div class="lbl">T2 · reveal</div><div class="v">200 ms</div></div></div></header><div class="scroll" id="sheet-host"></div><footer class="foot"><span>2026-12-01 | UI component reference</span><span>Skeleton, architecture | 1</span></footer></main><script>
+<div class="figs"><div><div class="lbl">R0 · default</div><div class="v">0</div></div><div><div class="lbl">H2 · text bar</div><div class="v">0.8em</div></div><div><div class="lbl">L · row</div><div class="v">1lh</div></div><div><div class="lbl">W4 · last line</div><div class="v">W3 if N=1<br>0.6·W3 otherwise</div></div><div><div class="lbl">N · lines</div><div class="v">1–50</div></div><div><div class="lbl">T1 · pulse</div><div class="v">2 s</div></div><div><div class="lbl">T2 · reveal</div><div class="v">200 ms</div></div></div></header><div class="scroll" id="sheet-host"></div><footer class="foot"><span>2026-12-01 | UI component reference</span><span>Skeleton, architecture | 1</span></footer></main><script>
   const cfg = window.__CFG__ || { w: 1920, h: 1080, bg: '#ffffff' };
   const stage = document.getElementById('sheet-host');
 
@@ -156,7 +156,7 @@ kit.scene('drawing', {
     at(1.5,.025,.45);dimH(X(0),X(48),Y(-25),Y(0),Y(0),'Z1');dimH(X(48),X(64),Y(-25),Y(0),Y(3),'S1',{dx:9});dimH(X(64),X(384),Y(-25),Y(0),Y(0),'W1 · FLEX');
     at(2.5,.02,.5);dimH(X(0),X(384),Y(-56),Y(-30),Y(-30),'W0 · USED WIDTH');dimH(X(64),X(64+320*2/3),Y(75),Y(19),Y(19),'W2',{below:true});
     dimV(Y(3),Y(19),X(414),X(64+320*2/3),X(64+320*2/3),'H1',{side:'r'});dimV(Y(19),Y(29),X(414),null,X(384),'S2',{side:'r'});dimV(Y(29),Y(45),X(414),null,X(384),'H1',{side:'r'});
-    at(3.1,.04,.5);callout(X(4),Y(11),X(-22),Y(55),'R1',-1);callout(X(64),Y(29),X(78),Y(112),'R0 = 0',1);title(860,365,'Caller-sized assembly','Scale 1.25:1 · default playground · no enclosing card');nb(1115,208,1);
+    at(3.1,.04,.5);callout(X(4),Y(11),X(-22),Y(55),'R1',-1);callout(X(64),Y(29),X(78),Y(112),'R0 = 0',1);title(860,365,'Caller-sized assembly','Scale 1.25:1 · default playground · no enclosing card');nb(1185,204,1);
     at(3.5,.02,.5);title(855,432,'Typography-driven text','Scale 2:1 · F=13 and L≈20 are caller typography');
     [0,1,2].forEach((i)=>{rr(620,472+i*40,400,40,0,'ph');rr(620,481.6+i*40,i===2?240:400,20.8,0,'hug')});
     at(3.9,.02,.4);dimV(472,512,584,620,620,'L',{side:'l'});dimV(512,552,584,620,620,'L',{side:'l'});dimV(552,592,584,620,620,'L',{side:'l'});dimV(481.6,502.4,1055,1020,1020,'H2',{side:'r'});dimV(472,481.6,1104,1020,1020,'S3',{side:'r'});dimH(620,1020,623,592,552,'W3 · FILL');dimH(620,860,652,592,592,'W4 = 0.6 · W3');nb(1070,577,2);
@@ -178,7 +178,18 @@ kit.scene('drawing', {
     lines(50,208,['Square corners by default; no border or shadow.','Muted fill pulses as a whole: no sheen layer.','Decorative placeholders are aria-hidden + inert.','Wrapped loading content is invisible + inert.','Root marks aria-busy while loading.']);
     title(240,348,'Shape is a caller choice','Scale 2:1 · schematic width, not a size preset');
     rr(65,390,155,42,0,'hug');rr(320,373,96,96,48,'hug');callout(65,390,80,368,'R0',1);callout(330,390,285,370,'R1',-1);lines(65,490,['DEFAULT · SQUARE','CALLER-SIZED']);lines(300,490,['DEMO · CIRCLE','R1 = Z1 ÷ 2']);
-    lines(50,562,['No intrinsic height on a bare empty div.','Wrapped root: width fit-content, max-width 100%.','Inline spans align to the bottom of the line box.','Children must already have stable dimensions.'], 'nt',21);
+    lines(50,562,['No intrinsic height on a bare empty div.','Wrapped root: width fit-content, max-width 100%.','The inline span keeps its child-sized footprint.','Children must already have stable dimensions.'], 'nt',21);
+    at(8.45,.012,.4);
+    title(1445,701,'Inline · same footprint in flow','Proportional · neighboring text stays in place');
+    for(const [index,y] of [727,773].entries()){
+      const loading=index===0;
+      tx(1320,y+19,loading?'LOADING':'READY','dts',{'text-anchor':'end'});
+      rr(1332,y,284,28,0,'ph');
+      rr(1341,y+7,68,16,0,'thin');slotLabel(1341,y+7,68,16,'TEXT');
+      rr(1417,y+3,99,25,0,loading?'hug':'slot');slotLabel(1417,y+3,99,25,loading?'HIDDEN':'VALUE');
+      rr(1524,y+7,81,16,0,'thin');slotLabel(1524,y+7,81,16,'TEXT');
+    }
+    callout(1516,755,1540,757,'ALIGN-BOTTOM',1,'dts');
     at(8.4,.001,.5);let ty=75;
     ty=tableWide(1255,ty,'Caller geometry · 384 px specimen',[
       ['W0','used width','min(parent width, 384)'],['Z1','avatar size','48 = 3rem'],['S1','horizontal gap','16 = 1rem'],['S2','bar stack gap','10 = 0.625rem'],['H1','bar height','16 = 1rem'],['W1','remaining width','W0 − Z1 − S1 = 320'],['W2','short bar width','(2/3) · W1 ≈ 213.33'],['R1','circle radius','Z1 ÷ 2 = 24']]);

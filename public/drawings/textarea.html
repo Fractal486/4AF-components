@@ -78,7 +78,7 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
 <header class="tb">
  <div class="big"><div><div class="lbl">UI component · dimensional drawing</div><h1>Textarea</h1></div><div class="v scope">Growing multiline control, manual grip, supporting slot.<br>Default and plain surfaces; source-based height limits.</div></div>
  <div><div class="lbl">Dwg no.</div><div class="v">UI-TEXTAREA-001</div></div>
- <div><div class="lbl">Rev</div><div class="v">D · 2026-12-01</div></div>
+ <div><div class="lbl">Rev</div><div class="v">E · 2026-12-01</div></div>
  <div><div class="lbl">Sheets</div><div class="v">1 of 1</div></div>
  <div><div class="lbl">Units</div><div class="v">CSS px · root 16 px</div></div>
  <div><div class="lbl">Scale</div><div class="v">As noted · do not scale</div></div>
@@ -140,7 +140,7 @@ dimH(px,px+W,132,py,py,'W');dimV(py,py+H,558,px,px,'H1');
 dimV(py+9,py+29,1024,px+W,px+W,'L',{side:'r'});
 dimV(py+1,py+9,581,px,px,'S2',{side:'l'});
 dimH(px,px+13,298,py+H,py+H,'B+S1',{dx:-19});dimH(px+13,px+W-13,298,py+H,py+H,'CONTENT · FILL');dimH(px+W-13,px+W,298,py+H,py+H,'S1+B',{dx:20});
-rad(px+W,py,8,'tr','R1',24);line(px+W/2,160,px+W/2,273,'cl');nb(px-15,py+18,1);detailRef(px+W-6,py+H-6,15,'DETAIL C',1090,278);
+rad(px+W,py,8,'tr','R1',24);line(px+W/2,160,px+W/2,py+6,'cl');line(px+W/2,py+32,px+W/2,py+H+2,'cl');nb(px-15,py+18,1);detailRef(px+4,py+4,12,'DETAIL C',px-17,py-28);
 at(2.3,.025,.45);
 rr(px,py+H+6,W,19.5,0,'slot');slotLabel(px,py+H+6,W,19.5,'DESCRIPTION SLOT · FILL · WRAPS');
 callout(px+30,py+H+3,555,337,'S3',-1);nb(px+W+15,py+H+15,4);
@@ -193,7 +193,7 @@ layerSpecs.forEach(([label,z,x,y])=>{
 lines(64,955,['Z GAPS EXPLAIN PAINT ORDER; THEY ARE NOT CSS DEPTH.', 'MIRROR IS OFFSCREEN AND NOT A VISIBLE LAYER.'],'dts',16);
 
 at(8.35,.01,.45);
-title(795,790,'DETAIL C · NESTED BORDER CORNER','SCALE 4:1 · SHARED CENTER · NO INNER WELL');
+title(795,790,'DETAIL C · TOP-LEFT BORDER CORNER','SCALE 4:1 · SHARED CENTER · NO INNER WELL');
 const cx=613,cy=840;
 mk('path',{d:`M${cx},${cy+85} V${cy+32} A32,32 0 0 1 ${cx+32},${cy} H${cx+120}`,class:'obj',style:'fill:none'});
 mk('path',{d:`M${cx+4},${cy+85} V${cy+32} A28,28 0 0 1 ${cx+32},${cy+4} H${cx+120}`,class:'thin'});
@@ -247,7 +247,7 @@ yy=table(xx,yy,'FOCUS ENVELOPE',[
 ['Key','Y / BL / SP','Offset / blur / spread'],['SH','Focus ring','0 / 0 / 3'],['E1','top','BL + SP − Y = 3'],['E2','side','BL + SP = 3'],['E3','bottom','BL + SP + Y = 3']]);
 yy=table(xx,yy,'CALLER / MOTION',[
 ['V1','viewport margin','Caller-defined'],['MH','CSS max-height','none baseline; caller may set'],['D1','grow transition','--duration-base = 200 ms'],['RM','reduced motion','1 ms (CSS token override)']]);
-lines(1270,yy+3,['SOURCE: textarea.tsx / textarea.variants.ts', 'textarea-autosize.ts / input.variants.ts / globals.css', 'Baseline measured in browser after fonts were ready.', 'All variants / modes / state branches reviewed.'],'source',14);
+lines(1270,yy+3,['SOURCE: textarea.tsx / textarea.variants.ts', 'textarea-autosize.ts / input.variants.ts / globals.css', 'Baseline measured 2026-11-14 after browser fonts were ready.', 'All variants / modes / state branches reviewed.'],'source',14);
 window.drawingAudit={width:384,height:78,lineHeight:20.0005,minimumRows:3,maximumRows:10,tableBottom:yy,sourceDate:'2026-11-14'};
 
 })();

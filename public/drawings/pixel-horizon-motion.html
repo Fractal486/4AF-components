@@ -16,8 +16,8 @@ const lerp=(a,b,t)=>a+(b-a)*t;
 const ease=t=>t<.5?4*t*t*t:1-((-2*t+2)**3)/2;
 const out=t=>1-(1-t)**3;
 const camera=[
-  [0,841,245,6.2],[1.65,844,252,5.85],[3.6,844,306,2.03],[4.15,844,307,2.01],
-  [6.15,263,426,2.52],[6.95,242,426,2.49],[8.95,850,530,1.015],[11,850,530,1.001]
+  [0,841,245,6.2],[1.65,844,252,5.85],[3.6,844,306,2.03],[4.38,844,307,2.01],
+  [6.32,305,410,2.28],[6.95,276,412,2.29],[8.95,850,530,1.015],[11,850,530,1.001]
 ];
 
 function animateSheet(svg){
@@ -59,14 +59,15 @@ function animateSheet(svg){
   reveal.setAttribute('cx',cx);reveal.setAttribute('cy',apex);field.setAttribute('clip-path','url(#motion-wipe)');
   register(byId('plan-frame'),1.5,0,1);
   register(byId('plan-title'),2.75,.16,.45);register(dim,2.5,.78,.52);
-  register(byId('layer-labels'),5.8,.82,.52);
+  register(byId('layer-labels'),6.2,.65,.52);
+  register(byId('fallback'),8.1,.42,.48);
   register(svg.querySelector('.border'),7.4,0,1.0);
   register(byId('reading'),7.8,.65,.45);register(byId('cell-detail'),7.55,.94,.6);
   register(byId('section-curve'),7.8,.87,.6);register(byId('schedule'),8.03,1.05,.48);
   const layers=['root-plane','canvas-plane','content-plane'].map(id=>{
     const node=byId(id);
     const matrix=node.transform.baseVal.consolidate().matrix;
-    return {node,target:[matrix.a,matrix.b,matrix.c,matrix.d,matrix.e,matrix.f]};
+    return {id,node,surface:node.querySelector(':scope > rect'),target:[matrix.a,matrix.b,matrix.c,matrix.d,matrix.e,matrix.f]};
   });
   const flat=[1,0,0,1,x,y];
   return function render(t){
@@ -89,13 +90,17 @@ function animateSheet(svg){
     const revealProgress=ease(seg(t,1.35,3.25));
     reveal.setAttribute('rx',500*revealProgress);reveal.setAttribute('ry',390*revealProgress);
     guide.style.opacity=1-ease(seg(t,1.8,3));
-    const planAlpha=1-.88*ease(seg(t,4.15,5.05))+.88*ease(seg(t,7.25,8.9));
-    [field,dim,byId('plan-title'),byId('plan-frame')].forEach(node=>node.style.opacity=planAlpha);
-    layers.forEach(({node,target},n)=>{
-      const start=3.98+n*.14,v=ease(seg(t,start,start+1.93));
+    // Transfer the complete mosaic at the flat pose before moving the copy.
+    const restore=ease(seg(t,7.25,8.9));
+    const geometryOpacity=1-ease(seg(t,4.08,4.25))+restore;
+    const annotationOpacity=1-ease(seg(t,3.98,4.24))+restore;
+    [field,byId('plan-frame')].forEach(node=>node.style.opacity=geometryOpacity);
+    [dim,byId('plan-title')].forEach(node=>node.style.opacity=annotationOpacity);
+    layers.forEach(({id,node,surface,target},n)=>{
+      const start=4.25+n*.14,v=ease(seg(t,start,start+1.93));
       node.setAttribute('transform','matrix('+flat.map((k,j)=>lerp(k,target[j],v)).join(' ')+')');
-      node.style.opacity=out(seg(t,start,start+.68));
-      node.style.fillOpacity=out(seg(t,start+.5,start+1.26));
+      node.style.opacity=id==='canvas-plane'?out(seg(t,3.98,4.08)):out(seg(t,start,start+.68));
+      surface.style.fillOpacity=out(seg(t,start+.5,start+1.26));
     });
   };
 }

@@ -137,20 +137,28 @@ function table(x, y, ttl, rows) {
 }
 function button(x,y,w,h,r,i,g,p,labelText='LABEL SLOT · HUG',glyph=true){rr(x,y,w,h,r,'obj');if(glyph){cross(x+p,y+(h-i)/2,i,i);rr(x+p+i+g,y+(h-16)/2,w-2*p-i-g,16,0,'slot');label(x+p+i+g+(w-2*p-i-g)/2,y+h/2+3,labelText)}else{rr(x+p,y+(h-16)/2,w-2*p,16,0,'slot');label(x+w/2,y+h/2+3,labelText)}}
 at(8.2,.003,.4);tx(50,58,'NOTES:','nth');tx(112,58,'(UNLESS OTHERWISE SPECIFIED)','nt');
-const ns=[['DEFAULT: MD, RECTANGULAR, WIDEST.', 'TEXT WIDTH HUGS; ICON SIZES ARE FIXED SQUARES.'],['TWO MORPH BOXES RESERVE THEIR OWN MAXIMA.', 'ERROR LABEL FUNCTIONS ARE MEASURED ON FAILURE.'],['ICON-ONLY PENDING RETAINS THE LABEL GROUP.', 'OVERLAY IS CENTERED; ACCESSIBLE NAME REMAINS.'],['PENDING BLOCKS REPEAT ACTIVATION.', 'KEYBOARD FOCUS REMAINS ON THE CONTROL.'],['ERROR REVERT CLOCK PAUSES ON HOVER', 'OR VISIBLE KEYBOARD FOCUS.'],['MD / LG LABELLED: HIT AREA MATCHES THE BUTTON.', 'MD ICON: 34 × 34 PX BUTTON, 40 × 40 PX TARGET.']];
+const ns=[['DEFAULT: MD, RECTANGULAR, WIDEST.', 'TEXT WIDTH HUGS; ICON SIZES ARE FIXED SQUARES.'],['TWO MORPH BOXES RESERVE THEIR OWN MAXIMA.', 'ERROR LABEL FUNCTIONS ARE MEASURED ON FAILURE.'],['ICON-ONLY PENDING RETAINS THE LABEL GROUP.', 'OVERLAY IS CENTERED; ACCESSIBLE NAME REMAINS.'],['PENDING BLOCKS REPEAT ACTIVATION.', 'KEYBOARD FOCUS REMAINS ON THE CONTROL.'],['ERROR REVERT CLOCK PAUSES ON HOVER', 'OR VISIBLE KEYBOARD FOCUS.'],['MD / LG LABELLED: HIT AREA MATCHES THE BUTTON.', 'ADJACENT TARGETS CAN OVERLAP · SEE BUTTON SHEET.']];
 ns.forEach((a,i)=>{let y=88+i*37;const n=[1, 2, 3, 4, 5, 0][i];if(n)nb(56,y-4,n);lines(n?72:50,y,a,'nt',14)});
 sv=mk('g',{},rootSvg);this.plan=sv;
 const W=180,H=34,k=4,PX=470,PY=170,X=v=>PX+v*k,Y=v=>PY+v*k;
 at(-.45,0,1.9);rr(PX,PY,W*k,H*k,8*k,'obj');
-at(.3,.12,.55);cross(X(14),Y(9),16*k,16*k);at(.8,.1,.55);rr(X(40),Y(7),126*k,20*k,0,'slot');at(3.1,0,.45);slotLabel(X(40),Y(7),126*k,20*k,'LABEL MORPH · HUG');
+at(.3,.12,.55);rr(X(14),Y(7),16*k,20*k,0,'ph');cross(X(14),Y(9),16*k,16*k);at(.8,.1,.55);rr(X(40),Y(7),126*k,20*k,0,'slot');at(3.1,0,.45);slotLabel(X(40),Y(7),126*k,20*k,'LABEL MORPH · HUG');
 at(1.4,.05,.4);dimH(X(0),X(14),141,Y(0),Y(9),'S1');dimH(X(14),X(30),141,Y(9),Y(9),'WG');dimH(X(30),X(40),141,Y(9),Y(7),'S2');
 at(2.35,.035,.45);dimH(X(40),X(166),141,Y(7),Y(7),'WL · MAX(LABEL STATES)');dimH(X(166),X(W),141,Y(7),Y(0),'S1');
 at(2.7,.025,.5);dimH(X(0),X(W),100,Y(0),Y(0),'W = 2·S1 + WG + S2 + WL');dimV(Y(0),Y(H),X(-10),X(0),X(0),'H1');dimV(Y(9),Y(25),X(W+10),X(W),X(W),'I1',{side:'r'});
 at(3.0,.025,.4);line(X(-5),Y(17),X(88),Y(17),'cl');line(X(118),Y(17),X(W+5),Y(17),'cl');line(X(W/2),PY-17,X(W/2),Y(17)-10,'cl');line(X(W/2),Y(17)+10,X(W/2),Y(H)+20,'cl');rad(X(W),PY,8*k,'tr','R1',22);nb(X(W)+18,Y(H)-8,1);detailRef(X(22),Y(17),46,'DETAIL A',520,326);
 at(3.55,.045,.45);title(X(W/2),58,'PLAN · TWO INDEPENDENT MORPH BOXES','SCALE 4:1 IN HEIGHT · WIDTH SCHEMATIC · MD');lines(578,329,['GLYPH AND LABEL EACH HAVE A SIZING CELL.','WIDEST RESERVES EACH SLOT’S KNOWN MAXIMUM.'],'dts');
 sv=rootSvg;
-at(8.4,.015,.45);title(255,365,'SHADOW / FOCUS ENVELOPE','SCALE 2:1 · OUTLINE VARIANT · LIGHT THEME');
-rr(100,399,292,84,20,'env');rr(100,403,292,84,20,'ph');rr(108,407,276,68,16,'obj');label(246,445,'SURFACE · NO LAYOUT BORDER');dimH(100,108,512,483,475,'F1 + F2',{dx:17});callout(387,487,414,501,'E3',1);lines(70,541,['SHADOW BLUR HAS NO HARD EDGE; EXTENTS ARE NOMINAL.','FOCUS RING: OFFSET F2, STROKE F1.'],'dts');
+at(8.4,.015,.45);title(255,365,'SHADOW / FOCUS ENVELOPES','SCALE 2:1 · OUTLINE VARIANT');
+rr(100,403,292,84,24,'env');
+rr(100,399,292,84,24,'ph');
+rr(106,405,280,72,18,'thin');
+rr(108,407,276,68,16,'obj');
+label(246,445,'SURFACE · NO LAYOUT BORDER');
+dimH(100,108,512,483,475,'F1 + F2',{dx:17});
+callout(364,487,403,502,'E3',1);
+lines(70,541,['DASH-DOT: LIGHT SHADOW. LONG DASH: OUTER FOCUS.',
+  'SOLID HAIRLINE: DARK SHADOW RING (SH0). LIGHT BLUR EXTENTS ARE NOMINAL.'],'dts');
 sv=mk('g',{transform:'translate(-25,-12)'},rootSvg);this.states=sv;at(3.8,.008,.45);title(850,390,'STATE FLOW','UNCONTROLLED · DEFAULT D4 = 0 MS · D5 OUTCOME HOLD');
 {const W=160,H=40,S={idle:[575,500],pending:[820,500],success:[1060,445],error:[1060,555]};
  const glyph={
@@ -177,20 +185,20 @@ sv=mk('g',{transform:'translate(-25,-12)'},rootSvg);this.states=sv;at(3.8,.008,.
  arrow('M1080,595 V619 H600 V540');label(840,633,'D5 PAUSES ON HOVER OR VISIBLE FOCUS; RETRY STILL WORKS','dts');
  nb(900,488,4);nb(1236,575,5);}
 sv=mk('g',{transform:'translate(30,0)'},rootSvg);at(8.6,.015,.45);title(880,650,'DETAIL A · WIDEST / CURRENT','PROPORTIONAL SCHEMATIC · SAME TWO-BOX STRUCTURE');
-rr(595,682,100,42,0,'well');rr(715,682,394,42,0,'well');cross(629,690,26,26);label(912,708,'VISIBLE LABEL SLOT');
+rr(629,687,26,32,0,'ph');rr(715,682,394,42,0,'well');cross(629,690,26,26);label(912,708,'VISIBLE LABEL SLOT');
 for(let j=0;j<3;j++){rr(595+6*j,737+6*j,88,26,0,'slot');rr(715+6*j,737+6*j,370-42*j,26,0,'slot');}
-label(645,800,'GLYPH SIZERS','dts');label(905,800,'LABEL SIZERS · INVISIBLE / INERT','dts');
+label(635,800,'GLYPH SIZERS · WG × HG','dts');label(905,800,'LABEL SIZERS · INVISIBLE / INERT','dts');
 lines(593,831,['WIDEST: KNOWN SIZERS SHARE EACH GRID → WG + WL.', 'CURRENT: ABSOLUTE SIZERS; MEASURE THE SHOWING WIDTH.', 'CURRENT WIDTH + GAP TRANSITION ON D2; REDUCED: 1 ms.', 'TEXT LABELS MORPH CHARACTERS BY DEFAULT. JSX LABELS SWAP.'],'dts',17);
 nb(1128,751,2);sv=rootSvg;
 at(8.75,.02,.45);title(878,917,'CENTERED PENDING OVERLAY','SCALE 1.6:1 · HIDDEN GROUP RETAINS ITS INTRINSIC BOX');
 rr(704.5,952,277,54,13,'obj');rr(727,969.5,232,19,0,'slot');cross(830,966,26,26);line(843,943,843,1015,'cl');callout(953,979,1040,970,'SLOT HELD',1);nb(684,979,3);
 at(8.65,.01,.45);title(255,934,'SOURCE / SCOPE','AUDITED LOCAL IMPLEMENTATION + LIVE GEOMETRY');
-lines(50,965,['action-button.tsx · button.tsx / button.variants.ts', 'morph.tsx · use-action.ts · loader.tsx · motion.ts', 'globals.css · /docs/action-button after fonts / hydration', 'Consumer references and inspector demo checked.', 'Measured md: 34 high · 14 pad · 10 gap · 8 radius.'],'source',14);
+lines(50,965,['action-button.tsx · button.tsx / button.variants.ts', 'morph.tsx · use-action.ts · loader.tsx · motion.ts', 'globals.css · /docs/action-button after fonts / hydration', 'MD specimen measured 2026-11-14.', '34 high · 14 pad · 10 gap · 8 radius.'],'source',14);
 at(8.55,.002,.4);let yy=70;const xx=1260;
 yy=table(xx,yy,'SIZE / SPACING',[
- ['H1','control height','24','30','34','38'],['S1','padding-inline','10','12','14','20'],['S2','glyph → label gap','8','8','10','12'],['I1','glyph / loader box','14','14','16','16'],['R1','rectangular radius','6','6','8','8'],['R2','pill radius','H1 ÷ 2'],['B','layout border','0'],['F1 / F2','focus ring / offset','2 / 2'],['WG','glyph box','max(glyph states); baseline I1'],['WL','label box','max(known label states); HUG'],['W','widest width','2·S1 + WG + S2 + WL'],['Wc','current width','2·S1 + glyph + gap + label']]);
+ ['H1','control height','24','30','34','38'],['S1','padding-inline','10','12','14','20'],['S2','glyph → label gap','8','8','10','12'],['I1','glyph / loader box','14','14','16','16'],['R1','rectangular radius','6','6','8','8'],['R2','pill radius','H1 ÷ 2'],['B','layout border','0'],['F1 / F2','focus ring / offset','2 / 2'],['WG','glyph grid width','max(glyph states); baseline I1'],['HG','glyph grid height','MD with default loader: 20; I1 = 16'],['WL','label box','max(known label states); HUG'],['W','widest width','2·S1 + WG + S2 + WL'],['Wc','current width','2·S1 + glyph + gap + label']]);
 yy=table(xx,yy,'COMPENSATION / TARGET',[
- ['S5','idle group translate','10 / 10 / 12 / 12; icon sizes: 8'],['S6','glyph centering','(WG − current glyph width) ÷ 2'],['T1','Icon hit · XS/SM/MD','40 × 40'],['T2','XS / SM text hit','max(W, 40) × 40'],['T3','Text MD/LG · icon LG','Drawn width × height'],['Z1','icon button side','H1']]);
+ ['S5','width-held idle shift','− lead, + trail; |S5|: 10 / 10 / 12 / 12'],['S6','glyph centering','(WG − current glyph width) ÷ 2'],['T1','Isolated icon target','XS/SM/MD · 40 × 40'],['T2','Isolated text target','XS/SM · max(W, 40) × 40'],['T3','Text MD/LG · icon LG','Drawn width × height'],['Z1','icon button side','H1']]);
 yy=table(xx,yy,'MOTION / FEEDBACK',[
  ['D1','translate / colors','--duration-fast = 150 ms'],['D2','width / gap','--duration-base = 200 ms'],['D3','swap spring','visual duration 180 ms · bounce 0'],['D7','character labels','450 ms · shared letters move in place'],['D4','pending delay','0 ms default'],['D5','outcome hold','2000 ms default; configurable'],['D6','check delay','50 ms'],['K1','press scale / spring','0.95 · stiffness 500 · damping 30 · mass 0.6'],['K2','swap scale / blur','0.25 → 1 / 4 px → 0'],['RM','reduced motion','JS 0 ms; CSS D1 / D2 = 1 ms']]);
 yy=table(xx,yy,'Outline shadow · offset / blur / spread',[
@@ -201,22 +209,25 @@ sv=rootSvg;
 const ia=2.05,ib=.38,ic=-.72,id=1.02,TX=211,TY=821;
 const G=z=>{const g=mk('g',{transform:'matrix('+[ia,ib,ic,id,TX,TY-z].join(',')+')'});g.style.setProperty('--u',1/Math.sqrt(ia*id-ib*ic));return g};
 at(6.4,.07,.48);rr(0,0,W,H,0,'slot',G(0));
-at(6.26,.07,.52);rr(-2,-2,184,38,9,'env',G(30));
-noreg=1;const MG=this.morph=[];const mg=(z,a)=>{const g=mk('g',{});g.style.opacity=0;MG.push({g,z,a});return g};
-let q=mg(68,5.03);rr(0,0,180,34,8,'obj',q);
-q=mg(110,5.14);rr(14,9,16,16,0,'slot',q);rr(40,7,126,20,0,'slot',q);
-q=mg(154,5.25);cross(14,9,16,16,q);rr(40,7,126,20,0,'slot',q);
+at(6.26,.07,.52);
+rr(-1,-1,W+2,H+2,9,'thin',G(24));
+rr(-4,-2,W+8,H+8,12,'env',G(47));
+rr(-4,-4,W+8,H+8,12,'ph',G(70));
+noreg=1;const MG=this.morph=[];const mg=(z,a,transferred=false)=>{const g=mk('g',{});g.style.opacity=0;MG.push({g,z,a,transferred});return g};
+let q=mg(97,5.18,true);rr(0,0,W,H,8,'obj',q);
+q=mg(135,5.30);rr(14,7,16,20,0,'slot',q);rr(40,7,126,20,0,'slot',q);
+q=mg(178,5.42,true);cross(14,9,16,16,q);rr(40,7,126,20,0,'slot',q);
 noreg=0;this.iso=[ia,ib,ic,id,TX,TY];this.flat=[k,0,0,k,PX,PY];
 for(const [idx,name,z,x,y] of [
- [0,'MD TEXT HIT BOX',0,0,H],[1,'FOCUS / SHADOW',30,-2,18],[2,'BUTTON SURFACE',68,0,18],
- [3,'HIDDEN SIZERS',110,14,17],[4,'VISIBLE SLOTS',154,14,17]
+ [0,'MD TEXT HIT BOX',0,0,H],[1,'DARK SHADOW RING',24,-1,18],[2,'LIGHT SHADOW ENVELOPE',47,-4,18],
+ [3,'FOCUS OUTLINE',70,-4,18],[4,'BUTTON SURFACE',97,0,18],[5,'HIDDEN SIZERS',135,14,17],[6,'VISIBLE SLOTS',178,14,17]
 ]){
  at(6.8+idx*.045,.035,.4);
  const endX=TX+ia*x+ic*y,endY=TY-z+ib*x+id*y;
- line(70,endY,endX,endY,'lead');tx(67,endY-7,name,'dts');
+ line(164,endY,endX,endY,'lead');tx(156,endY+3,name,'dts',{'text-anchor':'end'});
 }
 at(7.12,.06,.45);title(278,609,'EXPLODED ARCHITECTURE','PROPORTIONAL · LAYER SEPARATION NOT TO SCALE');
-at(8.3,.025,.4);lines(70,901,['SIZERS OVERLAY IN ONE GRID CELL; NO STACK HEIGHT.'],'dts');
+at(8.3,.025,.4);lines(70,901,['SIZERS OVERLAY IN ONE GRID CELL; NO STACK HEIGHT.', 'S5: LABEL-ONLY IDLE WITH WIDEST SIZING; ICON SIZES USE ±8.'],'dts',14);
 at(8.1,0,1.1);rr(20,20,1660,1020,16,'border');
 at(8.6,.04,.4);
   },
@@ -226,8 +237,8 @@ at(8.6,.04,.4);
     const c0 = DW_CAM[i], c1 = DW_CAM[i + 1], p = eio(seg(t, c0.t, c1.t));
     const z = Math.exp(lerp(Math.log(c0.z), Math.log(c1.z), p)), cx = lerp(c0.cx, c1.cx, p), cy = lerp(c0.cy, c1.cy, p);
     this.cam.transform = 'translate(' + (960 - cx * z) + 'px,' + (540 - cy * z) + 'px) scale(' + z + ')';
-    this.plan.style.opacity=1-eo(seg(t,5.0,5.65))*(1-eo(seg(t,8.1,9.0)));
-    this.states.style.opacity=this.plan.style.opacity;
+    this.plan.style.opacity=1-eio(seg(t,5.06,5.18))*(1-eo(seg(t,8.1,9.0)));
+    this.states.style.opacity=1-eio(seg(t,4.90,5.08))*(1-eo(seg(t,8.1,9.0)));
     for (const it of this.reg) {
       let v = clamp01((t - it.a) / (it.b - it.a)); v = Math.round(v * 400) / 400;
       if (v === it.last) continue; it.last = v; const s = it.e.style;
@@ -238,12 +249,11 @@ at(8.6,.04,.4);
     }
     const F = this.flat, I = this.iso;
     this.morph.forEach((m, j) => {
-      const v = eio(seg(t, m.a, m.a + 1.5)), M = F.map((f, n) => lerp(f, I[n], v));
+      const v = eio(seg(t, m.a, m.a + 1.35)), M = F.map((f, n) => lerp(f, I[n], v));
       M[5] -= m.z * v;
-      m.g.style.opacity = eo(seg(t, m.a + 0.05, m.a + 0.5));
-      const progress=eio(seg(t,m.a,m.a+.7));
-      m.strokes=m.strokes||[...m.g.querySelectorAll('.obj,.thin,.hug')];
-      for(const el of m.strokes){el.setAttribute('pathLength','1');el.style.strokeDasharray=progress>=1?'':'1 2';el.style.strokeDashoffset=progress>=1?'':String(1-progress)}
+      m.g.style.opacity = m.transferred
+        ? eio(seg(t,4.90,5.06))
+        : eo(seg(t,m.a+.05,m.a+.5));
       const fo = eo(seg(t, m.a + 0.55, m.a + 1.25)); if (fo !== m.fo) { m.fo = fo; m.fills = m.fills || m.g.querySelectorAll('.obj,.well,.hug'); m.fills.forEach(e => { e.style.fillOpacity = fo; }); }
       m.g.setAttribute('transform', 'matrix(' + M.join(',') + ')');
       m.g.style.setProperty('--u', 1 / Math.sqrt(Math.abs(M[0] * M[3] - M[1] * M[2])));

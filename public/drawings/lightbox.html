@@ -78,14 +78,28 @@ svg{display:block;width:100%;min-width:1100px;height:auto}
 .foot b{font-weight:700}
 </style>
 
-<style>body{margin:0}</style>
+<style>
+body{margin:0}
+@media print {
+  @page { size:A3 landscape; margin:8mm }
+  body { background:white }
+  .wrap { display:flex; flex-direction:column; height:279mm; max-width:none; padding:0 }
+  .tb, .foot { flex:none }
+  .tb { margin-bottom:8px }
+  .tb>div { padding:8px 12px }
+  .tb .notes { line-height:1.6 }
+  .scroll { flex:1; min-height:0; overflow:visible; box-shadow:none }
+  #sheet { width:100%; min-width:0; height:100% }
+  .foot { padding-top:6px }
+}
+</style>
 </head>
 <body>
 <div class="wrap">
 <header class="tb">
 <div class="big"><div><div class="lbl">UI component · dimensional drawing</div><h1>Lightbox</h1></div><div class="v">Photo fit, thumbnail crop and gallery controls</div></div>
 <div><div class="lbl">Dwg no.</div><div class="v">UI-LBX-001</div></div>
-<div><div class="lbl">Rev</div><div class="v">A</div></div>
+<div><div class="lbl">Rev</div><div class="v">D · 2026-12-01</div></div>
 <div><div class="lbl">Sheets</div><div class="v">1 of 1</div></div>
 <div><div class="lbl">Units</div><div class="v">CSS px unless noted</div></div>
 <div><div class="lbl">Scale</div><div class="v">As indicated</div></div>
@@ -123,12 +137,12 @@ function slotLabel(x,y,w,h,l,al){tx(al==='l'?x+6:x+w/2,y+h/2+3.2,l,'sl',{'text-a
 function title(x,y,t,s){tx(x,y,t,'vt',{'text-anchor':'middle'});if(s)tx(x,y+14,s,'dts',{'text-anchor':'middle'})}
 function notes(list,extra){const NX=50,NY=58;tx(NX,NY,'NOTES:','nth');tx(NX+62,NY,'(UNLESS OTHERWISE SPECIFIED)','nt');
  list.forEach(([n,t],i)=>{const y=NY+30+i*24;if(n){nb(NX+6,y-4,n);tx(NX+22,y,t,'nt')}else tx(NX,y,t,'nt')})}
-function table(x,y,ttl,rows){const ws=[66,102,212],rh=20;tx(x,y-8,ttl,'vt');
+function table(x,y,ttl,rows){const ws=[66,102,212],rh=18;tx(x,y-8,ttl,'vt');
  const all=[['Code','Variable','Value']].concat(rows);all.forEach((r,i)=>{let cx2=x;r.forEach((c,j)=>{mk('rect',{x:cx2,y:y+i*rh,width:ws[j],height:rh,class:'thin'});tx(cx2+6,y+i*rh+13.5,c,i?'tc':'th');cx2+=ws[j]})});return y+all.length*rh+36}
 function detailRef(cx,cy,r,lbl,lx,ly){mk('circle',{cx:cx,cy:cy,r:r,class:'ph'});const a=Math.atan2(ly-cy,lx-cx);mk('line',{x1:cx+r*Math.cos(a),y1:cy+r*Math.sin(a),x2:lx,y2:ly,class:'lead'});tx(lx+(lx<cx?-4:4),ly+4,lbl,'dts',{'text-anchor':lx<cx?'end':'start'})}
 begin('sheet');
 mk('title',{id:'drawing-title'}).textContent='Lightbox — gallery architecture';
-mk('desc',{id:'drawing-desc'}).textContent='An open gallery with the second image selected. Orthographic, exploded, crop and control views share the same dimensions.';
+mk('desc',{id:'drawing-desc'}).textContent='An open gallery with the second image selected, plus a separate unzoomed single-photo plan and its uncropped trigger.';
 const middle={'text-anchor':'middle'};
 function group(id,draw,attributes={}) {
   const parent=sv;
@@ -142,7 +156,7 @@ function heading(x,y,text,caption) { tx(x,y,text,'vt'); tx(x,y+19,caption,'tc');
 function arrow(x,y,size,icon,dir) {
   mk('circle',{cx:x,cy:y,r:size/2,class:'hug'});
   const reach=icon/4;
-  mk('polyline',{points:[[x-dir*reach/2,y-reach],[x+dir*reach/2,y],[x-dir*reach/2,y+reach]].map(p=>p.join(',')).join(' '),class:'thin','stroke-linejoin':'round'});
+  mk('polyline',{points:[[x-dir*reach/2,y-reach],[x+dir*reach/2,y],[x-dir*reach/2,y+reach]].map(p=>p.join(',')).join(' '),class:'thin',style:`stroke-width:${icon/12};stroke-linecap:round;stroke-linejoin:round`});
 }
 function dots(cx,cy,scale=1) {
   for(let i=0;i<4;i++) mk('circle',{cx:cx+(i-1.5)*12*scale,cy,r:(i===1?3.75:3)*scale,class:i===1?'dot':'thin'});
@@ -157,13 +171,40 @@ group('sheet-notes',()=>notes([
   [2,'Center the photo above the dot reserve.'],
   [3,'Arrows and dots have independent docks.'],
   [4,'Caption wraps and hides on zoom.'],
-  [0,'Single photo: omit both arrows and the dot row.'],
+  [0,'Single photo: use S1 each side; omit H2 and the docks.'],
 ]));
 
 const planX=452, planY=112;
-const vw=772,vh=480,cx=vw/2,cy=(vh-36)/2;
-const width=640,height=width*1186/2000;
+const vw=772,vh=480,cx=vw/2;
+const nativeW=2000,nativeH=1186,ratio=nativeW/nativeH;
+const edge=16,navSize=34,dotRowHeight=20,dockClearance=24,hitSize=40;
+const cy=(vh-dotRowHeight-edge)/2;
+const navCenter=edge+navSize/2,dotCenter=vh-edge-dotRowHeight/2;
+const width=640,height=width/ratio;
+const zoomScale=Math.min(4,Math.max(2,nativeW/width));
+const singleNativeW=1586,singleNativeH=992,singleRatio=singleNativeW/singleNativeH;
+const singleWidth=Math.min(singleNativeW,vw-2*edge,(vh-2*edge)*singleRatio);
+const singleHeight=singleWidth/singleRatio;
+const triggerWidth=320,triggerHeight=triggerWidth/singleRatio;
+const lightShadow=[
+  ['SH1','Light lift',8,16,-6,10],
+  ['SH2','Light ambient',16,32,-8,12],
+];
+const darkShadow=[['SH3','Dark drop',16,32,-12,70]];
+const envelope=(layers,direction)=>Math.max(...layers.map(([, ,y,blur,spread])=>blur+spread+direction*y));
+const [shadowTop,shadowSide,shadowBottom]=[-1,0,1].map(direction=>envelope(lightShadow,direction));
+function hitTarget(x,y,k) {
+  const size=hitSize*k;
+  rr(x-size/2,y-size/2,size,size,0,'env');
+}
 const left=cx-width/2,top=cy-height/2,bottom=top+height;
+function drawCaption() {
+  const captionTop=bottom-72;
+  const scrim=rr(left+.8,captionTop,width-1.6,70,0,'well');scrim.style.stroke='none';
+  line(left+1,captionTop,left+width-1,captionTop,'ph');
+  rr(left+16,bottom-32,width-32,20,0,'slot');
+  slotLabel(left+16,bottom-32,width-32,20,'Caption slot · fill × hug');
+}
 group('plan-heading',()=>heading(planX,54,'Open gallery / plan view','Scale 1:1 · second photo selected · unzoomed'));
 group('plan',()=>{
   group('viewport',()=>rr(0,0,vw,vh,0,'border'));
@@ -173,17 +214,10 @@ group('plan',()=>{
     line(left+width-7,top+7,cx+51,cy-26,'slot');line(cx-51,cy+26,left+7,bottom-7,'slot');
     tx(cx,cy,'PHOTO SLOT · FIT', 'vt',middle);
   });
-  group('previous',()=>arrow(33,cy,34,16,-1));
-  group('next',()=>arrow(vw-33,cy,34,16,1));
-  group('dot-row',()=>dots(cx,vh-26));
-  group('caption',()=>{
-    const captionTop=bottom-72;
-    const mask=rr(left+.8,captionTop,width-1.6,70,0,'well');mask.style.stroke='none';
-    line(left+1,captionTop,left+width-1,captionTop,'ph');
-    rr(left+16,bottom-32,width-32,20,0,'slot');
-    slotLabel(left+16,bottom-32,width-32,20,'Caption slot · fill × hug');
-    nb(left+width-12,captionTop+12,4);
-  });
+  group('previous',()=>arrow(navCenter,cy,navSize,16,-1));
+  group('next',()=>arrow(vw-navCenter,cy,navSize,16,1));
+  group('dot-row',()=>dots(cx,dotCenter));
+  group('caption',()=>{ drawCaption(); nb(left+width-12,bottom-60,4); });
   group('plan-dims',()=>{
     dimH(0,vw,-24,0,0,'VW');
     dimH(left,left+width,top-12,top,top,'W');
@@ -200,22 +234,23 @@ group('plan',()=>{
 },{transform:'translate('+planX+' '+planY+')'});
 
 group('shadow',()=>{
-  heading(50,252,'Shadow envelope','Light theme · nominal footprint of the outer shadow');
+  heading(50,252,'Shadow envelope','Light theme · nominal extent of both drop-shadow layers');
   const x=139,y=311,w=155,h=52;
-  plate(x-24,y-8,w+48,h+48,8,HAT);rr(x-24,y-8,w+48,h+48,8,'env');rr(x,y,w,h,7,'obj');
+  const outerX=x-shadowSide,outerY=y-shadowTop,outerW=w+2*shadowSide,outerH=h+shadowTop+shadowBottom;
+  plate(outerX,outerY,outerW,outerH,8,HAT);rr(outerX,outerY,outerW,outerH,8,'env');rr(x,y,w,h,7,'obj');
   tx(x+w/2,y+29,'PHOTO FRAME','sl',middle);
-  dimV(y-8,y,x-45,x-24,x,'E1',{side:'l'});
-  dimV(y+h,y+h+40,x-45,x,x-24,'E3',{side:'l'});
-  dimH(x+w,x+w+24,y+31,null,null,'E2',{dx:13,dy:-4});
+  dimV(outerY,y,x-45,outerX,x,'E1',{side:'l'});
+  dimV(y+h,outerY+outerH,x-45,x,outerX,'E3',{side:'l'});
+  dimH(x+w,x+w+shadowSide,y+31,null,null,'E2',{dx:13,dy:-4});
 });
 
 const iso=[.3384,.0612,-.1224,.1692,190,683];
 const layers=[
   ['layer-viewport',0,()=>rr(0,0,vw,vh,0,'thin')],
   ['layer-scrim',36,()=>plate(0,0,vw,vh,0,HAT)],
-  ['layer-shadow',69,()=>plate(left-24,top-8,width+48,height+48,7,'var(--fill2)')],
-  ['layer-photo',105,()=>{rr(left,top,width,height,7,'obj');line(left,top,left+width,bottom,'slot');line(left+width,top,left,bottom,'slot');}],
-  ['layer-controls',149,()=>{arrow(33,cy,34,16,-1);arrow(vw-33,cy,34,16,1);dots(cx,vh-26);rr(left+16,bottom-32,width-32,20,0,'slot');}],
+  ['layer-shadow',69,()=>plate(left-shadowSide,top-shadowTop,width+2*shadowSide,height+shadowTop+shadowBottom,7,'var(--fill2)')],
+  ['layer-photo',105,()=>{rr(left,top,width,height,7,'obj');line(left,top,left+width,bottom,'slot');line(left+width,top,left,bottom,'slot');drawCaption();}],
+  ['layer-controls',149,()=>{arrow(navCenter,cy,navSize,16,-1);arrow(vw-navCenter,cy,navSize,16,1);dots(cx,dotCenter);}],
 ];
 for(const [id,z,draw] of layers) {
   const m=iso.slice();m[5]-=z;
@@ -224,40 +259,76 @@ for(const [id,z,draw] of layers) {
 group('layer-labels',()=>{
   heading(50,468,'Exploded assembly','Axonometric · layers separated for clarity');
   const labels=[['CONTROLS',551,174,573],['PHOTO FRAME',600,171,638.7],['SHADOW',644,165.6,669.9],['SCRIM',689,141.2,714.5],['VIEWPORT',738,138.6,754.1]];
-  for(const [label,y,x2,y2] of labels){tx(50,y,label,'sl');mk('polyline',{points:'117,'+(y-3)+' 128,'+(y-3)+' '+x2+','+y2,class:'lead'});}
+  for(const [label,y,x2,y2] of labels){
+    const shoulder=label==='PHOTO FRAME'?129:117;
+    tx(50,y,label,'sl');
+    mk('polyline',{points:`${shoulder},${y-3} ${shoulder+11},${y-3} ${x2},${y2}`,class:'lead'});
+  }
 });
-group('fit-rule',()=>{
-  heading(465,646,'Viewport fit','Reserve space for the controls before fitting the photo.');
-  tx(465,701,'W = min(NW, MW, MH × A)','vtb');
-  tx(465,730,'The source ratio sets H. A small photo stays at its native width.','tc');
-  tx(465,750,'For a single photo, use S1 on each side and omit H2.','tc');
+group('zoom-detail',()=>{
+  heading(465,646,'Inspection zoom','Scale 0.22:1 · centered zoom at M · no pan');
+  const x=487,y=676,k=.22,X=v=>x+v*k,Y=v=>y+v*k;
+  // At this zoom, the transformed image covers the viewport on both axes.
+  rr(x,y,vw*k,vh*k,0,'well');
+  rr(X(left),Y(top),width*k,height*k,7*k,'ph');
+  const sideShift=navSize+dockClearance, bottomShift=dotRowHeight+dockClearance;
+  [navCenter-sideShift,vw-navCenter+sideShift].forEach(center=>
+    rr(X(center-navSize/2),Y(cy-navSize/2),navSize*k,navSize*k,navSize*k/2,'ph'));
+  rr(x,Y(vh-edge-dotRowHeight+bottomShift),vw*k,dotRowHeight*k,0,'ph');
+  tx(680,695,'Viewport clips the enlarged image.','tc');
+  tx(680,715,'Dashed inset shows the fitted frame.','tc');
+  tx(680,735,'Caption and hairline hidden.','tc');
+  tx(680,755,'Docks move outside and disable hits.','tc');
+  tx(680,775,`Side docks ±${sideShift} · bottom +${bottomShift}.`,'tc');
 });
 group('corner-detail',()=>{
-  heading(50,834,'Frame corner','Enlarged section · inset outline and shared corner');
-  path('M82 992V925A42 42 0 0 1 124 883H270','thin');
-  path('M88 992V925A36 36 0 0 1 124 889H270','thin');
-  line(124,913,124,937,'cl');line(112,925,136,925,'cl');
-  callout(96,894,151,870,'R1');callout(85,957,156,973,'B');
-  tx(194,943,'Frame, zoom control and','tc');tx(194,961,'photo share the corner.','tc');
+  heading(50,834,'Frame corner','Scale 4:1 · shared by photo and zoom control');
+  path('M78 982V927A28 28 0 0 1 106 899H213','thin');
+  path('M82 982V927A24 24 0 0 1 106 903H213','thin');
+  line(106,917,106,937,'cl');line(96,927,116,927,'cl');
+  callout(86,907,126,884,'R1');callout(80,955,133,971,'B');
+});
+group('single-photo-plan',()=>{
+  heading(270,834,'Single photo / plan','Scale 0.23:1 · landscape inspector');
+  const x=270,y=865,k=.23,w=vw*k,h=vh*k;
+  const frameW=singleWidth*k,frameH=singleHeight*k;
+  const frameX=x+(w-frameW)/2,frameY=y+(h-frameH)/2;
+  rr(x,y,w,h,0,'border');
+  rr(frameX,frameY,frameW,frameH,7*k,'obj');
+  const mx=x+w/2,my=y+h/2;
+  line(frameX,frameY,mx-34,my-20,'slot');line(mx+34,my+20,frameX+frameW,frameY+frameH,'slot');
+  line(frameX+frameW,frameY,mx+34,my-20,'slot');line(mx-34,my+20,frameX,frameY+frameH,'slot');
+  tx(mx,my+3,'PHOTO SLOT · FIT','sl',middle);
+  const tw=triggerWidth*k,th=triggerHeight*k,ty=987;
+  rr(x,ty,tw,th,7*k,'hug');
+  line(x,ty,x+tw,ty+th,'slot');line(x+tw,ty,x,ty+th,'slot');
+  tx(x+tw+10,1008,'PAGE TRIGGER','tc');
+  tx(x+tw+10,1024,'UNCROPPED','tc');
 });
 group('crop-detail',()=>{
   heading(465,807,'Page frame / crop','Scale 0.65:1 · first photo sets the frame shape');
   const x=589,y=849,k=.65,w=320*k,h=240*k;
-  const fullW=240*2000/1186*k,extra=(fullW-w)/2;
+  const fullW=240*ratio*k,extra=(fullW-w)/2;
   rr(x-extra,y,fullW,h,7*k,'ph');
   rr(x,y,w,h,7*k,'obj');line(x,y,x+w,y+h,'slot');line(x+w,y,x,y+h,'slot');
+  hitTarget(x+23*k,y+h/2,k);hitTarget(x+w-23*k,y+h/2,k);
   arrow(x+23*k,y+h/2,30*k,14*k,-1);arrow(x+w-23*k,y+h/2,30*k,14*k,1);
   dots(x+w/2,y+h-11*k,k);nb(x+11,y+12,1);
   dimH(x,x+w,y-11,y,y,'W0');dimV(y,y+h,x-extra-13,x-extra,x-extra,'H0');
   callout(x-extra/2,y+h*.63,535,y+h*.62,'C1',-1);
+  callout(x+w-(23-hitSize/2)*k,y+h/2+hitSize*k/2,815,959,'T1');
+  tx(x,1023,'T1 extends 5 px past each side of the button box.','tc');
 });
 group('control-detail',()=>{
   heading(900,647,'Detail A / navigation','Arrow at 3:1 · dot row at 4:1');
-  arrow(1010,763,102,48,1);
+  hitTarget(1010,763,3);
+  arrow(1010,763,navSize*3,48,1);
   rr(986,739,48,48,0,'slot');
   dimH(959,1061,692,763,763,'Z1');
   dimH(986,1034,833,787,787,'I1');
-  callout(1048,728,1090,710,'R2');nb(944,765,3);
+  callout(1048,728,1090,710,'R2');nb(938,765,3);
+  dimV(703,823,1128,1070,1070,'T1',{side:'r'});
+  tx(877,854,'T1 extends 3 px past each side of the button box.','tc');
   const x=1010,y=927;
   dots(x,y,4);
   line(x-110,y-40,x+110,y-40,'ph');line(x-110,y+40,x+110,y+40,'ph');
@@ -276,11 +347,16 @@ group('variables',()=>{
     ['MH','available height','VH − 2 × S1 − H2 = 412'],
     ['W','fitted width','min(NW, MW, MH × A) = 640'],
     ['H','fitted height','W ÷ A ≈ 379.52'],
+    ['NW1 / NH1','single source','1586 × 992 · inspector landscape'],
+    ['W1 / H3','single popup',`Fit to VW/VH − 2 × S1; ≈ ${singleWidth.toFixed(2)} × ${singleHeight.toFixed(2)}`],
+    ['WT / HT','single trigger',`Caller width; intrinsic ratio gives 320 × ${triggerHeight.toFixed(2)}`],
   ]);
   y=table(x,y,'Gallery controls',[
     ['S1','edge inset','16'],['Z1 / I1','button / icon','34 / 16'],
     ['S3','side reserve','2 × S1 + Z1 = 66'],['R2','button radius','Z1 ÷ 2 = 17'],
-    ['H1','dot row height','20'],['H2','bottom reserve','H1 + S1 = 36'],
+    ['H1 / H2','dot row / reserve','H1 = 20; H2 = H1 + S1 = 36'],
+    ['T1','arrow hit target','40 × 40; adds 3 (Z1) or 5 (Z0) each side'],
+    ['S4','dock clearance','24 beyond its size along the travel axis'],
     ['D / D2','dot / active dot','6 / (1.25 × D) = 7.5'],['S2','dot layout gap','6'],
   ]);
   y=table(x,y,'Page frame',[
@@ -293,14 +369,16 @@ group('variables',()=>{
     ['P1 / P2','top / inline pad','40 / 16'],['P3 / L','bottom / line','12 / 20'],
     ['HC','one-line height','P1 + L + P3 = 72'],
   ]);
-  y=table(x,y,'Shadow / light theme',[
-    ['Y','vertical offsets','8, 16'],['BL','blur radii','16, 32'],['SP','spread','−6, −8'],
-    ['E1','top envelope','max(BL + SP − Y) = 8'],
-    ['E2','side envelope','max(BL + SP) = 24'],
-    ['E3','bottom envelope','max(BL + SP + Y) = 40'],
+  y=table(x,y,'Shadow · light / dark nominal envelope',[
+    ['Key','Y / BL / SP / α','Offset / blur / spread / opacity'],
+    ...[...lightShadow,...darkShadow].map(([code,name,offset,blur,spread,alpha])=>
+      [code,name,`${offset} / ${blur} / −${Math.abs(spread)} / ${alpha}%`]),
+    ...[['E1','top envelope','−Y',-1],['E2','side envelope','',0],['E3','bottom envelope','+Y',1]]
+      .map(([code,name,term,direction])=>
+        [code,name,`max(BL+SP${term}) = ${envelope(lightShadow,direction)} / ${envelope(darkShadow,direction)}`]),
   ]);
   table(x,y,'Zoom and travel',[
-    ['M','inspection zoom','clamp(2, NW ÷ W, 4) = 3.125×'],
+    ['M','inspection zoom',`clamp(2, NW ÷ W, 4) = ${zoomScale}×`],
     ['T','opening travel','450 ms · default motion'],
   ]);
 });

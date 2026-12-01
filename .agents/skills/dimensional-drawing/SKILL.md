@@ -78,6 +78,10 @@ Use `svg#sheet` for the drawn SVG. Keep the HTML self-contained so it works from
 
 Check painted geometry as well as box measurements. Sample pointer ownership inside adjacent painted faces and at their shared edge, including keyboard focus and the mobile breakpoint. Compare a scrollport with its natural content in the same specimen and scroll state. Give an invisible or cropped part a construction outline or break marks. Check the finished sheet for later fills covering earlier annotations, rulers crossing note badges, and centerlines striking through labels.
 
+Name the measured boundary on the view. A glyph can have a smaller painted extent than its icon box, line box, reserved sizing grid, and nominal pointer target. If a family shares a shadow token, identify the casting surface and the theme-specific envelope consistently. State which axis an enlargement scales when the other axis is schematic. Print the original measurement date beside any recorded specimen dimensions.
+
+For constrained popups, dimension the whole panel and the space left for its list after pinned controls. For wrapped controls, compare each painted face with the pointer owner across row boundaries. When publishing a themed SVG, check a numeric legend in both themes and compare projected dashes with the standalone sheet at full and reduced widths.
+
 Check the full title block at 320 CSS px and at the first desktop width above its responsive breakpoint. Confirm each value fits the outer frame as well as its own cell. Print the HTML with the sheet, footer and full variable schedule on one landscape page. When a published measurement, state or view changes, advance the drawing revision and issue date. Preserve the date of any earlier specimen measurement.
 
 ## Before publishing

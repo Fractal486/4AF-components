@@ -115,30 +115,33 @@ function lines(x,y,items,c='dts',step=15){items.forEach((s,i)=>tx(x,y+i*step,s,c
 table=function(x,y,ttl,rows){const ws=[43,125,212],rh=16;tx(x,y-9,ttl,'vt');[['Code','Variable','Value / formula']].concat(rows).forEach((r,i)=>{let xx=x;r.forEach((c,j)=>{rr(xx,y+i*rh,ws[j],rh,0,'thin');tx(xx+6,y+i*rh+11.5,c,i?'tc':'th');xx+=ws[j]})});return y+(rows.length+1)*rh+29};
 this.morph=[];function lift(z,a,I,F){noreg=1;const g=mk('g',{});noreg=0;g.style.opacity=0;SCENES.field.morph.push({g,z,a});SCENES.field.iso=I;SCENES.field.flat=F;return g;}
 // Measured/source geometry; empty slots have schematic widths.
-const W=384,H=112,k=1.3,PX=650,PY=190,X=v=>PX+v*k,Y=v=>PY+v*k;
+const W=368,H=112,k=1.3,PX=650,PY=190,X=v=>PX+v*k,Y=v=>PY+v*k;
 const r=(x,y,w,h,rx,c,l)=>{rr(X(x),Y(y),w*k,h*k,rx*k,c);if(l)slotLabel(X(x),Y(y),w*k,h*k,l,'l')};
 const sheetRoot=sv;
 this.planGeometry=mk('g',{});
 sv=this.planGeometry;
 at(-.3,.04,.9);r(0,26,W,34,8,'obj');
 at(.45,.06,.55);r(13,33,W-2*13,20,0,'slot','VALUE SLOT · FLEX');
-at(.9,.05,.5);r(0,0,190,20,0,'slot','LABEL SLOT · HUG');r(194,0,55,20,0,'slot','MARKER');
+at(.9,.05,.5);
+r(0,0,W,20,0,'thin');
+r(0,0,190,20,0,'slot','LABEL SLOT · HUG');r(194,0,55,20,0,'slot','MARKER');
+tx(X(259),Y(13),'T2 · LABEL HIT BOX','dts');
 at(1.3,.04,.4);dimV(Y(20),Y(26),X(-20),X(0),X(0),'S1',{side:'l'});dimV(Y(26),Y(60),X(-45),X(0),X(0),'H3',{side:'l'});
 at(2.2,.04,.5);r(0,66,W,20,0,'slot','DESCRIPTION SLOT · FILL · WRAPS');r(0,92,W,20,0,'slot','ERROR SLOT · FILL · WRAPS');
-at(2.55,.02,.45);rr(X(0),Y(0),W*k,H*k,0,'ph');dimH(X(0),X(W),Y(-36),Y(0),Y(0),'W · FILL');dimV(Y(0),Y(H),X(-84),X(-50),X(-50),'H1');
+at(2.55,.02,.45);mk('path',{d:`M${X(0)} ${Y(20)} V${Y(H)} H${X(W)} V${Y(20)}`,class:'ph'});dimH(X(0),X(W),Y(-36),Y(0),Y(0),'W · FILL');dimV(Y(0),Y(H),X(-84),X(-50),X(-50),'H1');
 [[0,20,'H4'],[20,26,'S1'],[26,60,'H3'],[60,66,'S1'],[66,86,'H4'],[86,92,'S1'],[92,112,'H4']].forEach(([a,b,l])=>dimV(Y(a),Y(b),X(W+20),X(W),X(W),l,{side:'r'}));
-at(3.0,.02,.4);dimH(X(190),X(194),Y(-12),Y(0),Y(0),'S4');nb(X(280),Y(8),1);nb(X(340),Y(104),2);detailRef(X(15),Y(43),22,'DETAIL A',X(70),Y(140));title(X(W/2),Y(165),'Vertical · labelled control','Scale 1.3:1 · sample Input + description + one error line');
+at(3.0,.02,.4);dimH(X(190),X(194),Y(-12),Y(0),Y(0),'S4');nb(X(W-10),Y(10),1);nb(X(340),Y(104),2);detailRef(X(4),Y(30),12,'DETAIL A',X(-1.5),Y(47));title(X(W/2),Y(165),'Vertical · labelled control','Scale 1.3:1 · sample Input + description + one error line');
 this.planAnnotations=mk('g',{});
 for(const element of this.planGeometry.querySelectorAll('text,.dl,.ext,.ph,.lead,.dot,.nb,.cl')){
   this.planAnnotations.appendChild(element);
 }
 sv=sheetRoot;
 // Orthographic horizontal field.
-at(8.3,.015,.4);const HX=650,HY=490,HK=1.3;rr(HX,HY+2*HK,16*HK,16*HK,4*HK,'hug');xbox(HX+4*HK,HY+6*HK,8*HK,8*HK);rr(HX+28*HK,HY,356*HK,20*HK,0,'slot');slotLabel(HX+28*HK,HY,356*HK,20*HK,'LABEL SLOT · FLEX','l');rr(HX+28*HK,HY+24*HK,356*HK,20*HK,0,'slot');slotLabel(HX+28*HK,HY+24*HK,356*HK,20*HK,'DESCRIPTION SLOT · WRAPS','l');
-line(HX-20,HY+10*HK,HX+29*HK,HY+10*HK,'cl');line(HX+133*HK,HY+10*HK,HX+W*HK+18,HY+10*HK,'cl');dimH(HX,HX+16*HK,HY-25,HY+2*HK,HY+2*HK,'Z1',{dx:-7});dimH(HX+16*HK,HX+28*HK,HY-25,null,HY,'S2',{dx:7});dimH(HX+28*HK,HX+384*HK,HY-25,null,HY,'FLEX');dimV(HY+20*HK,HY+24*HK,HX+W*HK+25,HX+W*HK,HX+W*HK,'S3',{side:'r'});callout(HX,HY+2*HK,HX-34,HY+65,'S5 · SHOWN CHECKBOX',-1);nb(HX+100,HY+75,3);title(HX+W*HK/2,HY+100,'Horizontal · control + FieldContent','Scale 1.3:1 · 16 px checkbox on a 20 px label line');
+at(8.3,.015,.4);const HX=650,HY=490,HK=1.3;rr(HX,HY+2*HK,16*HK,16*HK,4*HK,'hug');xbox(HX+4*HK,HY+6*HK,8*HK,8*HK);rr(HX+28*HK,HY,(W-28)*HK,20*HK,0,'slot');slotLabel(HX+28*HK,HY,(W-28)*HK,20*HK,'LABEL SLOT · FLEX','l');rr(HX+28*HK,HY+24*HK,(W-28)*HK,20*HK,0,'slot');slotLabel(HX+28*HK,HY+24*HK,(W-28)*HK,20*HK,'DESCRIPTION SLOT · WRAPS','l');
+line(HX-20,HY+10*HK,HX+29*HK,HY+10*HK,'cl');line(HX+133*HK,HY+10*HK,HX+W*HK+18,HY+10*HK,'cl');dimH(HX,HX+16*HK,HY-25,HY+2*HK,HY+2*HK,'Z1',{dx:-7});dimH(HX+16*HK,HX+28*HK,HY-25,null,HY,'S2',{dx:7});dimH(HX+28*HK,HX+W*HK,HY-25,null,HY,'FLEX');dimV(HY+20*HK,HY+24*HK,HX+W*HK+25,HX+W*HK,HX+W*HK,'S3',{side:'r'});callout(HX,HY+2*HK,HX-34,HY+65,'S5 · SHOWN CHECKBOX',-1);nb(HX+100,HY+75,3);title(HX+W*HK/2,HY+100,'Horizontal · control + FieldContent','Scale 1.3:1 · 16 px checkbox on a 20 px label line');
 lines(HX,HY+137,['S5 · DIRECT CHECKBOX OR RADIO: 2 PX AT ALL SIZES.', 'CHECKBOX SHOWN: 2 = (H4−Z1)÷2; MD / LG RADIO EXTEND BELOW LABEL.', 'DIRECT SWITCH: 0 PX OFFSET.'],'dts',15);
 // Input corner and ring; Field itself paints no surface.
-at(8.5,.012,.45);const AX=90,AY=370,AK=4;rr(AX-12,AY-12,344,160,44,'env');rr(AX,AY,320,136,32,'obj');rr(AX+4,AY+4,312,128,28,'thin');rr(AX+52,AY+28,216,80,0,'slot');slotLabel(AX+52,AY+28,216,80,'VALUE SLOT');dimH(AX,AX+4,AY+166,AY+136,AY+136,'B',{dx:-14});dimH(AX+4,AX+52,AY+166,null,AY+108,'S6');dimV(AY,AY+136,AX-30,AX,AX,'H3');rad(AX,AY,32,'tl','R1',24);callout(AX+7,AY+12,AX+83,AY-30,'R2 = R1−B',1);dimH(AX+320,AX+332,AY+104,AY+68,AY+68,'E1',{dx:26});title(AX+160,AY+214,'Detail A · sample control corner','Scale 4:1 · Input default; no Field border or shadow');
+at(8.5,.012,.45);const AX=90,AY=370,AK=4;rr(AX-12,AY-12,344,160,44,'env');rr(AX,AY,320,136,32,'obj');rr(AX+4,AY+4,312,128,28,'thin');rr(AX+52,AY+28,216,80,0,'slot');slotLabel(AX+52,AY+28,216,80,'VALUE SLOT');dimH(AX,AX+4,AY+166,AY+136,AY+136,'B',{dx:-14});dimH(AX+4,AX+52,AY+166,null,AY+108,'S6');dimV(AY,AY+136,AX-30,AX,AX,'H3');rad(AX,AY,32,'tl','R1',24);callout(AX+7,AY+12,AX+83,AY-30,'R2 = R1−B',1);dimH(AX+320,AX+332,AY+104,AY+68,AY+68,'E1',{dx:26});title(AX+160,AY+214,'Detail A · sample control top left','Scale 4:1 · Input default; no Field border or shadow');
 // Status occupancy and error/list architecture.
 at(8.6,.01,.4);const SX=70,SY=820;
 function statusBox(x,state){
@@ -165,7 +168,9 @@ at(8.65,.01,.4);{
  title(x+w/2,728,'FIELDSET · LEGEND AND FIELD GROUP','SCALE 1:1 · DEFAULT LEGEND · TWO SINGLE-LINE MEMBERS');
  rr(x,y,w,legendH,0,'slot');slotLabel(x,y,w,legendH,'LEGEND SLOT · FILL','l');
  for(const rowY of [groupY,groupY+memberH+groupGap]){
+   rr(x,rowY,w,20,0,'thin');
    rr(x,rowY,120,20,0,'slot');slotLabel(x,rowY,120,20,'LABEL SLOT · HUG','l');
+   tx(x+w-9,rowY+13,'T2','dts',{'text-anchor':'end'});
    rr(x,rowY+26,w,34,8,'obj');rr(x+13,rowY+33,w-26,20,0,'slot');
    slotLabel(x+13,rowY+33,w-26,20,'VALUE SLOT · FLEX','l');
  }
@@ -178,18 +183,18 @@ at(8.65,.01,.4);{
    'FIELDGROUP STACKS MEMBERS; EACH LABEL AND CONTROL KEEP S1.'],'dts',16);
 }
 // Notes and variables resolve last.
-at(8.15,.008,.35);notes([[1,'Label and marker align on their text baseline.'],[2,'Error adds flow height; no space reserved at rest.'],[3,'Content flexes, min-width 0; text wraps naturally.'],[4,'The legend names its fieldset; the group stacks its fields.'],[0,'Exploded planes are semantic, not CSS z-index.'],[0,'Control geometry belongs to the chosen control.'],[0,'FIELD HAS NO OWN BORDER, RADIUS OR SHADOW.'],[0,'HOST WIDTH CONTROLS WRAPPING; CHILD CONTROL SETS THE HIT AREA.']]);
+at(8.15,.008,.35);notes([[1,'Label and marker hug; their vertical label spans W.'],[2,'Error adds flow height; no space reserved at rest.'],[3,'Content flexes, min-width 0; text wraps naturally.'],[4,'The legend names its fieldset; the group stacks its fields.'],[0,'Exploded planes are semantic, not CSS z-index.'],[0,'Control geometry belongs to the chosen control.'],[0,'FIELD HAS NO OWN BORDER, RADIUS OR SHADOW.'],[0,'HOST WIDTH CONTROLS WRAPPING. T1 AND T2 BOTH TARGET THE CONTROL.']]);
 at(8.4,.003,.3);let ty=table(1240,80,'Spacing · root 16px',[['S1','vertical-gap','6'],['S2','horizontal-gap','12'],['S3','content-gap','4'],['S4','marker-gap','4'],['S5','direct control offset','Checkbox / Radio: 2; Switch: 0'],['S6','input-pad-x','12 (+ B edge)'],['S7','set-gap','16'],['S8','error-list-inset','16'],['S9','error-list-gap','2'],['S10','group-gap','20']]);
-ty=table(1240,ty,'Size · reference composition',[['W','field-width','Caller-defined'],['Wd','demo-max-width','384'],['H1','with-one-error','H3+3·H4+3·S1 = 112'],['H2','with-description','H3+2·H4+2·S1 = 86'],['H3','sample-input','34'],['H4','single-text-line','20'],['H5','legend-line','24'],['H6','two-field-group','2·(H3+H4+S1)+S10 = 140'],['Z1','checkbox-size','16'],['I1','status-size','16'],['T1','Control hit area','Set by child control']]);
+ty=table(1240,ty,'Size · reference composition',[['W','field-width','Caller-defined; 368 shown'],['Wd','demo-max-width','384'],['H1','with-one-error','H3+3·H4+3·S1 = 112'],['H2','with-description','H3+2·H4+2·S1 = 86'],['H3','sample-input','34'],['H4','single-text-line','20'],['H5','legend-line','24'],['H6','two-field-group','2·(H3+H4+S1)+S10 = 140'],['Z1','checkbox-size','16'],['I1','status-size','16'],['T1','Control hit area','Set by child control'],['T2','Vertical label hit area','Full W × used label height']]);
 ty=table(1240,ty,'Control treatment · sample Input',[['B','input-border','1'],['R1','input-radius','8'],['R2','inner-border','R1−B = 7'],['E1','focus-ring-outset','3 on each edge'],['Key','Y / BL / SP','Offset / blur / spread'],['SH','Focus ring','0 / 0 / 3']]);
 ty=table(1240,ty,'Text / motion / state',[['F1','label-size','13 / weight 500'],['F2','description-error','13 / weight 400'],['F3','legend-size','15 / weight 600'],['D1','base-duration','200 ms; reduced 1 ms'],['D2','error-blur','2 → 0 px on enter'],['O1','disabled-field','opacity 50%']]);
-lines(1240,ty+6,['SOURCE: FIELD.TSX + FIELD.VARIANTS.TS','SAMPLE: INPUT / CHECKBOX VARIANTS','TOKENS: APP/GLOBALS.CSS · ROOT 16PX','DEMO: INSPECTOR/ENTRIES/FIELD.TSX','ALL CONTENT WIDTHS ARE SCHEMATIC.']);
+lines(1240,ty+6,['SOURCE: FIELD.TSX + FIELD.VARIANTS.TS','SAMPLE: INPUT / CHECKBOX VARIANTS','TOKENS: APP/GLOBALS.CSS · ROOT 16PX','DEMO: INSPECTOR/ENTRIES/FIELD.TSX','LABEL HIT WIDTH CHECKED 2026-12-01.', 'CONTENT SLOT WIDTHS ARE SCHEMATIC.']);
 const sc=.85,TX=265,TY=688,gap=32,ia=.94*sc,ib=.17*sc,ic=-.34*sc,id=.47*sc;
 const P=(x,y,z)=>[TX+ia*x+ic*y,TY+ib*x+id*y-z];
 function layer(z,a){const g=lift(z,a,[ia,ib,ic,id,TX,TY],[k,0,0,k,PX,PY]);noreg=1;return g;}
 let q=layer(0,4.6);rr(0,0,W,H,0,'ph',q);
 q=layer(gap,4.7);rr(0,26,W,34,8,'obj',q);
-q=layer(gap*2,4.8);rr(0,0,190,20,0,'slot',q);rr(194,0,55,20,0,'slot',q);rr(13,33,W-2*13,20,0,'slot',q);
+q=layer(gap*2,4.8);rr(0,0,W,20,0,'thin',q);rr(0,0,190,20,0,'slot',q);rr(194,0,55,20,0,'slot',q);rr(13,33,W-2*13,20,0,'slot',q);
 q=layer(gap*3,4.9);rr(0,66,W,20,0,'slot',q);rr(0,92,W,20,0,'slot',q);
 noreg=0;at(6.0,.025,.4);[[0,0],[W,0],[W,H],[0,H]].forEach(([x,y])=>{let a=P(x,y,0),b=P(x,y,gap*3);line(...a,...b,'ph')});
 at(6.25,.03,.45);[

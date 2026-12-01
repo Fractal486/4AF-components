@@ -33,6 +33,8 @@ Give it a height and it scrolls on its own, without a visible scrollbar, keeping
 centred. An edge with more entries beyond it fades out, and the fade crossfades
 as scrolling reaches or leaves that end. The nav carries `data-overflow-top` and
 `data-overflow-bottom` while each edge has more.
+When the rows fit after a resize, the extra centering space and edge fades clear.
+The first row keeps its 3px block-start inset.
 
 `labels="hover"` hides the headings until the list is hovered or keyboard-focused, leaving only
 the lines. Revealing the list can show a resting label beside its 24px rule.

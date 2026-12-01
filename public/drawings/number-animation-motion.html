@@ -139,7 +139,7 @@ const py=210, digitHeight=140;
 const symbolHeight=100*40/36, symbolTop=py+(digitHeight-symbolHeight)/2;
 at(-.55,0,1.7);rr(735,py,90,140,0,'obj');
 at(.25,.12,.6);rr(735,py-27,90,194,0,'env');hatch(735,py-27,90,27);hatch(735,py+140,90,27);
-at(.9,.12,.5);rr(752,py+45,56,50,0,'slot');slotLabel(735,py,90,140,'DIGIT SLOT');
+at(.9,.12,.5);rr(753,py+45,54,50,0,'slot');slotLabel(735,py,90,140,'DIGIT SLOT');
 at(3.55,.035,.5);dimV(py,py+digitHeight,1210,1035,1035,'H1');dimV(py-27,py+167,1242,825,825,'H2');
 at(2.2,.07,.45);
 for(const [x,w,l] of [[525,120,'PREFIX'],[645,90,'DIGIT'],[825,30,'SYMBOL'],[855,90,'DIGIT'],[945,90,'DIGIT'],[1035,150,'SUFFIX']]){
@@ -161,7 +161,7 @@ at(3.7,.035,.4);lines(550,412,['INLINE-FLEX · BASELINE · NOWRAP · TABULAR NUM
 
 sv=sheetRoot;
 // An exploded digit: layout box, absolute window, strip, visible glyph plane.
-at(6.7,.02,.5);title(250,360,'EXPLODED DIGIT COLUMN','SCHEMATIC · SEPARATION EXPLAINS PAINT / LAYOUT');
+at(6.95,.02,.5);title(250,360,'EXPLODED DIGIT COLUMN','SCHEMATIC · SEPARATION EXPLAINS PAINT / LAYOUT');
 const layers=[['FLOW SLOT / HIDDEN GLYPH',0],['ABSOLUTE CLIPPING WINDOW',60],['TRANSLATED STRIP · CROPPED',120],['VISIBLE GLYPH / SOFT EDGE',180]];
 function layerBody(g,z){
  if(z===0){mk('rect',{x:0,y:27,width:100,height:140,class:'slot'},g);mk('rect',{x:20,y:72,width:60,height:50,class:'thin'},g);}
@@ -176,8 +176,19 @@ function layerBody(g,z){
  if(z===180){mk('rect',{x:0,y:27,width:100,height:140,class:'slot'},g);mk('rect',{x:20,y:72,width:60,height:50,class:'hug'},g);}
  [...g.querySelectorAll('*')].forEach(e=>e.setAttribute('vector-effect','non-scaling-stroke'));
 }
-noreg=1;this.morph=[];this.flat=[.9,0,0,1,735,183];this.iso=[.94,.17,-.34,.47,310,720];
-for(const [label,z] of layers){const g=mk('g',{});this.morph.push({g,z,a:5.05+z/600});layerBody(g,z)}noreg=0;
+this.flat=[.9,0,0,1,735,183];this.iso=[.94,.17,-.34,.47,310,720];
+noreg=1;
+this.morph=layers.map(([,z])=>{
+ const g=mk('g',{'data-layer':z});
+ layerBody(g,z);
+ return {g,z,a:5.25+z/600,fills:g.querySelectorAll('.obj,.hug')};
+});
+// The assembled contour starts at its exact plan pose and hands over to the flow slot.
+const contour=rr(0,27,100,140,0,'obj',this.morph[0].g);
+contour.style.fill='none';
+contour.setAttribute('vector-effect','non-scaling-stroke');
+this.digitContour=contour;
+noreg=0;
 at(7.05,.025,.45);
 for (const [name, z] of layers) {
  const top = z === 0 || z === 180 ? 27 : z === 120 ? -18 : 0;
@@ -196,7 +207,7 @@ line(ax-12,ay+51.3,ax+aw+12,ay+51.3,'ph');line(ax-12,ay+142.7,ax+aw+12,ay+142.7,
 dimV(ay,ay+194,ax-43,ax,ax,'H2');dimV(ay+27,ay+167,ax+aw+35,ax+aw,ax+aw,'H1');
 dimV(ay,ay+27,ax+aw+73,ax+aw,ax+aw,'S1',{side:'r'});
 callout(ax+30,ay+51.3,576,594,'V2',-1);callout(ax+aw/2,ay+14,569,529,'V1',-1);
-nb(ax-62,ay+160,1);lines(539,791,['H2 = H1 + 2·S1 = 1.94em', 'V1: REST FADE DEPTH = 0.27em', 'V2: DEEPEST FADE = 0.513em AT 32%', 'DASH-DOT = DEEPEST FADE BOUNDARIES.'],'dt',19);detailRef(ax+aw/2,ay+95,18,'DETAIL B',901,581);
+nb(ax-62,ay+160,1);lines(539,791,['H2 = H1 + 2·S1 = 1.94em', 'V1: REST FADE DEPTH = 0.27em', 'V2: DEEPEST FADE = 0.513em AT 32%', 'DASH-DOT = DEEPEST FADE BOUNDARIES.'],'dt',19);detailRef(ax+aw-25,ay+122,13,'DETAIL B',887,776);
 
 // DETAIL B: expanded thirty-row strip, broken to preserve readable sheet scale.
 at(8.3,.008,.4);title(1081,482,'DETAIL B · STRIP POSITION','COMPRESSED REPEATS · EACH CYCLE HAS TEN GLYPHS');
@@ -213,13 +224,13 @@ dimV(by,by+300,bx-40,bx,bx,'H3 = N·H1');callout(bx+100,by+137.5,1150,690,'P',1)
 lines(957,866,['P = D + 10; D IS THE TARGET DIGIT.', 'Y1 = −P·100% / N = −P·H1', 'GLYPH AT ROW J = GLYPHS[J MOD 10].'],'dt',18);
 
 // Ordered formatting skeleton and intentionally animated presence.
-at(8.6,.008,.4);nb(1190,943,3);nb(1208,1010,4);title(848,938,'FORMATTING + COLUMN PRESENCE','SYMBOLS KEEP FORMATTED ORDER · INTEGERS KEY BY PLACE; FRACTIONS BY INDEX');
+at(8.6,.008,.4);nb(1190,943,3);nb(1208,1010,4);title(848,929,'FORMATTING + COLUMN PRESENCE','SYMBOLS KEEP FORMATTED ORDER · INTEGERS KEY BY PLACE; FRACTIONS BY INDEX');
 const segments=[['PREFIX',95],['SIGN',70],['INTEGER',130],['DECIMAL',85],['FRACTION',115],['SUFFIX',95]];let fx=550;
-for(const [name,w] of segments){rr(fx,961,w,30,0,'slot');slotLabel(fx,961,w,30,name);fx+=w;}
-lines(550,1018,['ENTER / EXIT: WIDTH 0 ↔ HUG, OPACITY 0% ↔ 100% OVER T2. GROUP SEPARATORS RETAIN THEIR PLACE.'],'dts');
+for(const [name,w] of segments){rr(fx,954,w,30,0,'slot');slotLabel(fx,954,w,30,name);fx+=w;}
+lines(550,1009,['WIDTH AND EXIT OPACITY END AT T2; ENTERING INK ENDS AT T2 + T3.', '9 → 124,567 (2026-12-01): 0 / 18 / 36 / 54 / 72 / 72 ms ENTRY DELAYS; FINAL INK AT 312 ms.'],'dts');
 
 at(8.6,.003,.35);tx(50,935,'SOURCE + MEASUREMENT AUDIT','vt');
-lines(50,955,['number-animation.tsx / .css / .variants.ts; reduced-motion.ts', 'globals.css duration tokens · usage reference and demo.', 'Browser F = 36: H1 ≈ 50.39; H2 ≈ 69.83 CSS px.', 'Same specimen: prefix LH = 40; H3 ≈ 1511.72 CSS px.', 'Glyph advance measured, never promoted to a fixed width.'],'source',15);
+lines(50,955,['number-animation.tsx / .css / .variants.ts; reduced-motion.ts', 'globals.css duration tokens · usage reference and demo.', 'Measured 2026-11-14: F = 36; H1 ≈ 50.39; H2 ≈ 69.83 CSS px.', 'Same specimen: prefix LH = 40; H3 ≈ 1511.72 CSS px.', 'Glyph advance measured, never promoted to a fixed width.'],'source',15);
 
 // Every dimensional code belongs to the source or a closed derived formula.
 at(8.4,.001,.35);let yy=70;const xx=1270;
@@ -233,8 +244,8 @@ at(8.55,.001,.35);yy=table(xx,yy,'POSITION / FADE',[
  ['V1','rest veil depth','S1 × fade = .27em; fade = 1'],['V2','peak veil depth','V1 × 1.9 = .513em'],['K','softness','0 by default; mask alpha profile'],
  ['BL','peak motion blur','.09·F × min(1, |Δ| / 4)'],['Δ','signed roll distance','Rows traveled (9 → 1 up = +2)'],['TR','trend','auto / up / down / shortest']]);
 at(8.65,.001,.35);yy=table(xx,yy,'TIMING / PRESENCE',[
- ['T1','roll duration','450 ms × 1.15555556 ≈ 520 ms'],['T2','width settle','min(240 ms, T1)'],['T3','arrival stagger','min(arrival index, 4) × 18 ms'],
- ['Q','easing','cubic-bezier(.32, .72, 0, 1)'],['Y2','entry offset-y','−S1 / 2 = −.135em'],['X1','entry scale-x','.55 → 1'],
+ ['T1','roll duration','450 ms × 1.15555556 ≈ 520 ms'],['T2','width / exit / entry span','min(240 ms, T1)'],['T3','entry ink delay','min(arrival index, 4) × 18 ms'],
+ ['Q','width / exit / roll easing','cubic-bezier(.32, .72, 0, 1)'],['QE','entering ink easing','linear · opacity, filter, transform'],['Y2','entry offset-y','−S1 / 2 = −.135em'],['X1','entry scale-x','.55 → 1'],
  ['A1','blur offsets','0 / .15 / .62 / 1'],['A2','veil offsets','0 / .32 / 1']]);
 at(8.8,.001,.35);yy=table(xx,yy,'CALLER CONTRACT / LIMITS',[
  ['LH','surrounding line-height','Inherited'],['LS','letter spacing','Inherited'],['WM','constrained symbols','Prefix / suffix text can wrap'],
@@ -248,7 +259,7 @@ at(8.9,.003,.4);lines(xx,yy+5,['AUTO FOLLOWS THE CHANGE IN VALUE.', 'T1 DEFAULT 
     const c0 = DW_CAM[i], c1 = DW_CAM[i + 1], p = eio(seg(t, c0.t, c1.t));
     const z = Math.exp(lerp(Math.log(c0.z), Math.log(c1.z), p)), cx = lerp(c0.cx, c1.cx, p), cy = lerp(c0.cy, c1.cy, p);
     this.cam.transform = 'translate(' + (960 - cx * z) + 'px,' + (540 - cy * z) + 'px) scale(' + z + ')';
-    this.plan.style.opacity=1-eo(seg(t,5.0,5.65))*(1-eo(seg(t,8.3,9.2)));
+    this.plan.style.opacity=1-eio(seg(t,5.03,5.35))*(1-eo(seg(t,8.3,9.2)));
     for (const it of this.reg) {
       let v = clamp01((t - it.a) / (it.b - it.a)); v = Math.round(v * 400) / 400;
       if (v === it.last) continue; it.last = v; const s = it.e.style;
@@ -258,14 +269,19 @@ at(8.9,.003,.4);lines(xx,yy+5,['AUTO FOLLOWS THE CHANGE IN VALUE.', 'T1 DEFAULT 
       s.fillOpacity = eo(seg(v, .55, 1));
     }
     const F = this.flat, I = this.iso;
-    this.morph.forEach((m, j) => {
+    this.digitContour.style.opacity=1-eio(seg(t,5.75,6.45));
+    this.morph.forEach(m => {
       const v = eio(seg(t, m.a, m.a + 1.5)), M = F.map((f, n) => lerp(f, I[n], v));
       M[5] -= m.z * v;
-      m.g.style.opacity = eo(seg(t, m.a + 0.05, m.a + 0.5));
-      const progress=eio(seg(t,m.a,m.a+.7));
-      m.strokes=m.strokes||[...m.g.querySelectorAll('.obj,.thin,.hug')];
-      for(const el of m.strokes){el.setAttribute('pathLength','1');el.style.strokeDasharray=progress>=1?'':'1 2';el.style.strokeDashoffset=progress>=1?'':String(1-progress)}
-      const fo = eo(seg(t, m.a + 0.55, m.a + 1.25)); if (fo !== m.fo) { m.fo = fo; m.fills = m.fills || m.g.querySelectorAll('.obj,.well,.hug'); m.fills.forEach(e => { e.style.fillOpacity = fo; }); }
+      if(m.z===0){
+        m.g.style.opacity=eio(seg(t,4.78,5.03));
+      }else{
+        // Reveal the extended strip once its broken edges enter the preview frame.
+        const revealStart=m.a+(m.z===120?.63:.18);
+        m.g.style.opacity=eo(seg(t,revealStart,revealStart+.47));
+      }
+      const fo=eo(seg(t,m.a+.55,m.a+1.25));
+      m.fills.forEach(e=>{e.style.fillOpacity=fo;});
       m.g.setAttribute('transform', 'matrix(' + M.join(',') + ')');
       m.g.style.setProperty('--u', 1 / Math.sqrt(Math.abs(M[0] * M[3] - M[1] * M[2])));
     });

@@ -89,7 +89,7 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
 <header class="tb">
  <div class="big"><div><div class="lbl">UI component · dimensional drawing</div><h1>Progress</h1></div><div class="v scope">Linear rail, circular gauge, clipping and value slots.<br>Determinate, segmented and indeterminate geometry.</div></div>
  <div><div class="lbl">Dwg no.</div><div class="v">UI-PROGRESS-001</div></div>
- <div><div class="lbl">Rev</div><div class="v">D · 2026-12-01</div></div>
+ <div><div class="lbl">Rev</div><div class="v">F · 2026-12-01</div></div>
  <div><div class="lbl">Sheets</div><div class="v">1 of 1</div></div>
  <div><div class="lbl">Units</div><div class="v">CSS px · root 16 px</div></div>
  <div><div class="lbl">Scale</div><div class="v">As noted · do not scale</div></div>
@@ -128,7 +128,7 @@ function table(x,y,ttl,rows){const ws=[40,88,96],rh=16;tx(x,y-8,ttl,'vt');
 function detailRef(cx,cy,r,lbl,lx,ly){mk('circle',{cx:cx,cy:cy,r:r,class:'ph'});const a=Math.atan2(ly-cy,lx-cx);mk('line',{x1:cx+r*Math.cos(a),y1:cy+r*Math.sin(a),x2:lx,y2:ly,class:'lead'});tx(lx+(lx<cx?-4:4),ly+4,lbl,'dts',{'text-anchor':lx<cx?'end':'start'})}
 
 // Slightly wider tables accommodate the source formulas without abbreviating them.
-table=function(x,y,ttl,rows){const ws=[54,112,214],rh=20;tx(x,y-9,ttl,'vt');const all=[['Code','Variable','Value / formula']].concat(rows);all.forEach((r,i)=>{let xx=x;r.forEach((c,j)=>{mk('rect',{x:xx,y:y+i*rh,width:ws[j],height:rh,class:'thin'});tx(xx+(j===0?5:6),y+i*rh+13.5,c,i?'tc':'th');xx+=ws[j]})});return y+all.length*rh+29};
+table=function(x,y,ttl,rows){const ws=[54,112,214],rh=19;tx(x,y-9,ttl,'vt');const all=[['Code','Variable','Value / formula']].concat(rows);all.forEach((r,i)=>{let xx=x;r.forEach((c,j)=>{mk('rect',{x:xx,y:y+i*rh,width:ws[j],height:rh,class:'thin'});tx(xx+(j===0?5:6),y+i*rh+13,c,i?'tc':'th');xx+=ws[j]})});return y+all.length*rh+29};
 function line(x1,y1,x2,y2,c='thin',p){return mk('line',{x1,y1,x2,y2,class:c},p)}
 function cross(x,y,w,h,p){mk('rect',{x,y,width:w,height:h,class:'thin'},p);line(x,y,x+w,y+h,'thin',p);line(x+w,y,x,y+h,'thin',p)}
 function lines(x,y,items,c='dts',step=15){items.forEach((s,i)=>tx(x,y+i*step,s,c))}
@@ -148,39 +148,50 @@ mk('desc',{id:'drawing-desc'}).textContent='Linear and circular progress anatomy
 at(8.1,.01,.4);
 tx(50,58,'NOTES:','nth');tx(112,58,'(UNLESS OTHERWISE SPECIFIED)','nt');
 [
-['RAIL FILLS ITS PARENT; NO FIXED WIDTH.', 'PLAN USES THE 384 PX DEMO ONLY AS REFERENCE.'],
-['CHILDREN COME BEFORE THE LINEAR TRACK.', 'LABEL ROW, GAP AND TYPE ARE CALLER OWNED.'],
+['RAIL FILLS ITS PARENT; NO FIXED WIDTH.', 'DOCS SPECIMEN 384 × 44 PX · 2026-12-01.'],
+['CHILDREN COME BEFORE THE LINEAR TRACK.', 'CALLER SPACE-Y ALSO ADDS TRAILING MARGIN.'],
 ['FULL-WIDTH FILL TRANSLATES UNDER A CLIP.', 'SEGMENTS USE INSET CLIPS IN ARRAY ORDER.'],
 ['CIRCLE USES A 24 × 24 SVG VIEWBOX.', 'PATH STARTS AT TWELVE; ROUND CAPS EXTEND IT.'],
 ['INDETERMINATE: NO NUMERIC VALUE.', 'REDUCED MOTION STOPS BOTH LOOP TYPES.'],
 ['NO BORDER, SHADOW, POPUP OR HIT AREA.', 'LAYER LIFT IS AN EXPLANATORY SEPARATION.']
 ].forEach((v,i)=>{const n=[1, 2, 3, 4, 5, 0][i];if(n)nb(56,84+i*39,n);lines(n?72:50,88+i*39,v,'nt',14)});
 // The flat plan and the exploded stack share the same 1:1 demo geometry.
-const planX=560, planY=130, planW=384, rowH=20, labelW=205, valueW=84;
-const railOffset=rowH+8, railY=planY+railOffset, railH=8, fillW=0.6*planW;
+const planX=560,planY=130,planW=384,rowH=20,gap=8,railH=8,trail=8;
+const railOffset=rowH+gap,railY=planY+railOffset,rootH=railOffset+railH+trail;
+const fillW=.6*planW;
+const labelW=68,valueW=26; // Approximate slot widths from the default demo copy.
 const valueX=planX+planW-valueW;
 // PLAN
 at(.05,.1,.85);
-title(765,58,'PLAN · LINEAR PROGRESS','SCALE 1:1 · MD · W = 384 DEMO REFERENCE');
+title(765,58,'PLAN · LINEAR PROGRESS','SCALE 1:1 · MD · SLOT WIDTHS ARE SCHEMATIC');
 rr(planX,railY,planW,railH,railH/2,'well');
 at(.7,.1,.65);rr(planX,railY,fillW,railH,railH/2,'hug');
 at(1.3,.05,.45);line(540,162,964,162,'cl');
 at(1.8,.025,.45);dimH(560,944,107,158,158,'W · FILL');dimV(158,166,978,944,944,'H1',{side:'r'});rad(944,158,4,'tr','R1',22);
-at(2.2,.04,.4);rr(planX,planY,labelW,rowH,0,'slot');slotLabel(planX,planY,labelW,rowH,'LABEL SLOT · HUG');rr(valueX,planY,valueW,rowH,0,'slot');slotLabel(valueX,planY,valueW,rowH,'VALUE · HUG');
-dimV(planY+rowH,railY,512,planX,planX,'S1',{side:'l'});nb(478,154,2);
+at(2.2,.04,.4);rr(planX,planY,planW,rootH,0,'ph');
+rr(planX,planY,labelW,rowH,0,'slot');
+rr(valueX,planY,valueW,rowH,0,'slot');
+tx(planX+labelW+8,planY+13,'LABEL · HUG','sl');
+tx(valueX-8,planY+13,'VALUE · HUG','sl',{'text-anchor':'end'});
+dimV(planY,planY+rootH,454,planX,planX,'HR',{side:'l'});
+dimV(planY,planY+rowH,486,planX,planX,'H0',{side:'l'});
+dimV(planY+rowH,railY,512,planX,planX,'S1',{side:'l'});
+callout(planX+planW-16,railY+railH+trail/2,962,183,'S3',1);
+nb(477,179,2);
 dimH(560,790.4,205,166,166,'L1 = P·W');dimH(790.4,944,205,166,166,'W − L1');nb(548,195,3);
-at(2.9,.025,.5);lines(560,241,['P = 0.6 SHOWN AS A GEOMETRY EXAMPLE.', 'INDICATOR BOX IS W WIDE; TRANSLATE X = (P − 1)·W.', 'RTL MIRRORS TRANSLATION; THE TRACK STILL CLIPS BOTH ENDS.']);
-detailRef(564,162,16,'DETAIL A',511,123);nb(969,205,1);
+at(2.9,.025,.5);lines(560,241,['P = 0.6 SHOWN AS A GEOMETRY EXAMPLE.', 'INDICATOR BOX IS W WIDE; TRANSLATE X = (P − 1)·W.', 'RTL MIRRORS TRANSLATION; THE TRACK STILL CLIPS BOTH ENDS.', 'S3: BASE UI’S HIDDEN SPAN AFTER THE TRACK TRIGGERS THE CALLER’S SPACE-Y.']);
+detailRef(564,162,16,'DETAIL A',520,84);nb(969,205,1);
 // CIRCLE PLAN
 at(3.0,.015,.55);
 title(1110,58,'PLAN · CIRCULAR','SCALE 6:1 · MD · P = 0.6');
-rr(1038,100,144,144,0,'slot');ring(1110,172,144,2.5);line(1018,172,1203,172,'cl');line(1110,80,1110,263,'cl');
+rr(1038,100,144,144,0,'slot');ring(1110,172,144,2.5);line(1018,172,1065,172,'cl');line(1155,172,1203,172,'cl');
+line(1110,80,1110,157,'cl');line(1110,187,1110,263,'cl');
 rr(1070,162,80,20,0,'slot');slotLabel(1070,162,80,20,'VALUE SLOT');
 dimH(1038,1182,284,244,244,'Z1');callout(1165,146,1220,123,'B1',1);callout(1110,112,1218,85,'R2',1);nb(1021,250,4);detailRef(1178,172,14,'DETAIL B',1202,195);
 lines(1030,316,['VALUE IS CENTERED IN THE GRID.', 'THE CALLER SETS SLOT WIDTH AND FIT.']);
 // DETAIL A CAP
 at(8.3,.009,.45);
-title(729,325,'DETAIL A · CLIPPED CAPSULE','SCALE 8:1 · MD · LEFT EDGE + TRANSLATED FILL END');
+title(729,325,'DETAIL A · CLIPPED CAPSULE','VERTICAL SCALE 8:1 · MD · LENGTHS COMPRESSED');
 rr(550,385,322,64,32,'well');rr(550,385,198,64,32,'hug');
 line(530,417,900,417,'cl');mk('circle',{cx:582,cy:417,r:2,class:'dot'});mk('circle',{cx:716,cy:417,r:2,class:'dot'});
 callout(559,395,516,365,'R1',-1);dimV(385,449,914,872,872,'H1',{side:'r'});dimH(716,748,482,449,449,'R1');
@@ -211,7 +222,10 @@ title(256,414,'EXPLODED AXONOMETRIC','PROPORTIONAL · VERTICAL LIFT NOT A SOURCE
 const layerSpecs=[['ROOT · FILL',0],['TRACK · CLIP',60],['FILL · FULL WIDTH',120],['LABEL / VALUE SLOTS',180]];
 for(const [label,z] of layerSpecs){
  const g=mk('g',{transform:'matrix(.72,.13,-.28,.4,230,'+(700-z)+')','data-layer':z});
- if(z===0)rr(0,0,planW,railOffset+railH,0,'slot',g);
+ if(z===0){
+   rr(0,0,planW,rootH,0,'ph',g);
+   line(0,railOffset+railH,planW,railOffset+railH,'slot',g);
+ }
  if(z===60)rr(0,railOffset,planW,railH,railH/2,'well',g);
  if (z === 120) {
    rr(0, railOffset, fillW, railH, railH/2, 'hug', g);
@@ -227,10 +241,10 @@ for(const [label,z] of layerSpecs){
  const anchorY = 700 - z + .13*localX + .4*localY;
  line(62, anchorY, anchorX, anchorY, 'lead'); tx(52, anchorY-8, label, 'dts');
 }
-lines(65,804,['ROOT CONTEXT OWNS RANGE + ACCESSIBLE VALUE.', 'PHANTOM = FULL TRANSLATED BOX; GRAY = PORTION INSIDE THE TRACK.', 'CHILDREN ARE OPTIONAL; NO DEFAULT ROW GAP.']);;
+lines(65,804,['ROOT CONTEXT OWNS RANGE + ACCESSIBLE VALUE.', 'PHANTOM = FULL TRANSLATED BOX; GRAY = PORTION INSIDE THE TRACK.', 'BOTTOM STRIP OF ROOT = CALLER TRAILING MARGIN S3.', 'CHILDREN ARE OPTIONAL; NO DEFAULT ROW GAP.']);
 // SIZE FAMILY AND SEGMENTS
 at(8.7,.005,.4);
-title(270,888,'LINEAR HEIGHT FAMILY','SCALE 3:1 · SAME CALLER WIDTH');
+title(270,888,'LINEAR HEIGHT FAMILY','VERTICAL SCALE 3:1 · SAME CALLER WIDTH');
 [['XS',2],['SM',4],['MD',8],['LG',12]].forEach(([s,h],i)=>{let y=[915,939,967,998][i];tx(65,y+8,s,'dts');rr(110,y,240,h*3,h*1.5,'well');rr(110,y,144,h*3,h*1.5,'hug');tx(370,y+10,'H1 = '+h,'dts')});
 at(8.8,.005,.4);
 title(730,889,'SEGMENTED CLIP GEOMETRY','SCHEMATIC WIDTH · NO GAP BETWEEN AMOUNTS');
@@ -254,7 +268,7 @@ tx(1005,960,'SOURCE AUDIT','vt');lines(1005,980,['progress.tsx + progress.varian
 at(8.25,.001,.35);
 let yy=70,xx=1270;
 yy=table(xx,yy,'LINEAR / LAYOUT',[
- ['W','rail width','100% of parent'],['H1','rail height','2 / 4 / 8 / 12 · xs/sm/md/lg'],['R1','rail / fill radius','H1 ÷ 2 = 1 / 2 / 4 / 6'],['B','border width','0'],['S1','label → rail gap','Caller-defined; demo: 8'],['min / max','range defaults','0 / 100; normalized if invalid'],['v','clamped value','min ≤ v ≤ max'],['P','normalized value','(v − min) ÷ (max − min)'],['L1','visible fill extent','P·W; full box shifts (P−1)·W in LTR'],['L2','indeterminate fill','0.4·W'],['A1…An','segment fraction','clamped amount ÷ capacity']]);
+ ['W','rail width','100% of parent'],['H1','rail height','2 / 4 / 8 / 12 · xs/sm/md/lg'],['R1','rail / fill radius','H1 ÷ 2 = 1 / 2 / 4 / 6'],['B','border width','0'],['H0','label row height','Caller-defined; demo: 20'],['S1','label → rail gap','Caller-defined; demo: 8'],['S3','rail trailing margin','Caller space-y; demo: 8'],['HR','used root height','H0 + S1 + H1 + S3 = 44 (demo)'],['min / max','range defaults','0 / 100; normalized if invalid'],['v','clamped value','min ≤ v ≤ max'],['P','normalized value','(v − min) ÷ (max − min)'],['L1','visible fill extent','P·W; full box shifts (P−1)·W in LTR'],['L2','indeterminate fill','0.4·W'],['A1…An','segment fraction','clamped amount ÷ capacity']]);
 yy=table(xx,yy,'CIRCLE / SOURCE UNITS',[
  ['Z1','circle box','16 / 24 / 40 / 64 · sm/md/lg/xl'],['U','SVG viewBox','24 × 24'],['R2','path radius','10·Z1 ÷ 24'],['B1','stroke in CSS px','(3 / 2.5 / 2 / 1.5)·Z1 ÷ 24'],['RI','inner edge','R2 − B1/2'],['RO','outer edge','R2 + B1/2'],['S2','edge inset','Z1/2 − RO'],['R3','round cap radius','B1/2; P = 0 hides the indicator'],['F1','value font size','8 / 8 / 10 / 13; caller can override']]);
 yy=table(xx,yy,'CIRCLE / RESOLVED CSS PX',[
@@ -262,8 +276,8 @@ yy=table(xx,yy,'CIRCLE / RESOLVED CSS PX',[
 yy=table(xx,yy,'MOTION / STATE',[
  ['D1','determinate transition','--duration-slow = 300 ms'],['D2','bar loop','1.6 s · linear'],['D3','circle loop','1 s · linear · 25 / 75 indeterminate dash'],['E','determinate easing','cubic-bezier(.16,1,.3,1)'],['RM','reduced motion','loops stop; transition = 1 ms']]);
 yy=table(xx,yy,'OWNERSHIP / CONSTRAINTS',[
- ['WREF','measured demo width','384; not component minimum'],['T1','interaction target','none · status display'],['V1','viewport keep-out','Caller-defined'],['SH','shadow','none'],['FIT','value slot fitting','Caller-defined']]);
-window.drawingAudit={width:'caller',demoWidth:384,heights:[2,4,8,12],circleSizes:[16,24,40,64],sourceUses:7,tableBottom:yy-29};
+ ['WREF','measured demo width','384 · first measured 2026-11-14'],['T1','interaction target','none · status display'],['V1','viewport keep-out','Caller-defined'],['SH','shadow','none'],['FIT','value slot fitting','Caller-defined']]);
+window.drawingAudit={width:'caller',demoWidth:384,demoHeight:rootH,heights:[2,4,8,12],circleSizes:[16,24,40,64],sourceUses:7,tableBottom:yy-29};
 
 })();
 </script></body></html>

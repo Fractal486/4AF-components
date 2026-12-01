@@ -18,7 +18,7 @@ navigation and list semantics when choosing replacement elements.
 | Part | Element | Notes |
 | --- | --- | --- |
 | `Breadcrumb` | `nav` | `aria-label="Breadcrumb"` by default. |
-| `BreadcrumbList` | `ol` | `size="sm" \| "md"` (default `md`): text, gap, and the separator, icon, and ellipsis sizes. `separator="slash" \| "chevron" \| "line" \| "dot"` (default `chevron`): the default glyph for every separator; reflected as `data-separator`. Wraps onto further lines. |
+| `BreadcrumbList` | `ol` | `size="sm" \| "md"` (default `md`): text, column gap, and the separator, icon, and ellipsis sizes. `separator="slash" \| "chevron" \| "line" \| "dot"` (default `chevron`): the default glyph for every separator; reflected as `data-separator`. Wrapped rows keep 12px of vertical clearance for the compact controls' hit areas. |
 | `BreadcrumbItem` | `li` | One crumb. |
 | `BreadcrumbLink` | `a` | `render` or `asChild` renders onto a framework link. Hover and focus bring it to `foreground`. A child `svg` is a leading icon, sized by the list's `size` (14px `sm`, 16px `md`). |
 | `BreadcrumbPage` | `span` | The current page; `aria-current="page"`. Takes a leading `svg` icon, sized like a link's. |

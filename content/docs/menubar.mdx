@@ -78,9 +78,11 @@ Only the defaults differ:
 | `sideOffset` | `8` | `8` |
 | `alignOffset` | `-5` (md), `-7` (sm) | `-5` |
 
-The side offset clears the bar's border and padding with a 4px gap. With `align="start"`, the align
-offset lines up the rows' labels with the trigger's label (horizontal) or the first row with
-the trigger (vertical). Other alignments default to `0`.
+The side offset clears the bar's border and padding with a 4px gap. With `align="start"`, the
+horizontal offset lines up each standard row's first slot with a text-only trigger's label. A
+leading row icon takes that slot and shifts the row label by 22px, including the 8px gap.
+For a vertical bar, the offset aligns the first row with the trigger. Other alignments default
+to `0`.
 
 The popup has `data-slot="menubar-content"`. Base UI adds `data-instant="group"` to a panel
 opened or closed by moving between menus. A panel taking over from another carries

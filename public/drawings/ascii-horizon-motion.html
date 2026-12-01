@@ -104,8 +104,9 @@
 <script id="scene-js">const {seg, lerp, eo, eio, clamp01} = kit;
 const DW_CAM = [
  {t:0,cx:845,cy:252,z:4.4},{t:2.3,cx:845,cy:252,z:4.2},
- {t:4.2,cx:844,cy:310,z:1.78},{t:4.55,cx:844,cy:310,z:1.77},
- {t:6.6,cx:242,cy:402,z:2.55},{t:7.7,cx:244,cy:402,z:2.52},
+ {t:4.2,cx:844,cy:310,z:1.78},{t:4.95,cx:844,cy:310,z:1.77},
+ {t:5.75,cx:755,cy:325,z:1.73},{t:6.28,cx:490,cy:355,z:1.73},
+ {t:7.08,cx:242,cy:402,z:2.55},{t:7.7,cx:244,cy:402,z:2.52},
  {t:9.7,cx:850,cy:530,z:1.0},{t:13,cx:850,cy:530,z:.988}];
 kit.scene('ascii-horizon',{
  init(kit) {
@@ -152,7 +153,7 @@ begin('sheet');
 mk('title',{id:'drawing-title'}).textContent='ASCII Horizon — arc construction, character sampling and layer registration';
 const mid={'text-anchor':'middle'}, defs=sv.querySelector('defs');
 const x=490,y=145,w=710,h=335,cx=x+w/2;
-const unit=1.15*Math.min(h,1.1*w),outer=.382*unit,inner=.29*unit;
+const unit=1.15*Math.min(h,1.6*w),outer=.382*unit,inner=.29*unit;
 const crown=y+.275*h,cy=crown+outer,drop=.031*unit;
 function rule(x1,y1,x2,y2,c='thin'){return mk('line',{x1,y1,x2,y2,class:c})}
 function heading(x,y,s,sub){tx(x,y,s,'vt');tx(x,y+19,sub,'tc')}
@@ -166,12 +167,17 @@ function plane(top,cls,fill) {
   const group=document.createElementNS(NS,'g');
   group.setAttribute('transform','matrix('+basis.join(' ')+')');
   sv.appendChild(group);
-  const outline=mk('rect',{x:0,y:0,width:w,height:h,class:cls,style:fill?'fill:'+fill:null,'vector-effect':'non-scaling-stroke'});
-  group.appendChild(outline);
+  // The assembled canvas perimeter transfers as a complete contour.
+  const attrs={x:0,y:0,width:w,height:h,class:cls,style:fill?'fill:'+fill:null,'vector-effect':'non-scaling-stroke'};
+  const outline=mk('rect',attrs,cls==='border'?group:undefined);
+  if(cls!=='border')group.appendChild(outline);
   return {group,outline,basis};
 }
-at(4.45,.12,1);
-this.layers=[plane(419,'well'),plane(352,'obj'),plane(285,'slot')];
+at(5,0,1);
+const rootPlane=plane(419,'well');
+const canvasPlane=plane(352,'border');
+at(5.24,0,1);
+this.layers=[rootPlane,canvasPlane,plane(285,'slot')];
 at(6.2,.045,.5);
 rule(148,285,148,419,'cl');rule(333,373,333,507,'cl');
 for(const [top,label] of [[285,'CHILDREN'],[352,'CANVAS'],[419,'ROOT']]){
@@ -226,9 +232,10 @@ for(let row=0;row<Math.floor(h/16);row++){
   mk('use',{href:'#glyph-row-'+row},reveal);
   planField.appendChild(reveal);
 }
-this.canvasField=mk('use',{href:'#glyph-field',transform:'translate('+(-x)+' '+(-y)+')'},this.layers[1].group);
+mk('use',{href:'#glyph-field',transform:'translate('+(-x)+' '+(-y)+')'},this.layers[1].group);
+this.layers[1].group.appendChild(this.layers[1].outline);
 at(1.65,.035,.7);
-rr(x,y,w,h,0,'border');
+const planOutline=rr(x,y,w,h,0,'border');
 rule(cx,y-10,cx,y+h+11,'cl');
 heading(x,61,'Field plan','Front elevation · default arc placement after the intro');
 dimH(x,x+w,115,y,y,'W');dimV(y,y+h,466,x,x,'H');
@@ -242,11 +249,14 @@ title(cx,524,'Outer and inner cores','Centerlines show the underlying arcs. Glyp
 this.plan=document.createElementNS(NS,'g');
 while(planStart.nextElementSibling)this.plan.appendChild(planStart.nextElementSibling);
 sv.appendChild(this.plan);
+this.planBody=document.createElementNS(NS,'g');
+this.planBody.append(planField,planOutline);
+sv.insertBefore(this.planBody,this.plan);
 
 at(8.0,.009,.48);
 let ty=table(1250,82,'Frame construction · CSS pixels',[
  ['W','host width','Caller-defined'],['H','host height','Caller-defined'],
- ['U','frame unit','1.15 × min(H, 1.1 × W)'],['H1','crown inset','horizon × H = 0.275 × H by default'],
+ ['U','frame unit','1.15 × min(H, 1.6 × W)'],['H1','crown inset','horizon × H = 0.275 × H by default'],
  ['R1','outer radius','0.382 × U'],['R2','inner radius','0.29 × U'],['S1','center drop','0.031 × U']]);
 at(8.25,.009,.48);
 ty=table(1250,ty,'Character grid · device pixels unless noted',[
@@ -261,19 +271,23 @@ heading(1250,ty+5,'Registration','The grid splits the leftover pixels between op
 tx(1250,ty+55,'At P = 1 and F = 15, each cell occupies 9 × 16 device pixels.','tc');
 tx(1250,ty+77,'The atlas uses the resolved monospace font at F × P.','tc');
 tx(1250,ty+98,'Playground ≤ 767 CSS px: 0.75 × the selected fontSize.','tc');
-heading(1250,ty+135,'Portrait host','H > 1.1 × W · centered core section');
+heading(1250,ty+135,'Portrait host','85 × 136 CSS px · H = 1.6 × W');
 const portraitX=1260,portraitY=ty+177,portraitW=85,portraitH=136;
-const portraitUnit=1.15*Math.min(portraitH,1.1*portraitW);
+const portraitUnit=1.15*Math.min(portraitH,1.6*portraitW);
 const portraitAxis=portraitX+portraitW/2,portraitCrown=portraitY+.275*portraitH;
-rr(portraitX,portraitY,portraitW,portraitH,0,'border');
+const portraitClip=mk('clipPath',{id:'portrait-clip'},defs);
+mk('rect',{x:portraitX,y:portraitY,width:portraitW,height:portraitH},portraitClip);
 rule(portraitAxis,portraitY,portraitAxis,portraitY+portraitH,'cl');
 for(const [radius,center] of [[.382*portraitUnit,portraitCrown+.382*portraitUnit],
                               [.29*portraitUnit,portraitCrown+(.382+.031)*portraitUnit]]){
-  mk('path',{d:`M${portraitAxis-radius} ${center} a${radius} ${radius} 0 0 1 ${2*radius} 0`,class:'thin'});
+  mk('path',{d:`M${portraitAxis-radius} ${center} a${radius} ${radius} 0 0 1 ${2*radius} 0`,
+    'clip-path':'url(#portrait-clip)',class:'thin'});
 }
-tx(1370,portraitY+46,'U = 1.15 × 1.1 × W','dt');
-tx(1370,portraitY+66,'Host width sets both core radii.','tc');
-tx(1370,portraitY+85,'H1 still follows host height.','tc');
+rr(portraitX,portraitY,portraitW,portraitH,0,'border');
+tx(1370,portraitY+33,'U = 1.15 × 1.6 × W','dt');
+tx(1370,portraitY+53,'2 × R1 ≈ 119.49 CSS px.','tc');
+tx(1370,portraitY+73,'Both core arcs clip at the side edges.','tc');
+tx(1370,portraitY+93,'H1 still follows host height.','tc');
 heading(1250,908,'Intro geometry','Both radii and the inner center drop scale together.');
 const introWidth=146,introHeight=59,introTop=938;
 const introUnit=1.15*introHeight,introOuter=.382*introUnit,introInner=.29*introUnit;
@@ -316,6 +330,20 @@ tx(ax,839,'BLANK','sl');tx(ax+330,839,'DENSE','sl',{'text-anchor':'end'});
 tx(ax,884,'i = round(level × (N − 1))','dt');
 tx(ax,919,'Each retained cell reads its glyph from slot i.','tc');
 tx(ax,941,'The glow beneath it is sampled at every pixel.','tc');
+at(8.9,.04,.5);
+heading(437,974,'CSS fallback','Ellipse radii of 42% W and 48% H');
+tx(437,1014,'Center at (50% W, 42% H). Glow ends at 72%.','tc');
+const fallbackX=678,fallbackY=967,fallbackW=114,fallbackH=fallbackW*h/w;
+const fallbackCx=fallbackX+fallbackW*.50,fallbackCy=fallbackY+fallbackH*.42;
+const glow=mk('radialGradient',{id:'fallback-glow',gradientUnits:'userSpaceOnUse',cx:0,cy:0,r:.72,
+  gradientTransform:`translate(${fallbackCx} ${fallbackCy}) scale(${fallbackW*.42} ${fallbackH*.48})`},defs);
+mk('stop',{offset:0,'stop-color':'var(--ink)','stop-opacity':.30},glow);
+mk('stop',{offset:1,'stop-color':'var(--ink)','stop-opacity':0},glow);
+mk('rect',{x:fallbackX,y:fallbackY,width:fallbackW,height:fallbackH,fill:'url(#fallback-glow)'});
+rr(fallbackX,fallbackY,fallbackW,fallbackH,0,'border');
+rule(fallbackCx-3,fallbackCy,fallbackCx+3,fallbackCy);
+rule(fallbackCx,fallbackCy-3,fallbackCx,fallbackCy+3);
+
 at(8.65,.015,.55);
 heading(832,635,'Arc section','Vertical axis · centers and crown separation');
 const zx=954,zy=881,zr=146,zi=zr*inner/outer,zd=zr*drop/outer;
@@ -345,16 +373,18 @@ tx(832,960,'Crown separation = R1 − R2 + S1 = 0.123 × U.','tc');
       s.fillOpacity = eo(seg(v, .55, 1));
     }
 
-    this.plan.style.opacity = 1 - eio(seg(t,4.55,5.25)) + eio(seg(t,7.8,9.25));
+    this.plan.style.opacity = 1 - eio(seg(t,4.65,4.95)) + eio(seg(t,7.8,9.25));
     const flat=[1,0,0,1,490,145];
     this.layers.forEach(({group,outline,basis},index)=>{
-      const start=4.45+index*.12;
+      const start=index===1?4.95:5+index*.12;
       const progress=eio(seg(t,start,start+1.9));
       const matrix=flat.map((value,i)=>lerp(value,basis[i],progress));
       group.setAttribute('transform','matrix('+matrix.join(' ')+')');
-      outline.style.fillOpacity=eo(seg(t,start+.55,start+1.25));
+      if(index!==1)outline.style.fillOpacity=eo(seg(t,start+.55,start+1.25));
     });
-    this.canvasField.style.opacity=eo(seg(t,4.6,5.25));
+    const transfer=4.95;
+    this.layers[1].group.style.opacity=t>=transfer?1:0;
+    this.planBody.style.opacity=t<transfer?1:eio(seg(t,7.8,9.25));
   },
 });
 </script>

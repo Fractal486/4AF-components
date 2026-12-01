@@ -90,6 +90,8 @@ export function TableOfContents({
   const mergedRef = useMergedRefs(navRef, ref);
   const listRef = useRef<HTMLUListElement>(null);
   const [geometry, setGeometry] = useState<RailGeometry | null>(null);
+  const edgePadding = useTableOfContentsEdgePadding(navRef, items);
+  const edgeFade = useTableOfContentsEdgeFade(navRef, items);
   const minLevel = useMemo(
     () => (items.length ? Math.min(...items.map((item) => item.level ?? 2)) : 2),
     [items],
@@ -138,10 +140,8 @@ export function TableOfContents({
     const list = listRef.current;
     if (!list) return;
 
+    const rows = Array.from(list.querySelectorAll<HTMLElement>(":scope > [data-toc-id]"));
     const measure = () => {
-      const rows = items
-        .map((item) => list.querySelector<HTMLElement>(`[data-toc-id="${CSS.escape(item.id)}"]`))
-        .filter((row): row is HTMLElement => row != null);
       if (rows.length === 0) {
         setGeometry(null);
         return;
@@ -163,9 +163,10 @@ export function TableOfContents({
 
     measure();
     const observer = new ResizeObserver(measure);
-    observer.observe(list);
+    observer.observe(list, { box: "border-box" });
+    for (const row of rows) observer.observe(row, { box: "border-box" });
     return () => observer.disconnect();
-  }, [items]);
+  }, [edgePadding.start, items]);
 
   // A clicked destination temporarily wins over live observation. `single` follows the destination;
   // `span` follows the projected destination range, so neither variant retargets at every heading.
@@ -207,8 +208,6 @@ export function TableOfContents({
     ? `M 1 ${geometry.top + MARKER_PAD} L 1 ${geometry.top + geometry.total - MARKER_PAD}`
     : "";
   const markerPath = geometry ? `M 1 ${geometry.top} L 1 ${geometry.top + geometry.total}` : "";
-  const edgePadding = useTableOfContentsEdgePadding(navRef, items);
-  const edgeFade = useTableOfContentsEdgeFade(navRef, items);
 
   // `span` centres its whole lit range, not the first heading in it.
   useCenterActiveTableOfContentsItem(

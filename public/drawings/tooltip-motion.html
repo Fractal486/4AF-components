@@ -119,9 +119,10 @@ kit.scene('drawing', {
     function hatch(x,y,w,h,r=0,p){return mk('rect',{x,y,width:w,height:h,rx:r,fill:HAT,class:'hs'},p)}
     table=function(x,y,ttl,rows){const ws=[42,112,225],rh=20;tx(x,y-9,ttl,'vt');[['Code','Variable','Value / formula']].concat(rows).forEach((r,i)=>{let xx=x;r.forEach((c,j)=>{mk('rect',{x:xx,y:y+i*rh,width:ws[j],height:rh,class:'thin'});tx(xx+6,y+i*rh+13.5,c,i?'tc':'th');xx+=ws[j]})});return y+(rows.length+1)*rh+31};
     const W=180,H=24,k=3,PX=600,PY=328,X=v=>PX+v*k,Y=v=>PY+v*k;
-    this.plan=mk('g',{});sv=this.plan;
     // Detail A leads the film: the characteristic shallow, arrowless glass surface.
-    at(-.4,0,1.8);rr(PX,PY,W*k,H*k,7*k,'obj');
+    this.planShell=mk('g',{},svg);
+    at(-.4,0,1.8);rr(PX,PY,W*k,H*k,7*k,'obj',this.planShell);
+    this.plan=mk('g',{},svg);sv=this.plan;
     at(.65,.13,.6);rr(X(10),Y(4),160*k,16*k,0,'slot');at(2.6,0,.5);slotLabel(X(10),Y(4),160*k,16*k,'CONTENT SLOT · HUG / WRAPS');
     at(1.4,.035,.5);dimH(X(0),X(10),PY-28,PY,PY,'S1');dimH(X(10),X(170),PY-28,PY,PY,'C · HUG',{c:'dts'});dimH(X(170),X(180),PY-28,PY,PY,'S1');
     at(2.4,.02,.45);dimV(Y(0),Y(24),PX-34,PX,PX,'H1');dimV(Y(0),Y(4),1180,X(180),X(180),'S2',{side:'r'});dimV(Y(4),Y(20),1180,X(180),X(180),'L1',{side:'r'});dimV(Y(20),Y(24),1180,X(180),X(180),'S2',{side:'r'});
@@ -135,8 +136,8 @@ kit.scene('drawing', {
     at(3.1,.018,.45);title(870,58,'PLAN · TOP / CENTER','SCALE 1:1 IN HEIGHT · WIDTHS ARE HUG');
     rr(770,125,200,24,7,'obj');rr(780,129,180,16,0,'slot');slotLabel(780,129,180,16,'CONTENT SLOT · HUG');
     rr(820,157,100,34,5,'slot');slotLabel(820,157,100,34,'TRIGGER SLOT');
-    line(870,100,870,208,'cl');dimH(770,970,100,125,125,'W');dimV(149,157,1005,970,920,'S3',{side:'r'});dimV(125,149,738,770,770,'H1');
-    tx(1020,204,'S3 · ARROWLESS GAP','dts');detailRef(780,132,16,'DETAIL A',692,201);detailRef(894,133,16,'DETAIL B',942,168);nb(1026,127,2);
+    [[106,130],[142,168],[181,208]].forEach(([a,b])=>line(870,a,870,b,'cl'));dimH(770,970,100,125,125,'W');dimV(149,157,1005,970,920,'S3',{side:'r'});dimV(125,149,738,770,770,'H1');
+    tx(1020,204,'S3 · ARROWLESS GAP','dts');detailRef(780,132,16,'DETAIL A',692,201);detailRef(949,137,15,'DETAIL B',958,181);nb(1026,127,2);
     sv=svg;
     // Morph copies of the enlarged detail into a separated paint stack.
     const sc=1.85,TX=260,TY=808,ia=.94*sc,ib=.17*sc,ic=-.34*sc,id=.47*sc;
@@ -145,7 +146,8 @@ kit.scene('drawing', {
     at(6.34,.03,.7);rr(-14,-10,208,44,0,'ph',G(0));
     at(6.43,.03,.7);hatch(-16,-6,212,56,12,G(42));
     noreg=1;this.morph=[];const mg=(z,a)=>{const g=mk('g',{});g.style.opacity=0;this.morph.push({g,z,a});return g};
-    let q=mg(88,5.0);rr(0,0,W,H,7,'obj',q);rr(-1,-1,W+2,H+2,8,'thin',q);
+    let q=mg(88,5.0);rr(0,0,W,H,7,'obj',q);
+    noreg=0;at(5.3,0,.4);rr(-1,-1,W+2,H+2,8,'thin',q);noreg=1;
     q=mg(136,5.12);rr(0,0,W,H,7,'well',q);
     q=mg(184,5.24);rr(10,4,W-20,16,0,'slot',q);
     noreg=0;this.flat=[k,0,0,k,PX,PY];this.iso=[ia,ib,ic,id,TX,TY];
@@ -168,11 +170,27 @@ kit.scene('drawing', {
     dimH(wx,wx+330,wy-24,wy,wy,'W ≤ MW');dimV(wy,wy+84,wx-28,wx,wx,'H1');dimV(wy+6,wy+30,wx+355,wx+330,wx+330,'L1',{side:'r'});
     lines(1010,600,['H1 = 2·S2 + N·L1','N = 3 → 56 NOMINAL','MW = MIN(M1, AW)','C ≤ MW − 2·S1'],'dt',19);nb(1000,681,4);
     // Four side placements, all without arrow; central trigger and cursor glyph are slots.
-    at(8.45,.01,.4);title(875,728,'PLACEMENT / CURSOR ANCHOR','FOUR PHYSICAL POSITIONS · DEFAULT TRACKING NONE');
-    rr(618,760,340,210,0,'thin');hatch(618,760,10,210);rr(755,846,66,36,0,'slot');tx(788,877,'TRIGGER','sl',{'text-anchor':'middle'});
-    [[738,812,100,24],[738,892,100,24],[650,852,95,24],[831,852,100,24]].forEach(([x,y,w,h])=>rr(x,y,w,h,7,'obj'));
-    dimV(836,846,855,838,821,'S3',{side:'r'});line(788,786,788,867,'cl');line(788,881,788,942,'cl');line(638,864,788,864,'cl');line(821,864,941,864,'cl');nb(967,808,3);
-    callout(623,946,682,989,'V1',1);mk('circle',{cx:788,cy:864,r:1.8,class:'dot'});
+    at(8.45,.01,.4);title(875,728,'PLACEMENT / CURSOR ANCHOR','SCALE 1:1 · FOUR SIDES · DEFAULT TRACKING NONE');
+    const viewportX=618, viewportY=760, viewportW=340, viewportH=210;
+    const inset=5, gap=8, triggerX=755, triggerY=846, triggerW=66, triggerH=36, popupW=96, popupH=24;
+    const centerX=triggerX+triggerW/2, centerY=triggerY+triggerH/2;
+    rr(viewportX,viewportY,viewportW,viewportH,0,'thin');
+    hatch(viewportX,viewportY,inset,viewportH);hatch(viewportX+viewportW-inset,viewportY,inset,viewportH);
+    hatch(viewportX+inset,viewportY,viewportW-2*inset,inset);
+    hatch(viewportX+inset,viewportY+viewportH-inset,viewportW-2*inset,inset);
+    rr(triggerX,triggerY,triggerW,triggerH,0,'slot');
+    tx(centerX,877,'TRIGGER','sl',{'text-anchor':'middle'});
+    [
+      [centerX-popupW/2,triggerY-gap-popupH],
+      [centerX-popupW/2,triggerY+triggerH+gap],
+      [triggerX-gap-popupW,centerY-popupH/2],
+      [triggerX+triggerW+gap,centerY-popupH/2]
+    ].forEach(([x,y])=>rr(x,y,popupW,popupH,7,'obj'));
+    dimV(triggerY-gap,triggerY,855,centerX+popupW/2,triggerX+triggerW,'S3',{side:'r'});
+    line(centerX,786,centerX,867,'cl');line(centerX,881,centerX,942,'cl');
+    line(638,centerY,centerX,centerY,'cl');line(821,centerY,941,centerY,'cl');nb(967,808,3);
+    callout(viewportX+inset,946,682,989,'V1',1);
+    mk('circle',{cx:centerX,cy:centerY,r:1.8,class:'dot'});
     mk('polyline',{points:'788,864 818,864 825,882 891,920 901,920',class:'lead'});
     tx(905,924,'ANCHOR','dt');
     lines(1008,848,['TRACK: NONE / X / Y / BOTH','KEYBOARD: TRIGGER ANCHOR.','INLINE-START / INLINE-END:','LTR → LEFT / RIGHT','RTL → RIGHT / LEFT','LOGICAL HORIZONTAL SHIFT: 0.'],'dts',18);
@@ -202,8 +220,12 @@ kit.scene('drawing', {
     const c0 = DW_CAM[i], c1 = DW_CAM[i + 1], p = eio(seg(t, c0.t, c1.t));
     const z = Math.exp(lerp(Math.log(c0.z), Math.log(c1.z), p)), cx = lerp(c0.cx, c1.cx, p), cy = lerp(c0.cy, c1.cy, p);
     this.cam.transform = 'translate(' + (960 - cx * z) + 'px,' + (540 - cy * z) + 'px) scale(' + z + ')';
-    this.plan.style.opacity=1-eo(seg(t,5,5.65))*(1-eo(seg(t,8.4,9.1)));
-    this.smallPlan.style.opacity=1-eio(seg(t,4.7,5.15))+eio(seg(t,8.4,9.1));
+    // Clear plan annotations while the full contour remains at its measured pose.
+    const handoff = this.morph[0].a;
+    const restore = eo(seg(t,8.4,9.1));
+    this.plan.style.opacity = 1-eio(seg(t,handoff-.45,handoff))*(1-restore);
+    this.planShell.style.opacity = t < handoff ? 1 : restore;
+    this.smallPlan.style.opacity=1-eio(seg(t,4.55,handoff))+restore;
     for (const it of this.reg) {
       let v = clamp01((t - it.a) / (it.b - it.a)); v = Math.round(v * 400) / 400;
       if (v === it.last) continue; it.last = v; const s = it.e.style;
@@ -213,13 +235,11 @@ kit.scene('drawing', {
       s.fillOpacity = eo(seg(v, .55, 1));
     }
     const F = this.flat, I = this.iso;
-    this.morph.forEach((m) => {
+    this.morph.forEach((m, j) => {
       const v = eio(seg(t, m.a, m.a + 1.5)), M = F.map((f, n) => lerp(f, I[n], v));
       M[5] -= m.z * v;
-      m.g.style.opacity = eo(seg(t, m.a + 0.05, m.a + 0.5));
-      const progress=eio(seg(t,m.a,m.a+.7));
-      m.strokes=m.strokes||[...m.g.querySelectorAll('.obj,.thin,.hug,.well')];
-      for(const el of m.strokes){el.setAttribute('pathLength','1');el.style.strokeDasharray=progress>=1?'':'1 2';el.style.strokeDashoffset=progress>=1?'':String(1-progress)}
+      // Exchange the existing shell and slot at their flat pose. The glass is a new plane.
+      m.g.style.opacity = j === 1 ? eo(seg(t,m.a+.05,m.a+.5)) : eio(seg(t,handoff-.2,handoff));
       const fo = eo(seg(t, m.a + 0.55, m.a + 1.25)); if (fo !== m.fo) { m.fo = fo; m.fills = m.fills || m.g.querySelectorAll('.obj,.well,.hug'); m.fills.forEach(e => { e.style.fillOpacity = fo; }); }
       m.g.setAttribute('transform', 'matrix(' + M.join(',') + ')');
       m.g.style.setProperty('--u', 1 / Math.sqrt(Math.abs(M[0] * M[3] - M[1] * M[2])));

@@ -175,7 +175,7 @@ describe("Breadcrumb", () => {
     );
     const list = container.querySelector("ol")!;
     expect(list).toHaveAttribute("data-size", "sm");
-    expect(list).toHaveClass("text-xs", "gap-1");
+    expect(list).toHaveClass("text-xs", "gap-x-1", "gap-y-3");
   });
 
   const parts = [Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, BreadcrumbEllipsis]

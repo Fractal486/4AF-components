@@ -170,7 +170,7 @@ kit.scene('drawing', {
     at(1.1,.1,.5);drawMediaTextSlot(descriptionSlot,PX,PY,plan);
     at(1.5,.035,.4);dimH(X(1),X(25),Y(-22),Y(0),Y(25),'S1',{dx:-8});dimH(X(25),X(65),Y(-22),Y(25),Y(25),'Z1');dimH(X(65),X(81),Y(-22),Y(25),Y(25),'S4',{dx:10});
     at(2.4,.06,.45);rr(X(299),Y(111),90,34,8,'hug');slotLabel(X(299),Y(111),90,34,'CANCEL · HUG');rr(X(397),Y(111),90,34,8,'hug');slotLabel(X(397),Y(111),90,34,'ACTION · HUG');
-    at(2.8,.04,.4);line(X(256),Y(-8),X(256),Y(185),'cl');line(X(-10),Y(128),X(295),Y(128),'cl');line(X(491),Y(128),X(525),Y(128),'cl');
+    at(2.8,.04,.4);[[-8,67],[80,185]].forEach(([a,b])=>line(X(256),Y(a),X(256),Y(b),'cl'));line(X(-10),Y(128),X(295),Y(128),'cl');line(X(491),Y(128),X(525),Y(128),'cl');
     dimH(X(trackX),X(trackX+trackW),Y(-22),Y(trackY),Y(trackY),'AVAILABLE FLEX TRACK',{c:'dts'});dimH(X(0),X(W),Y(-64),Y(-38),Y(-38),'W');
     at(3,.03,.4);dimV(Y(0),Y(H),X(-70),X(0),X(0),'H (REF)');dimV(Y(1),Y(25),X(-35),X(0),X(25),'S1',{side:'l'});dimV(Y(25),Y(95),X(-35),X(25),X(25),'H1');dimV(Y(95),Y(111),X(-35),X(25),X(299),'S2',{side:'l'});dimV(Y(111),Y(145),X(-35),X(299),X(299),'H2');dimV(Y(145),Y(169),X(-35),X(299),X(0),'S1',{side:'l'});
     at(3.3,.03,.4);dimV(Y(25),Y(49),X(546),X(trackX+titleSlot.w),X(trackX+titleSlot.w),'HT',{side:'r'});dimV(Y(49),Y(55),X(575),X(trackX+titleSlot.w),X(trackX+descriptionSlot.w),'S3',{side:'r'});dimV(Y(55),Y(95),X(546),X(trackX+descriptionSlot.w),X(trackX+descriptionSlot.w),'HD',{side:'r'});
@@ -184,11 +184,12 @@ kit.scene('drawing', {
     const G=z=>{const g=mk('g',{transform:`matrix(${ia},${ib},${ic},${id},${TX},${TY-z})`});g.style.setProperty('--u',1/Math.sqrt(ia*id-ib*ic));return g};
     at(6.49,.05,.65);let g=G(0);rr(-28,-28,W+56,H+56,0,'thin',g);g=G(gap);hatch(-28,-28,W+56,H+56,0,g);g=G(gap*2);hatch(...shadowFootprint(0,0,W,H),7,g);
     noreg=1;const MG=this.morph=[];const mg=(z,a)=>{const q=mk('g',{});q.style.opacity=0;MG.push({g:q,z,a});return q};
-    let q=mg(100,5.25);rr(0,0,W,H,7,'obj',q);rr(1,1,W-2,H-2,6,'thin',q);
-    q=mg(170,5.35);rr(25,25,462,70,0,'slot',q);rr(25,25,40,40,10,'hug',q);xbox(35,35,20,20,q);rr(trackX,trackY,trackW,trackH,0,'ph',q);mediaTextSlots.forEach(slot=>drawMediaTextSlot(slot,0,0,q,false));
+    let q=mg(100,5.25);rr(0,0,W,H,7,'obj',q);
+    noreg=0;at(5.55,0,.4);rr(1,1,W-2,H-2,6,'thin',q);noreg=1;
+    q=mg(170,5.35);noreg=0;at(5.65,0,.4);rr(25,25,462,70,0,'slot',q);noreg=1;rr(25,25,40,40,10,'hug',q);xbox(35,35,20,20,q);rr(trackX,trackY,trackW,trackH,0,'ph',q);mediaTextSlots.forEach(slot=>drawMediaTextSlot(slot,0,0,q,false));
     q=mg(240,5.45);rr(299,111,90,34,8,'hug',q);rr(397,111,90,34,8,'hug',q);slotLabel(299,111,90,34,'CANCEL',null,q);slotLabel(397,111,90,34,'ACTION',null,q);
     noreg=0;this.iso=[ia,ib,ic,id,TX,TY];this.flat=[k,0,0,k,PX,PY];
-    at(7,.035,.4);[['VIEWPORT',0,-28,-28,885],['MODAL SCRIM',30,-28,-28,850],['DROP SHADOW',60,-shadowSide,0,815],['BORDER + GLASS',100,0,0,778],['BODY / MEDIA / SLOTS',170,25,25,731],['FOOTER CONTROLS',240,299,111,683]].forEach(([label,z,x,y,ly])=>{const p=P(x,y,z);line(205,ly,p[0],p[1],'lead');line(180,ly,205,ly,'lead');tx(171,ly+4,label,'dts',{'text-anchor':'end'})});title(340,674,'EXPLODED AXONOMETRIC · SCHEMATIC','');lines(60,980,['A CUSTOM PORTAL CONTAINER SELECTS THE DOM MOUNT.', 'THE POPUP CENTERS IN ITS FIXED CONTAINING BLOCK (USUALLY THE VIEWPORT).', 'NESTED MODALS ADD A BACKDROP ABOVE THE PARENT.']);
+    at(7,.035,.4);[['VIEWPORT',0,-28,-28,885],['MODAL SCRIM',30,-28,-28,850],['DROP SHADOW',60,-shadowSide,0,815],['BORDER + GLASS',100,0,0,778],['HEADER / MEDIA / SLOTS',170,25,25,731],['FOOTER CONTROLS',240,299,111,683]].forEach(([label,z,x,y,ly])=>{const p=P(x,y,z);line(205,ly,p[0],p[1],'lead');line(180,ly,205,ly,'lead');tx(171,ly+4,label,'dts',{'text-anchor':'end'})});title(340,674,'EXPLODED AXONOMETRIC · SCHEMATIC','');lines(60,980,['A CUSTOM PORTAL CONTAINER SELECTS THE DOM MOUNT.', 'THE POPUP CENTERS IN ITS FIXED CONTAINING BLOCK (USUALLY THE VIEWPORT).', 'NESTED MODALS ADD A BACKDROP ABOVE THE PARENT.']);
     at(7.7,0,1);rr(20,20,1660,1020,16,'border');
     at(8,.008,.35);tx(50,58,'NOTES:','nth');tx(112,58,'(UNLESS OTHERWISE SPECIFIED)','nt');
     [['CONTENT HAS NO AUTOMATIC CLOSE CONTROL.','OUTSIDE PRESS DISMISSAL DEFAULTS OFF.'],['DEFAULT FOCUS: FIRST ENABLED CANCEL, THEN BASE UI.','CALLER initialFocus OVERRIDES THIS SELECTION.'],['PENDING ACTION BLOCKS DISMISSAL AND ITS PEERS.','SUCCESS CLOSES UNLESS PREVENTED; ERRORS STAY OPEN.'],['MEDIA: BESIDE TEXT AT BP; ABOVE BELOW BP.','PHONE ACTION ORDER IS REVERSED IN THE DOM.'],['BODY DIRECTLY IN CONTENT SCROLLS ALONE.','WITHOUT BODY, THE CONTENT LAYOUT SCROLLS.'],['ALL WIDTHS MARKED HUG ARE CALLER-DEFINED.','ROOT 16 PX · INSPECTOR DEMO.']].forEach((ls,i)=>{const n=[1, 2, 3, 4, 5, 0][i];if(n)nb(56,84+i*36,n);lines(n?73:50,88+i*36,ls,'nt',13)});
@@ -231,7 +232,7 @@ kit.scene('drawing', {
   ['M1','popup enter','300 ms · scale .96 → 1, blur 4 → 0'],['M2','popup exit','200 ms · blur 0 → 8, opacity → 0'],
   ['M3','frame height','450 ms · measured resize'],['M4','backdrop exit','150 ms · opacity → 0'],
   ['RM','reduced motion','1 ms · scale 1, blur 0, offset 0']]);
-    at(9.7,.015,.4);lines(50,295,['SOURCE: ALERT-DIALOG / DIALOG / BUTTON MODULES AND GLOBAL TOKENS.','DESKTOP AND PHONE DEMOS MEASURED.'],'source',14);
+    at(9.7,.015,.4);lines(50,295,['SOURCE: ALERT-DIALOG / DIALOG / BUTTON MODULES AND GLOBAL TOKENS.','DESKTOP AND PHONE SPECIMENS MEASURED 2026-11-14.'],'source',14);
     window.drawingAudit={sourceDate:'2026-11-14',maxWidth:512,padding:24,media:40,icon:20,tableBottom:yy-29,unknowns:['product touch target policy','external clear space beyond viewport reserve']};
 
   },
@@ -249,14 +250,17 @@ kit.scene('drawing', {
       if (v >= 1) { s.strokeDasharray = ''; s.strokeDashoffset = ''; } else { s.strokeDasharray = '1 2'; s.strokeDashoffset = 1 - e; }
       s.fillOpacity = eo(seg(v, .55, 1));
     }
-    this.plan.style.opacity=1-eo(seg(t,5,5.65))*(1-eo(seg(t,7.75,8.75)));
-    this.planShell.style.opacity=1-eio(seg(t,5.25,5.62))*(1-eo(seg(t,7.75,8.75)));
+    // Clear plan annotations while the full contour remains at its measured pose.
+    const handoff = this.morph[0].a;
+    const restore = eo(seg(t,7.75,8.75));
+    this.plan.style.opacity = 1-eio(seg(t,handoff-.45,handoff))*(1-restore);
+    this.planShell.style.opacity = t < handoff ? 1 : restore;
     const F = this.flat, I = this.iso;
-    this.morph.forEach((m, j) => {
+    this.morph.forEach(m => {
       const v = eio(seg(t, m.a, m.a + 1.5)), M = F.map((f, n) => lerp(f, I[n], v));
       M[5] -= m.z * v;
-      m.g.style.opacity = j === 0 ? eio(seg(t, m.a, m.a + .37)) : eo(seg(t, m.a + .05, m.a + .5));
-      const pp=j === 0 ? 1 : eio(seg(t,m.a,m.a+.7));m.strokes=m.strokes||[...m.g.querySelectorAll('.obj,.thin,.hug')];for(const el of m.strokes){el.setAttribute('pathLength','1');el.style.strokeDasharray=pp>=1?'':'1 2';el.style.strokeDashoffset=pp>=1?'':String(1-pp)}
+      // Existing boundaries transfer at full length while the copies still match the plan.
+      m.g.style.opacity = eio(seg(t,handoff-.2,handoff));
       const fo = eo(seg(t, m.a + 0.55, m.a + 1.25)); if (fo !== m.fo) { m.fo = fo; m.fills = m.fills || m.g.querySelectorAll('.obj,.well,.hug'); m.fills.forEach(e => { e.style.fillOpacity = fo; }); }
       m.g.setAttribute('transform', 'matrix(' + M.join(',') + ')');
       m.g.style.setProperty('--u', 1 / Math.sqrt(Math.abs(M[0] * M[3] - M[1] * M[2])));

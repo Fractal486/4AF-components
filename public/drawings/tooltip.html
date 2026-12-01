@@ -67,7 +67,7 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
 </style>
 </head><body><div class="wrap"><header class="tb">
 <div class="big"><div><div class="lbl">UI component · dimensional drawing</div><h1>Tooltip</h1></div><div class="v scope">Arrowless floating hints · content wrapping, anchor placement, glass material and shared popup anatomy.</div></div>
-<div><div class="lbl">Dwg no.</div><div class="v">UI-TOOLTIP-001</div></div><div><div class="lbl">Rev</div><div class="v">D · 2026-12-01</div></div><div><div class="lbl">Sheets</div><div class="v">1</div></div>
+<div><div class="lbl">Dwg no.</div><div class="v">UI-TOOLTIP-001</div></div><div><div class="lbl">Rev</div><div class="v">F · 2026-12-01</div></div><div><div class="lbl">Sheets</div><div class="v">1</div></div>
 <div><div class="lbl">Units</div><div class="v">CSS px @ 1×</div></div><div><div class="lbl">Scale</div><div class="v">As noted · W schematic</div></div><div><div class="lbl">Source</div><div class="v">Tooltip / variants / cn<br>Theme + positioner defaults</div></div>
 <div class="notes"><div><strong>NOTES: <span>(UNLESS OTHERWISE SPECIFIED)</span></strong><ol><li>Do not scale from screen. Codes refer to source dimensions.</li><li>Slots represent architecture, never actual copy or icon art.</li><li>HUG = content width; FLEX = remainder; FILL = parent width.</li></ol></div><div><ol start="4"><li>Width follows content. Exploded layer spacing is schematic.</li><li>Plan is 1:1 in height; details enlarge source padding and line boxes.</li><li>Trigger and pointer anchor are external; no arrow part is rendered.</li><li>Grayscale only. Ring is a shadow; it adds no layout border.</li></ol></div></div>
 <div class="figs"><div><div class="lbl">S1 · pad-x</div><div class="v">10</div></div><div><div class="lbl">S2 · pad-y</div><div class="v">4</div></div><div><div class="lbl">S3 · anchor gap</div><div class="v">8</div></div><div><div class="lbl">R1 · radius</div><div class="v">7</div></div><div><div class="lbl">H1 · text height</div><div class="v">8 + 16·N</div></div><div><div class="lbl">MW · width cap</div><div class="v">min(320, AW)</div></div><div><div class="lbl">V1 · collision pad</div><div class="v">5</div></div></div></header><div class="scroll" id="static-sheet"></div><div class="foot"><span>2026-12-01 | UI component reference</span><span>Tooltip, architecture | 1</span></div></div><div id="stage" hidden></div><script>
@@ -170,8 +170,8 @@ kit.scene('drawing', {
     at(3.1,.018,.45);title(870,58,'PLAN · TOP / CENTER','SCALE 1:1 IN HEIGHT · WIDTHS ARE HUG');
     rr(770,125,200,24,7,'obj');rr(780,129,180,16,0,'slot');slotLabel(780,129,180,16,'CONTENT SLOT · HUG');
     rr(820,157,100,34,5,'slot');slotLabel(820,157,100,34,'TRIGGER SLOT');
-    line(870,100,870,208,'cl');dimH(770,970,100,125,125,'W');dimV(149,157,1005,970,920,'S3',{side:'r'});dimV(125,149,738,770,770,'H1');
-    tx(1020,204,'S3 · ARROWLESS GAP','dts');detailRef(780,132,16,'DETAIL A',692,201);detailRef(894,133,16,'DETAIL B',942,168);nb(1026,127,2);
+    [[106,130],[142,168],[181,208]].forEach(([a,b])=>line(870,a,870,b,'cl'));dimH(770,970,100,125,125,'W');dimV(149,157,1005,970,920,'S3',{side:'r'});dimV(125,149,738,770,770,'H1');
+    tx(1020,204,'S3 · ARROWLESS GAP','dts');detailRef(780,132,16,'DETAIL A',692,201);detailRef(949,137,15,'DETAIL B',958,181);nb(1026,127,2);
     sv=svg;
     // Morph copies of the enlarged detail into a separated paint stack.
     const sc=1.85,TX=260,TY=808,ia=.94*sc,ib=.17*sc,ic=-.34*sc,id=.47*sc;
@@ -203,11 +203,27 @@ kit.scene('drawing', {
     dimH(wx,wx+330,wy-24,wy,wy,'W ≤ MW');dimV(wy,wy+84,wx-28,wx,wx,'H1');dimV(wy+6,wy+30,wx+355,wx+330,wx+330,'L1',{side:'r'});
     lines(1010,600,['H1 = 2·S2 + N·L1','N = 3 → 56 NOMINAL','MW = MIN(M1, AW)','C ≤ MW − 2·S1'],'dt',19);nb(1000,681,4);
     // Four side placements, all without arrow; central trigger and cursor glyph are slots.
-    at(8.45,.01,.4);title(875,728,'PLACEMENT / CURSOR ANCHOR','FOUR PHYSICAL POSITIONS · DEFAULT TRACKING NONE');
-    rr(618,760,340,210,0,'thin');hatch(618,760,10,210);rr(755,846,66,36,0,'slot');tx(788,877,'TRIGGER','sl',{'text-anchor':'middle'});
-    [[738,812,100,24],[738,892,100,24],[650,852,95,24],[831,852,100,24]].forEach(([x,y,w,h])=>rr(x,y,w,h,7,'obj'));
-    dimV(836,846,855,838,821,'S3',{side:'r'});line(788,786,788,867,'cl');line(788,881,788,942,'cl');line(638,864,788,864,'cl');line(821,864,941,864,'cl');nb(967,808,3);
-    callout(623,946,682,989,'V1',1);mk('circle',{cx:788,cy:864,r:1.8,class:'dot'});
+    at(8.45,.01,.4);title(875,728,'PLACEMENT / CURSOR ANCHOR','SCALE 1:1 · FOUR SIDES · DEFAULT TRACKING NONE');
+    const viewportX=618, viewportY=760, viewportW=340, viewportH=210;
+    const inset=5, gap=8, triggerX=755, triggerY=846, triggerW=66, triggerH=36, popupW=96, popupH=24;
+    const centerX=triggerX+triggerW/2, centerY=triggerY+triggerH/2;
+    rr(viewportX,viewportY,viewportW,viewportH,0,'thin');
+    hatch(viewportX,viewportY,inset,viewportH);hatch(viewportX+viewportW-inset,viewportY,inset,viewportH);
+    hatch(viewportX+inset,viewportY,viewportW-2*inset,inset);
+    hatch(viewportX+inset,viewportY+viewportH-inset,viewportW-2*inset,inset);
+    rr(triggerX,triggerY,triggerW,triggerH,0,'slot');
+    tx(centerX,877,'TRIGGER','sl',{'text-anchor':'middle'});
+    [
+      [centerX-popupW/2,triggerY-gap-popupH],
+      [centerX-popupW/2,triggerY+triggerH+gap],
+      [triggerX-gap-popupW,centerY-popupH/2],
+      [triggerX+triggerW+gap,centerY-popupH/2]
+    ].forEach(([x,y])=>rr(x,y,popupW,popupH,7,'obj'));
+    dimV(triggerY-gap,triggerY,855,centerX+popupW/2,triggerX+triggerW,'S3',{side:'r'});
+    line(centerX,786,centerX,867,'cl');line(centerX,881,centerX,942,'cl');
+    line(638,centerY,centerX,centerY,'cl');line(821,centerY,941,centerY,'cl');nb(967,808,3);
+    callout(viewportX+inset,946,682,989,'V1',1);
+    mk('circle',{cx:centerX,cy:centerY,r:1.8,class:'dot'});
     mk('polyline',{points:'788,864 818,864 825,882 891,920 901,920',class:'lead'});
     tx(905,924,'ANCHOR','dt');
     lines(1008,848,['TRACK: NONE / X / Y / BOTH','KEYBOARD: TRIGGER ANCHOR.','INLINE-START / INLINE-END:','LTR → LEFT / RIGHT','RTL → RIGHT / LEFT','LOGICAL HORIZONTAL SHIFT: 0.'],'dts',18);

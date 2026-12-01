@@ -78,7 +78,7 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
 <header class="tb">
  <div class="big"><div><div class="lbl">UI component · dimensional drawing</div><h1>Table of contents</h1></div><div class="v scope">Heading hierarchy, straight rail, span marker and scroll viewport.<br>Native links with measured geometry; caller dimensions remain symbolic.</div></div>
  <div><div class="lbl">Dwg no.</div><div class="v">UI-TOC-001</div></div>
- <div><div class="lbl">Rev</div><div class="v">D · 2026-12-01</div></div>
+ <div><div class="lbl">Rev</div><div class="v">F · 2026-12-01</div></div>
  <div><div class="lbl">Sheets</div><div class="v">1 of 1</div></div>
  <div><div class="lbl">Units</div><div class="v">CSS px · root 16 px</div></div>
  <div><div class="lbl">Scale</div><div class="v">As noted · do not scale</div></div>
@@ -143,13 +143,21 @@ at(8.5,.012,.4);tx(50,58,'NOTES:','nth');tx(112,58,'(UNLESS OTHERWISE SPECIFIED)
  ['NO CONTAINER FILL, BORDER, SHADOW OR RADIUS.', 'LAYER SEPARATIONS BELOW ARE EXPLANATORY.']
 ].forEach((a,i)=>{const n=[1, 2, 3, 4, 5, 0][i];if(n)nb(56,88+i*43-4,n);txts(n?72:50,88+i*43,a,'nt',14)});
 // Hierarchy and label state, separated from source chrome.
-at(9,.014,.4);title(263,392,'HIERARCHY / LABEL VISIBILITY','SCHEMATIC · UNCHANGED ROW BOXES');[0,1,2].forEach((d,i)=>{row(95,424+i*RH,250,d);dimH(95,107+d*12,548+i*18,424+i*RH,430+i*RH,`S1${d?' + '+d+'·S2':''}`)});track(96,428,3*RH-8);nb(366,440,5);txts(80,622,['HOVER LABELS: S6 TOWARD INLINE START → REST; α 0% → 100%.','NO COLLAPSE; ROW AND MARKER MEASUREMENTS STAY VALID.']);
+at(9,.014,.4);title(263,392,'HIERARCHY / LABEL VISIBILITY','SCHEMATIC · UNCHANGED ROW BOXES');
+[0,1,2].forEach((depth)=>row(95,424+depth*RH,250,depth));track(96,428,3*RH-8);
+const indentLabels=[0,1,2].map((depth)=>{
+ const rowY=424+depth*RH;
+ dimH(95,107+depth*12,548+depth*18,rowY,rowY+6,`S1${depth?' + '+depth+'·S2':''}`);
+ return sv.lastElementChild;
+});
+sv.append(...indentLabels);nb(366,440,5);txts(80,622,['HOVER LABELS: S6 TOWARD INLINE START → REST; α 0% → 100%.','NO COLLAPSE; ROW AND MARKER MEASUREMENTS STAY VALID.']);
 // Row construction detail.
 at(9.1,.012,.4);title(820,468,'DETAIL B · ROW AND WRAPPING','SCALE 2:1 · WIDTH SYMBOLIC');const dx=613,dy=512,dw=430;rect(dx,dy,dw,2*RH,'ph');rect(dx+24,dy+12,dw-40,35.75,'slot');slotLabel(dx+24,dy+12,dw-40,35.75,'LABEL SLOT · FILL · WRAPS');track(dx+2,dy+8,2*RH-16,'marker');dimV(dy,dy+12,dx+dw+25,dx+dw,dx+dw,'S5',{side:'r'});dimV(dy+12,dy+47.75,dx+dw+25,dx+dw,dx+dw,'L1',{side:'r'});dimV(dy+47.75,dy+2*RH,dx+dw+25,dx+dw,dx+dw,'S5',{side:'r'});dimH(dx,dx+24,dy-19,dy,dy+12,'S1');dimH(dx+dw-16,dx+dw,dy-19,dy,dy,'S3');txts(614,605,['H1 = 2·S5 + N·L1.  N IS THE WRAPPED LINE COUNT.','ANCHOR FILLS ITS LI; NO FIXED HEIGHT OR ELLIPSIS.']);
 // Marker cap detail with explicit path and visual bounds.
 at(9.4,.014,.4);title(1050,682,'DETAIL A · ROUNDED CAP','SCALE 8:1 · TOP OF ACTIVE RANGE');ln(1005,728,1100,728,'ph');track(1040,760,128,'markerwide');ln(1040,718,1040,907,'cl');dimV(728,760,1105,1048,1048,'S7',{side:'r'});dimH(1032,1048,918,884,884,'B2');callout(1034.4,754.4,1003,750,'R2',-1);txts(976,957,['PATH ENDS INSET S7.','VISIBLE CAP EXTENDS R2.']);
 // Constrained viewport detail.
 at(9.65,.01,.4);title(746,682,'CONSTRAINED LIST','SCHEMATIC · SCROLL VIEWPORT');const vx=650,vy=720,vw=220,vh=148;rect(vx,vy,vw,vh,'env');rect(vx,vy,vw,28,'hatch');rect(vx,vy+vh-28,vw,28,'hatch');for(let i=0;i<4;i++)rect(vx+16,vy+15+i*32,vw-32,18,'slot');track(vx+1,vy+40,60,'marker');dimV(vy,vy+vh,vx-28,vx,vx,'V1');dimV(vy,vy+28,vx+vw+23,vx+vw,vx+vw,'S8',{side:'r'});dimV(vy+vh-28,vy+vh,vx+vw+23,vx+vw,vx+vw,'S8',{side:'r'});nb(vx+vw+18,vy+72,4);txts(603,905,['EDGE SPACE P1 / P2 ONLY WHEN OVERFLOWING.','ACTIVE RANGE CENTRES; OVERSIZED RANGE LEADS.','FIRST / LAST RANGE REACHES SCROLL ENDPOINT.']);
+at(9.9,.012,.4);txts(603,973,['SEVEN ROWS · RESIZE CHECK · 2026-12-01','V1 = 234 → 100 → 234; P1 / P2 = 0 / 0 → 35 / 35 → 0 / 0.','RAIL START = FIRST ROW START + S7 AT EVERY HEIGHT.'],'source',14);
 // Axonometric layers: actual semantic stack, no invented card surface.
 const ia=.94,ib=.17,ic=-.34,id=.47,TX=307,TY=854;
 const P=(x,y,z)=>[TX+ia*x+ic*y,TY+ib*x+id*y-z];
@@ -166,7 +174,7 @@ yy=tab(1190,yy,'SIZE / MEASUREMENT',[
 yy=tab(1190,yy,'RAIL / MARKER / SURFACE',[
  ['B1','static rail stroke','1; dash 3 3; center 1 from inline start'],['B2','marker stroke','2; same center as rail; round caps'],['R1','static cap radius','B1 ÷ 2 = 0.5'],['R2','marker cap radius','B2 ÷ 2 = 1'],['M1','marker start','first active.start + S7'],['M2','marker length','max(last.end − first.start − 2·S7, 0)'],['M3','dash + offset','M2, T+1; offset = −M1'],['B','container border','0; no fill / shadow / radius']]);
 yy=tab(1190,yy,'OVERFLOW / MOTION',[
- ['P1','start edge space','max((V1 − first.height) ÷ 2, 0)'],['P2','end edge space','max((V1 − last.height) ÷ 2, 0)'],['ε','overflow tolerance','0.5 px; P1=P2=0 when list fits'],['T1','marker duration','--duration-slower = 450 ms'],['T2','label duration','--duration-slow = 300 ms'],['T3','edge fade duration','--duration-base = 200 ms'],['T4','centering response','80 ms exponential; settle ≤ ε'],['T5','settle fallback','120 ms after the last scroll event']]);
+ ['P1','start edge space','max((V1 − first.height) ÷ 2, 0)'],['P2','end edge space','max((V1 − last.height) ÷ 2, 0)'],['ε','overflow tolerance','0.5 px; P1=P2=0 when H2 fits V1'],['T1','marker duration','--duration-slower = 450 ms'],['T2','label duration','--duration-slow = 300 ms'],['T3','edge fade duration','--duration-base = 200 ms'],['T4','centering response','80 ms exponential; settle ≤ ε'],['T5','settle fallback','120 ms after the last scroll event']]);
 at(10.1,.01,.35);txts(1190,yy,['RTL MIRRORS THE RAIL, S1 INDENT, S3 / S4 PADDING.', 'OFFSET / HEIGHT INPUTS ARE INTEGER DOM MEASUREMENTS.','REDUCED MOTION: CSS 1 ms; JS SCROLLS IMMEDIATELY.'],'source',14);
 at(10.2,.01,.3);txts(650,1028,['SOURCE: registry/ui/table-of-contents + shared scroll / tracking helpers; app/globals.css.'],'source');
 

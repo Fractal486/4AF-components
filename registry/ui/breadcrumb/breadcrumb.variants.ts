@@ -6,19 +6,20 @@ import { cva, type VariantProps } from "class-variance-authority";
  * parts in proportion instead of each part carrying its own.
  */
 export const breadcrumbListVariants = cva(
-  "flex min-w-0 flex-wrap items-center text-muted-foreground wrap-anywhere",
+  // The compact controls' 40px targets extend up to 12px past their own row.
+  "flex min-w-0 flex-wrap items-center gap-y-3 text-muted-foreground wrap-anywhere",
   {
     variants: {
       size: {
         sm: [
-          "gap-1 text-xs",
+          "gap-x-1 text-xs",
           "[&_[data-slot=breadcrumb-separator]>svg]:size-3",
           "[&_[data-slot=breadcrumb-link]>svg]:size-3.5 [&_[data-slot=breadcrumb-page]>svg]:size-3.5",
           "[&_[data-slot=breadcrumb-ellipsis]]:size-5 [&_[data-slot=breadcrumb-ellipsis]>svg]:size-3.5",
           "[&_[data-slot=breadcrumb-siblings-trigger]]:size-4 [&_[data-slot=breadcrumb-siblings-trigger]>svg]:size-3",
         ],
         md: [
-          "gap-1.5 text-sm",
+          "gap-x-1.5 text-sm",
           "[&_[data-slot=breadcrumb-separator]>svg]:size-3.5",
           "[&_[data-slot=breadcrumb-link]>svg]:size-4 [&_[data-slot=breadcrumb-page]>svg]:size-4",
           "[&_[data-slot=breadcrumb-ellipsis]]:size-6 [&_[data-slot=breadcrumb-ellipsis]>svg]:size-4",

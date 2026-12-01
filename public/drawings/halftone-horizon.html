@@ -95,7 +95,7 @@ svg{display:block;width:100%;min-width:1100px;height:auto}
 <div class="wrap">
 <header class="tb"><div class="big"><div><div class="lbl">UI component · dimensional drawing</div><h1>Halftone Horizon</h1></div><div class="v">Field geometry, dot growth and canvas registration</div></div>
 <div><div class="lbl">Dwg no.</div><div class="v">UI-HH-001</div></div>
-<div><div class="lbl">Rev</div><div class="v">D · 2026-12-01</div></div>
+<div><div class="lbl">Rev</div><div class="v">F · 2026-12-01</div></div>
 <div><div class="lbl">Sheets</div><div class="v">1 of 1</div></div>
 <div><div class="lbl">Units</div><div class="v">CSS px unless noted</div></div>
 <div><div class="lbl">Scale</div><div class="v">Schematic</div></div>
@@ -162,7 +162,7 @@ function plane(top,cls,fill) {
   group.appendChild(outline);
   return {group,outline,basis};
 }
-const layers=[plane(419,'thin','url(#tone)'),plane(352,'thin','var(--fill2)'),plane(285,'slot','var(--sheet)')];
+const layers=[plane(419,'thin','url(#tone)'),plane(352,'thin','var(--fill2)'),plane(285,'slot')];
 line(148,285,148,419,'cl');line(333,373,333,507,'cl');
 for(const [top,label] of [[285,'CHILDREN'],[352,'CANVAS'],[419,'ROOT']]){
   const anchorX=148-69/2,anchorY=top+54/2;
@@ -172,7 +172,7 @@ for(const [top,label] of [[285,'CHILDREN'],[352,'CANVAS'],[419,'ROOT']]){
 nb(312,338,4);
 tx(50,521,'The dashed plane is available child space.','tc');
 tx(50,541,'The CSS gradient shows before the first canvas paint and in fallback.','tc');
-tx(50,560,'The gradient runs from the local top edge to the local bottom edge.','tc');
+tx(50,560,'The top specimen has a top-to-bottom CSS gradient.','tc');
 
 heading(x,61,'Field plan','Top direction · quantized grayscale field · 40 tonal bands');
 dimH(x,x+w,116,y,y,'W');dimV(y,y+h,x-22,x,x,'H');
@@ -180,29 +180,50 @@ const frame=mk('clipPath',{id:'frame'},defs);
 mk('rect',{x,y,width:w,height:h},frame);
 const field=mk('g',{id:'dot-field','clip-path':'url(#frame)'},defs);
 mk('rect',{x,y,width:w,height:h,style:'fill:var(--sheet)'},field);
-// Each contour is a section of the same disc. Sample the undrifted shader
-// level in strips; SVG patterns keep the grid aligned across contours.
-function contour(depth){
-  const radius=6, across=w/h/2;
-  return Array.from({length:65},(_,i)=>{
-    const lateral=(2*i/64-1)*across;
-    return (x+w*i/64).toFixed(2)+','+(y+h*(1+radius-Math.sqrt((1+radius-depth)**2-lateral**2))).toFixed(2);
-  }).join(' ');
+// The undrifted field sets one radius per cell. The pattern cell
+// crops the dot at its own boundaries, including beyond a half pitch.
+const bands=40;
+const gridX=x+(w%pitch)/2,gridY=y+(h%pitch)/2;
+function cellBand(cx,cy){
+  const level=7-Math.hypot((cx-x-w/2)/h,(cy-y)/h-7);
+  return Math.max(0,Math.min(bands-1,Math.floor(level*bands)));
+}
+function dotRadius(band){
+  const growth=Math.min(1,band/(bands*.556));
+  return (.125+.715*growth*growth)*pitch;
+}
+const cellsByBand=Array.from({length:bands},()=>[]);
+const firstCol=Math.floor((x-gridX)/pitch);
+const lastCol=Math.ceil((x+w-gridX)/pitch);
+const firstRow=Math.floor((y-gridY)/pitch);
+const lastRow=Math.ceil((y+h-gridY)/pitch);
+for(let row=firstRow;row<lastRow;row++){
+  const top=gridY+row*pitch;
+  let start=firstCol;
+  let band=cellBand(gridX+(start+.5)*pitch,top+pitch/2);
+  for(let col=firstCol+1;col<=lastCol;col++){
+    const next=col<lastCol?cellBand(gridX+(col+.5)*pitch,top+pitch/2):-1;
+    if(next===band)continue;
+    const runWidth=(col-start)*pitch;
+    cellsByBand[band].push('M'+(gridX+start*pitch)+' '+top+'h'+runWidth+'v'+pitch+'h-'+runWidth+'Z');
+    start=col;
+    band=next;
+  }
 }
 const palette=document.createElement('style');
 document.head.appendChild(palette);
-for(let i=39;i>=0;i--){
-  const depth=i/40, grow=Math.min(1,depth/.556);
+cellsByBand.forEach((runs,i)=>{
+  const depth=i/bands,growth=Math.min(1,depth/.556);
   const t=(depth-.15)/.58;
   const tone=Math.min(1,Math.max(0,t<.5?t:.5+(t-.5)/1.2));
   const gray=n=>'#'+Math.round(n).toString(16).padStart(2,'0').repeat(3);
-  const ink=60+193*tone,paper=ink*(.15+.2*grow),id='band'+i;
-  const pat=mk('pattern',{id,width:pitch,height:pitch,x:x+(w%pitch)/2,y:y+(h%pitch)/2,patternUnits:'userSpaceOnUse'},defs);
+  const ink=60+193*tone,paper=ink*(.15+.2*growth),id='band'+i;
+  const pat=mk('pattern',{id,width:pitch,height:pitch,x:gridX,y:gridY,patternUnits:'userSpaceOnUse'},defs);
   palette.append('.paper'+i+'{fill:'+gray(paper)+'}\n.ink'+i+'{fill:'+gray(ink)+'}\n');
   mk('rect',{width:pitch,height:pitch,class:'paper'+i},pat);
-  mk('circle',{cx:pitch/2,cy:pitch/2,r:(.125+.715*grow*grow)*pitch,class:'ink'+i},pat);
-  mk('polygon',{points:x+','+(y-1)+' '+(x+w)+','+(y-1)+' '+contour((i+1)/40).split(' ').reverse().join(' '),fill:'url(#'+id+')'},field);
-}
+  mk('circle',{cx:pitch/2,cy:pitch/2,r:dotRadius(i),class:'ink'+i},pat);
+  if(runs.length)mk('path',{d:runs.join(''),fill:'url(#'+id+')','shape-rendering':'crispEdges'},field);
+});
 mk('use',{href:'#dot-field'});
 mk('use',{href:'#dot-field',transform:'translate('+(-x)+' '+(-y)+')'},layers[1].group);
 rr(x,y,w,h,0,'border');line(x+w/2,y-11,x+w/2,y+h+13,'cl');
@@ -283,7 +304,7 @@ heading(675,635,'Curvature sections','Equal field level · transverse section ·
  tx(1010,baseline,'C '+['> 0','= 0','< 0'][i],'dt');
  tx(1010,baseline+19,['Bows toward start','Nearly level','Bows toward end'][i],'tc');
 });
-heading(675,933,'Direction','The marked edge starts the field. The palette sets its brightness.');
+heading(675,933,'Direction','The field and CSS gradient both run from the marked edge to the opposite edge.');
 const edgeViews = [
  ['Top · default', 0, 0, 60, 0], ['Right', 60, 0, 60, 25],
  ['Bottom', 0, 25, 60, 25], ['Left', 0, 0, 0, 25]

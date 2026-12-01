@@ -135,14 +135,15 @@ kit.scene('drawing', {
     const plan=mk('g',{}); this.plan=plan; sv=plan;
     const r=(x,y,w,h,rx,c,l)=>{rr(X(x),Y(y),w*k,h*k,rx*k,c);if(l)slotLabel(X(x),Y(y),w*k,h*k,l)};
     at(-.6,0,1.8); r(0,0,W,H,7,'obj');
-    at(.2,.1,.55);r(17,17,254,20,0,'slot','Title slot · flex');
-    at(.8,.1,.55);r(17,41,254,40,0,'slot','Description · flex · wraps');
-    at(1.4,.06,.45);dimH(X(0),X(17),Y(-63),Y(0),Y(17),'B+S1',{dx:-10});dimH(X(17),X(271),Y(-63),Y(17),Y(17),'WC');dimH(X(271),X(288),Y(-63),Y(17),Y(0),'S1+B',{dx:12});
+    at(.2,.1,.55);r(17,17,254,20,0,'slot','Title slot · fill');
+    at(.8,.1,.55);r(17,41,254,40,0,'slot','Description · fill · wraps');
+    at(1.4,.06,.45);dimH(X(0),X(17),Y(-63),Y(0),Y(17),'B+S1',{dx:-32});dimH(X(17),X(271),Y(-63),Y(17),Y(17),'WC · FILL');dimH(X(271),X(288),Y(-63),Y(17),Y(0),'S1+B',{dx:32});
     at(2.3,.04,.5);r(11,11,266,258,0,'ph');r(17,93,254,170,0,'slot','Content slot · fill · HUG');
     at(2.7,.04,.4);dimH(X(0),X(W),Y(-97),Y(-67),Y(-67),'W');dimV(Y(0),Y(H),X(-93),X(0),X(0),'H');
     at(3.0,.03,.4);dimV(Y(17),Y(81),X(319),X(288),X(288),'HH');dimV(Y(81),Y(93),X(319),null,X(288),'S3',{side:'r'});dimV(Y(93),Y(263),X(319),null,X(288),'HC',{side:'r'});
     at(3.2,.04,.4);r(89,-38,110,32,3,'hug','Trigger · HUG');dimV(Y(-6),Y(0),X(348),X(199),X(W),'S4',{side:'r'});
-    at(3.6,.04,.4);mk('line',{x1:X(144),y1:Y(-48),x2:X(144),y2:Y(H+18),class:'cl'});rad(X(0),Y(H),7*k,'bl','R1',20);nb(X(260),Y(6),1);nb(X(260),Y(95),2);detailRef(X(11),Y(11),16,'DETAIL A',X(-30),Y(57));nb(X(40),Y(65),3);
+    at(3.6,.04,.4);[[Y(-48),Y(-28)],[Y(-16),234],[245,271],[283,400],[412,Y(H+18)]].forEach(([a,b])=>
+      mk('line',{x1:X(144),y1:a,x2:X(144),y2:b,class:'cl'}));rad(X(0),Y(H),7*k,'bl','R1',20);nb(X(260),Y(6),1);nb(X(260),Y(95),2);detailRef(X(11),Y(11),16,'DETAIL A',X(-30),Y(57));nb(X(40),Y(65),3);
     at(4,.04,.4);title(X(144),Y(H+42),'Plan · anchored surface','1.1:1 fixed chrome · content height schematic');
     sv=svg;
     const sc=.74,TX=340,TY=812,gap=42,ia=.94*sc,ib=.17*sc,ic=-.34*sc,id=.47*sc;

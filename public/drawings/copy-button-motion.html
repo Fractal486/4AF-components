@@ -151,35 +151,38 @@ kit.scene('drawing', {
     const planParent=sv;
     sv=this.plan=mk('g',{});
     at(-.6,0,2);r(0,0,W,H,8,'obj');
-    at(.2,.08,.6);xbox(X(14),Y(9),64,64);
-    at(.8,.06,.6);r(40,7,96,20,0,'slot','LABEL SLOT · HUG');
+    at(.2,.08,.6);r(14,7,16,20,0,'ph');xbox(X(14),Y(9),64,64);
+    at(.8,.06,.6);r(40,7,96,20,0,'slot');
+    at(3.05,0,.45);slotLabel(X(40),Y(7),96*k,20*k,'LABEL SLOT · HUG');
     at(1.4,.015,.5);dimH(X(0),X(14),Y(-9),Y(0),Y(9),'S1');dimH(X(14),X(30),Y(-9),null,Y(9),'I1');dimH(X(30),X(40),Y(-9),null,Y(7),'S2');
     at(2.5,.02,.5);dimH(X(40),X(136),Y(-9),null,Y(7),'HUG');dimH(X(136),X(150),Y(-9),null,Y(0),'S1');
-    at(2.8,.02,.5);dimV(Y(0),Y(H),X(-11),X(0),X(0),'H1');dimV(Y(9),Y(25),X(160),X(150),X(150),'I1',{side:'r'});
+    at(2.8,.02,.5);dimV(Y(0),Y(H),X(-11),X(0),X(0),'H1');dimV(Y(7),Y(27),X(160),X(150),X(150),'HG',{side:'r'});
     at(3.1,.02,.5);dimH(X(0),X(W),Y(-23),Y(-13),Y(-13),'W · WIDEST STATE');
     at(3.35,.03,.45);mk('line',{x1:X(-6),y1:Y(17),x2:X(72),y2:Y(17),class:'cl'});mk('line',{x1:X(104),y1:Y(17),x2:X(156),y2:Y(17),class:'cl'});rad(X(W),Y(H),32,'br','R1',24);nb(X(4),Y(40),1);nb(X(26),Y(40),2);
     at(3.6,.02,.5);nb(X(75),Y(40),3);title(920,417,'PLAN · LABELLED COPY ACTION','SCALE 4:1 IN HEIGHT · WIDTH SCHEMATIC · MD');
     tx(920,449,'W = 2·S1 + I1 + S2 + MAX(LABEL STATES)','dts',{'text-anchor':'middle'});
-    at(3.85,.03,.45);detailRef(X(76),Y(17),43,'DETAIL A',X(87),Y(41));
+    at(3.85,.03,.45);detailRef(X(22),Y(20),47,'DETAIL A',X(30),Y(45));
 
     sv=planParent;
     const sc=2.8,TX=290,TY=650,gap=62,ia=.94*sc,ib=.17*sc,ic=-.34*sc,id=.47*sc;
     const P=(x,y,z)=>[TX+ia*x+ic*y,TY+ib*x+id*y-z];
     const G=z=>{const g=mk('g',{transform:'matrix('+[ia,ib,ic,id,TX,TY-z].join(',')+')'});g.style.setProperty('--u',1/Math.sqrt(ia*id-ib*ic));return g};
     at(6.36,.03,.5);let g=G(0);rr(-5,-5,160,44,0,'ph',g);
-    noreg=1;const MG=this.morph=[];const mg=(z,a)=>{const g=mk('g',{});g.style.opacity=0;MG.push({g,z,a});return g};
-    let q=mg(gap,5);rr(0,0,W,H,8,'obj',q);
-    q=mg(gap*2,5.12);rr(14,9,16,16,0,'slot',q);rr(40,7,96,20,0,'slot',q);
-    q=mg(gap*3,5.24);xbox(14,9,16,16,q);rr(40,7,96,20,0,'hug',q);
+    noreg=1;const MG=this.morph=[];const mg=(z,a,transferred=false)=>{const g=mk('g',{});g.style.opacity=0;MG.push({g,z,a,transferred});return g};
+    let q=mg(gap,5.18,true);rr(0,0,W,H,8,'obj',q);
+    q=mg(gap*2,5.30);rr(14,7,16,20,0,'slot',q);rr(40,7,96,20,0,'slot',q);
+    q=mg(gap*3,5.42,true);xbox(14,9,16,16,q);rr(40,7,96,20,0,'hug',q);
     noreg=0;this.flat=[k,0,0,k,PX,PY];this.iso=[ia,ib,ic,id,TX,TY];
     at(6.55,.01,.5);[[0,0],[W,0],[W,H],[0,H]].forEach(([x,y])=>{const a=P(x,y,0),b=P(x,y,gap*3);mk('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],class:'ph'})});
-    at(6.8,.025,.5);[[0,-5,39,'PARENT','NO ADDED LAYOUT HEIGHT'],[gap,0,26,'SURFACE','B = 0 · SHADOW EDGE'],[gap*2,14,25,'HIDDEN SIZERS','WIDEST GLYPH + LABEL'],[gap*3,14,25,'VISIBLE STATE','INDEPENDENT MORPH SLOTS']].forEach(([z,x,y,t,s])=>{const p=P(x,y,z);mk('line',{x1:245,y1:p[1],x2:p[0],y2:p[1],class:'lead'});tx(235,p[1]-3,t,'vt',{'text-anchor':'end'});tx(235,p[1]+12,s,'dts',{'text-anchor':'end'})});
+    at(6.85,.025,.5);[[0,-5,39,'PARENT','NO ADDED LAYOUT HEIGHT'],[gap,0,26,'SURFACE','B = 0 · SHADOW EDGE'],[gap*2,14,25,'HIDDEN SIZERS','GLYPH GRID I1 × HG'],[gap*3,14,25,'VISIBLE STATE','INDEPENDENT MORPH SLOTS']].forEach(([z,x,y,t,s])=>{const p=P(x,y,z);mk('line',{x1:245,y1:p[1],x2:p[0],y2:p[1],class:'lead'});tx(235,p[1]-3,t,'vt',{'text-anchor':'end'});tx(235,p[1]+12,s,'dts',{'text-anchor':'end'})});
     at(7.1,.06,.5);title(435,796,'EXPLODED · RESERVED STATE GEOMETRY','AXONOMETRIC · SCHEMATIC LAYER SPACING Z');
 
     at(7.65,0,1);rr(20,20,1660,1020,16,'border');
     at(8,.007,.4);notes([[1,'NO LABEL: SQUARE ICON SIZE MAPPING.'],[2,'WRAPPED LABEL: SYMMETRIC PAD S1.'],[3,'GLYPH AND LABEL SIZE IN SEPARATE GRIDS.'],[4,'DEFAULT PENDING DELAY D1 = 50 ms.'],[5,'OUTCOME CLOCK D2 DEFAULTS TO 2000 ms.'],[0,'ASYNC VALUE RESOLVES BEFORE WRITING.']]);
-    at(8.25,.001,.35);let yy=table(1345,82,'MD GEOMETRY',[['H1','height / square','34'],['I1','glyph / loader','16'],['S1','label-pad-x','14'],['S2','label-gap','10'],['S3','glyph-inset','(H1−I1)÷2 = 9'],['R1','corner','8'],['R2','pill / circle','H1÷2 = 17'],['W','labelled width','Content-sized (HUG)'],['B','layout-border','0']]);
-    yy=table(1345,yy,'INTERACTION',[['T1','Icon hit · XS/SM/MD','40 × 40'], ['T2','XS / SM text hit','max(W, 40) × 40'],['S4','target outset','(40−H1)÷2 = 3'],['F1','focus-ring','2'],['F2','ring-offset','2'],['D1','pending delay','50 ms'],['D2','outcome hold','2000 ms'],['Z','layer lift','Schematic']]);
+    at(8.18,.02,.4);tx(50,232,'DEFAULT LOADER RESERVES THE MD LINE BOX HG.','dts');
+    tx(50,250,'LIVE MD SPECIMEN · 2026-11-14','dts');
+    at(8.25,.001,.35);let yy=table(1345,82,'MD GEOMETRY',[['H1','height / square','34'],['I1','glyph / loader','16'],['HG','glyph grid height','20'],['S1','label-pad-x','14'],['S2','label-gap','10'],['S3','glyph-inset','(H1−I1)÷2 = 9'],['R1','corner','8'],['R2','pill / circle','H1÷2 = 17'],['W','labelled width','Content-sized (HUG)'],['B','layout-border','0']]);
+    yy=table(1345,yy,'INTERACTION',[['T1','Isolated icon target','XS/SM/MD · 40 × 40'], ['T2','Isolated text target','XS/SM · max(W, 40) × 40'],['S4','target outset','(40−H1)÷2 = 3'],['F1','focus-ring','2'],['F2','ring-offset','2'],['D1','pending delay','50 ms'],['D2','outcome hold','2000 ms'],['Z','layer lift','Schematic']]);
     yy=table(1345,yy,'Light outline · offset/blur/spread',[['SH0','Ring','0 / 0 / 1 · Y / BL / SP'],['SH1','Lift','1 / 2 / −1'],['SH2','Ambient','2 / 4 / 0'],['E1','top-envelope','max(BL+SP−Y) = 2'],['E2','side-envelope','max(BL+SP) = 4'],['E3','bottom-envelope','max(BL+SP+Y) = 6']]);
     tx(1345,yy,'RING + LIFT + AMBIENT; NO BORDER.','dts');tx(1345,yy+18,'DARK: 1 PX SHADOW RING ONLY.','dts');
 
@@ -226,6 +229,7 @@ kit.scene('drawing', {
     rr(455,300,68,68,16,'obj');rr(447,292,84,84,24,'thin');rr(451,296,76,76,20,'thin');callout(447,310,440,270,'F1 + F2',-1);title(489,403,'FOCUS','RING + OFFSET');
     at(8.95,.015,.4);mk('path',{d:'M674,90 V74 A16,16 0 0 1 690,58 H722',class:'thin'});callout(678,63,754,57,'R1',1);title(729,112,'CORNER · SCALE 2:1');
     tx(1040,70,'ICON END: SAME GAP, MIRRORED ORDER','dts',{'text-anchor':'middle'});tx(1040,91,'SIZING CURRENT: FITS ACTIVE STATE','dts',{'text-anchor':'middle'});
+    tx(1040,112,'ADJACENT TARGETS CAN OVERLAP · SEE BUTTON SHEET','dts',{'text-anchor':'middle'});
 
     // Four statuses share reserved glyph and label geometry. Glyphs shown as X slots.
     at(9.1,.007,.4);title(625,830,'DETAIL A · FEEDBACK STATES','SCALE 2:1 HEIGHT · WIDTH SCHEMATIC');
@@ -240,7 +244,7 @@ kit.scene('drawing', {
     const c0 = DW_CAM[i], c1 = DW_CAM[i + 1], p = eio(seg(t, c0.t, c1.t));
     const z = Math.exp(lerp(Math.log(c0.z), Math.log(c1.z), p)), cx = lerp(c0.cx, c1.cx, p), cy = lerp(c0.cy, c1.cy, p);
     this.cam.transform = 'translate(' + (960 - cx * z) + 'px,' + (540 - cy * z) + 'px) scale(' + z + ')';
-    this.plan.style.opacity=1-eio(seg(t,5.03,5.32))*(1-eio(seg(t,7.85,8.5)));
+    this.plan.style.opacity=1-eio(seg(t,5.06,5.18))*(1-eio(seg(t,7.85,8.5)));
     for (const it of this.reg) {
       let v = clamp01((t - it.a) / (it.b - it.a)); v = Math.round(v * 400) / 400;
       if (v === it.last) continue; it.last = v; const s = it.e.style;
@@ -251,10 +255,11 @@ kit.scene('drawing', {
     }
     const F = this.flat, I = this.iso;
     this.morph.forEach((m) => {
-      const v = eio(seg(t, m.a + .22, m.a + 1.5)), M = F.map((f, n) => lerp(f, I[n], v));
+      const v = eio(seg(t, m.a + .22, m.a + 1.35)), M = F.map((f, n) => lerp(f, I[n], v));
       M[5] -= m.z * v;
-      m.g.style.opacity = eo(seg(t, m.a - .1, m.a + .22));
-      // These outlines already exist in the plan. Carry the entire contour into the lift.
+      m.g.style.opacity = m.transferred
+        ? eio(seg(t,4.90,5.06))
+        : eo(seg(t,m.a+.05,m.a+.5));
       const fo = eo(seg(t, m.a + 0.55, m.a + 1.25)); if (fo !== m.fo) { m.fo = fo; m.fills = m.fills || m.g.querySelectorAll('.obj,.well,.hug'); m.fills.forEach(e => { e.style.fillOpacity = fo; }); }
       m.g.setAttribute('transform', 'matrix(' + M.join(',') + ')');
       m.g.style.setProperty('--u', 1 / Math.sqrt(Math.abs(M[0] * M[3] - M[1] * M[2])));

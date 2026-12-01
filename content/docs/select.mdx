@@ -43,6 +43,11 @@ Both content parts accept `portalProps`, forwarded to Base UI's Portal. Use its 
 to mount the panel inside a particular element or ref.
 Nested panels take their own `portalProps`; they do not inherit the parent panel's container.
 
+The full `SelectContent` popup fits the available height on the side where it opens. The
+option list scrolls within the space left by the optional top or bottom search field and
+footer, up to 18rem. When the viewport is too short to fit those controls together, the popup
+itself can scroll to reach them.
+
 ### Trigger variants
 
 `SelectTrigger` and `SelectSortTrigger` accept `variant="default" | "outline-ghost" | "ghost" | "plain"`:

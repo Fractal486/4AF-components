@@ -28,6 +28,7 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
 .well{fill:var(--fill);stroke:var(--ink);stroke-width:1}
 .slot{fill:none;stroke:var(--ink2);stroke-width:.8;stroke-dasharray:4 3}
 .hug{fill:var(--fill2);stroke:var(--ink);stroke-width:1}
+.bar-hover-fill{fill:color-mix(in srgb,var(--ink2) 20%,var(--sheet))}
 .thin{fill:none;stroke:var(--ink);stroke-width:.8}
 .ph{fill:none;stroke:var(--ink3);stroke-width:.8;stroke-dasharray:14 3 3 3}
 .cl{fill:none;stroke:var(--ink3);stroke-width:.7;stroke-dasharray:16 3 2 3}
@@ -78,7 +79,7 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
 <header class="tb">
  <div class="big"><div><div class="lbl">UI component · dimensional drawing</div><h1>Slider</h1></div><div class="v scope">Three thumb families, two sizes, inset travel and range.<br>Visible paint, behavior targets and orientation.</div></div>
  <div><div class="lbl">Dwg no.</div><div class="v">UI-SLIDER-001</div></div>
- <div><div class="lbl">Rev</div><div class="v">D · 2026-12-01</div></div>
+ <div><div class="lbl">Rev</div><div class="v">F · 2026-12-01</div></div>
  <div><div class="lbl">Sheets</div><div class="v">1 of 1</div></div>
  <div><div class="lbl">Units</div><div class="v">CSS px · root 16 px</div></div>
  <div><div class="lbl">Scale</div><div class="v">As noted · do not scale</div></div>
@@ -124,14 +125,30 @@ function line(x1,y1,x2,y2,c='thin',p){return mk('line',{x1,y1,x2,y2,class:c},p)}
 function lines(x,y,a,c='dts',dy=16){a.forEach((s,i)=>tx(x,y+i*dy,s,c))}
 function hatch(x,y,w,h,r=0){return mk('rect',{x,y,width:w,height:h,rx:r,fill:HAT,class:'hs'})}
 table=function(x,y,ttl,rows){const ws=[44,128,208],rh=16;tx(x,y-9,ttl,'vt');[['Code','Variable','Value / formula'],...rows].forEach((r,i)=>{let xx=x;r.forEach((c,j)=>{rr(xx,y+i*rh,ws[j],rh,0,'thin');tx(xx+5,y+i*rh+11.5,c,i?'tc':'th');xx+=ws[j]})});return y+(rows.length+1)*rh+32};
-function rail(x,y,w,type='bar',size='md',range=false,k=1,slots=false){
+function rail(x,y,w,type='bar',size='md',range=false,k=1,slots=false,{progress=.6,steps=0,active=false}={}){
  const sm=size==='sm',h=type==='bar'?(sm?32:40):type==='circle'?(sm?24:28):(sm?16:20);
  const th=type==='bar'?(sm?12:16):type==='circle'?(sm?16:20):(sm?8:10),tw=type==='bar'?2:th;
  const inset=type==='bar'?8:type==='circle'?h/2:tw/2,r=type==='bar'?7:h/2;
- const a=range?inset+.28*(w-2*inset):type==='bar'?Math.max(w*.6-8,8):inset+.6*(w-2*inset),b=inset+.72*(w-2*inset);
+ const a=range?inset+.28*(w-2*inset):type==='bar'?Math.max(w*progress-8,8):inset+progress*(w-2*inset),b=inset+.72*(w-2*inset);
  const rect=(a,b,c,d,r,cl)=>rr(x+a*k,y+b*k,c*k,d*k,r*k,cl);
  if(type==='knob'){rect(0,0,w,h,0,'slot');rect(0,(h-(sm?2:4))/2,w,sm?2:4,sm?1:2,'well');rect(range?a:0,(h-(sm?2:4))/2,range?b-a:a,sm?2:4,sm?1:2,'hug')}
- else{rect(0,0,w,h,r,'well');const lo=range?a-inset:0,hi=range?b+inset:type==='bar'?w*.6:a+inset;if(type==='bar'&&!range){const xx=x,yy=y,hh=h*k,ww=hi*k,rrr=r*k;mk('path',{d:`M${xx},${yy+rrr} Q${xx},${yy} ${xx+rrr},${yy} H${xx+ww} V${yy+hh} H${xx+rrr} Q${xx},${yy+hh} ${xx},${yy+hh-rrr} Z`,class:'hug'})}else rect(lo,0,hi-lo,h,type==='bar'?0:h/2,'hug');if(type==='bar')rect(0,0,w,h,r,'thin')}
+ else{rect(0,0,w,h,r,'well');const lo=range?a-inset:0,hi=range?b+inset:type==='bar'?w*progress:a+inset;if(type==='bar'&&!range){const xx=x,yy=y,hh=h*k,ww=hi*k,rrr=r*k;mk('path',{d:`M${xx},${yy+rrr} Q${xx},${yy} ${xx+rrr},${yy} H${xx+ww} V${yy+hh} H${xx+rrr} Q${xx},${yy+hh} ${xx},${yy+hh-rrr} Z`,class:active?'hug bar-hover-fill':'hug'})}else rect(lo,0,hi-lo,h,type==='bar'?0:h/2,'hug');if(type==='bar')rect(0,0,w,h,r,'thin')}
+ if(type==='bar'&&active){
+  // Fader ticks skip both ends and hide where they meet the fill edge.
+  for(let i=1;i<steps;i++){
+   const tick=w*i/steps;
+   if(Math.abs(tick-w*progress)<.5)continue;
+   const level=i*2===steps?2:i%5===0?1:0;
+   const height=[6,10,14][level];
+   mk('rect',{x:x+Math.round(tick)*k,y:y+(h-height)*k/2,width:k,height:height*k,class:'dot',opacity:.1});
+  }
+ }
+ if(type==='circle'&&steps){
+  for(let i=0;i<=steps;i++){
+   const tick=inset+Math.round((w-2*inset)*i/steps);
+   mk('circle',{cx:x+tick*k,cy:y+h*k/2,r:2*k,class:'dot',opacity:.25});
+  }
+ }
  for(const p of range?[a,b]:[a]){rect(p-tw/2,(h-th)/2,tw,th,tw/2,'obj')}
  if(slots){rect(12,(h-16)/2,118,16,0,'slot');slotLabel(x+12*k,y,w>100?118*k:100,h*k,'LABEL · HUG');rect(w-104,(h-16)/2,92,16,0,'slot');slotLabel(x+(w-104)*k,y,92*k,h*k,'VALUE · EDITABLE')}
  return{h,th,tw,a:a*k+x,b:b*k+x,inset};
@@ -146,6 +163,18 @@ tx(50,58,'NOTES:','nth');tx(112,58,'(UNLESS OTHERWISE SPECIFIED)','nt');
  ['INLINE LABEL ONLY ON HORIZONTAL BAR.', 'SHORT LABELS HUG; EXTRA SPACE SITS BETWEEN SLOTS.'],
  ['TICKS: HIDE ABOVE 50 STEPS; NONE ON KNOB.', 'BAR TICKS APPEAR DURING HOVER, DRAG OR FOCUS.']
 ].forEach((a,i)=>{nb(56,84+i*39,i+1);lines(72,88+i*39,a,'nt',14)});
+// Same LTR value and step grid across both MD tick families.
+at(8.47,.007,.42);{
+ const progress=16/24,steps=12,w=94,y=337;
+ nb(56,311,6);tx(72,315,'MD TICKS · 1:1 · 0–24, STEP 2, VALUE 16 · DPR 1','nt');
+ for(const [x,type,active,caption] of [
+   [57,'bar',false,'BAR · REST'],[164,'bar',true,'BAR · HOVER'],
+   [271,'circle',false,'CIRCLE · REST'],[378,'circle',true,'CIRCLE · HOVER']
+ ]){
+  tx(x+w/2,330,caption,'dts',{'text-anchor':'middle'});
+  rail(x,y+(type==='circle'?6:0),w,type,'md',false,1,false,{progress,steps,active});
+ }
+}
 // Main plan.
 const sheetSv=sv,plan=mk('g',{});sv=plan;
 at(3.7,.025,.5);title(817,58,'PLAN · HORIZONTAL SLIDER','FIXED CROSS-SECTION 1.25:1 · LENGTH SCHEMATIC · MD');
@@ -154,7 +183,7 @@ at(3.7,.025,.5);rr(px,py-30,155,20,0,'slot');slotLabel(px,py-30,155,20,'LABEL SL
 dimH(px+155,px+440,134,py-30,py-30,'FREE SPACE · S5 MIN');
 at(-.5,.11,1.4);const bar=rail(px,py,w,'bar','md',false,k);
 at(3.7,.015,.5);line(px-20,py+25,px+570,py+25,'cl');dimH(px,px+550,112,py,py,'W · FILL');dimV(py,py+50,px-28,px,px,'H1');dimV(py-30,py-10,px+585,px+550,px+550,'H4',{side:'r'});dimV(py-10,py,px+585,px+550,px+550,'S1',{side:'r'});
-at(3.8,.015,.4);nb(px-48,py+24,2);rad(px,py,8.75,'tl','R1',19);dimH(bar.a,px+330,py+80,py+35,py+50,'S2',{dx:30});callout(px+330,py+50,px+385,py+84,'F · FILL EDGE',1);detailRef(bar.a,py+25,25,'DETAIL A',px+230,py+100);
+at(3.8,.015,.4);nb(px-48,py+70,2);rad(px,py,8.75,'tl','R1',19);dimH(bar.a,px+330,py+80,py+35,py+50,'S2',{dx:30});callout(px+330,py+50,px+385,py+84,'F · FILL EDGE',1);detailRef(bar.a,py+25,25,'DETAIL A',px+230,py+100);
 at(3,.03,.5);title(817,320,'RANGE · TWO INSET THUMBS','CIRCLE / MD · SELECTION SPAN IS VARIABLE');
 // The default range readout has an independent editor for each thumb.
 const readoutY=333, readoutHeight=20, minimumX=951, slotWidth=66;
@@ -172,19 +201,43 @@ rail(px,522,w,'knob','md',false,k);dimV(522,547,522,550,550,'H3');dimV(532,537,1
 at(3.7,.025,.4);lines(550,609,['INTERIOR RANGE: BAR / CIRCLE EXTEND I PAST EACH CENTRE.', 'KNOB ENDS AT EACH CENTRE; END FIELDS INTERPOLATE TO THE RAIL EDGE.'],'dts',15);
 sv=sheetSv;
 // Vertical construction.
-at(8.15,.025,.45);title(1110,651,'VERTICAL','LENGTH SCHEMATIC');
-rr(1086,700,50,225,8.75,'well');mk('path',{d:'M1086,790 H1136 V916.25 Q1136,925 1127.25,925 H1094.75 Q1086,925 1086,916.25 Z',class:'hug'});rr(1101,799,20,2.5,1.25,'obj');line(1111,682,1111,944,'cl');
-dimV(700,925,1168,1136,1136,'L · FILL');dimH(1086,1136,957,925,925,'H1');nb(1070,724,4);lines(1042,987,['PAINT ROTATES −90°.', 'LABEL STAYS ABOVE.'],'dts',15);
+at(8.15,.013,.45);title(1110,651,'VERTICAL · WITH READOUT','SCALE 1:1 · MD · MEASURED 2026-12-01');
+{
+ const x=1091,y=697,width=40,readout=16,gap=8,railLength=232,top=y+readout+gap,bottom=top+railLength;
+ rr(x-21,y,82,readout,0,'slot');slotLabel(x-21,y,82,readout,'READOUT');
+ rr(x,top,width,railLength,7,'well');
+ mk('path',{d:`M${x},${bottom-139} H${x+width} V${bottom-7} Q${x+width},${bottom} ${x+width-7},${bottom} H${x+7} Q${x},${bottom} ${x},${bottom-7} Z`,class:'hug'});
+ rr(x+12,bottom-132,16,2,1,'obj');
+ dimV(y,y+readout,1166,x+61,x+61,'H4',{side:'r'});
+ dimV(y+readout,top,1166,x+61,x+width,'S1',{side:'r'});
+ dimV(top,bottom,1166,x+width,x+width,'LV',{side:'r'});
+ dimV(y,bottom,1212,x+61,x+width,'L',{side:'r'});
+ dimH(x,x+width,bottom+24,bottom,bottom,'H1');
+ nb(x-14,top+14,4);
+}
 // Thumb construction detail.
 at(8.3,.02,.45);title(743,651,'DETAIL A · BAR THUMB','SCALE 5:1 · MD · REST / GRAB / HIDDEN TARGET');
 const bx=575,by=736;
-hatch(bx-15,by,120,80,5);rr(bx-15,by,120,80,5,'slot');rr(bx,by,10,80,5,'obj');line(bx-25,by+40,bx+115,by+40,'cl');
+hatch(bx-15,by,120,80,40);rr(bx-15,by,120,80,40,'slot');rr(bx,by,10,80,5,'obj');line(bx-25,by+40,bx+115,by+40,'cl');
 dimH(bx-15,bx+105,by-32,by,by,'T1');dimV(by,by+80,bx-39,bx-15,bx-15,'Z4');dimH(bx,bx+10,by+110,by+80,by+80,'Z3');
 rr(760,by-16.5,15,113,7.5,'obj');line(742,by+40,791,by+40,'cl');dimV(by-16.5,by+96.5,810,775,775,'Z6');dimH(760,775,by+123,by+96.5,by+96.5,'Z5');
-callout(772,by-12,855,by-20,'R3 × 1.5',1);lines(865,by+22,['CAPS TRANSLATE ±S3.', 'CAP SCALE = 1.5.', 'MIDDLE BRIDGES CAPS.', 'NO OVAL ENDS.'],'dts',17);
-lines(538,931,['Z6 = Z4 + 2·S3 + (Z5 − Z3) = 17.2 / 22.6 (SM / MD)', 'ACTUAL OUTER EXTENT INCLUDES THE SCALED CAPS.', 'HATCH: HIDDEN HIT BOX; NOT CENTRED ON PAINT IN FADER MODE.'],'dts',17);
+callout(772,by-12,845,by-24,'R3 × 1.5',-1);
+callout(bx+105,by+40,bx+117,by+61,'RT',1);
+lines(741,878,['CAPS MOVE ±S3.', 'SCALE 1.5.'],'dts',15);
+at(8.44,.012,.4);title(931,687,'DRAGGABLE RANGE · MD BAR','SCALE 4:1 · LOW HANDLE CROP');
+{
+ const x=917,y=720,w=96,h=64;
+ // Right half of the nominal capsule, beyond the painted handle.
+ mk('path',{d:`M${x+4},${y} H${x+16} A32,32 0 0 1 ${x+16},${y+h} H${x+4} Z`,fill:HAT,class:'hs'});
+ rr(x-w/2,y,w,h,32,'slot');
+ rr(x-4,y,8,h,4,'obj');
+ line(x+4,y+h/2,x+102,y+h/2,'cl');
+ callout(x+12,y+h/2,969,713,'PRESS',1);
+ lines(873,803,['HATCH: RANGE DRAG WINS.', 'PAINTED HANDLE: INDIVIDUAL VALUE.', 'SAMPLE DRAG: 28/72 → 33/77.','MEASURED 2026-12-01.'],'dts',15);
+}
+lines(538,931,['Z6 = Z4 + 2·S3 + (Z5 − Z3) = 17.2 / 22.6 (SM / MD)', 'ACTUAL OUTER EXTENT INCLUDES THE SCALED CAPS.', 'HATCH: NOMINAL CAPSULE; FADER MODE OFFSETS THE PAINT.'],'dts',17);
 // Inline slots and dodge.
-at(8.55,.02,.45);nb(452,472,6);title(246,391,'INLINE CONTENT · BAR ONLY','SCALE 1:1 · WIDTH IS PROPORTIONAL');
+at(8.55,.02,.45);title(246,391,'INLINE CONTENT · BAR ONLY','SCALE 1:1 · WIDTH IS PROPORTIONAL');
 rail(70,420,350,'bar','md',false,1,true);dimH(70,82,490,460,460,'S4',{dx:-14});dimH(82,200,490,460,460,'HUG');dimH(200,316,490,460,460,'FREE SPACE');dimH(316,408,490,460,460,'HUG');nb(438,440,5);
 lines(72,526,['S5 MINIMUM GAP; SHORT LABEL HUGS, LONG LABEL TRUNCATES.', 'S6 APPROACH ZONE → THUMB OPACITY 15%.', 'NO DODGE AT THE TWO TRAVEL ENDPOINTS.', 'CLICK A VALUE TO EDIT; EACH RANGE END EDITS SEPARATELY.', 'EDITOR HUGS ITS TEXT · 1ch MINIMUM.'],'dts',16);
 // Exploded construction; layer matrices are adapted by the motion wrapper.
@@ -206,23 +259,23 @@ lines(70,937,['SEPARATION SHOWS OWNERSHIP, NOT CSS Z-INDEX.', 'OPTIONAL INLINE S
 // Tables.
 at(8.15,.001,.5);let yy=70;const xx=1265;
 yy=table(xx,yy,'SIZE · SM / MD',[
- ['W / L','horizontal / vertical','Fills parent'],['H1','bar control / rail','32 / 40'],['H2','circle control / rail','24 / 28'],['H3','knob control','16 / 20'],['H4','optional label row','16 nominal; content HUG'],['H5','knob rail','2 / 4'],['Z1','circle thumb','16 / 20'],['Z2','knob thumb','8 / 10'],['Z3 / Z4','bar width / height','2 / (12 / 16)'],['T1','Bar hit · horizontal','24 × Z4; vertical: Z4 × 24'],['T2','Circle / knob hit','Z1 × Z1 / Z2 × Z2']]);
+ ['W / L','horizontal / vertical root','Fills parent; vertical sample L = 256'],['LV','vertical rail length','L − H4 − S1 = 232 with readout'],['H1','bar control / rail','32 / 40'],['H2','circle control / rail','24 / 28'],['H3','knob control','16 / 20'],['H4','optional label row','16 nominal; content HUG'],['H5','knob rail','2 / 4'],['Z1','circle thumb','16 / 20'],['Z2','knob thumb','8 / 10'],['Z3 / Z4','bar width / height','2 / (12 / 16)'],['T1','Bar hit · horizontal','24 × Z4; vertical: Z4 × 24'],['T2','Circle / knob hit','Z1 × Z1 / Z2 × Z2']]);
 yy=table(xx,yy,'SPACING / RADII · SM / MD',[
- ['S1','label row → control','8'],['S2','bar inset / fill reach','8'],['S3','bar cap translation','0.175·Z4 = 2.1 / 2.8'],['S4','inline side padding','10 / 12'],['S5 / S6','inline gap / approach','8 / 8'],['S7','circle travel inset','H2÷2 = 12 / 14'],['S8','knob travel inset','Z2÷2 = 4 / 5'],['R1','bar rail radius','7'],['R2','circle rail / fill','H2÷2 = 12 / 14'],['R3','bar cap radius','Z3÷2 = 1'],['R4','round thumb radius','Z1÷2 or Z2÷2']]);
+ ['S1','label row → control','8'],['S2','bar inset / fill reach','8'],['S3','bar cap translation','0.175·Z4 = 2.1 / 2.8'],['S4','inline side padding','10 / 12'],['S5 / S6','inline gap / approach','8 / 8'],['S7','circle travel inset','H2÷2 = 12 / 14'],['S8','knob travel inset','Z2÷2 = 4 / 5'],['R1','bar rail radius','7'],['R2','circle rail / fill','H2÷2 = 12 / 14'],['R3','painted bar cap radius','Z3÷2 = 1'],['RT','nominal target cap radius','Z4÷2 = 6 / 8'],['R4','round thumb radius','Z1÷2 or Z2÷2']]);
 yy=table(xx,yy,'GEOMETRY / GRAB · SM / MD',[
  ['p','physical fraction','0…1; RTL reverses x'],['C(p)','inset thumb centre','I + p·max(W − 2·I, 0)'],['I','travel inset','S2 / S7 / S8'],['F','single bar fill edge','p·W (LTR)'],['Cᶠ','single bar centre','max(F − S2, S2) (LTR)'],['Z5','grabbed bar width','1.5·Z3 = 3'],['Z6','bar outer grab height','1.35·Z4 + 1 = 17.2 / 22.6'],['G1','round grab scale','circle: 1.12; knob: 4÷3 / 1.25']]);
 yy=table(xx,yy,'Stroke / shadow · offset / blur / spread',[
- ['B','bar border overlay','1; no layout inset'],['B2','outline-ghost edge','1 spread; no layout inset'],['SH1a','Rail lift','1 / 2 / −1'], ['SH1b','Rail ambient','2 / 4 / 0'],['SH2a','Round thumb · first','1 / 3 / 0'], ['SH2b','Round thumb · second','1 / 2 / −1'],['SH3','Bar drop shadow','1 / 2 (Gaussian σ) / —'],['E','bar shadow envelope','Gaussian; no fixed edge'],['S9','tooltip side offset','bar: 0 / −2 (sm / md); round: 8'],['V1','minimum host length','Caller-defined'],['K1','tick hairline width','max(1, round(dpr)) ÷ dpr'],['K2','bar tick heights','sm: 4 / 8 / 12; md: 6 / 10 / 14'],['Z7','circle tick diameter','4; no ticks on knob'],['F1','keyboard ring outset','4 on painted thumbs']]);
+ ['B','bar border overlay','1; no layout inset'],['B2','outline-ghost rail ring','1 spread · light and dark'],['SH1a','Rail lift · light','1 / 2 / −1'], ['SH1b','Rail ambient · light','2 / 4 / 0'],['ER','Rail top / side / bottom','Light: 2 / 4 / 6 · dark: 1 / 1 / 1'],['SH2a','Round thumb · first','1 / 3 / 0'], ['SH2b','Round thumb · second','1 / 2 / −1'],['SH3','Bar drop shadow','1 / 2 (Gaussian σ) / —'],['E','bar shadow envelope','Gaussian; no fixed edge'],['S9','tooltip side offset','bar: 0 / −2 (sm / md); round: 8'],['V1','minimum host length','Caller-defined'],['K1','tick hairline width','max(1, round(dpr)) ÷ dpr'],['K2','bar tick heights','sm: 4 / 8 / 12; md: 6 / 10 / 14'],['Z7','circle tick diameter','4; no ticks on knob'],['F1','keyboard ring outset','4 on painted thumbs']]);
 at(8.6,.02,.4);{
- const y=874;
+ const y=880;
  rr(846,y-24,20,48,10,'hug');rr(854,y-16,4,32,2,'obj');
  rr(881,y-28,56,56,28,'hug');rr(889,y-20,40,40,20,'obj');
  rr(963,y-30,32,65,8,'env');rr(977,y-16,4,32,2,'obj');
- tx(886,919,'F1 · FOCUS','dts',{'text-anchor':'middle'});
- tx(977,919,'E · SHADOW','dts',{'text-anchor':'middle'});
+ tx(886,921,'F1 · FOCUS','dts',{'text-anchor':'middle'});
+ tx(977,921,'E · SHADOW','dts',{'text-anchor':'middle'});
 }
 // Keep reserved bottom-right link area clear.
-at(8.7,.015,.4);tx(50,1010,'SOURCE AUDIT','vt');lines(170,1010,['slider.tsx · slider.variants.ts · slider-geometry.ts · slider-range-drag.ts', 'globals.css · tooltip variants'],'source',15);
+at(8.7,.015,.4);tx(50,1010,'SOURCE AUDIT','vt');lines(170,1010,['slider.tsx · slider.variants.ts · slider-geometry.ts · slider-range-drag.ts', 'globals.css · tooltip variants · original specimen 2026-11-14'],'source',15);
 
 window.drawingAudit={sourceDate:'2026-11-14',tableBottom:yy-32,callerLength:'Caller-sized',barGrabOuter:[17.2,22.6]};
 })();

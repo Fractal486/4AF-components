@@ -106,6 +106,7 @@ import {
   BreadcrumbSiblings,
 } from "@/components/ui/breadcrumb";
 
+// The trail wraps when its container narrows.
 <Breadcrumb>
   <BreadcrumbList separator="slash">
     <BreadcrumbItem>
@@ -215,7 +216,8 @@ import { Button } from "@/components/ui/button";
   "delete-button": {
     usage: `import { DeleteButton } from "@/components/ui/delete-button";
 
-// The first press arms the button. Release Enter and press it again to confirm.
+// The idle press arms the button and starts a 350ms repeat-press guard.
+// Release Enter and press it again after the guard to confirm.
 <DeleteButton onDelete={() => removeItem(id)}>Delete</DeleteButton>`,
   },
   dialog: {
@@ -388,6 +390,7 @@ import { Input, InputCount } from "@/components/ui/input";
   MenubarTrigger,
 } from "@/components/ui/menubar";
 
+// Standard rows align their first slot to the text-only trigger label.
 <Menubar aria-label="Editor">
   <MenubarMenu>
     <MenubarTrigger>File</MenubarTrigger>
@@ -501,6 +504,7 @@ import { Morph } from "@/components/ui/morph";
 // Mounted item labels and icons survive StrictMode and Activity effect replays.
 // For long lists, stable item props let unchanged rows skip highlight/search rendering.
 // For refreshed object values, match stable IDs with isItemEqualToValue={(item, value) => item.id === value.id}.
+// Search and footer stay in view when the options need to scroll.
 <Select size="xs" defaultValue="apple">
   <SelectTrigger variant="ghost" label="Fruit">
     <SelectValue render={<span />} placeholder="Pick a fruit" />
@@ -528,6 +532,7 @@ import { Morph } from "@/components/ui/morph";
   AlignedSelectTrigger,
 } from "@/components/ui/select-aligned";
 
+// In the overlapping placement, the option label lines up with the start of the "City" prefix.
 <AlignedSelect size="xs" value={city} onValueChange={setCity}>
   <AlignedSelectTrigger variant="ghost" label="City" placeholder="Pick a city"
     className={({ valid }) => valid === false ? "text-destructive" : undefined} />
@@ -823,7 +828,7 @@ function PeopleTable({ people }: { people: Person[] }) {
   "table-of-contents": {
     usage: `import { TableOfContents } from "@/components/ui/table-of-contents";
 
-// Track the headings in the article's scroll viewport.
+// Track the article's headings and add centering space while the outline overflows.
 <TableOfContents
   ref={tocRef}
   items={headings}
@@ -834,7 +839,7 @@ function PeopleTable({ people }: { people: Person[] }) {
   "table-of-contents-lines": {
     usage: `import { TableOfContentsLines } from "@/components/ui/table-of-contents-lines";
 
-// Long labels wrap within their link rows.
+// Long labels wrap within each row. When the outline fits, only the first-row inset remains.
 <TableOfContentsLines
   ref={tocRef}
   items={headings}
