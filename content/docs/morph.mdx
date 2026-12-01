@@ -48,9 +48,10 @@ for both sizing modes. Other custom content still mounts in each sizing copy.
 | `"swap"` (default) | The outgoing item blurs and scales out while the next one blurs and scales in. Works for any content. |
 | `"characters"` | Letters shared by the old and new text slide into their new positions; the rest fade out or in. "Save" → "Saving" keeps its first four letters. |
 
-`"characters"` uses [Torph](https://github.com/lochie/torph) and applies only when every item
-is text: a string, a number, an array of those, or empty (`null`, `undefined`, `false`). If any
-item is JSX, Morph uses `"swap"` instead, so markup is never flattened into text. The box carries
+`"characters"` is adapted from [Torph](https://github.com/lochie/torph) (MIT) and applies only
+when every item is text: a string, a number, an array of those, or empty (`null`,
+`undefined`, `false`). If any item is JSX, Morph uses `"swap"` instead, so markup is never
+flattened into text. The box carries
 `data-effect` with the effect that actually applied. Sizing works the same under both effects:
 `widest` still reserves the largest item, `current` still animates the box width and sets
 `data-resizing`, and `fixed` still mounts only the showing text. The letters take

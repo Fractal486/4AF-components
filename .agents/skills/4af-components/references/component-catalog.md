@@ -34,7 +34,7 @@ component keeps its own element. Content slots and render callbacks for data are
 | [`action-toggle`](https://4af.selfsimilar.dev/docs/action-toggle.md) | A persistent pressed state with async commits, independent controlled feedback, readable errors, and reset controls. | `render`. |
 | [`copy-button`](https://4af.selfsimilar.dev/docs/copy-button.md) | Clipboard actions with confirmation. | None. |
 | [`delete-button`](https://4af.selfsimilar.dev/docs/delete-button.md) | A destructive action confirmed by a second press. | None. |
-| [`morph`](https://4af.selfsimilar.dev/docs/morph.md) | Animated replacement of text or icons with a fixed box, reserved space, or measured current width for changing labels; Badge uses this sizing for smooth text-width changes. `effect="characters"` morphs text letter by letter (Torph) and falls back to the swap for JSX; label-changing components expose it as `labelEffect`. Native span props and refs reach the root; measured current width overrides style.width. | None; fixed span. |
+| [`morph`](https://4af.selfsimilar.dev/docs/morph.md) | Animated replacement of text or icons with a fixed box, reserved space, or measured current width for changing labels; Badge uses this sizing for smooth text-width changes. `effect="characters"` morphs text letter by letter and falls back to the swap for JSX; label-changing components expose it as `labelEffect`. Native span props and refs reach the root; measured current width overrides style.width. | None; fixed span. |
 
 ### Fields and selection
 
@@ -154,6 +154,7 @@ include the component name: for example, `.context.ts` means `select.context.ts`
 
 | Component | Public entry point | Internal siblings |
 | --- | --- | --- |
+| `morph` | `morph.tsx`: `Morph`, `morphVariants` | `morph.text.tsx`: React `TextMorph` for `effect="characters"`; `.text-engine.ts`, `.text-animate.ts`, `.text-diff.ts`, `.text-shared.ts`: the text-morph engine |
 | `kbd` | `kbd.tsx`: `Kbd`, `KbdGroup` | `.keys.ts`: parsing and platform labels; `.variants.ts` |
 | `number-animation` | `number-animation.tsx`: `NumberAnimation` | `.css`: rolling geometry, blur, and soft edges; `.variants.ts` |
 | `badge` | `badge.tsx`: `Badge`, icons provider, and re-exported parts | `.parts.tsx`: close, dot, count; `.presence.tsx`: visibility animation; `.motion.ts`, `.variants.ts` |

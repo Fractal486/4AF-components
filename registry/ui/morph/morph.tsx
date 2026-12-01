@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion, useReducedMotion, type Variants } from "motion/react";
 import { useLayoutEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
-import { TextMorph } from "torph/react";
+import { TextMorph } from "./morph.text";
 import { cn } from "@/registry/lib/cn";
 import { duration, ease, spring } from "@/registry/lib/motion";
 import { LoaderSizerContext } from "@/registry/lib/loader";

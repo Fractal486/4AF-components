@@ -208,7 +208,9 @@ describe("Morph", () => {
   });
 
   describe('effect="characters"', () => {
-    it("keeps one text element mounted and rewrites its letters", () => {
+    // The engine queues a text change and applies it a microtask later, batched with any other
+    // morph in the same render, so these wait for the update with an async act.
+    it("keeps one text element mounted and rewrites its letters", async () => {
       const items = { idle: "Save", pending: "Saving" };
       const { container, rerender } = render(<Morph activeKey="idle" items={items} effect="characters" />);
       const box = container.querySelector('[data-slot="morph"]')!;
@@ -216,7 +218,7 @@ describe("Morph", () => {
       const text = box.querySelector(":scope > :not([aria-hidden])")!;
       expect(text).toHaveTextContent("Save");
 
-      rerender(<Morph activeKey="pending" items={items} effect="characters" />);
+      await act(async () => rerender(<Morph activeKey="pending" items={items} effect="characters" />));
       // The same element, not a new keyed one swapped in beside it.
       expect(box.querySelector(":scope > :not([aria-hidden])")).toBe(text);
       expect(text).toHaveTextContent("Saving");
@@ -229,13 +231,13 @@ describe("Morph", () => {
       expect(sizers.map((sizer) => sizer.textContent)).toEqual(["Follow", "Following"]);
     });
 
-    it("joins text arrays and leaves empty items blank", () => {
+    it("joins text arrays and leaves empty items blank", async () => {
       const items = { a: ["Step ", 2], b: null };
       const { container, rerender } = render(<Morph activeKey="a" items={items} effect="characters" sizing="fixed" />);
       const box = container.querySelector('[data-slot="morph"]')!;
       expect(box).toHaveAttribute("data-effect", "characters");
       expect(box).toHaveTextContent("Step 2");
-      rerender(<Morph activeKey="b" items={items} effect="characters" sizing="fixed" />);
+      await act(async () => rerender(<Morph activeKey="b" items={items} effect="characters" sizing="fixed" />));
       expect(box.textContent).toBe("");
     });
 

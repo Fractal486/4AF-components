@@ -157,6 +157,36 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
+## Torph
+
+[Website](https://torph.lochie.me) · [Repository](https://github.com/lochie/torph) · [Upstream license](https://github.com/lochie/torph/blob/862ffcb38cfd5d43930afdbaa17f1fba83566e76/LICENSE)
+
+The text morph behind [Morph](registry/ui/morph/morph.tsx)'s `effect="characters"`.
+
+```text
+MIT License
+
+Copyright (c) 2025 Lochie Axon
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
 ## SF Interface Numbers
 
 The digit roll, motion blur, and soft window edges in [Number Animation](registry/ui/number-animation/number-animation.tsx) are adapted from [SF Interface Numbers](https://github.com/wheresryan22/sfinterface-numbers).
