@@ -26,6 +26,11 @@ import {
   type TabsVariants,
 } from "./tabs.variants";
 
+/** The wheel's glide: how fast the list closes on its target, the slowest frame it trusts, and where it settles. */
+const WHEEL_RESPONSE_MS = 80;
+const WHEEL_MAX_FRAME_MS = 64;
+const WHEEL_EPSILON = 0.5;
+
 type Variant = NonNullable<TabsVariants["variant"]>;
 type Size = NonNullable<TabsVariants["size"]>;
 export type TabsAppearance = NonNullable<TabsVariants["appearance"]>;
@@ -155,18 +160,55 @@ export function TabsList({
       else revealSelected();
     });
     mutation.observe(list, { subtree: true, childList: true, attributes: true, attributeFilter: ["aria-selected"] });
+    // A mouse wheel only sends vertical deltas, which a horizontal list ignores, so they scroll
+    // it sideways. Each tick moves a target and the list eases after it, so the steps of a
+    // notched wheel blend into one glide and a tick mid-glide just moves the target on. At either
+    // end the page takes the wheel back; pinch-zoom and sideways swipes are left alone. Not
+    // passive: it has to cancel the page's own scroll.
+    const glide = { frame: 0, last: 0, position: 0, target: 0 };
+    const step = (time: number) => {
+      // Anything else that moves the list (a touch, a clicked tab's scroll) takes over from here.
+      if (Math.abs(list.scrollLeft - glide.position) > 1.5) { glide.frame = 0; return; }
+      const elapsed = Math.min(Math.max(time - glide.last, 0), WHEEL_MAX_FRAME_MS);
+      glide.last = time;
+      const distance = glide.target - glide.position;
+      glide.position = Math.abs(distance) <= WHEEL_EPSILON ? glide.target : glide.position + distance * (1 - Math.exp(-elapsed / WHEEL_RESPONSE_MS));
+      list.scrollLeft = glide.position;
+      glide.frame = glide.position === glide.target ? 0 : requestAnimationFrame(step);
+    };
+    const wheel = (event: WheelEvent) => {
+      if (vertical || event.ctrlKey || event.defaultPrevented || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+      const limit = list.scrollWidth - list.clientWidth;
+      if (limit <= 1) return;
+      const rtl = getComputedStyle(list).direction === "rtl";
+      const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? list.clientWidth : 1;
+      const gliding = glide.frame !== 0;
+      const next = Math.max(rtl ? -limit : 0, Math.min(rtl ? 0 : limit, (gliding ? glide.target : list.scrollLeft) + event.deltaY * unit * (rtl ? -1 : 1)));
+      // Only an idle list at its end gives the wheel up; one still gliding there keeps it.
+      if (!gliding && Math.abs(next - list.scrollLeft) < WHEEL_EPSILON) return;
+      event.preventDefault();
+      glide.target = next;
+      if (reduceMotion) { list.scrollLeft = next; return; }
+      if (gliding) return;
+      glide.position = list.scrollLeft;
+      glide.last = performance.now();
+      glide.frame = requestAnimationFrame(step);
+    };
     list.addEventListener("scroll", updateEdges, { passive: true });
+    list.addEventListener("wheel", wheel, { passive: false });
     observeTabs();
     return () => {
+      cancelAnimationFrame(glide.frame);
       cancelAnimationFrame(firstFrame);
       cancelAnimationFrame(secondFrame);
       resize.disconnect();
       mutation.disconnect();
       list.removeEventListener("scroll", updateEdges);
+      list.removeEventListener("wheel", wheel);
       for (const attribute of ["data-overflow-left", "data-overflow-right", "data-overflow-top", "data-overflow-bottom", "data-indicator-ready"]) list.removeAttribute(attribute);
       list.style.removeProperty("--tabs-scroll-offset");
     };
-  }, [vertical, variant, size, revealTab]);
+  }, [vertical, variant, size, revealTab, reduceMotion]);
 
   return (
     <BaseTabs.List {...props} ref={mergedRef} data-slot="tabs-list" data-variant={variant}

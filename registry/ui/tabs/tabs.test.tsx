@@ -75,6 +75,94 @@ describe("Tabs", () => {
     expect(list).not.toHaveAttribute("data-overflow-right");
   });
 
+  it("glides a horizontal list sideways on a vertical wheel, and hands the wheel back at the ends", () => {
+    vi.useFakeTimers({ toFake: ["requestAnimationFrame", "cancelAnimationFrame", "performance"] });
+    try {
+      render(
+        <Tabs defaultValue="one">
+          <TabsList aria-label="Scrollable">
+            <TabsTab value="one">One</TabsTab>
+            <TabsTab value="two">Two</TabsTab>
+          </TabsList>
+        </Tabs>,
+      );
+      const list = screen.getByRole("tablist");
+      Object.defineProperties(list, {
+        clientWidth: { configurable: true, value: 200 },
+        scrollWidth: { configurable: true, value: 400 },
+      });
+      const wheel = (init: WheelEventInit) => fireEvent.wheel(list, { cancelable: true, ...init });
+      const settle = () => act(() => { vi.advanceTimersByTime(1500); });
+
+      // Returns false when the page's own scroll was cancelled. The list eases there over frames.
+      expect(wheel({ deltaY: 120 })).toBe(false);
+      expect(list.scrollLeft).toBe(0);
+      act(() => { vi.advanceTimersByTime(48); });
+      expect(list.scrollLeft).toBeGreaterThan(0);
+      expect(list.scrollLeft).toBeLessThan(120);
+      settle();
+      expect(list.scrollLeft).toBe(120);
+
+      // A tick mid-glide moves the target on, past where the first one was headed.
+      expect(wheel({ deltaY: 40 })).toBe(false);
+      act(() => { vi.advanceTimersByTime(32); });
+      expect(wheel({ deltaY: 40 })).toBe(false);
+      settle();
+      expect(list.scrollLeft).toBe(200);
+
+      // At the end the page scrolls instead.
+      expect(wheel({ deltaY: 120 })).toBe(true);
+      // Until the list has actually arrived, a glide keeps the wheel.
+      expect(wheel({ deltaY: -300 })).toBe(false);
+      act(() => { vi.advanceTimersByTime(16); });
+      expect(wheel({ deltaY: -300 })).toBe(false);
+      settle();
+      expect(list.scrollLeft).toBe(0);
+      expect(wheel({ deltaY: -120 })).toBe(true);
+      // A sideways swipe is the browser's, and so is pinch-zoom.
+      expect(wheel({ deltaX: 120, deltaY: 10 })).toBe(true);
+      expect(wheel({ deltaY: 120, ctrlKey: true })).toBe(true);
+      expect(list.scrollLeft).toBe(0);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("lets something else that moves the list take over from the glide", () => {
+    vi.useFakeTimers({ toFake: ["requestAnimationFrame", "cancelAnimationFrame", "performance"] });
+    try {
+      render(
+        <Tabs defaultValue="one">
+          <TabsList aria-label="Scrollable">
+            <TabsTab value="one">One</TabsTab>
+          </TabsList>
+        </Tabs>,
+      );
+      const list = screen.getByRole("tablist");
+      Object.defineProperties(list, { clientWidth: { configurable: true, value: 200 }, scrollWidth: { configurable: true, value: 400 } });
+      fireEvent.wheel(list, { deltaY: 150, cancelable: true });
+      act(() => { vi.advanceTimersByTime(32); });
+      list.scrollLeft = 10;
+      act(() => { vi.advanceTimersByTime(1500); });
+      expect(list.scrollLeft).toBe(10);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("leaves the wheel to the page when a horizontal list fits", () => {
+    render(
+      <Tabs defaultValue="one">
+        <TabsList aria-label="Fits">
+          <TabsTab value="one">One</TabsTab>
+        </TabsList>
+      </Tabs>,
+    );
+    const list = screen.getByRole("tablist");
+    Object.defineProperties(list, { clientWidth: { configurable: true, value: 200 }, scrollWidth: { configurable: true, value: 200 } });
+    expect(fireEvent.wheel(list, { deltaY: 120, cancelable: true })).toBe(true);
+  });
+
   it("measures the indicator in the list's own pixels under a scaled ancestor", async () => {
     render(
       <Tabs defaultValue="two">
