@@ -126,20 +126,23 @@ export const lightboxFrameVariants = cva([
   // end of the zoom: the shadow fades out (the thumbnail has none), and the hairline stays 1px
   // on screen (`--lightbox-from-line`, `--lightbox-to-line`). A zoomed photo drops the hairline.
   "shadow-overlay-drop outline-1 -outline-offset-1 outline-foreground/10 group-data-zoomed/lightbox-popup:outline-transparent",
-  // At rest the clip reaches well past the viewport, so a zoomed photo is never cut off; a
-  // cropped thumbnail's clip (`--lightbox-from-clip`, `--lightbox-to-clip`) eases to and from it.
+  // At rest the clip sits 3rem past the frame, enough for the drop shadow; a cropped
+  // thumbnail's clip (`--lightbox-from-clip`, `--lightbox-to-clip`) eases to and from it, so the
+  // crop opens over the whole zoom. (A clip that ended far outside the frame would reveal the
+  // whole photo in the first fraction of it.) A zoomed photo reaches well past the viewport.
   // The corners (`--lightbox-from-radius`, `--lightbox-to-radius`) are the thumbnail's, scaled
   // up to cancel the zoom, so they stay its size throughout; the photo and its control inherit.
-  "opacity-100 [clip-path:inset(-100vmax_round_0px)] transition-[transform,opacity,filter,clip-path,border-radius,box-shadow,outline-width,outline-color] duration-(--duration-slower) ease-out",
+  "opacity-100 [clip-path:inset(-3rem_round_0px)] transition-[transform,opacity,filter,clip-path,border-radius,box-shadow,outline-width,outline-color] duration-(--duration-slower) ease-out",
+  "group-data-zoomed/lightbox-popup:[clip-path:inset(-100vmax_round_0px)]",
   "group-data-starting-style/lightbox-popup:shadow-none group-data-starting-style/lightbox-popup:[outline-width:var(--lightbox-from-line,1px)]",
-  "group-data-starting-style/lightbox-popup:[transform:var(--lightbox-from,scale(0.96))] group-data-starting-style/lightbox-popup:[clip-path:var(--lightbox-from-clip,inset(-100vmax_round_0px))]",
+  "group-data-starting-style/lightbox-popup:[transform:var(--lightbox-from,scale(0.96))] group-data-starting-style/lightbox-popup:[clip-path:var(--lightbox-from-clip,inset(-3rem_round_0px))]",
   "group-data-starting-style/lightbox-popup:[border-radius:var(--lightbox-from-radius,var(--radius-md))]",
   "group-data-ending-style/lightbox-popup:group-data-return/lightbox-popup:shadow-none group-data-ending-style/lightbox-popup:group-data-return/lightbox-popup:[outline-width:var(--lightbox-to-line,1px)]",
-  "group-data-ending-style/lightbox-popup:group-data-return/lightbox-popup:[transform:var(--lightbox-to)] group-data-ending-style/lightbox-popup:group-data-return/lightbox-popup:[clip-path:var(--lightbox-to-clip,inset(-100vmax_round_0px))]",
+  "group-data-ending-style/lightbox-popup:group-data-return/lightbox-popup:[transform:var(--lightbox-to)] group-data-ending-style/lightbox-popup:group-data-return/lightbox-popup:[clip-path:var(--lightbox-to-clip,inset(-3rem_round_0px))]",
   "group-data-ending-style/lightbox-popup:group-data-return/lightbox-popup:[border-radius:var(--lightbox-to-radius,var(--radius-md))]",
   "group-data-ending-style/lightbox-popup:group-data-fade/lightbox-popup:opacity-0 group-data-ending-style/lightbox-popup:group-data-fade/lightbox-popup:blur-[8px] group-data-ending-style/lightbox-popup:group-data-fade/lightbox-popup:duration-(--duration-base)",
-  "motion-reduce:group-data-starting-style/lightbox-popup:transform-none motion-reduce:group-data-starting-style/lightbox-popup:[clip-path:inset(-100vmax_round_0px)] motion-reduce:group-data-starting-style/lightbox-popup:opacity-0",
-  "motion-reduce:group-data-ending-style/lightbox-popup:group-data-return/lightbox-popup:transform-none motion-reduce:group-data-ending-style/lightbox-popup:group-data-return/lightbox-popup:[clip-path:inset(-100vmax_round_0px)]",
+  "motion-reduce:group-data-starting-style/lightbox-popup:transform-none motion-reduce:group-data-starting-style/lightbox-popup:[clip-path:inset(-3rem_round_0px)] motion-reduce:group-data-starting-style/lightbox-popup:opacity-0",
+  "motion-reduce:group-data-ending-style/lightbox-popup:group-data-return/lightbox-popup:transform-none motion-reduce:group-data-ending-style/lightbox-popup:group-data-return/lightbox-popup:[clip-path:inset(-3rem_round_0px)]",
   "motion-reduce:group-data-ending-style/lightbox-popup:opacity-0 motion-reduce:group-data-ending-style/lightbox-popup:blur-none",
 ]);
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent } from "react";
+import { useCallback, useRef, useState, type RefObject, type KeyboardEvent, type MouseEvent, type PointerEvent } from "react";
 
 export interface LightboxZoom {
   /** 1 at the fitted size. */
@@ -44,10 +44,16 @@ function clampAxis(offset: number, scale: number, length: number, viewport: numb
 export function useLightboxZoom<Target extends HTMLElement = HTMLImageElement>(
   photoWidth: number | undefined,
   onSwipe?: (step: 1 | -1) => void,
+  viewportRef?: RefObject<HTMLElement | null>,
 ) {
   const [zoom, setZoom] = useState<LightboxZoom>(REST);
   const [dragging, setDragging] = useState(false);
   const imageRef = useRef<Target>(null);
+  // A panel clips at its own edges. Full-screen photos can pan to the window edges.
+  const viewportSize = () => ({
+    width: viewportRef?.current?.clientWidth ?? window.innerWidth,
+    height: viewportRef?.current?.clientHeight ?? window.innerHeight,
+  });
   const press = useRef<{ id: number; x: number; y: number; from: LightboxZoom; moved: boolean; swipe: boolean } | null>(null);
   // A press that turned into a drag doesn't also count as a click.
   const suppressClick = useRef(false);
@@ -58,10 +64,11 @@ export function useLightboxZoom<Target extends HTMLElement = HTMLImageElement>(
   const clamp = (next: LightboxZoom): LightboxZoom => {
     const image = imageRef.current;
     if (!image) return next;
+    const viewport = viewportSize();
     return {
       scale: next.scale,
-      x: clampAxis(next.x, next.scale, image.offsetWidth, window.innerWidth),
-      y: clampAxis(next.y, next.scale, image.offsetHeight, window.innerHeight),
+      x: clampAxis(next.x, next.scale, image.offsetWidth, viewport.width),
+      y: clampAxis(next.y, next.scale, image.offsetHeight, viewport.height),
     };
   };
 
@@ -137,10 +144,11 @@ export function useLightboxZoom<Target extends HTMLElement = HTMLImageElement>(
     if (!step) return;
     event.preventDefault();
     const [dx, dy] = step;
+    const viewport = viewportSize();
     setZoom(clamp({
       scale: zoom.scale,
-      x: zoom.x + dx * window.innerWidth * KEY_STEP,
-      y: zoom.y + dy * window.innerHeight * KEY_STEP,
+      x: zoom.x + dx * viewport.width * KEY_STEP,
+      y: zoom.y + dy * viewport.height * KEY_STEP,
     }));
   };
 
