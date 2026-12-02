@@ -110,7 +110,7 @@ export function TableOfContentsLines({
                 className={cn(
                   // The arrow cursor, like the library's other rows: the entry moves within
                   // the page rather than leaving it.
-                  "group grid min-h-7 cursor-default grid-cols-[1.5rem_minmax(0,1fr)] grid-rows-[auto_repeat(2,0.4375rem)] items-center gap-x-2.5 text-sm leading-none outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+                  "group grid min-h-7 cursor-default grid-cols-[1.5rem_minmax(0,1fr)] gap-x-2.5 text-sm leading-none outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                   "text-muted-foreground transition-colors duration-(--duration-slow) ease-out",
                   "hover:text-foreground focus-visible:text-foreground",
                   "data-[active=true]:text-foreground",
@@ -119,7 +119,9 @@ export function TableOfContentsLines({
               >
                 <span
                   aria-hidden
-                  className="col-start-1 row-span-3 row-start-1 grid w-6 grid-rows-subgrid items-center self-stretch"
+                  // Each rule uses the same first-line offset in one third of the link.
+                  // The next link places its first rule at that same offset.
+                  className="col-start-1 row-start-1 grid w-6 grid-rows-3 items-start [&>span]:mt-[calc((1lh-1px)/2)]"
                 >
                   <span
                     className={cn(
@@ -131,7 +133,7 @@ export function TableOfContentsLines({
                       // crisp again at the end. Both endpoints looked right; only the
                       // middle was fat. `clip-path` is on the compositor list too, and it
                       // moves an edge instead of resampling the line.
-                      "mt-[calc((1lh-1px)/2)] h-px w-[1.875rem] self-start rounded-full bg-border-strong",
+                      "h-px w-[1.875rem] rounded-full bg-border-strong",
                       "[clip-path:var(--toc-primary-clip)] [--toc-primary-clip:inset(0_20%_0_0)] rtl:[--toc-primary-clip:inset(0_0_0_20%)]",
                       "transition-[clip-path,background-color] duration-(--duration-slow) ease-out",
                       "group-hover:[clip-path:inset(0_0_0_0)] group-hover:bg-foreground",
@@ -154,7 +156,7 @@ export function TableOfContentsLines({
                 </span>
                 <span
                   className={cn(
-                    "col-start-2 row-start-1 min-w-0 self-center wrap-anywhere",
+                    "col-start-2 row-start-1 min-w-0 pb-[0.875rem] wrap-anywhere",
                     revealsLabels
                       ? cn(
                           // The label is still in flow and still in the accessibility

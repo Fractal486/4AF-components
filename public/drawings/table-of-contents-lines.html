@@ -80,16 +80,16 @@ h1{font-size:34px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
 <header class="tb">
  <div class="big"><div><div class="lbl">UI component · dimensional drawing</div><h1>Table of contents lines</h1></div><div class="v scope">Heading anchors, three-track line hierarchy, label disclosure,<br>independent scrolling and source-derived geometry.</div></div>
  <div><div class="lbl">Dwg no.</div><div class="v">UI-TOCL-001</div></div>
- <div><div class="lbl">Rev</div><div class="v">F · 2026-12-01</div></div>
+ <div><div class="lbl">Rev</div><div class="v">G · 2026-12-02</div></div>
  <div><div class="lbl">Sheets</div><div class="v">1 of 1</div></div>
  <div><div class="lbl">Units</div><div class="v">CSS px · root 16 px</div></div>
  <div><div class="lbl">Scale</div><div class="v">As noted · do not scale</div></div>
  <div><div class="lbl">Source</div><div class="v">Local component source<br>+ measured browser layout</div></div>
  <div class="notes"><div><strong>Notes: <span>(unless otherwise specified)</span></strong><ol><li>Use variable tables; screen and printed sizes are not authoritative.</li><li>Dimensions use border-box geometry. Slots replace all real content.</li><li>HUG widths are schematic; FLEX takes remaining space; FILL spans its parent.</li></ol></div><div><strong aria-hidden="true">&nbsp;</strong><ol start="4"><li>Baseline: light theme, default spacing, settled motion and 16px root font.</li><li>Nominal dimensions round browser subpixels. Formulas describe the source.</li><li>Grayscale distinguishes structural layers.</li></ol></div></div>
- <div class="figs"><div><div class="lbl">H1 · row / hit</div><div class="v">≥ 28</div></div><div><div class="lbl">H2 · minor tracks</div><div class="v">7 each</div></div><div><div class="lbl">W1 · rule</div><div class="v">30</div></div><div><div class="lbl">W2 · resting ink</div><div class="v">0.8 · w1 = 24</div></div><div><div class="lbl">S1 · indent step</div><div class="v">12</div></div><div><div class="lbl">S2 · label gap</div><div class="v">10</div></div><div><div class="lbl">S3 · first inset</div><div class="v">3</div></div></div>
+ <div class="figs"><div><div class="lbl">H1 · row / hit</div><div class="v">≥ 28</div></div><div><div class="lbl">H2 · rule spacing</div><div class="v">H1 / 3</div></div><div><div class="lbl">W1 · rule</div><div class="v">30</div></div><div><div class="lbl">W2 · resting ink</div><div class="v">0.8 · w1 = 24</div></div><div><div class="lbl">S1 · indent step</div><div class="v">12</div></div><div><div class="lbl">S2 · label gap</div><div class="v">10</div></div><div><div class="lbl">S3 · first inset</div><div class="v">3</div></div></div>
 </header>
 <div class="scroll"><svg id="sheet" viewBox="0 0 1700 1060" role="img" aria-labelledby="drawing-title drawing-desc"></svg></div>
-<footer class="foot"><span>2026-12-01 &nbsp;|&nbsp; UI component reference</span><span>Table of contents lines, architecture &nbsp;|&nbsp; 1</span></footer>
+<footer class="foot"><span>2026-12-02 &nbsp;|&nbsp; UI component reference</span><span>Table of contents lines, architecture &nbsp;|&nbsp; 1</span></footer>
 </main>
 <script>(()=>{
 const NS='http://www.w3.org/2000/svg';let sv,A,HAT,uid=0;
@@ -133,12 +133,12 @@ function rule(x,y,w,c='inkbar',p,h=1){
  // The resting primary is a rounded rule clipped through its right edge.
  return mk('path',{d:`M${x+r},${y} H${x+w} V${y+h} H${x+r} A${r},${r} 0 0 1 ${x+r},${y} Z`,class:c},p);
 }
-const rowMin=28, lineH=13, minorTrack=7, primaryTop=(lineH-1)/2;
-const rowHeight=lines=>Math.max(rowMin,lines*lineH+2*minorTrack);
-const minorTop=(lines,index)=>rowHeight(lines)-(1.5-index)*minorTrack-.5;
+const rowMin=28, lineH=13, labelBottom=14, primaryTop=(lineH-1)/2;
+const rowHeight=lines=>Math.max(rowMin,lines*lineH+labelBottom);
+const minorTop=(lines,index)=>primaryTop+(index+1)*rowHeight(lines)/3;
 function labelGeometry(w,depth,active,numLines=1){
  const start=12*(1+depth)+24+10,height=numLines*lineH;
- return {x:start+(active?4:0),y:(rowHeight(numLines)-2*minorTrack-height)/2,width:w-start,h:height};
+ return {x:start+(active?4:0),y:0,width:w-start,h:height};
 }
 function rowRules(x,y,k,depth,next,active,last,numLines,p){
  const X=v=>x+v*k,Y=v=>y+v*k;const indent=12*(1+depth),nxt=12*(1+next);
@@ -173,14 +173,14 @@ line(902,173,994,173,'lead');line(994,173,994,169,'lead');line(994,169,1006,169,
 lines(1010,390,['DOCUMENT ROOT · CALLER-SUPPLIED','PAGE OR CALLER SCROLLPORT','LINK IDS MATCH HEADING IDS']);nb(1184,151,5);
 // Detail A: source box geometry, enlarged independently of the plan.
 at(8.3,.012,.55);const AX=555,AY=510,ak=3,wrapped=2;
-const primaryH=wrapped*lineH*ak,detailH=rowHeight(wrapped)*ak, minorH=minorTrack*ak;
+const detailH=rowHeight(wrapped)*ak, pitch=detailH/3, ruleCenter=lineH*ak/2;
 row(AX,AY,172,ak,0,0,false,false,true,undefined,wrapped);
 line(AX+310,AY+lineH*ak,AX+516,AY+lineH*ak,'hair');
-line(AX,AY+primaryH,AX+516,AY+primaryH,'hair');line(AX,AY+primaryH+minorH,AX+516,AY+primaryH+minorH,'hair');
+for(const i of [0,1,2])line(AX+108,AY+ruleCenter+i*pitch,AX+136,AY+ruleCenter+i*pitch,'hair');
 dimH(AX,AX+36,AY-36,AY,AY,'S1');dimH(AX+36,AX+108,AY-36,AY,AY,'W2 / W4');dimH(AX+108,AX+138,AY-36,AY,AY,'S2');dimH(AX+138,AX+516,AY-36,AY,AY,'FLEX');
 dimV(AY,AY+detailH,AX-34,AX,AX,'H1 / T1');
-dimV(AY,AY+primaryH,AX+550,AX+516,AX+516,'2·H3',{side:'r'});
-dimV(AY+primaryH,AY+detailH,AX+550,AX+516,AX+516,'2·H2',{side:'r'});
+dimV(AY,AY+wrapped*lineH*ak,AX+550,AX+516,AX+516,'2·H3',{side:'r'});
+dimV(AY+ruleCenter,AY+ruleCenter+pitch,AX+122,null,null,'H2',{side:'l'});
 nb(AX+500,AY+detailH-12,1);
 title(820,655,'DETAIL A · TWO-LINE LABEL INSIDE THE ANCHOR','SCALE 3:1 · THE PRIMARY RULE ALIGNS TO THE FIRST LINE');
 // Notes / absent decorative layers.
@@ -228,7 +228,7 @@ lines(950,897,['LIST HOVER / FOCUS REVEALS ALL LABELS.','REST STAYS W2; HIGHLIGH
 nb(1191,808,3);
 // Tables describe library geometry separately from caller sizing.
 at(8.2,.003,.45);let yy=tableWide(1240,65,'SIZE / HIT GEOMETRY',[
- ['W','nav width','Caller-defined; ref 176'],['H1 / T1','row height / hit area','max(28, L·H3 + 2·H2) / row width × H1'],['H2','each minor track','7'],['H3','label line box','13; L = wrapped line count'],['H4','natural list height','S3 + Σ H1; 199 for seven single-line rows'],['W1','full primary rule','1.875rem = 30'],['W2','resting visible rule','0.8·W1 = 24'],['W3','secondary rule','1rem = 16'],['W4','rule grid column','1.5rem = 24'],['B','rule thickness','1'],['R1','rounded end radius','B / 2 = 0.5']]);
+ ['W','nav width','Caller-defined; ref 176'],['H1 / T1','row height / hit area','max(28, L·H3 + 14) / row width × H1'],['H2','rule center spacing','H1 / 3'],['H3','label line box','13; L = wrapped line count'],['H4','natural list height','S3 + Σ H1; 199 for seven single-line rows'],['W1','full primary rule','1.875rem = 30'],['W2','resting visible rule','0.8·W1 = 24'],['W3','secondary rule','1rem = 16'],['W4','rule grid column','1.5rem = 24'],['B','rule thickness','1'],['R1','rounded end radius','B / 2 = 0.5']]);
 yy=tableWide(1240,yy,'SPACING / DEPTH',[
  ['S1','base / depth step','0.75rem = 12'],['S2','column gap','0.625rem = 10'],['S3','first row inset','3'],['S4','nav end padding','0.25rem = 4'],['S5','label nudge','0.25rem = 4 toward inline end'],['D','level depth','level − min(items.level)'],['Δ','secondary offset','S1 · (next D − D) along inline axis']]);
 yy=tableWide(1240,yy,'OVERFLOW / STATE',[

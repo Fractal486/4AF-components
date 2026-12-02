@@ -157,12 +157,12 @@ function rule(x,y,w,c='inkbar',p,h=1){
  // The resting primary is a rounded rule clipped through its right edge.
  return mk('path',{d:`M${x+r},${y} H${x+w} V${y+h} H${x+r} A${r},${r} 0 0 1 ${x+r},${y} Z`,class:c},p);
 }
-const rowMin=28, lineH=13, minorTrack=7, primaryTop=(lineH-1)/2;
-const rowHeight=lines=>Math.max(rowMin,lines*lineH+2*minorTrack);
-const minorTop=(lines,index)=>rowHeight(lines)-(1.5-index)*minorTrack-.5;
+const rowMin=28, lineH=13, labelBottom=14, primaryTop=(lineH-1)/2;
+const rowHeight=lines=>Math.max(rowMin,lines*lineH+labelBottom);
+const minorTop=(lines,index)=>primaryTop+(index+1)*rowHeight(lines)/3;
 function labelGeometry(w,depth,active,numLines=1){
  const start=12*(1+depth)+24+10,height=numLines*lineH;
- return {x:start+(active?4:0),y:(rowHeight(numLines)-2*minorTrack-height)/2,width:w-start,h:height};
+ return {x:start+(active?4:0),y:0,width:w-start,h:height};
 }
 function rowRules(x,y,k,depth,next,active,last,numLines,p){
  const X=v=>x+v*k,Y=v=>y+v*k;const indent=12*(1+depth),nxt=12*(1+next);
@@ -199,14 +199,14 @@ lines(1010,390,['DOCUMENT ROOT · CALLER-SUPPLIED','PAGE OR CALLER SCROLLPORT','
 sv=svg;
 // Detail A: source box geometry, enlarged independently of the plan.
 at(8.3,.012,.55);const AX=555,AY=510,ak=3,wrapped=2;
-const primaryH=wrapped*lineH*ak,detailH=rowHeight(wrapped)*ak, minorH=minorTrack*ak;
+const detailH=rowHeight(wrapped)*ak, pitch=detailH/3, ruleCenter=lineH*ak/2;
 row(AX,AY,172,ak,0,0,false,false,true,undefined,wrapped);
 line(AX+310,AY+lineH*ak,AX+516,AY+lineH*ak,'hair');
-line(AX,AY+primaryH,AX+516,AY+primaryH,'hair');line(AX,AY+primaryH+minorH,AX+516,AY+primaryH+minorH,'hair');
+for(const i of [0,1,2])line(AX+108,AY+ruleCenter+i*pitch,AX+136,AY+ruleCenter+i*pitch,'hair');
 dimH(AX,AX+36,AY-36,AY,AY,'S1');dimH(AX+36,AX+108,AY-36,AY,AY,'W2 / W4');dimH(AX+108,AX+138,AY-36,AY,AY,'S2');dimH(AX+138,AX+516,AY-36,AY,AY,'FLEX');
 dimV(AY,AY+detailH,AX-34,AX,AX,'H1 / T1');
-dimV(AY,AY+primaryH,AX+550,AX+516,AX+516,'2·H3',{side:'r'});
-dimV(AY+primaryH,AY+detailH,AX+550,AX+516,AX+516,'2·H2',{side:'r'});
+dimV(AY,AY+wrapped*lineH*ak,AX+550,AX+516,AX+516,'2·H3',{side:'r'});
+dimV(AY+ruleCenter,AY+ruleCenter+pitch,AX+122,null,null,'H2',{side:'l'});
 nb(AX+500,AY+detailH-12,1);
 title(820,655,'DETAIL A · TWO-LINE LABEL INSIDE THE ANCHOR','SCALE 3:1 · THE PRIMARY RULE ALIGNS TO THE FIRST LINE');
 // Notes / absent decorative layers.
@@ -254,7 +254,7 @@ lines(950,897,['LIST HOVER / FOCUS REVEALS ALL LABELS.','REST STAYS W2; HIGHLIGH
 nb(1191,808,3);
 // Tables describe library geometry separately from caller sizing.
 at(8.2,.003,.45);let yy=tableWide(1240,65,'SIZE / HIT GEOMETRY',[
- ['W','nav width','Caller-defined; ref 176'],['H1 / T1','row height / hit area','max(28, L·H3 + 2·H2) / row width × H1'],['H2','each minor track','7'],['H3','label line box','13; L = wrapped line count'],['H4','natural list height','S3 + Σ H1; 199 for seven single-line rows'],['W1','full primary rule','1.875rem = 30'],['W2','resting visible rule','0.8·W1 = 24'],['W3','secondary rule','1rem = 16'],['W4','rule grid column','1.5rem = 24'],['B','rule thickness','1'],['R1','rounded end radius','B / 2 = 0.5']]);
+ ['W','nav width','Caller-defined; ref 176'],['H1 / T1','row height / hit area','max(28, L·H3 + 14) / row width × H1'],['H2','rule center spacing','H1 / 3'],['H3','label line box','13; L = wrapped line count'],['H4','natural list height','S3 + Σ H1; 199 for seven single-line rows'],['W1','full primary rule','1.875rem = 30'],['W2','resting visible rule','0.8·W1 = 24'],['W3','secondary rule','1rem = 16'],['W4','rule grid column','1.5rem = 24'],['B','rule thickness','1'],['R1','rounded end radius','B / 2 = 0.5']]);
 yy=tableWide(1240,yy,'SPACING / DEPTH',[
  ['S1','base / depth step','0.75rem = 12'],['S2','column gap','0.625rem = 10'],['S3','first row inset','3'],['S4','nav end padding','0.25rem = 4'],['S5','label nudge','0.25rem = 4 toward inline end'],['D','level depth','level − min(items.level)'],['Δ','secondary offset','S1 · (next D − D) along inline axis']]);
 yy=tableWide(1240,yy,'OVERFLOW / STATE',[

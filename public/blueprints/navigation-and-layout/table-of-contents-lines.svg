@@ -20,7 +20,7 @@
 
     Root rem = 16px; Tailwind spacing = .25rem = 4px.
     Each row: 28px / 3 equal grid tracks = 9 1/3px per track.
-    Main rule center = row top + 14/3px; secondary centers = +14px, +70/3px.
+    Main rule center = row top + 6.5px (half the label line height); secondary centers add one and two track heights.
     Every rule is 1px thick. Rule column = 1.5rem = 24px.
     Main rule full box = 1.875rem = 30px; idle clip removes 20%, leaving 24px.
     Active main rule = 30px; secondary rules = w-4 = 16px.
@@ -31,11 +31,11 @@
     Base label x = 12 + 24 + 10 = 46px; nested label x = 58px.
     Active label translation = translate-x-1 = 4px; active label x = 50px.
     text-sm resolves to the app's 13px; leading-none overrides its normal line
-    height to 13px. Labels center on the FIRST track, not the whole 28px row.
+    height to 13px. The primary rule centers on the label’s first line.
 
     Drawing scale: 3 SVG units per CSS pixel, including component type.
     Nav bounds: x=336..864, y=190..619. First row top=199.
-    Row tops: 199,283,367,451,535; rule centers: 213,297,381,465,549.
+    Row tops: 199,283,367,451,535; rule centers: 218.5,302.5,386.5,470.5,554.5.
     Main rule starts: 372,372,372,408,408. Text starts: 474,474,486,510,510.
     Rule paths are inset by 1.5 units at each rounded end so their visible bounds
     equal the ruler endpoints. Only the first row has inset/boundary guides;
@@ -97,7 +97,7 @@
     </g>
 
     <!-- Primary and secondary rules: only the last heading omits its secondary pair. -->
-    <g class="toc-lines-bp-rule">
+    <g class="toc-lines-bp-rule" transform="translate(0 5.5)">
       <path d="M373.5 213H442.5" class="toc-lines-bp-slide" style="--slide-start:0ms; --slide-duration:110ms"/>
       <path d="M373.5 241H418.5" class="toc-lines-bp-slide toc-lines-bp-secondary" style="--slide-start:110ms; --slide-duration:90ms"/>
       <path d="M373.5 269H418.5" class="toc-lines-bp-slide toc-lines-bp-secondary" style="--slide-start:200ms; --slide-duration:75ms"/>
@@ -116,7 +116,7 @@
       <path d="M409.5 521H454.5" class="toc-lines-bp-slide toc-lines-bp-secondary" style="--slide-start:608ms; --slide-duration:22ms"/>
       <path d="M409.5 549H478.5" class="toc-lines-bp-slide" style="--slide-start:630ms; --slide-duration:20ms"/>
     </g>
-    <g class="toc-lines-bp-heading" dominant-baseline="central">
+    <g transform="translate(0 5.5)" class="toc-lines-bp-heading" dominant-baseline="central">
       <text x="474" y="213">Introduction</text>
       <text x="474" y="297">Installation</text>
       <text x="486" y="381" class="toc-lines-bp-active toc-lines-bp-activate">Usage</text>
@@ -146,8 +146,8 @@
 
     <!-- Active primary rule length. -->
     <g class="toc-lines-bp-measure">
-      <path d="M372 387V405 M462 387V405 M372 396H462"/>
-      <path d="M417 396 332 420H318"/>
+      <path d="M372 392.5V410.5 M462 392.5V410.5 M372 401.5H462"/>
+      <path d="M417 401.5 332 420H318"/>
     </g>
     <text x="312.462" y="425.141" text-anchor="end" class="toc-lines-bp-label">30 px</text>
 

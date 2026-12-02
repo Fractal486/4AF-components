@@ -9,24 +9,38 @@
    Closing doesn't reverse that: everything fades and blurs where it stands, all at once,
    and only once hidden steps back to the left, ready for the next opening. Rows keep their
    own hover colour transition, undelayed. */
+@property --rail-reveal-opacity {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
+@property --rail-reveal-blur {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
 [data-rail-overlay] :is([data-rail-enter], [data-rail-row], [data-rail-heading-ticks], [data-rail-end]) {
-  opacity: 0;
-  filter: blur(4px);
+  --rail-reveal-opacity: 0;
+  --rail-reveal-blur: 4px;
+  opacity: var(--rail-reveal-opacity);
+  filter: blur(var(--rail-reveal-blur));
   translate: -10px 0;
   transition:
-    opacity var(--duration-base) var(--ease-out),
-    filter var(--duration-base) var(--ease-out),
+    --rail-reveal-opacity var(--duration-base) var(--ease-out),
+    --rail-reveal-blur var(--duration-base) var(--ease-out),
     translate 0s linear var(--duration-base),
     color var(--duration-slow) var(--ease-out);
 }
 
 [data-rail-overlay][data-open] :is([data-rail-enter], [data-rail-row], [data-rail-heading-ticks], [data-rail-end]) {
-  opacity: 1;
-  filter: blur(0);
+  --rail-reveal-opacity: 1;
+  --rail-reveal-blur: 0px;
   translate: 0 0;
   transition:
-    opacity var(--duration-slower) var(--ease-out) var(--enter-delay, 0ms),
-    filter var(--duration-slower) var(--ease-out) var(--enter-delay, 0ms),
+    --rail-reveal-opacity var(--duration-slower) var(--ease-out) var(--enter-delay, 0ms),
+    --rail-reveal-blur var(--duration-slower) var(--ease-out) var(--enter-delay, 0ms),
     translate var(--duration-slower) var(--ease-out) var(--enter-delay, 0ms),
     color var(--duration-slow) var(--ease-out);
 }
@@ -88,13 +102,14 @@
     animation-range: exit-crossing -24px exit-crossing 100%, entry-crossing 0% entry-crossing 100%;
   }
 
+  /* Scroll effects compose with the current staggered reveal, including during its delay. */
   @keyframes rail-row-blur {
-    from { filter: blur(0); }
-    to { filter: blur(3px); }
+    from { filter: blur(var(--rail-reveal-blur)); }
+    to { filter: blur(calc(var(--rail-reveal-blur) + 3px)); }
   }
 
   @keyframes rail-row-enter {
-    from { opacity: 0; filter: blur(3px); }
-    to { opacity: 1; filter: blur(0); }
+    from { opacity: 0; filter: blur(calc(var(--rail-reveal-blur) + 3px)); }
+    to { opacity: var(--rail-reveal-opacity); filter: blur(var(--rail-reveal-blur)); }
   }
 }
