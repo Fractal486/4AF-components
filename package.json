@@ -23,7 +23,8 @@
     "skills:sync": "node scripts/sync-skills.mjs",
     "skills:check": "node scripts/sync-skills.mjs --check",
     "postinstall": "pnpm skills:sync",
-    "drawings:build": "node scripts/build-drawings.mjs"
+    "drawings:build": "node scripts/build-drawings.mjs",
+    "og:build": "node scripts/build-og-image.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
