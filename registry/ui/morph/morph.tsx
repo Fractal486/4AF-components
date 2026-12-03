@@ -3,6 +3,7 @@
 import { AnimatePresence, motion, useReducedMotion, type Variants } from "motion/react";
 import { useLayoutEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import { TextMorph } from "./morph.text";
+import { blur, classic, scale } from "./morph.text-diff";
 import { cn } from "@/registry/lib/cn";
 import { duration, ease, spring } from "@/registry/lib/motion";
 import { LoaderSizerContext } from "@/registry/lib/loader";
@@ -22,8 +23,9 @@ import { useMergedRefs } from "@/registry/lib/refs";
  *
  * `effect="characters"` morphs text letter by letter instead, through Torph: characters the
  * two strings share slide into their new positions, and the rest fade. "Save" → "Saving"
- * keeps its first four letters. It only applies when every item is text, so a JSX item
- * falls back to the whole-item swap rather than losing its markup.
+ * keeps its first four letters. `effect="blur"` is its variant where the changed letters
+ * rise into focus and blur away upwards, one after another. Both only apply when every item
+ * is text, so a JSX item falls back to the whole-item swap rather than losing its markup.
  *
  * The poses are exported for content that cannot change key because it must stay mounted —
  * a hidden label that still names its button — so it can leave and return in the same
@@ -37,9 +39,10 @@ export const morphVariants: Variants = {
 
 /**
  * How an item change animates. `"swap"` blurs and scales the whole item out and the next
- * one in. `"characters"` morphs shared letters into place, for text items only.
+ * one in. `"characters"` morphs shared letters into place, and `"blur"` does the same while
+ * changed letters rise into focus and blur away upwards; both are for text items only.
  */
-export type MorphEffect = "swap" | "characters";
+export type MorphEffect = "swap" | "characters" | "blur";
 
 export interface MorphProps<K extends string> extends Omit<ComponentProps<"span">, "children"> {
   /** Which item is showing. Changing it is what triggers the swap. */
@@ -67,8 +70,8 @@ export interface MorphProps<K extends string> extends Omit<ComponentProps<"span"
   sizing?: "widest" | "current" | "fixed";
   /**
    * `"swap"` (the default) replaces the whole item. `"characters"` morphs matching letters
-   * between text items and applies only when every item is a string, number, or empty;
-   * otherwise it swaps. The box sizes the same way under either effect, and both stop
+   * between text items, and `"blur"` adds a staggered rise into focus to the letters that
+   * change. Both apply only when every item is a string, number, or empty; otherwise it swaps. The box sizes the same way under either effect, and both stop
    * animating under reduced motion. The resolved effect is on `data-effect`.
    */
   effect?: MorphEffect;
@@ -96,6 +99,15 @@ function canAnimateText() {
 /** The `--ease-out` token as a CSS timing function, since Torph takes CSS easing. */
 const CHARACTER_EASE = `cubic-bezier(${ease.out.join(", ")})`;
 
+/**
+ * Torph's plugin sets, built once. `"characters"` keeps the slight grow it had before Torph
+ * made it opt-in; `"blur"` brings its own spring, so it ignores the duration and ease.
+ */
+const TEXT_PLUGINS = {
+  characters: [classic(), scale()],
+  blur: [blur()],
+} as const;
+
 export function Morph<K extends string>({
   activeKey,
   items,
@@ -115,7 +127,9 @@ export function Morph<K extends string>({
   const transition = reduceMotion ? { duration: 0 } : spring.clean;
   const keys = Object.keys(items) as K[];
   const current = sizing === "current";
-  const characters = effect === "characters" && keys.every((key) => isText(items[key]));
+  const textEffect = effect !== "swap" && keys.every((key) => isText(items[key])) ? effect : null;
+  const characters = textEffect != null;
+  const resolvedEffect = textEffect ?? "swap";
 
   // Under `"characters"` one element stays mounted and Torph rewrites its letters, so
   // there is no outgoing item to retain and AnimatePresence has nothing to do.
@@ -124,6 +138,7 @@ export function Morph<K extends string>({
       className={cn("inline-block whitespace-nowrap", inCell && "[grid-area:1/1]")}
       duration={duration.slower * 1000}
       ease={CHARACTER_EASE}
+      plugins={TEXT_PLUGINS[textEffect ?? "characters"]}
       // Motion's reduced-motion read, so both effects follow the same preference.
       disabled={!!reduceMotion || !canAnimateText()}
     >
@@ -156,7 +171,7 @@ export function Morph<K extends string>({
         onTransitionEnd={onTransitionEnd}
         data-slot="morph"
         data-sizing={sizing}
-        data-effect={characters ? "characters" : "swap"}
+        data-effect={resolvedEffect}
         className={cn("relative inline-grid place-items-center", className)}
       >
         {characters ? characterMorph(false) : <AnimatePresence mode="popLayout" initial={false}>
@@ -190,7 +205,7 @@ export function Morph<K extends string>({
       ref={mergedRef}
       data-slot="morph"
       data-sizing={sizing}
-      data-effect={characters ? "characters" : "swap"}
+      data-effect={resolvedEffect}
       className={cn(
         "relative inline-grid place-items-center",
         current && "place-content-center transition-[width] duration-(--duration-base) ease-out",

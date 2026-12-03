@@ -1,6 +1,7 @@
 import type { Autocomplete } from "@base-ui/react/autocomplete";
 import type { Tabs as BaseTabs } from "@base-ui/react/tabs";
 import type { ComponentProps, ReactNode } from "react";
+import type { MorphEffect } from "@/registry/ui/morph/morph";
 
 export interface CommandPanelInputProps
   extends Omit<
@@ -79,10 +80,11 @@ export interface CommandItem {
   labels?: { checked?: ReactNode; pending?: ReactNode; success?: ReactNode; error?: ReactNode };
   /**
    * How the row's label animates between states. `"characters"` morphs the letters two
-   * text labels share into place; `"swap"` replaces the whole label. JSX always swaps.
+   * text labels share into place, `"blur"` also lifts changed letters in and out of focus,
+   * and `"swap"` replaces the whole label. JSX always swaps.
    * @default "swap"
    */
-  labelEffect?: "swap" | "characters";
+  labelEffect?: MorphEffect;
   /** Glyphs for the row's other states. Pending and error default to the loader and the
       warning triangle. */
   icons?: { checked?: ReactNode; pending?: ReactNode; success?: ReactNode; error?: ReactNode };

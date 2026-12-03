@@ -64,8 +64,8 @@ export interface DeleteButtonProps
   sizing?: "widest" | "current";
   /**
    * How the label animates when the button arms and disarms. `"characters"` morphs the
-   * letters the two labels share into place; `"swap"` replaces the whole label. A JSX
-   * label always swaps.
+   * letters the two labels share into place, and `"blur"` also lifts changed letters in
+   * and out of focus; `"swap"` replaces the whole label. A JSX label always swaps.
    * @default "swap"
    */
   labelEffect?: MorphEffect;

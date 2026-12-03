@@ -159,7 +159,7 @@ SOFTWARE.
 
 ## Torph
 
-[Website](https://torph.lochie.me) · [Repository](https://github.com/lochie/torph) · [Upstream license](https://github.com/lochie/torph/blob/862ffcb38cfd5d43930afdbaa17f1fba83566e76/LICENSE)
+[Website](https://torph.lochie.me) · [Repository](https://github.com/lochie/torph) · [Upstream license](https://github.com/lochie/torph/blob/torph%400.2.0/LICENSE)
 
 The text morph behind [Morph](registry/ui/morph/morph.tsx)'s `effect="characters"`.
 

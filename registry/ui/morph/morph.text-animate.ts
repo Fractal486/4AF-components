@@ -1,7 +1,7 @@
 /** Easing, springs, FLIP measurement, DOM reconciliation, ligature detection, and the enter/exit/persist animations. */
 import { ATTR_EXITING, ATTR_ID, ATTR_ITEM, ATTR_KIND, ATTR_SLOT, ATTR_SR, ATTR_TEXT, BASE_DEFAULTS, type Segment } from "./morph.text-shared";
+import type { MotionContext, RunContext } from "./morph.text-diff";
 
-// ---- utils/easing.ts ----
 /**
  * Evaluating a CSS easing in JS, so an interrupted animation can be asked how
  * fast it was travelling at the moment it was replaced. Only the forms the
@@ -131,7 +131,6 @@ export function slopeAt(easing: EasingFn, t: number): number {
   return (easing(a + H) - easing(a)) / H;
 }
 
-// ---- utils/spring.ts ----
 export interface SpringParams {
   stiffness?: number;
   damping?: number;
@@ -250,7 +249,6 @@ export function spring(params?: SpringParams): SpringResult {
   return result;
 }
 
-// ---- utils/animate.ts ----
 // A share of the morph, never a fixed length — a cap here leaves a character opaque
 // and motionless for the rest of a long duration.
 export function fadeDuration(duration: number, fraction: number): number {
@@ -308,13 +306,29 @@ export function readAnimationState(element: HTMLElement): AnimationState {
 
 let running: Map<Element, Animation[]> | null = null;
 
+/** Where an element was on screen, mid-animation, when an update began. */
+export type Where = {
+  transform: string;
+  transformOrigin: string;
+  opacity: string;
+};
+
+// What's on screen is the sum of every animation; with one added on top, it isn't one pose to start from.
+const stacked = (list: Animation[]) =>
+  list.some((animation) => {
+    const effect = animation.effect as KeyframeEffect | null;
+    return !!effect?.composite && effect.composite !== "replace";
+  });
+
 /**
  * Every animation under the root, read once in an update's read phase. Asked per
  * element instead, getAnimations() recalculates style each time an animate() or
- * cancel() has dirtied it — once per item, on every update.
+ * cancel() has dirtied it — once per item, on every update. Returns where each
+ * animating element was, read here so nothing after a write has to.
  */
 export function snapshotAnimations(root: HTMLElement) {
   running = new Map();
+  const where = new Map<Element, Where>();
   for (const animation of root.getAnimations({ subtree: true })) {
     const target = (animation.effect as KeyframeEffect | null)?.target;
     if (!target) continue;
@@ -322,6 +336,66 @@ export function snapshotAnimations(root: HTMLElement) {
     if (list) list.push(animation);
     else running.set(target, [animation]);
   }
+  for (const [target, list] of running) {
+    if (stacked(list)) continue;
+    const style = getComputedStyle(target);
+    where.set(target, {
+      transform: style.transform,
+      transformOrigin: style.transformOrigin,
+      opacity: style.opacity,
+    });
+  }
+  return where;
+}
+
+/**
+ * `element.animate`, from wherever an interrupted update left it: its running motion is
+ * cancelled, and the first keyframe's transform and opacity become those on screen. An
+ * additive animation stacks on what's there already, so it's left as asked.
+ */
+export function animateFrom(
+  where: Map<Element, Where>,
+  element: HTMLElement,
+  keyframes: Keyframe[] | PropertyIndexedKeyframes,
+  options: KeyframeAnimationOptions = {},
+  // How far the element's layout moved since then: where it was is that much further off now.
+  shift?: { x: number; y: number },
+): Animation {
+  const at = where.get(element);
+  const additive = options.composite && options.composite !== "replace";
+  // Lists per property (`{ opacity: [0, 1] }`) have no one first keyframe to rewrite.
+  const indexed =
+    !Array.isArray(keyframes) && Object.values(keyframes).some(Array.isArray);
+  if (!at || additive || indexed) return element.animate(keyframes, options);
+  const list = (
+    Array.isArray(keyframes) ? keyframes : [keyframes as Keyframe]
+  ).map((frame) => ({ ...frame }));
+  const touches = new Set(list.flatMap((frame) => Object.keys(frame)));
+  for (const timing of ["offset", "easing", "composite"])
+    touches.delete(timing);
+  // Only what this motion takes over: a slide under a colour change carries on. And script
+  // animations only, since a cancelled CSS animation stays cancelled and a style's own loop would die.
+  for (const running of animationsOf(element)) {
+    if ("animationName" in running || "transitionProperty" in running) continue;
+    const effect = running.effect as KeyframeEffect | null;
+    const its = effect?.getKeyframes().flatMap((frame) => Object.keys(frame));
+    if (its?.some((key) => touches.has(key))) running.cancel();
+  }
+  // A lone keyframe, or one that starts later, is where it goes: where it was comes first.
+  const first = list[0]!;
+  const lone = list.length === 1 && first.offset !== 0;
+  if (lone || (first.offset ?? 0) > 0) list.unshift({ offset: 0 });
+  const from = list[0]!;
+  if (list.some((frame) => "transform" in frame)) {
+    const moved = shift && (shift.x || shift.y);
+    const was = at.transform === "none" ? "" : at.transform;
+    from.transform = moved
+      ? `translate(${shift.x}px, ${shift.y}px) ${was}`.trim()
+      : at.transform;
+    from.transformOrigin = at.transformOrigin;
+  }
+  if (list.some((frame) => "opacity" in frame)) from.opacity = at.opacity;
+  return element.animate(list, options);
 }
 
 /** An animation started mid-update stands in for one the snapshot already holds, so it is cancelled with the rest. */
@@ -694,9 +768,8 @@ export function holdContainerSize(
   });
 }
 
-// ---- utils/flip.ts ----
 export type Measures = {
-  [key: string]: { x: number; y: number };
+  [key: string]: { x: number; y: number; width: number };
 };
 
 /** The root's layout axes on screen: x lands at (a, b), y at (c, d), per layout pixel. */
@@ -740,26 +813,37 @@ export function placer(frame?: Frame): ((rect: DOMRect) => Placed) | null {
 }
 
 export function measure(element: HTMLElement, frame?: Frame): Measures {
-  const children = Array.from(element.children) as HTMLElement[];
+  const children = (Array.from(element.children) as HTMLElement[]).filter(
+    (child) =>
+      !child.hasAttribute(ATTR_EXITING) &&
+      !child.hasAttribute(ATTR_SR) &&
+      !child.hasAttribute(ATTR_TEXT) &&
+      child.tagName !== "BR",
+  );
+  return measureBoxes(element, children, frame);
+}
+
+/** As `measure`, for boxes of its own choosing — ones it would skip, too. */
+export function measureBoxes(
+  root: HTMLElement,
+  boxes: HTMLElement[],
+  frame?: Frame,
+): Measures {
   const measures: Measures = {};
   // No layout to read a transform from (display: none, happy-dom) reads as on screen.
   const place = placer(frame) ?? placer()!;
-  const root = place(element.getBoundingClientRect());
-
-  children.forEach((child, index) => {
-    if (child.hasAttribute(ATTR_EXITING)) return;
-    if (child.hasAttribute(ATTR_SR) || child.hasAttribute(ATTR_TEXT)) return;
-    if (child.tagName === "BR") return;
-    const key = child.getAttribute(ATTR_ID) || `child-${index}`;
-    const at = place(child.getBoundingClientRect());
-    const { tx, ty } = parseTranslate(child);
+  const origin = place(root.getBoundingClientRect());
+  boxes.forEach((box, index) => {
+    const key = box.getAttribute(ATTR_ID) || `child-${index}`;
+    const at = place(box.getBoundingClientRect());
+    const { tx, ty } = parseTranslate(box);
     measures[key] = {
       // Subtracting the transform keeps this subpixel, where offsets would round.
-      x: at.x - root.x - tx,
-      y: at.y - root.y - ty,
+      x: at.x - origin.x - tx,
+      y: at.y - origin.y - ty,
+      width: at.w,
     };
   });
-
   return measures;
 }
 
@@ -825,7 +909,6 @@ export function resolveExitingAnchors(
   return anchors;
 }
 
-// ---- utils/dom.ts ----
 /**
  * Where a `left`/`top` write puts the box. Not `getBoundingClientRect`, which is the
  * visual box: a rotated or scaled ancestor inflates it, and the inflated numbers are
@@ -923,10 +1006,15 @@ export function readDetached(
 }
 
 /** Takes the exits out of the flow, pinned where `readDetached` found them. */
-export function placeDetached(elements: HTMLElement[], snapshots: Detached) {
+export function placeDetached(
+  elements: HTMLElement[],
+  snapshots: Detached,
+  // A lingering box's exit is already running; cancelling it would cut it short.
+  cancel = true,
+) {
   // Only once every exit is read: a cancel dirties style, and the next read would recompute it.
-  for (const child of snapshots.keys()) {
-    cancelAll(child);
+  if (cancel) {
+    for (const child of snapshots.keys()) cancelAll(child);
   }
 
   // BRs can't be animated, so they leave the flow before reconciliation.
@@ -963,6 +1051,7 @@ function withoutTranslation(transform: string): string {
 export function splitWordSpans(
   element: HTMLElement,
   splits: Map<string, Segment[]>,
+  isSlot: (kind: string) => boolean,
 ) {
   if (splits.size === 0) return;
 
@@ -979,7 +1068,7 @@ export function splitWordSpans(
 
     for (const seg of charSegs) {
       const span = createItem("span", seg.id);
-      syncSlot(span, seg);
+      syncSlot(span, seg, isSlot);
       child.before(span);
     }
     child.remove();
@@ -987,13 +1076,20 @@ export function splitWordSpans(
 }
 
 /**
- * Gives a numeric character the nested box its slide needs, and takes it away when
+ * Gives a slotted kind the nested box its own motion needs, and takes it away when
  * it stops being one — both directions have to work on a reused element. The kind
  * goes on the element because an exit outlives the segment that described it.
  */
-function syncSlot(element: HTMLElement, segment: Segment) {
-  if (!segment.kind) {
-    element.removeAttribute(ATTR_KIND);
+function syncSlot(
+  element: HTMLElement,
+  segment: Segment,
+  isSlot: (kind: string) => boolean,
+) {
+  if (segment.kind) element.setAttribute(ATTR_KIND, segment.kind);
+  else element.removeAttribute(ATTR_KIND);
+
+  // Plain text is the kind "text", which a plugin can mask too.
+  if (!isSlot(segment.kind ?? "text")) {
     element.removeAttribute(ATTR_SLOT);
     // Also discards the inner span, if this element had one.
     if (element.firstElementChild || element.textContent !== segment.string)
@@ -1001,7 +1097,6 @@ function syncSlot(element: HTMLElement, segment: Segment) {
     return;
   }
 
-  element.setAttribute(ATTR_KIND, segment.kind);
   element.setAttribute(ATTR_SLOT, "");
 
   let inner = element.firstElementChild as HTMLElement | null;
@@ -1026,6 +1121,7 @@ export function reconcileChildren(
   oldChildren: HTMLElement[],
   newIds: Set<string>,
   segments: Segment[],
+  isSlot: (kind: string) => boolean,
 ) {
   const reusable = new Map<string, HTMLElement>();
   oldChildren.forEach((child) => {
@@ -1075,17 +1171,16 @@ export function reconcileChildren(
     if (existing && existing.tagName !== "BR") {
       // A group replacement leaves a shared origin behind; the next morph would use it.
       existing.style.transformOrigin = "";
-      syncSlot(existing, segment);
+      syncSlot(existing, segment, isSlot);
       place(existing);
     } else {
       const span = createItem("span", segment.id);
-      syncSlot(span, segment);
+      syncSlot(span, segment, isSlot);
       place(span);
     }
   });
 }
 
-// ---- text-morph/utils/ligature.ts ----
 let canvas: HTMLCanvasElement | undefined;
 // Whether the font draws a pair as one glyph, per font string.
 const pairs = new Map<string, Map<string, boolean>>();
@@ -1428,324 +1523,26 @@ export function joinRuns(
   return { segments: out, parts };
 }
 
-// ---- text-morph/utils/animate.ts ----
-export function animateExit(
-  child: HTMLElement,
-  options: {
-    dx: number;
-    dy: number;
-    duration: number;
-    ease: string;
-    scale: boolean;
-  },
-) {
-  const { dx, dy, duration, ease, scale } = options;
+// The mask every slot draws: how far its glyphs reach, so the stylesheet can grow the clip to fit.
 
-  child.animate(
-    {
-      transform: scale
-        ? `translate(${dx}px, ${dy}px) scale(0.95)`
-        : `translate(${dx}px, ${dy}px)`,
-      offset: 1,
-    },
-    {
-      duration,
-      easing: ease,
-      fill: "both",
-    },
-  );
-
-  const fadeAnimation = child.animate(
-    {
-      opacity: 0,
-      offset: 1,
-    },
-    {
-      duration: fadeDuration(duration, 0.25),
-      easing: "linear",
-      fill: "both",
-    },
-  );
-
-  fadeAnimation.onfinish = () => child.remove();
-}
-
-export function animateEnterOrPersist(
-  child: HTMLElement,
-  options: {
-    deltaX: number;
-    deltaY: number;
-    isNew: boolean;
-    previous?: AnimationState;
-    duration: number;
-    ease: string;
-  },
-) {
-  const { deltaX, deltaY, isNew, duration, ease } = options;
-
-  const prev = cancelAnimations(child, options.previous);
-
-  const startX = deltaX + prev.tx;
-  const startY = deltaY + prev.ty;
-  const startOpacity = isNew && prev.opacity >= 1 ? 0 : prev.opacity;
-
-  if (!isNew && startX === 0 && startY === 0 && startOpacity === 1) return;
-
-  child.animate(
-    [
-      {
-        transform: `translate(${startX}px, ${startY}px) scale(${isNew ? 0.95 : 1})`,
-      },
-      { transform: "none" },
-    ],
-    {
-      duration,
-      easing: ease,
-      fill: ARRIVE,
-    },
-  );
-
-  if (startOpacity < 1) {
-    child.animate([{ opacity: startOpacity }, { opacity: 1 }], {
-      duration: fadeDuration(duration, isNew ? 0.5 : 0.25),
-      delay: isNew ? fadeDuration(duration, 0.25) : 0,
-      easing: "linear",
-      fill: ARRIVE,
-    });
-  }
-}
-
-// ---- text-morph/utils/replace-animate.ts ----
-// Where characters moving becomes one thing swapped for another. Past this, nothing
-// that survived is near enough to animate from, and the run smears.
-export const GROUP_MIN = 6;
-
-// Deeper than a character's 0.95, so the run reads as receding, not as a glyph settling.
-const GROUP_SCALE = 0.8;
-
-const GROUP_EXIT_FADE = 0.45;
-const GROUP_ENTER_FADE = 0.35;
-
-/** A run's centre, restated per member — `transform-origin` is relative to each box. */
-function originsFor(elements: HTMLElement[]): string[] {
-  const rects = elements.map((element) => element.getBoundingClientRect());
-  const left = Math.min(...rects.map((r) => r.left));
-  const right = Math.max(...rects.map((r) => r.right));
-  const top = Math.min(...rects.map((r) => r.top));
-  const bottom = Math.max(...rects.map((r) => r.bottom));
-  const centreX = (left + right) / 2;
-  const centreY = (top + bottom) / 2;
-
-  return rects.map((r) => `${centreX - r.left}px ${centreY - r.top}px`);
-}
-
-/** Collapses a wholly-replaced run towards its own centre and fades it out. */
-export function animateGroupExit(
-  elements: HTMLElement[],
-  options: { duration: number; ease: string },
-) {
-  const { duration, ease } = options;
-  const origins = originsFor(elements);
-
-  elements.forEach((element, i) => {
-    cancelAll(element);
-    element.style.transformOrigin = origins[i]!;
-
-    element.animate(
-      { transform: `scale(${GROUP_SCALE})`, offset: 1 },
-      { duration, easing: ease, fill: "both" },
-    );
-
-    const fade = element.animate(
-      { opacity: 0, offset: 1 },
-      { duration: duration * GROUP_EXIT_FADE, easing: "linear", fill: "both" },
-    );
-    fade.onfinish = () => element.remove();
-  });
-}
-
-/** The same gesture in reverse, for the run arriving in its place. */
-export function animateGroupEnter(
-  elements: HTMLElement[],
-  options: { duration: number; ease: string },
-  previous?: Map<HTMLElement, AnimationState>,
-) {
-  const { duration, ease } = options;
-  const origins = originsFor(elements);
-
-  elements.forEach((element, i) => {
-    const prev = cancelAnimations(element, previous?.get(element));
-    element.style.transformOrigin = origins[i]!;
-
-    element.animate(
-      { transform: `scale(${GROUP_SCALE})`, offset: 0 },
-      { duration, easing: ease, fill: ARRIVE },
-    );
-
-    const startOpacity = prev.opacity >= 1 ? 0 : prev.opacity;
-    element.animate([{ opacity: startOpacity }, { opacity: 1 }], {
-      duration: duration * GROUP_ENTER_FADE,
-      easing: "linear",
-      fill: ARRIVE,
-    });
-  });
-}
-
-/**
- * Maximal stretches of `members` adjacent in `all`. A run broken by a survivor is no
- * replacement — that survivor is right there to move relative to.
- */
-export function replacedRuns(
-  all: HTMLElement[],
-  members: Set<HTMLElement>,
-): HTMLElement[][] {
-  const runs: HTMLElement[][] = [];
-  let run: HTMLElement[] = [];
-
-  const flush = () => {
-    if (run.length >= GROUP_MIN) runs.push(run);
-    run = [];
-  };
-
-  for (const element of all) {
-    if (members.has(element)) run.push(element);
-    else flush();
-  }
-  flush();
-
-  return runs;
-}
-
-// ---- text-morph/utils/number-animate.ts ----
-// Shares of the morph, not fixed lengths. The outgoing share is larger because a
-// digit that has already left is a hole in the number.
-const NUMBER_EXIT_FADE = 0.45;
-const NUMBER_ENTER_FADE = 0.25;
-
-/**
- * The slot takes the FLIP correction, the character inside it takes the slide and
- * fade. Keeping the slide off the slot is what lets a digit cross a whole line box
- * without the next morph measuring it as moved.
- */
-export function animateNumberExit(
-  slot: HTMLElement,
-  options: {
-    dx: number;
-    dy: number;
-    slideDistance: number;
-    duration: number;
-    ease: string;
-  },
-) {
-  const { dx, dy, slideDistance, duration, ease } = options;
-  const mover = moverOf(slot);
-
-  slot.animate(
-    { transform: `translate(${dx}px, ${dy}px)`, offset: 1 },
-    { duration, easing: ease, fill: "both" },
-  );
-
-  mover.animate(
-    { transform: `translate(0px, ${slideDistance}px)`, offset: 1 },
-    { duration, easing: ease, fill: "both" },
-  );
-
-  const fadeAnimation = mover.animate(
-    { opacity: 0, offset: 1 },
-    { duration: duration * NUMBER_EXIT_FADE, easing: "linear", fill: "both" },
-  );
-
-  // The slot goes, not just its contents.
-  fadeAnimation.onfinish = () => slot.remove();
-}
-
-export function animateNumberEnter(
-  slot: HTMLElement,
-  options: {
-    deltaX: number;
-    deltaY: number;
-    slideDistance: number;
-    kind: "digit" | "symbol";
-    previous?: AnimationState;
-    moverPrevious?: AnimationState;
-    duration: number;
-    ease: string;
-  },
-) {
-  const { deltaX, deltaY, slideDistance, kind, duration, ease } = options;
-
-  animateNumberPersist(slot, {
-    deltaX,
-    deltaY,
-    duration,
-    ease,
-    previous: options.previous,
-  });
-
-  const mover = moverOf(slot);
-  const prev = cancelAnimations(mover, options.moverPrevious);
-
-  // Digits arrive from above, separators from below, so each reads as its own event.
-  const from = kind === "digit" ? -slideDistance : slideDistance;
-
-  mover.animate(
-    { transform: `translate(0px, ${prev.ty + from}px)`, offset: 0 },
-    { duration, easing: ease, fill: ARRIVE },
-  );
-
-  const startOpacity = prev.opacity >= 1 ? 0 : prev.opacity;
-  if (startOpacity < 1) {
-    mover.animate([{ opacity: startOpacity }, { opacity: 1 }], {
-      duration: duration * NUMBER_ENTER_FADE,
-      easing: "linear",
-      fill: ARRIVE,
-    });
-  }
-}
-
-export function animateNumberPersist(
-  slot: HTMLElement,
-  options: {
-    deltaX: number;
-    deltaY: number;
-    previous?: AnimationState;
-    duration: number;
-    ease: string;
-  },
-) {
-  const { deltaX, deltaY, duration, ease } = options;
-
-  const { tx, ty } = options.previous ?? readAnimationState(slot);
-  cancelAll(slot);
-
-  const startX = deltaX + tx;
-  const startY = deltaY + ty;
-
-  if (startX === 0 && startY === 0) return;
-
-  slot.animate(
-    { transform: `translate(${startX}px, ${startY}px)`, offset: 0 },
-    { duration, easing: ease, fill: ARRIVE },
-  );
-}
-
-// Every character a slot can hold that reaches far: digits, separators, common affixes.
-const INK = "0123456789$€£¥%,.";
+/** What a slot holds unless its kind says otherwise: digits, separators, common affixes. */
+export const DIGIT_INK = "0123456789$€£¥%,.";
 let inkCanvas: HTMLCanvasElement | undefined;
 
 type Ink = { ascent: number; descent: number; top: number; bottom: number };
 const inks = new Map<string, Ink>();
 let watchingFonts = false;
 
-/** The font's content area and its digits' ink, measured once per font. */
-function measureInk(font: string): Ink | null {
-  const cached = inks.get(font);
+/** The font's content area and the ink of `glyphs`, measured once per font. */
+function measureInk(font: string, glyphs: string): Ink | null {
+  const key = `${font}\u0000${glyphs}`;
+  const cached = inks.get(key);
   if (cached) return cached;
   inkCanvas ??= document.createElement("canvas");
   const ruler = inkCanvas.getContext("2d");
   if (!ruler) return null;
   ruler.font = font;
-  const m = ruler.measureText(INK);
+  const m = ruler.measureText(glyphs);
   if (!m.fontBoundingBoxAscent && !m.fontBoundingBoxDescent) return null;
   const ink = {
     ascent: m.fontBoundingBoxAscent,
@@ -1753,7 +1550,7 @@ function measureInk(font: string): Ink | null {
     top: m.actualBoundingBoxAscent,
     bottom: m.actualBoundingBoxDescent,
   };
-  inks.set(font, ink);
+  inks.set(key, ink);
   // A web font landing keeps the font string but changes every metric.
   if (!watchingFonts && document.fonts) {
     watchingFonts = true;
@@ -1793,8 +1590,8 @@ let supportsRound: boolean | undefined;
  * slide can clear it. Mirrors the slot rule in styles.ts; with no measurement it
  * falls back to no overflow, the one case the stylesheet can't be followed.
  */
-export function slotClip(style: CSSStyleDeclaration): SlotClip {
-  const ink = measureInk(fontOf(style));
+export function slotClip(style: CSSStyleDeclaration, glyphs: string): SlotClip {
+  const ink = measureInk(fontOf(style), glyphs);
   const fontSize = parseFloat(style.fontSize);
   if (!ink || !fontSize) return NO_CLIP;
   supportsLh ??= CSS.supports("height: 1lh");
@@ -1823,4 +1620,275 @@ export function slotClip(style: CSSStyleDeclaration): SlotClip {
     top: past(inkTop),
     bottom: past(inkBottom),
   };
+}
+
+export function animateExit(
+  child: HTMLElement,
+  options: {
+    dx: number;
+    dy: number;
+    duration: number;
+    ease: string;
+  },
+) {
+  const { dx, dy, duration, ease } = options;
+
+  const slide = child.animate(
+    {
+      transform: `translate(${dx}px, ${dy}px)`,
+      offset: 1,
+    },
+    {
+      duration,
+      easing: ease,
+      fill: "both",
+    },
+  );
+
+  const fadeAnimation = child.animate(
+    {
+      opacity: 0,
+      offset: 1,
+    },
+    {
+      duration: fadeDuration(duration, 0.25),
+      easing: "linear",
+      fill: "both",
+    },
+  );
+
+  fadeAnimation.onfinish = () => child.remove();
+  return [slide, fadeAnimation];
+}
+
+export function animateEnterOrPersist(
+  child: HTMLElement,
+  options: {
+    deltaX: number;
+    deltaY: number;
+    isNew: boolean;
+    previous?: AnimationState;
+    duration: number;
+    ease: string;
+  },
+) {
+  const { deltaX, deltaY, isNew, duration, ease } = options;
+
+  const prev = cancelAnimations(child, options.previous);
+
+  const startX = deltaX + prev.tx;
+  const startY = deltaY + prev.ty;
+  const startOpacity = isNew && prev.opacity >= 1 ? 0 : prev.opacity;
+
+  if (!isNew && startX === 0 && startY === 0 && startOpacity === 1) return [];
+
+  const motion = [
+    child.animate(
+      [
+        {
+          transform: `translate(${startX}px, ${startY}px)`,
+        },
+        { transform: "none" },
+      ],
+      {
+        duration,
+        easing: ease,
+        fill: ARRIVE,
+      },
+    ),
+  ];
+
+  if (startOpacity < 1) {
+    motion.push(
+      child.animate([{ opacity: startOpacity }, { opacity: 1 }], {
+        duration: fadeDuration(duration, isNew ? 0.5 : 0.25),
+        delay: isNew ? fadeDuration(duration, 0.25) : 0,
+        easing: "linear",
+        fill: ARRIVE,
+      }),
+    );
+  }
+  return motion;
+}
+
+// Where characters moving becomes one thing swapped for another. Past this, nothing
+// that survived is near enough to animate from, and the run smears.
+export const GROUP_MIN = 6;
+
+// Deeper than a character's 0.95, so the run reads as receding, not as a glyph settling.
+const GROUP_SCALE = 0.8;
+
+const GROUP_EXIT_FADE = 0.45;
+const GROUP_ENTER_FADE = 0.35;
+
+/** A run's centre, restated per member — `transform-origin` is relative to each box. */
+function originsFor(rects: DOMRect[]): string[] {
+  const left = Math.min(...rects.map((r) => r.left));
+  const right = Math.max(...rects.map((r) => r.right));
+  const top = Math.min(...rects.map((r) => r.top));
+  const bottom = Math.max(...rects.map((r) => r.bottom));
+  const centreX = (left + right) / 2;
+  const centreY = (top + bottom) / 2;
+
+  return rects.map((r) => `${centreX - r.left}px ${centreY - r.top}px`);
+}
+
+/** Collapses a wholly-replaced run towards its own centre and fades it out. */
+export function animateGroupExit(
+  elements: HTMLElement[],
+  { rects, duration, ease }: RunContext<unknown>,
+) {
+  const origins = originsFor(rects);
+
+  elements.forEach((element, i) => {
+    cancelAll(element);
+    element.style.transformOrigin = origins[i]!;
+
+    element.animate(
+      { transform: `scale(${GROUP_SCALE})`, offset: 1 },
+      { duration, easing: ease, fill: "both" },
+    );
+
+    const fade = element.animate(
+      { opacity: 0, offset: 1 },
+      { duration: duration * GROUP_EXIT_FADE, easing: "linear", fill: "both" },
+    );
+    fade.onfinish = () => element.remove();
+  });
+}
+
+/** The same gesture in reverse, for the run arriving in its place. */
+export function animateGroupEnter(
+  elements: HTMLElement[],
+  { rects, from, duration, ease }: RunContext<unknown>,
+) {
+  const origins = originsFor(rects);
+
+  elements.forEach((element, i) => {
+    const prev = cancelAnimations(element, from[i]);
+    element.style.transformOrigin = origins[i]!;
+
+    element.animate(
+      { transform: `scale(${GROUP_SCALE})`, offset: 0 },
+      { duration, easing: ease, fill: ARRIVE },
+    );
+
+    const startOpacity = prev.opacity >= 1 ? 0 : prev.opacity;
+    element.animate([{ opacity: startOpacity }, { opacity: 1 }], {
+      duration: duration * GROUP_ENTER_FADE,
+      easing: "linear",
+      fill: ARRIVE,
+    });
+  });
+}
+
+/**
+ * Maximal stretches of `members` adjacent in `all`. A run broken by a survivor is no
+ * replacement — that survivor is right there to move relative to.
+ */
+export function replacedRuns(
+  all: HTMLElement[],
+  members: Set<HTMLElement>,
+): HTMLElement[][] {
+  const runs: HTMLElement[][] = [];
+  let run: HTMLElement[] = [];
+
+  const flush = () => {
+    if (run.length > 0) runs.push(run);
+    run = [];
+  };
+
+  for (const element of all) {
+    if (members.has(element)) run.push(element);
+    else flush();
+  }
+  flush();
+
+  return runs;
+}
+
+// Shares of the morph, not fixed lengths. The outgoing share is larger because a
+// digit that has already left is a hole in the number.
+const NUMBER_EXIT_FADE = 0.45;
+const NUMBER_ENTER_FADE = 0.25;
+
+// A digit has to clear the whole mask, which can outgrow a tight line.
+const slide = ({ line }: MotionContext<unknown>) => line.clear;
+
+/**
+ * The slot takes the FLIP correction, the character inside it takes the slide and
+ * fade. Keeping the slide off the slot is what lets a digit cross a whole line box
+ * without the next morph measuring it as moved.
+ */
+export function animateNumberExit(
+  slot: HTMLElement,
+  ctx: MotionContext<unknown>,
+) {
+  const { delta, mover, duration, ease } = ctx;
+
+  slot.animate(
+    { transform: `translate(${delta.x}px, ${delta.y}px)`, offset: 1 },
+    { duration, easing: ease, fill: "both" },
+  );
+
+  mover.animate(
+    { transform: `translate(0px, ${slide(ctx)}px)`, offset: 1 },
+    { duration, easing: ease, fill: "both" },
+  );
+
+  const fadeAnimation = mover.animate(
+    { opacity: 0, offset: 1 },
+    { duration: duration * NUMBER_EXIT_FADE, easing: "linear", fill: "both" },
+  );
+
+  // The slot goes, not just its contents.
+  fadeAnimation.onfinish = () => slot.remove();
+}
+
+export function animateNumberEnter(
+  slot: HTMLElement,
+  ctx: MotionContext<unknown>,
+) {
+  const { mover, kind, duration, ease } = ctx;
+
+  animateNumberPersist(slot, ctx);
+
+  const prev = cancelAnimations(mover, ctx.moverFrom);
+
+  // Digits arrive from above, separators from below, so each reads as its own event.
+  const from = kind === "digit" ? -slide(ctx) : slide(ctx);
+
+  mover.animate(
+    { transform: `translate(0px, ${prev.ty + from}px)`, offset: 0 },
+    { duration, easing: ease, fill: ARRIVE },
+  );
+
+  const startOpacity = prev.opacity >= 1 ? 0 : prev.opacity;
+  if (startOpacity < 1) {
+    mover.animate([{ opacity: startOpacity }, { opacity: 1 }], {
+      duration: duration * NUMBER_ENTER_FADE,
+      easing: "linear",
+      fill: ARRIVE,
+    });
+  }
+}
+
+export function animateNumberPersist(
+  slot: HTMLElement,
+  ctx: MotionContext<unknown>,
+) {
+  const { delta, duration, ease } = ctx;
+
+  const { tx, ty } = ctx.from ?? readAnimationState(slot);
+  cancelAll(slot);
+
+  const startX = delta.x + tx;
+  const startY = delta.y + ty;
+
+  if (startX === 0 && startY === 0) return;
+
+  slot.animate(
+    { transform: `translate(${startX}px, ${startY}px)`, offset: 0 },
+    { duration, easing: ease, fill: ARRIVE },
+  );
 }

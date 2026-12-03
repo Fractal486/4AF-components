@@ -45,7 +45,8 @@ export interface ActionButtonProps
   sizing?: "widest" | "current";
   /**
    * How the label animates between states. `"characters"` morphs the letters two text
-   * labels share into place; `"swap"` replaces the whole label. A JSX label always swaps.
+   * labels share into place, and `"blur"` also lifts changed letters in and out of focus;
+   * `"swap"` replaces the whole label. A JSX label always swaps.
    * @default "characters"
    */
   labelEffect?: MorphEffect;

@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { createRef } from "react";
+import { createRef, type ReactNode } from "react";
 import { afterEach, vi } from "vitest";
 import { Morph } from "./morph";
 
@@ -239,6 +239,19 @@ describe("Morph", () => {
       expect(box).toHaveTextContent("Step 2");
       await act(async () => rerender(<Morph activeKey="b" items={items} effect="characters" sizing="fixed" />));
       expect(box.textContent).toBe("");
+    });
+
+    it("blurs letters in and falls back to the swap for JSX", async () => {
+      const items: Record<"idle" | "done", ReactNode> = { idle: "Copy", done: "Copied" };
+      const { container, rerender } = render(<Morph activeKey="idle" items={items} effect="blur" />);
+      const box = container.querySelector('[data-slot="morph"]')!;
+      expect(box).toHaveAttribute("data-effect", "blur");
+      await act(async () => rerender(<Morph activeKey="done" items={items} effect="blur" />));
+      expect(box.querySelector(":scope > :not([aria-hidden])")).toHaveTextContent("Copied");
+
+      const mixed: Record<"idle" | "done", ReactNode> = { idle: "Copy", done: <strong>Copied</strong> };
+      rerender(<Morph activeKey="idle" items={mixed} effect="blur" />);
+      expect(box).toHaveAttribute("data-effect", "swap");
     });
 
     it("falls back to the whole-item swap when any item is JSX", () => {

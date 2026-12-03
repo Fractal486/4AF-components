@@ -92,8 +92,9 @@ export interface BadgeProps
   contentKey?: string | number;
   /**
    * How a text label animates when it changes. `"characters"` morphs the letters the old
-   * and new text share into place; `"swap"` rolls the whole label. JSX labels always swap,
-   * and an unchanged string does not re-animate under `"characters"`, even with a new
+   * and new text share into place, and `"blur"` also lifts changed letters in and out of
+   * focus; `"swap"` rolls the whole label. JSX labels always swap, and an unchanged string
+   * does not re-animate under either text effect, even with a new
    * `contentKey`.
    * @default "swap"
    */

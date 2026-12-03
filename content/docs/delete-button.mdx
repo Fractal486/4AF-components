@@ -16,7 +16,7 @@ description: A destructive action button with deliberate confirmation feedback.
 | `icon` | `Trash2` | Resting glyph; accepts a React node. |
 | `confirmIcon` | `Check` | Glyph while armed; accepts a React node. |
 | `announce` | `"Press again to confirm"` | Screen-reader announcement when the button arms. |
-| `labelEffect` | `"swap"` | How the label animates when the button arms and disarms. `"characters"` morphs shared letters between text labels; JSX labels always swap. The glyph swaps either way. |
+| `labelEffect` | `"swap"` | How the label animates when the button arms and disarms. `"characters"` morphs shared letters between text labels, and `"blur"` does the same while changed letters rise into focus; JSX labels always swap. The glyph swaps either way. |
 
 A destructive confirmation button. Pressing the idle button requests arming and starts a
 350ms guard that ignores repeat presses. After the guard, an armed button calls `onDelete`

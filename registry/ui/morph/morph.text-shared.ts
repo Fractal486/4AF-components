@@ -1,29 +1,29 @@
 /** Shared attributes, option defaults, LCS, and the reduced-motion listener. */
 import type { SpringParams } from "./morph.text-animate";
 
-// ---- utils/constants.ts ----
 export const ATTR_ROOT = "torph-root";
 export const ATTR_ITEM = "torph-item";
 export const ATTR_ID = "torph-id";
 export const ATTR_KIND = "torph-kind";
 export const ATTR_SLOT = "torph-slot";
 export const ATTR_EXITING = "torph-exiting";
+export const ATTR_LINGER = "torph-lingering"; // Leaving, but still holding its place in the line.
+export const ATTR_MOVING = "torph-moving"; // On a box while its own motion runs: only then is a slot masked.
 export const ATTR_SR = "torph-sr"; // Not a segment — every walk of root.children skips it.
 export const ATTR_TEXT = "torph-text"; // The value as plain text while nothing is moving.
 export const ATTR_DEBUG = "torph-debug";
+export const ATTR_WILL_CHANGE = "torph-will-change";
 export const EMPTY_ID = "empty";
 export const VAR_INK_TOP = "--torph-ink-top"; // The digits' ink reach from the line's centre, in em; set per font by the engine.
 export const VAR_INK_BOTTOM = "--torph-ink-bottom";
-
-// ---- utils/types.ts ----
-/** Numeric segments slide instead of fading, and digits and symbols slide opposite ways. */
-export type SegmentKind = "digit" | "symbol";
+export const DEBUG_GUARD = Symbol.for("torph.debug"); // A global, not an import: `torph/debug` must cost core nothing.
+export const DEBUG_CHECK = Symbol.for("torph.check");
 
 export type Segment = {
   id: string;
   string: string;
-  /** Absent for ordinary text. */
-  kind?: SegmentKind;
+  /** The plugin-defined kind that picks the segment's hooks; absent for ordinary text. */
+  kind?: string;
 };
 
 export interface BaseMorphOptions {
@@ -46,7 +46,6 @@ export const BASE_DEFAULTS = {
   respectReducedMotion: true,
 } as const;
 
-// ---- utils/lcs.ts ----
 /**
  * Longest common subsequence as paired indices. Walked forwards so ties go to the
  * earliest match — backwards, a repeated word flies across the block.
@@ -99,7 +98,6 @@ export function lcsIndices(a: string[], b: string[]): [number[], number[]] {
   return [ai, bi];
 }
 
-// ---- utils/reduced-motion.ts ----
 export type ReducedMotionState = {
   readonly prefersReducedMotion: boolean;
   destroy: () => void;

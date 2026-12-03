@@ -1,7 +1,6 @@
-/** Splitting text into segments and diffing old against new, numbers by place value. */
-import { BASE_DEFAULTS, type Segment, type SegmentKind, lcsIndices } from "./morph.text-shared";
-
-// ---- text-morph/utils/segment.ts ----
+/** Segmenting and diffing text, and the plugins that say how it moves: the classic set, scale, and blur. */
+import { BASE_DEFAULTS, type Segment, lcsIndices } from "./morph.text-shared";
+import { ARRIVE, type AnimationState, GROUP_MIN, type SpringParams, animateEnterOrPersist, animateExit, animateGroupEnter, animateGroupExit, animateNumberEnter, animateNumberExit, animateNumberPersist } from "./morph.text-animate";
 
 // A collision makes two segments fight over one element and one silently loses its
 // text, so uniqueness has to hold across the whole value, not per line.
@@ -15,13 +14,15 @@ export function createIdAllocator() {
     has(id: string) {
       return used.has(id);
     },
-    take(base: string): string {
-      if (!used.has(base)) {
+    /** `held`: IDs to stay off without claiming them. */
+    take(base: string, held?: ReadonlySet<string>): string {
+      const free = (id: string) => !used.has(id) && !held?.has(id);
+      if (free(base)) {
         used.add(base);
         return base;
       }
       let i = 1;
-      while (used.has(`${base}~${i}`)) i++;
+      while (!free(`${base}~${i}`)) i++;
       const id = `${base}~${i}`;
       used.add(id);
       return id;
@@ -58,19 +59,30 @@ export function groupIntoWords(segments: Segment[]): {
 }
 
 /**
- * Re-cuts every numeric word into per-character segments carrying a kind. A pass over
- * the finished segmentation, not part of it: `Intl.Segmenter` splits "$1,234" on its
- * own terms, and regrouping on whitespace is what keeps this and the diff agreeing.
+ * Hands every word a plugin claims to that plugin to re-cut. A pass over the finished
+ * segmentation, not part of it: `Intl.Segmenter` splits "$1,234" on its own terms,
+ * and regrouping on whitespace is what keeps this and the diff agreeing.
  */
-function expandNumbers(segments: Segment[]): Segment[] {
+function expandClaims(
+  segments: Segment[],
+  plugins: readonly AnyPlugin[],
+  locale: Intl.LocalesArgument,
+  alloc: IdAllocator,
+): Segment[] {
+  if (plugins.length === 0) return segments;
   const out: Segment[] = [];
   let run: Segment[] = [];
 
   const flush = () => {
     if (run.length === 0) return;
     const word = run.map((s) => s.string).join("");
-    if (isNumericWord(word)) out.push(...segmentNumber(word));
-    else out.push(...run);
+    const plugin = claimant(plugins, word, { locale });
+    if (plugin?.segment) {
+      const id = pluginIds(plugin, alloc);
+      out.push(...plugin.segment(word, { locale, id, split: () => [] }));
+    } else {
+      out.push(...run);
+    }
     run = [];
   };
 
@@ -90,10 +102,11 @@ function expandNumbers(segments: Segment[]): Segment[] {
 export function segmentText(
   value: string,
   locale: Intl.LocalesArgument,
-  numbers = true,
+  active: readonly AnyPlugin[] = CLASSIC,
 ): Segment[] {
   const hasNewlines = value.includes("\n");
-  const byWord = value.includes(" ") || hasNewlines;
+  const letters = active.some((plugin) => plugin.letters);
+  const byWord = !letters && (value.includes(" ") || hasNewlines);
   const alloc = createIdAllocator();
 
   if (hasNewlines) {
@@ -111,16 +124,25 @@ export function segmentText(
         offset += 1;
       }
       if (line.length > 0) {
-        allSegments.push(...segmentLine(line, locale, true, offset, alloc));
+        allSegments.push(...segmentLine(line, locale, !letters, offset, alloc));
       }
       offset += line.length;
     });
 
-    return numbers ? expandNumbers(allSegments) : allSegments;
+    return expandClaims(allSegments, active, locale, alloc);
   }
 
   const segments = segmentLine(value, locale, byWord, 0, alloc);
-  return numbers ? expandNumbers(segments) : segments;
+  return expandClaims(segments, active, locale, alloc);
+}
+
+export function graphemes(text: string, locale: Intl.LocalesArgument) {
+  return typeof Intl.Segmenter === "function"
+    ? Array.from(
+        getSegmenter(locale, "grapheme").segment(text),
+        (s) => s.segment,
+      )
+    : Array.from(text);
 }
 
 const segmenters = new Map<string, Intl.Segmenter>();
@@ -221,8 +243,10 @@ function segmentsFallback(
   return segments;
 }
 
-// ---- text-morph/utils/number.ts ----
-export type NumberSegment = Segment & { kind: SegmentKind };
+/** Numeric segments slide instead of fading, and digits and symbols slide opposite ways. */
+export type NumberKind = "digit" | "symbol";
+
+export type NumberSegment = Segment & { kind: NumberKind };
 
 // Numeric and text IDs share a namespace. A NULL prefix cannot occur in a text-derived
 // ID, and the counter only climbs, so neither can collide with the other.
@@ -285,7 +309,7 @@ export function isNumericWord(word: string): boolean {
   return true;
 }
 
-export function classifyKind(char: string): SegmentKind {
+export function classifyKind(char: string): NumberKind {
   return isDigit(char) ? "digit" : "symbol";
 }
 
@@ -317,11 +341,12 @@ export function segmentNumber(
   prevSegments?: NumberSegment[],
   cursorIndex?: number,
   decimalChar = ".",
+  mint: () => string = mintId,
 ): NumberSegment[] {
   const chars = value.split("");
 
   if (!prevSegments || prevSegments.length === 0) {
-    return simpleSegment(chars);
+    return simpleSegment(chars, mint);
   }
 
   const oldChars = prevSegments.map((s) =>
@@ -353,9 +378,9 @@ export function segmentNumber(
         kind,
       });
     } else {
-      let id = mintId();
+      let id = mint();
       while (usedIds.has(id)) {
-        id = mintId();
+        id = mint();
       }
       usedIds.add(id);
       result.push({ id, string: displayChar, kind });
@@ -366,9 +391,9 @@ export function segmentNumber(
 }
 
 /** Fresh segmentation for a number with nothing to carry over from. */
-function simpleSegment(chars: string[]): NumberSegment[] {
+function simpleSegment(chars: string[], mint: () => string): NumberSegment[] {
   return chars.map((char) => ({
-    id: mintId(),
+    id: mint(),
     string: char === " " ? "\u00A0" : char,
     kind: classifyKind(char),
   }));
@@ -611,21 +636,17 @@ function findPivot(
   return end;
 }
 
-// ---- text-morph/utils/diff.ts ----
 export type DiffResult = {
   segments: Segment[];
   splits: Map<string, Segment[]>;
 };
 
 export type DiffOptions = {
-  /** Numeric words morph by place value. Off falls back to character LCS. */
-  numbers?: boolean;
-  /** Caret position, honoured only when the value holds a single number. */
+  /** The plugins that claim and cut words; torph's own set when left out. */
+  plugins?: readonly AnyPlugin[];
+  /** Caret position, honoured only when the value holds a single claimed word. */
   cursorIndex?: number;
 };
-
-// Numbers share too few characters to pair with each other, so they all collapse to one token.
-const NUMBER_TOKEN = "\u0000#";
 
 /**
  * Per-character segments of an old word, cutting up every piece still longer than
@@ -635,12 +656,13 @@ const NUMBER_TOKEN = "\u0000#";
 function splitIntoChars(
   oldGroup: { word: string; segments: Segment[] },
   splits: Map<string, Segment[]>,
+  take: (base: string) => string,
 ): Segment[] {
   return oldGroup.segments.flatMap((seg) => {
     // Cutting a one-character piece mints a new ID for a character that never moved.
     if (seg.string.length <= 1) return [seg];
     const charSegs = seg.string.split("").map((char, i) => ({
-      id: `${seg.id}:${i}`,
+      id: take(`${seg.id}:${i}`),
       string: char,
     }));
     splits.set(seg.id, charSegs);
@@ -648,24 +670,19 @@ function splitIntoChars(
   });
 }
 
-/** Fills in kinds an older, non-numeric segmentation of the same word lacked. */
-function asNumberSegments(segments: Segment[]): NumberSegment[] {
-  return segments.map((seg) => ({
-    ...seg,
-    kind: seg.kind ?? classifyKind(seg.string),
-  }));
-}
-
 /** How a new word gets its segments — the ID pre-pass and the build loop must agree. */
 type WordPlan =
-  | { mode: "fresh" }
+  /** `was`: an old word this one matched, but moved too far from to keep. */
+  | { mode: "fresh"; was?: number }
   | { mode: "reuse"; oi: number }
   | { mode: "morph"; oi: number }
-  | { mode: "number"; oi: number };
+  | { mode: "plugin"; oi: number; plugin: AnyPlugin };
 
-function charSimilarity(a: string, b: string): number {
+const same = (char: string) => char;
+
+function charSimilarity(a: string, b: string, fold = same): number {
   if (a.length === 0 || b.length === 0) return 0;
-  const [matched] = lcsIndices(a.split(""), b.split(""));
+  const [matched] = lcsIndices(a.split("").map(fold), b.split("").map(fold));
   return matched.length / Math.max(a.length, b.length);
 }
 
@@ -682,15 +699,18 @@ function gapIndices(count: number, matched: Set<number>): number[] {
 
 const MIN_SIMILARITY = 0.4;
 
-/** An old word's claim on a new one. A matching numeric skeleton beats shared characters. */
-function pairAffinity(a: string, b: string): number {
-  if (
-    (hasDigit(a) || hasDigit(b)) &&
-    numericSkeleton(a) === numericSkeleton(b)
-  ) {
-    return 1;
+/** An old word's claim on a new one: the first plugin with an opinion, else shared characters. */
+function pairAffinity(
+  plugins: readonly AnyPlugin[],
+  a: string,
+  b: string,
+  fold?: (char: string) => string,
+): number {
+  for (const plugin of plugins) {
+    const affinity = plugin.affinity?.(a, b);
+    if (affinity != null) return affinity;
   }
-  return charSimilarity(a, b);
+  return charSimilarity(a, b, fold);
 }
 
 // The diff runs before the first frame, so past these it degrades rather than blocks.
@@ -707,22 +727,35 @@ export function diffSegments(
   const newHasNewlines = newText.includes("\n");
   const oldWords = groupIntoWords(oldSegments);
 
-  const numbersOn = options.numbers !== false;
-  const isNum = (word: string) => numbersOn && isNumericWord(word);
-  const token = (word: string) => (isNum(word) ? NUMBER_TOKEN : word);
+  const plugins = options.plugins ?? CLASSIC;
+  const claimOf = (word: string) => claimant(plugins, word, { locale });
+  const letters = plugins.some((plugin) => plugin.letters);
+  const fold = plugins.find((plugin) => plugin.fold)?.fold;
+  const maxShift = Math.min(
+    ...plugins.map((plugin) => plugin.maxShift ?? Infinity),
+  );
+  // NULL-prefixed, so a plugin's token can't equal a real word.
+  const token = (word: string) => {
+    const plugin = claimOf(word);
+    return plugin
+      ? `\u0000p${plugin.name}\u0000${plugin.token?.(word) ?? word}`
+      : word;
+  };
 
-  // Text IDs are derived from the text and survive re-segmentation; minted numeric IDs don't.
-  const digitsInvolved =
-    numbersOn && (hasDigit(newText) || oldWords.some((g) => hasDigit(g.word)));
+  // Text IDs are derived from the text and survive re-segmentation; minted plugin IDs don't.
+  const involved =
+    !!fold ||
+    plugins.some(
+      (plugin) =>
+        plugin.claim &&
+        (!plugin.touches ||
+          plugin.touches(newText) ||
+          oldWords.some((g) => plugin.touches!(g.word))),
+    );
 
-  if (
-    oldWords.length <= 1 &&
-    !newHasSpaces &&
-    !newHasNewlines &&
-    !digitsInvolved
-  ) {
+  if (oldWords.length <= 1 && !newHasSpaces && !newHasNewlines && !involved) {
     return {
-      segments: segmentText(newText, locale, numbersOn),
+      segments: segmentText(newText, locale, plugins),
       splits: new Map(),
     };
   }
@@ -746,7 +779,7 @@ export function diffSegments(
 
   if (oldWordStrings.length * newWordStrings.length > MAX_LCS_CELLS) {
     return {
-      segments: segmentText(newText, locale, numbersOn),
+      segments: segmentText(newText, locale, plugins),
       splits: new Map(),
     };
   }
@@ -803,8 +836,13 @@ export function diffSegments(
         if (usedOld.has(oi)) continue;
         // A pairing that crosses a surviving word drags its characters the width of the value.
         if (oldGaps[oi] !== newGaps[ni]) continue;
-        // Numbers and words pair freely; MIN_SIMILARITY keeps a number off a real word.
-        const sim = pairAffinity(oldWordStrings[oi]!, newWordStrings[ni]!);
+        // Claimed and plain words pair freely; MIN_SIMILARITY keeps one off an unrelated word.
+        const sim = pairAffinity(
+          plugins,
+          oldWordStrings[oi]!,
+          newWordStrings[ni]!,
+          fold,
+        );
         if (sim > bestSim) {
           bestSim = sim;
           bestOi = oi;
@@ -819,41 +857,76 @@ export function diffSegments(
   }
 
   // Keyed on what the word is becoming, not on what it was.
+  // Where each word starts, old and new, in characters: how far a kept word would travel.
+  const oldStarts: number[] = [];
+  let at = 0;
+  let inWord = false;
+  for (const seg of oldSegments) {
+    const separator = seg.string === "\u00A0" || seg.string === "\n";
+    if (!separator && !inWord) oldStarts.push(at);
+    inWord = !separator;
+    at += seg.string.length;
+  }
+  at = 0;
+  const newStarts = newWordStrings.map((word, ni) => {
+    at += (newSeparators[ni] ?? (ni > 0 ? [" "] : [])).length;
+    const start = at;
+    at += word.length;
+    return start;
+  });
+
   const plans: WordPlan[] = newWordStrings.map((newWord, ni): WordPlan => {
     const lcsOi = newToOldWord.get(ni);
     const oi = lcsOi ?? morphPairs.get(ni);
     if (oi === undefined) return { mode: "fresh" };
-    if (isNum(newWord)) return { mode: "number", oi };
+    if (Math.abs(newStarts[ni]! - oldStarts[oi]!) > maxShift) {
+      return { mode: "fresh", was: oi };
+    }
+    const plugin = claimOf(newWord);
+    if (plugin) return { mode: "plugin", oi, plugin };
     return lcsOi !== undefined ? { mode: "reuse", oi } : { mode: "morph", oi };
   });
 
   // Meaningless once a value holds several figures.
   const cursorIndex =
-    plans.filter((plan) => plan.mode === "number").length === 1
+    plans.filter((plan) => plan.mode === "plugin").length === 1
       ? options.cursorIndex
       : undefined;
-  const decimalChar = decimalSeparator(locale);
 
   const alloc = createIdAllocator();
 
   // Reserved up front: an ID inherited later would otherwise go to an earlier segment.
   for (const plan of plans) {
-    if (plan.mode === "fresh") continue;
-    const oldGroup = oldWords[plan.oi]!;
-
-    if (plan.mode !== "reuse" && oldGroup.segments.length === 1) {
-      // About to be split into per-character spans
-      const wordSeg = oldGroup.segments[0]!;
-      for (let i = 0; i < oldGroup.word.length; i++) {
-        alloc.reserve(`${wordSeg.id}:${i}`);
+    if (plan.mode === "fresh") {
+      // The old word is leaving, so the new one must not take its boxes.
+      if (plan.was !== undefined) {
+        for (const seg of oldWords[plan.was]!.segments) alloc.reserve(seg.id);
       }
-    } else {
-      for (const seg of oldGroup.segments) alloc.reserve(seg.id);
+      continue;
     }
+    const oldGroup = oldWords[plan.oi]!;
+    // About to be cut into letters, which take their IDs as they're cut.
+    if (plan.mode !== "reuse" && oldGroup.segments.length === 1) continue;
+    for (const seg of oldGroup.segments) alloc.reserve(seg.id);
   }
 
-  const segments: Segment[] = [];
   const splits = new Map<string, Segment[]>();
+  // A word's letters can outlive it, so a word reborn under the same ID would cut letters that already exist.
+  const held = new Set(oldSegments.map((seg) => seg.id));
+  const cuts = new Map<number, Segment[]>();
+  const cut = (oi: number) => {
+    let letters = cuts.get(oi);
+    if (!letters) {
+      letters = splitIntoChars(oldWords[oi]!, splits, (base) =>
+        alloc.take(base, held),
+      );
+      cuts.set(oi, letters);
+    }
+    return letters;
+  };
+  for (const plan of plans) if (plan.mode === "morph") cut(plan.oi);
+
+  const segments: Segment[] = [];
   let charOffset = 0;
 
   // Includes the edges — segmentText keeps leading and trailing whitespace on first render.
@@ -882,25 +955,30 @@ export function diffSegments(
 
     if (plan.mode === "reuse") {
       for (const seg of oldWords[plan.oi]!.segments) segments.push(seg);
-    } else if (plan.mode === "number") {
+    } else if (plan.mode === "plugin") {
       const oldGroup = oldWords[plan.oi]!;
 
       segments.push(
-        ...segmentNumber(
-          newWord,
-          asNumberSegments(splitIntoChars(oldGroup, splits)),
-          cursorIndex === undefined ? undefined : cursorIndex - charOffset,
-          decimalChar,
-        ),
+        ...plan.plugin.segment!(newWord, {
+          locale,
+          previous: oldGroup.segments,
+          split: () => cut(plan.oi),
+          cursor:
+            cursorIndex === undefined ? undefined : cursorIndex - charOffset,
+          id: pluginIds(plan.plugin, alloc),
+        }),
       );
     } else if (plan.mode === "morph") {
       const oldGroup = oldWords[plan.oi]!;
       const oldWord = oldGroup.word;
-      const oldCharSegs = splitIntoChars(oldGroup, splits);
+      const oldCharSegs = cut(plan.oi);
 
       const oldChars = oldWord.split("");
       const newChars = newWord.split("");
-      const [oldCharLcs, newCharLcs] = lcsIndices(oldChars, newChars);
+      const [oldCharLcs, newCharLcs] = lcsIndices(
+        oldChars.map(fold ?? same),
+        newChars.map(fold ?? same),
+      );
 
       const newCharToOldSeg = new Map<number, Segment>();
       for (let k = 0; k < newCharLcs.length; k++) {
@@ -921,10 +999,23 @@ export function diffSegments(
           });
         }
       }
-    } else if (isNum(newWord)) {
-      segments.push(...segmentNumber(newWord));
+    } else if (claimOf(newWord)) {
+      const plugin = claimOf(newWord)!;
+      segments.push(
+        ...plugin.segment!(newWord, {
+          locale,
+          split: () => [],
+          id: pluginIds(plugin, alloc),
+        }),
+      );
     } else {
-      segments.push({ id: alloc.take(newWord), string: newWord });
+      if (letters) {
+        graphemes(newWord, locale).forEach((char, ci) =>
+          segments.push({ id: alloc.take(`${newWord}~${ci}`), string: char }),
+        );
+      } else {
+        segments.push({ id: alloc.take(newWord), string: newWord });
+      }
     }
 
     charOffset += newWord.length;
@@ -933,4 +1024,422 @@ export function diffSegments(
   pushSeparators(trailingSeparators);
 
   return { segments, splits };
+}
+
+export type ClaimContext = { locale: Intl.LocalesArgument };
+
+export type WholeContext = ClaimContext & {
+  /** The value's segments as they were, before this change. */
+  previous: Segment[];
+  /** Pass a base for a derived ID, omit it for a fresh one. */
+  id(base?: string): string;
+};
+
+export type SegmentContext = ClaimContext & {
+  /** The old word this one was paired with, as rendered. Absent for a fresh word. */
+  previous?: Segment[];
+  /** `previous` cut to one segment per character; the engine splits those boxes in the DOM. */
+  split(): Segment[];
+  /** Pass a base for a derived ID, omit it for a fresh one. */
+  id(base?: string): string;
+  /** Caret position within this word, when the value has a single claimed word. */
+  cursor?: number;
+};
+
+export type MotionContext<State> = {
+  /** From the box's `torph-kind`; `"text"` for plain text. */
+  kind: string;
+  /** The inner box for a slot, else the box itself. */
+  mover: HTMLElement;
+  delta: { x: number; y: number };
+  /** Where the box and mover were when this morph interrupted them. */
+  from?: AnimationState;
+  moverFrom?: AnimationState;
+  /** `clear` is how far a slot's inner box travels to leave its mask: the line, and the mask's reach past it. */
+  line: { height: number; clear: number };
+  state: State;
+  duration: number;
+  ease: string;
+  /**
+   * `element.animate`, picking up where an interrupted morph left `element`: what it was
+   * running is cancelled, and it starts from where it was on screen. Animate the box or
+   * mover through it and a hook is smooth under interruption with nothing more to do.
+   */
+  animate(
+    element: HTMLElement,
+    keyframes: Keyframe[] | PropertyIndexedKeyframes,
+    options?: KeyframeAnimationOptions,
+  ): Animation;
+  /** Aborts when a later morph interrupts this one, or the instance is torn down. */
+  signal: AbortSignal;
+  /** This box's place, in reading order, among the boxes on its side: arriving, staying or leaving. */
+  index: number;
+  /** How many boxes arrive and leave in this morph. */
+  arriving: number;
+  leaving: number;
+  /** What this box read before the morph; a staying box can change its text. */
+  was?: string;
+  /** The leaving box this one takes the place of, between the same unchanged neighbours. */
+  replaces?: HTMLElement;
+  /** The arriving box that takes this one's place. */
+  replacedBy?: HTMLElement;
+  /** Set for a decoration when the box moves inside a run, as one shape with the rest of it: `index` and the counts are then the run's. */
+  run?: boolean;
+};
+
+/** What the engine waits on before the morph completes; an exit's box is removed once it settles. */
+export type Motion = Animation[] | Promise<unknown> | void;
+
+export type Hooks<State> = {
+  enter(box: HTMLElement, ctx: MotionContext<State>): Motion;
+  /** Not called for a box that neither moved nor changed its text: its running motion carries on. */
+  persist(box: HTMLElement, ctx: MotionContext<State>): Motion;
+  exit(box: HTMLElement, ctx: MotionContext<State>): Motion;
+};
+
+export type HookSet<State> = Partial<Hooks<State>>;
+
+export type RunContext<State> = {
+  /** Each box's rect on screen, read by the engine: a run's shape is a read, and hooks only write. */
+  rects: DOMRect[];
+  /** Where each box was when this morph interrupted it. */
+  from: (AnimationState | undefined)[];
+  /** `clear` is how far a slot's inner box travels to leave its mask: the line, and the mask's reach past it. */
+  line: { height: number; clear: number };
+  state: State;
+  duration: number;
+  ease: string;
+  /**
+   * `element.animate`, picking up where an interrupted morph left `element`: what it was
+   * running is cancelled, and it starts from where it was on screen. Animate the box or
+   * mover through it and a hook is smooth under interruption with nothing more to do.
+   */
+  animate(
+    element: HTMLElement,
+    keyframes: Keyframe[] | PropertyIndexedKeyframes,
+    options?: KeyframeAnimationOptions,
+  ): Animation;
+  signal: AbortSignal;
+};
+
+export type RunHooks<State> = {
+  /** Every box in `run` is entering, or every one leaving, with no survivor between. Claimed with no hook for `side`, the run goes back to its boxes' own hooks. */
+  claim(run: Segment[], side: "enter" | "exit"): boolean;
+  enter?(boxes: HTMLElement[], ctx: RunContext<State>): Motion;
+  exit?(boxes: HTMLElement[], ctx: RunContext<State>): Motion;
+};
+
+export type KindSpec<State> = HookSet<State> & {
+  /** An outer box for FLIP, masked to its line, and an inner one for the plugin's own motion. */
+  slot?: boolean;
+  /** Glyphs a slot of this kind holds, so its mask reaches far enough for them; by default, figures. */
+  ink?: string;
+};
+
+export type TorphPlugin<State = unknown> = {
+  /** Namespaces the plugin's IDs and tokens; no NULL. */
+  name: string;
+  /** Serialisable options; a wrapper recreates the morph when it changes. */
+  key?: string;
+  /** Letters that fold to the same key match, and keep their box: `(c) => c.toLowerCase()` ignores case. */
+  fold?(char: string): string;
+  /** Values to morph through on the way, each `at` ms from the change; the last should be `to`. */
+  tween?(
+    from: string,
+    to: string,
+    ctx: { duration: number },
+  ): { value: string; at: number }[] | null;
+  /** Cuts the whole value itself, in place of the word-by-word diff. Return null to leave it to the diff. */
+  whole?(value: string, ctx: WholeContext): Segment[] | null;
+  /** Keeps `value` in boxes at rest, rather than plain text, for a plugin that styles or moves them there. */
+  boxes?(value: string): boolean;
+  /** How long leaving text keeps its place in the line, as a multiple of the duration, before it goes. */
+  linger?: number;
+  /** The farthest, in characters, a word moves and stays the same word; further, it leaves and arrives. */
+  maxShift?: number;
+  /** The morph's ease when the author doesn't choose one. */
+  ease?: string | SpringParams;
+  /** Draws plain text a box per letter rather than per word, so every letter moves on its own. */
+  letters?: boolean;
+  /** Whether a value could hold a word this plugin claims. Gates the diff's fast path, and `read` for a plugin that moves only its own kinds. */
+  touches?(value: string): boolean;
+  claim?(word: string, ctx: ClaimContext): boolean;
+  segment?(word: string, ctx: SegmentContext): Segment[];
+  /** LCS identity; words with the same token pair positionally. */
+  token?(word: string): string;
+  /** 0–1, or null to defer to character similarity. Asked of every pair, claimed or not. */
+  affinity?(from: string, to: string): number | null;
+  /** Once per morph, before anything changes; `change` is the text on screen and the text it becomes. */
+  read?(
+    root: HTMLElement,
+    style: CSSStyleDeclaration,
+    change: { from: string; to: string },
+  ): State;
+  /** Before the "before" measure, so both FLIP measures see it. */
+  prepare?(root: HTMLElement, state: State): void;
+  teardown?(root: HTMLElement): void;
+  css?: string;
+  /** Initial state, for a morph where `read` was skipped. */
+  idle?: State;
+  kinds?: Record<string, KindSpec<State>>;
+  /** Moves a wholly replaced run as one shape, in place of its boxes' own hooks. */
+  runs?: RunHooks<State>;
+  /** Hooks for kinds this plugin doesn't own: `"text"` for plain text, or another plugin's. `slot` on `"text"` masks plain text as a kind's own slot is masked. */
+  animate?: Record<
+    string,
+    HookSet<State> & Pick<KindSpec<State>, "slot" | "ink">
+  >;
+  /** Hooks that run alongside whichever moves a box, for a kind or `"*"` for every kind. */
+  decorate?: Record<string, Partial<Hooks<State>>>;
+};
+
+// A plugin's State is private to it, so the engine holds them all as unknown.
+export type AnyPlugin = TorphPlugin<any>; // eslint-disable-line @typescript-eslint/no-explicit-any
+
+// `\u0000p` is off text IDs by the NULL, and off `\u0000l` (ligatures) and `\u0000n` (bare `segmentNumber`) by the `p`.
+const PREFIX = "\u0000p";
+const counters = new Map<string, number>();
+
+/** IDs for one plugin within one segmentation; `alloc` is that segmentation's allocator. */
+export function pluginIds(plugin: AnyPlugin, alloc: IdAllocator) {
+  const prefix = `${PREFIX}${plugin.name}\u0000`;
+  return (base?: string): string => {
+    if (base === undefined) {
+      // Climbs for good, so it can't meet an ID a box still carries from an earlier morph.
+      const n = counters.get(plugin.name) ?? 0;
+      counters.set(plugin.name, n + 1);
+      return alloc.take(`${prefix}${n}`);
+    }
+    return alloc.take(`${prefix}${base.replaceAll("\u0000", "")}`);
+  };
+}
+
+export function claimant(
+  plugins: readonly AnyPlugin[],
+  word: string,
+  ctx: ClaimContext,
+): AnyPlugin | undefined {
+  return plugins.find((plugin) => plugin.segment && plugin.claim?.(word, ctx));
+}
+
+/** Kind to the plugin that emits it. */
+export function kindOwners(plugins: readonly AnyPlugin[]) {
+  const owners = new Map<string, AnyPlugin>();
+  for (const plugin of plugins) {
+    for (const kind of Object.keys(plugin.kinds ?? {}))
+      owners.set(kind, plugin);
+  }
+  return owners;
+}
+
+export const FADE = {
+  name: "fade",
+  animate: {
+    text: {
+      enter: (box, { delta, from, duration, ease }) =>
+        animateEnterOrPersist(box, {
+          deltaX: delta.x,
+          deltaY: delta.y,
+          isNew: true,
+          previous: from,
+          duration,
+          ease,
+        }),
+      exit: (box, { delta, duration, ease }) =>
+        animateExit(box, { dx: delta.x, dy: delta.y, duration, ease }),
+    },
+  },
+} satisfies TorphPlugin;
+
+/** Text fades in where it lands and fades out where it leaves, sliding with its neighbours. */
+export const fade = () => FADE;
+
+export const GROUPS = {
+  name: "groups",
+  runs: {
+    claim: (run) => run.length >= GROUP_MIN,
+    enter: animateGroupEnter,
+    exit: animateGroupExit,
+  },
+} satisfies TorphPlugin;
+
+/** A long run of text replaced whole recedes and arrives as one shape, rather than letter by letter. */
+export const groups = () => GROUPS;
+
+/** Fills in kinds an older segmentation of the same word lacked, or another plugin gave it. */
+function asNumberSegments(segments: Segment[]): NumberSegment[] {
+  return segments.map((seg) => ({
+    ...seg,
+    kind:
+      seg.kind === "digit" || seg.kind === "symbol"
+        ? seg.kind
+        : classifyKind(seg.string),
+  }));
+}
+
+const slot: KindSpec<unknown> = {
+  slot: true,
+  enter: animateNumberEnter,
+  persist: animateNumberPersist,
+  exit: animateNumberExit,
+};
+
+export const NUMBERS = {
+  name: "numbers",
+  touches: hasDigit,
+  claim: isNumericWord,
+  segment: (word, ctx) =>
+    ctx.previous
+      ? segmentNumber(
+          word,
+          asNumberSegments(ctx.split()),
+          ctx.cursor,
+          decimalSeparator(ctx.locale),
+          () => ctx.id(),
+        )
+      : segmentNumber(word, undefined, undefined, undefined, () => ctx.id()),
+  // Numbers share too few characters to pair with each other, so they all collapse to one token.
+  token: () => "#",
+  // A matching numeric skeleton beats shared characters.
+  affinity: (a, b) =>
+    (hasDigit(a) || hasDigit(b)) && numericSkeleton(a) === numericSkeleton(b)
+      ? 1
+      : null,
+  kinds: { digit: slot, symbol: slot },
+} satisfies TorphPlugin;
+
+/** Figures morph digit by digit, each digit sliding in its own slot, the way the value went. */
+export const numbers = () => NUMBERS;
+
+const SMALL = "0.95";
+
+// The `scale` property, not an additive `transform`: it rides on whatever moves the box, and Chrome can't composite an additive animation, so text redrawn each frame squishes.
+export const SCALE = {
+  name: "scale",
+  decorate: {
+    text: {
+      // A run that moves as one shape scales as one already.
+      enter: (box, { duration, ease, run }) =>
+        run
+          ? undefined
+          : [
+              box.animate([{ scale: SMALL }, { scale: "1" }], {
+                duration,
+                easing: ease,
+                fill: ARRIVE,
+              }),
+            ],
+      exit: (box, { duration, ease, run }) =>
+        run
+          ? undefined
+          : [
+              box.animate(
+                { scale: SMALL, offset: 1 },
+                { duration, easing: ease, fill: "both" },
+              ),
+            ],
+    },
+  },
+} satisfies TorphPlugin;
+
+/** Text grows a little as it arrives and shrinks a little as it leaves, alongside whatever moves it. */
+export const scale = () => SCALE;
+
+
+const CLASSIC_PLUGIN = {
+  ...NUMBERS,
+  ...GROUPS,
+  name: "classic",
+  // The fade as plain text's own kind, not `animate`: a plugin spread over this keeps whichever hooks it doesn't set.
+  kinds: { ...NUMBERS.kinds, text: FADE.animate.text },
+} satisfies TorphPlugin;
+
+/** torph's own look as one plugin: numbers, grouped replacements and a fade. Spread it into yours to build on it. */
+export const classic = () => CLASSIC_PLUGIN;
+
+// Built once: every instance without `plugins` shares it, so wrappers see the same set each render.
+export const CLASSIC: readonly TorphPlugin[] = [CLASSIC_PLUGIN];
+
+// Critically damped: letters overshooting their place drew a visible snap as they came to rest.
+const SPRING = { stiffness: 265, damping: 32.6 };
+
+export type BlurOptions = {
+  /** Blur on arrival and exit, as a CSS length. */
+  amount?: string;
+  /** How far a letter rises, as a CSS length. */
+  rise?: string;
+  /** Delay between letters, as a share of the duration. */
+  stagger?: number;
+};
+
+/** Letter by letter, text rises into focus and blurs away upwards. */
+export function blur({
+  amount = "0.1em",
+  rise = "0.35em",
+  stagger = 0.15,
+}: BlurOptions = {}): TorphPlugin {
+  const filter = `blur(${amount})`;
+  // Spread over at most 30% of the duration, however many letters move on that side.
+  const delay = (index: number, count: number, duration: number) =>
+    index * Math.min(stagger, 0.3 / Math.max(1, count - 1)) * duration;
+  // No scale or rotate: Chrome draws a letter that does either from a bitmap until it rests, then sharpens it.
+  const away = (x: number, y: number, side: "+" | "-") =>
+    `translate(${x}px, calc(${y}px ${side} ${rise}))`;
+
+  return {
+    ...classic(),
+    name: "blur",
+    key: `${amount}\u0000${rise}\u0000${stagger}`,
+    ease: SPRING,
+    letters: true,
+    // A word that would slide across the line blurs out and back in where it lands instead.
+    maxShift: 3,
+    // Taken from group replacement, so a long replaced run still goes letter by letter.
+    runs: { claim: () => true },
+    animate: {
+      text: {
+        enter: (
+          box,
+          { delta, from, duration, ease, index, arriving, animate },
+        ) => [
+          animate(
+            box,
+            [
+              {
+                // Straight up into its own place, not in from beside it; only an interrupted one carries on from where it was.
+                transform: away(from?.tx ?? 0, delta.y + (from?.ty ?? 0), "+"),
+                filter,
+                opacity: 0,
+              },
+              { transform: "none", filter: "none", opacity: 1 },
+            ],
+            {
+              duration,
+              delay: delay(index, arriving, duration),
+              easing: ease,
+              fill: "backwards",
+            },
+          ),
+        ],
+        exit: (box, { delta, duration, ease, index, leaving, animate }) => [
+          animate(
+            box,
+            {
+              // Straight up from where it was: it doesn't drift sideways as the line closes up.
+              transform: away(0, delta.y, "-"),
+              filter,
+              opacity: 0,
+              offset: 1,
+            },
+            {
+              duration,
+              delay: delay(index, leaving, duration),
+              easing: ease,
+              fill: "both",
+            },
+          ),
+        ],
+      },
+    },
+  };
 }
