@@ -1,23 +1,23 @@
 /** Shared attributes, option defaults, LCS, and the reduced-motion listener. */
 import type { SpringParams } from "./morph.text-animate";
 
-export const ATTR_ROOT = "torph-root";
-export const ATTR_ITEM = "torph-item";
-export const ATTR_ID = "torph-id";
-export const ATTR_KIND = "torph-kind";
-export const ATTR_SLOT = "torph-slot";
-export const ATTR_EXITING = "torph-exiting";
-export const ATTR_LINGER = "torph-lingering"; // Leaving, but still holding its place in the line.
-export const ATTR_MOVING = "torph-moving"; // On a box while its own motion runs: only then is a slot masked.
-export const ATTR_SR = "torph-sr"; // Not a segment — every walk of root.children skips it.
-export const ATTR_TEXT = "torph-text"; // The value as plain text while nothing is moving.
-export const ATTR_DEBUG = "torph-debug";
-export const ATTR_WILL_CHANGE = "torph-will-change";
+export const ATTR_ROOT = "data-morph-root";
+export const ATTR_ITEM = "data-morph-item";
+export const ATTR_ID = "data-morph-id";
+export const ATTR_KIND = "data-morph-kind";
+export const ATTR_SLOT = "data-morph-slot";
+export const ATTR_EXITING = "data-morph-exiting";
+export const ATTR_LINGER = "data-morph-lingering"; // Leaving, but still holding its place in the line.
+export const ATTR_MOVING = "data-morph-moving"; // On a box while its own motion runs: only then is a slot masked.
+export const ATTR_SR = "data-morph-sr"; // Not a segment — every walk of root.children skips it.
+export const ATTR_TEXT = "data-morph-text"; // The value as plain text while nothing is moving.
+export const ATTR_DEBUG = "data-morph-debug";
+export const ATTR_WILL_CHANGE = "data-morph-will-change";
 export const EMPTY_ID = "empty";
-export const VAR_INK_TOP = "--torph-ink-top"; // The digits' ink reach from the line's centre, in em; set per font by the engine.
-export const VAR_INK_BOTTOM = "--torph-ink-bottom";
-export const DEBUG_GUARD = Symbol.for("torph.debug"); // A global, not an import: `torph/debug` must cost core nothing.
-export const DEBUG_CHECK = Symbol.for("torph.check");
+export const VAR_INK_TOP = "--morph-ink-top"; // The digits' ink reach from the line's centre, in em; set per font by the engine.
+export const VAR_INK_BOTTOM = "--morph-ink-bottom";
+export const DEBUG_GUARD = Symbol.for("4af.morph.debug"); // A global, not an import, so the debug checks cost nothing when unused.
+export const DEBUG_CHECK = Symbol.for("4af.morph.check");
 
 export type Segment = {
   id: string;

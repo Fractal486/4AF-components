@@ -15,7 +15,7 @@ export interface TextMorphOptions extends BaseMorphOptions {
 }
 
 // Comments sit between the strings, not inside them, so the build strips them.
-const TORPH_CSS =
+const MORPH_TEXT_CSS =
   `
 [${ATTR_ROOT}] {
   display: inline-block;
@@ -90,38 +90,38 @@ const TORPH_CSS =
    */
   `
 [${ATTR_SLOT}] {
-  --torph-top: 0px;
-  --torph-bottom: 0px;
-  padding-block: var(--torph-top) var(--torph-bottom);
-  margin-block: calc(-1 * var(--torph-top)) calc(-1 * var(--torph-bottom));
+  --morph-top: 0px;
+  --morph-bottom: 0px;
+  padding-block: var(--morph-top) var(--morph-bottom);
+  margin-block: calc(-1 * var(--morph-top)) calc(-1 * var(--morph-bottom));
   clip-path: inset(1px -100vw);
 }
 
 @supports (height: 1lh) {
   [${ATTR_SLOT}] {
-    --torph-top: max(
+    --morph-top: max(
       0px,
-      var(--torph-fade, 0.15em) + var(${VAR_INK_TOP}, 0.6em) - 0.5lh
+      var(--morph-fade, 0.15em) + var(${VAR_INK_TOP}, 0.6em) - 0.5lh
     );
-    --torph-bottom: max(
+    --morph-bottom: max(
       0px,
-      var(--torph-fade, 0.15em) + var(${VAR_INK_BOTTOM}, 0.6em) - 0.5lh
+      var(--morph-fade, 0.15em) + var(${VAR_INK_BOTTOM}, 0.6em) - 0.5lh
     );
   }
 }
 
 @supports (height: 1lh) and (width: round(up, 1.5px, 1px)) {
   [${ATTR_SLOT}] {
-    padding-block: round(up, var(--torph-top), 1px)
-      round(up, var(--torph-bottom), 1px);
-    margin-block: calc(-1 * round(up, var(--torph-top), 1px))
-      calc(-1 * round(up, var(--torph-bottom), 1px));
+    padding-block: round(up, var(--morph-top), 1px)
+      round(up, var(--morph-bottom), 1px);
+    margin-block: calc(-1 * round(up, var(--morph-top), 1px))
+      calc(-1 * round(up, var(--morph-bottom), 1px));
   }
 }
 ` +
   /*
    * Softens the clip above into a gradient, positionally rather than on a timer, so
-   * it stays in step with the slide at any duration. The band (--torph-fade, 0 for a
+   * it stays in step with the slide at any duration. The band (--morph-fade, 0 for a
    * hard edge) must eat into the box: the clip trims at the border box, so a ramp
    * reaching past it sits in territory already removed and is never seen. no-clip
    * plus repeat-x is what carries the profile across glyph overhang. Only while the
@@ -130,15 +130,15 @@ const TORPH_CSS =
   `
 @supports (mask-clip: no-clip) or (-webkit-mask-clip: no-clip) {
   [${ATTR_SLOT}][${ATTR_MOVING}] {
-    --torph-mask: linear-gradient(
+    --morph-mask: linear-gradient(
       to bottom,
       transparent,
-      #000 var(--torph-fade, 0.15em),
-      #000 calc(100% - var(--torph-fade, 0.15em)),
+      #000 var(--morph-fade, 0.15em),
+      #000 calc(100% - var(--morph-fade, 0.15em)),
       transparent
     );
-    -webkit-mask-image: var(--torph-mask);
-    mask-image: var(--torph-mask);
+    -webkit-mask-image: var(--morph-mask);
+    mask-image: var(--morph-mask);
     -webkit-mask-repeat: repeat-x;
     mask-repeat: repeat-x;
     -webkit-mask-clip: no-clip;
@@ -164,8 +164,8 @@ export function addStyles(extra: readonly string[] = []) {
   refCount++;
   if (!styleEl) {
     styleEl = document.createElement("style");
-    styleEl.dataset.torph = "true";
-    styleEl.textContent = TORPH_CSS;
+    styleEl.dataset.morphText = "true";
+    styleEl.textContent = MORPH_TEXT_CSS;
     document.head.appendChild(styleEl);
   }
   for (const css of extra) {
@@ -700,7 +700,7 @@ export class TextMorph {
   constructor({ element, ...options }: TextMorphOptions) {
     this.element = element;
     this.data = "";
-    // Set, the author's list replaces torph's own; `[]` is the engine alone. Fixed once built: a plugin's CSS, state and teardown come with the instance.
+    // Set, the author's list replaces the default set; `[]` is the engine alone. Fixed once built: a plugin's CSS, state and teardown come with the instance.
     this.plugins = options.plugins ?? CLASSIC;
     this.owners = kindOwners(this.plugins);
     this.slotInk = slotInk(this.plugins);
@@ -1665,7 +1665,7 @@ export class TextMorph {
     markMoving(box, motion);
   }
 
-  /** With `debug` on and `torph/debug` enabled, a hook that reads layout is named in a warning. */
+  /** With `debug` on and the debug checks enabled, a hook that reads layout is named in a warning. */
   private guard(
     hook: () => Motion,
     plugin: AnyPlugin,

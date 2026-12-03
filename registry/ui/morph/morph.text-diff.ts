@@ -642,7 +642,7 @@ export type DiffResult = {
 };
 
 export type DiffOptions = {
-  /** The plugins that claim and cut words; torph's own set when left out. */
+  /** The plugins that claim and cut words; the default set when left out. */
   plugins?: readonly AnyPlugin[];
   /** Caret position, honoured only when the value holds a single claimed word. */
   cursorIndex?: number;
@@ -1047,7 +1047,7 @@ export type SegmentContext = ClaimContext & {
 };
 
 export type MotionContext<State> = {
-  /** From the box's `torph-kind`; `"text"` for plain text. */
+  /** From the box's `data-morph-kind`; `"text"` for plain text. */
   kind: string;
   /** The inner box for a slot, else the box itself. */
   mover: HTMLElement;
@@ -1136,7 +1136,7 @@ export type KindSpec<State> = HookSet<State> & {
   ink?: string;
 };
 
-export type TorphPlugin<State = unknown> = {
+export type MorphPlugin<State = unknown> = {
   /** Namespaces the plugin's IDs and tokens; no NULL. */
   name: string;
   /** Serialisable options; a wrapper recreates the morph when it changes. */
@@ -1194,7 +1194,7 @@ export type TorphPlugin<State = unknown> = {
 };
 
 // A plugin's State is private to it, so the engine holds them all as unknown.
-export type AnyPlugin = TorphPlugin<any>; // eslint-disable-line @typescript-eslint/no-explicit-any
+export type AnyPlugin = MorphPlugin<any>; // eslint-disable-line @typescript-eslint/no-explicit-any
 
 // `\u0000p` is off text IDs by the NULL, and off `\u0000l` (ligatures) and `\u0000n` (bare `segmentNumber`) by the `p`.
 const PREFIX = "\u0000p";
@@ -1249,7 +1249,7 @@ export const FADE = {
         animateExit(box, { dx: delta.x, dy: delta.y, duration, ease }),
     },
   },
-} satisfies TorphPlugin;
+} satisfies MorphPlugin;
 
 /** Text fades in where it lands and fades out where it leaves, sliding with its neighbours. */
 export const fade = () => FADE;
@@ -1261,7 +1261,7 @@ export const GROUPS = {
     enter: animateGroupEnter,
     exit: animateGroupExit,
   },
-} satisfies TorphPlugin;
+} satisfies MorphPlugin;
 
 /** A long run of text replaced whole recedes and arrives as one shape, rather than letter by letter. */
 export const groups = () => GROUPS;
@@ -1306,7 +1306,7 @@ export const NUMBERS = {
       ? 1
       : null,
   kinds: { digit: slot, symbol: slot },
-} satisfies TorphPlugin;
+} satisfies MorphPlugin;
 
 /** Figures morph digit by digit, each digit sliding in its own slot, the way the value went. */
 export const numbers = () => NUMBERS;
@@ -1340,7 +1340,7 @@ export const SCALE = {
             ],
     },
   },
-} satisfies TorphPlugin;
+} satisfies MorphPlugin;
 
 /** Text grows a little as it arrives and shrinks a little as it leaves, alongside whatever moves it. */
 export const scale = () => SCALE;
@@ -1352,13 +1352,13 @@ const CLASSIC_PLUGIN = {
   name: "classic",
   // The fade as plain text's own kind, not `animate`: a plugin spread over this keeps whichever hooks it doesn't set.
   kinds: { ...NUMBERS.kinds, text: FADE.animate.text },
-} satisfies TorphPlugin;
+} satisfies MorphPlugin;
 
-/** torph's own look as one plugin: numbers, grouped replacements and a fade. Spread it into yours to build on it. */
+/** The default look as one plugin: numbers, grouped replacements and a fade. Spread it into yours to build on it. */
 export const classic = () => CLASSIC_PLUGIN;
 
 // Built once: every instance without `plugins` shares it, so wrappers see the same set each render.
-export const CLASSIC: readonly TorphPlugin[] = [CLASSIC_PLUGIN];
+export const CLASSIC: readonly MorphPlugin[] = [CLASSIC_PLUGIN];
 
 // Critically damped: letters overshooting their place drew a visible snap as they came to rest.
 const SPRING = { stiffness: 265, damping: 32.6 };
@@ -1377,7 +1377,7 @@ export function blur({
   amount = "0.1em",
   rise = "0.35em",
   stagger = 0.15,
-}: BlurOptions = {}): TorphPlugin {
+}: BlurOptions = {}): MorphPlugin {
   const filter = `blur(${amount})`;
   // Spread over at most 30% of the duration, however many letters move on that side.
   const delay = (index: number, count: number, duration: number) =>

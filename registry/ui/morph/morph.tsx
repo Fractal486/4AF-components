@@ -21,7 +21,7 @@ import { useMergedRefs } from "@/registry/lib/refs";
  *   <Morph activeKey={copied ? "done" : "idle"}
  *          items={{ idle: <CopyIcon />, done: <CheckIcon /> }} />
  *
- * `effect="characters"` morphs text letter by letter instead, through Torph: characters the
+ * `effect="characters"` morphs text letter by letter instead, through the text engine: characters the
  * two strings share slide into their new positions, and the rest fade. "Save" → "Saving"
  * keeps its first four letters. `effect="blur"` is its variant where the changed letters
  * rise into focus and blur away upwards, one after another. Both only apply when every item
@@ -79,7 +79,7 @@ export interface MorphProps<K extends string> extends Omit<ComponentProps<"span"
 
 type TextItem = string | number | boolean | null | undefined | readonly TextItem[];
 
-/** Torph serialises its children to a string and throws on elements, so check first. */
+/** The text engine serialises its children to a string and throws on elements, so check first. */
 function isText(node: ReactNode): node is TextItem {
   if (node == null || typeof node === "string" || typeof node === "number" || typeof node === "boolean") return true;
   return Array.isArray(node) && node.every(isText);
@@ -91,17 +91,17 @@ function textOf(node: TextItem): string {
   return String(node);
 }
 
-/** Torph animates with the Web Animations API; without it (jsdom, old engines) it sets text. */
+/** The text engine animates with the Web Animations API; without it (jsdom, old engines) it sets text. */
 function canAnimateText() {
   return typeof Element !== "undefined" && typeof Element.prototype.animate === "function";
 }
 
-/** The `--ease-out` token as a CSS timing function, since Torph takes CSS easing. */
+/** The `--ease-out` token as a CSS timing function, since the text engine takes CSS easing. */
 const CHARACTER_EASE = `cubic-bezier(${ease.out.join(", ")})`;
 
 /**
- * Torph's plugin sets, built once. `"characters"` keeps the slight grow it had before Torph
- * made it opt-in; `"blur"` brings its own spring, so it ignores the duration and ease.
+ * The text engine's plugin sets, built once. `"characters"` adds a slight grow to the default
+ * set; `"blur"` brings its own spring, so it ignores the duration and ease.
  */
 const TEXT_PLUGINS = {
   characters: [classic(), scale()],
@@ -131,7 +131,7 @@ export function Morph<K extends string>({
   const characters = textEffect != null;
   const resolvedEffect = textEffect ?? "swap";
 
-  // Under `"characters"` one element stays mounted and Torph rewrites its letters, so
+  // Under `"characters"` one element stays mounted and the text engine rewrites its letters, so
   // there is no outgoing item to retain and AnimatePresence has nothing to do.
   const characterMorph = (inCell: boolean) => (
     <TextMorph

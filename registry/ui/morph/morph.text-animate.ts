@@ -1598,7 +1598,7 @@ export function slotClip(style: CSSStyleDeclaration, glyphs: string): SlotClip {
   if (!supportsLh) return NO_CLIP;
 
   const fade = lengthOf(
-    style.getPropertyValue("--torph-fade"),
+    style.getPropertyValue("--morph-fade"),
     fontSize,
     0.15 * fontSize,
   );
