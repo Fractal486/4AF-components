@@ -89,12 +89,22 @@ function slotLabel(x,y,w,h,l,al){tx(al==='l'?x+6:x+w/2,y+h/2+3.2,l,'sl',{'text-a
 function title(x,y,t,s){tx(x,y,t,'vt',{'text-anchor':'middle'});if(s)tx(x,y+14,s,'dts',{'text-anchor':'middle'})}
 function notes(list,extra){const NX=50,NY=58;tx(NX,NY,'NOTES:','nth');tx(NX+62,NY,'(UNLESS OTHERWISE SPECIFIED)','nt');
  list.forEach(([n,t],i)=>{const y=NY+30+i*24;if(n){nb(NX+6,y-4,n);tx(NX+22,y,t,'nt')}else tx(NX,y,t,'nt')})}
-function table(x,y,ttl,rows){const ws=[40,88,96],rh=16;tx(x,y-8,ttl,'vt');
- const all=[['Code','Variable','Value']].concat(rows);all.forEach((r,i)=>{let cx2=x;r.forEach((c,j)=>{mk('rect',{x:cx2,y:y+i*rh,width:ws[j],height:rh,class:'thin'});tx(cx2+(j?ws[j]/2:6),y+i*rh+11.5,c,i?'tc':'th',{'text-anchor':j?'middle':'start'});cx2+=ws[j]})});return y+all.length*rh+36}
 function detailRef(cx,cy,r,lbl,lx,ly){mk('circle',{cx:cx,cy:cy,r:r,class:'ph'});const a=Math.atan2(ly-cy,lx-cx);mk('line',{x1:cx+r*Math.cos(a),y1:cy+r*Math.sin(a),x2:lx,y2:ly,class:'lead'});tx(lx+(lx<cx?-4:4),ly+4,lbl,'dts',{'text-anchor':lx<cx?'end':'start'})}
 
-// Slightly wider tables accommodate the source formulas without abbreviating them.
-table=function(x,y,ttl,rows){const ws=[43,125,212],rh=16;tx(x,y-9,ttl,'vt');const all=[['Code','Variable','Value / formula']].concat(rows);all.forEach((r,i)=>{let xx=x;r.forEach((c,j)=>{mk('rect',{x:xx,y:y+i*rh,width:ws[j],height:rh,class:'thin'});tx(xx+6,y+i*rh+11.5,c,i?'tc':'th');xx+=ws[j]})});return y+all.length*rh+29};
+function table(x,y,ttl,rows){
+ const rh=15, all=[['Code','Variable','md · default','sm'],...rows];
+ tx(x,y-9,ttl,'vt');
+ all.forEach((row,i)=>{
+  const widths=row.length===3?[38,120,222]:[38,120,111,111];
+  let left=x;
+  row.forEach((label,j)=>{
+   rr(left,y+i*rh,widths[j],rh,0,'thin');
+   tx(left+6,y+i*rh+11,label,i?'tc':'th');
+   left+=widths[j];
+  });
+ });
+ return y+all.length*rh+29;
+}
 function line(x1,y1,x2,y2,c='thin',p){return mk('line',{x1,y1,x2,y2,class:c},p)}
 function cross(x,y,w,h,p){mk('rect',{x,y,width:w,height:h,class:'thin'},p);line(x,y,x+w,y+h,'thin',p);line(x+w,y,x,y+h,'thin',p)}
 function lines(x,y,items,c='dts',step=15){items.forEach((s,i)=>tx(x,y+i*step,s,c))}
@@ -102,42 +112,67 @@ function hatch(x,y,w,h,r=0){return mk('rect',{x,y,width:w,height:h,rx:r,fill:HAT
 
 begin('sheet');
 mk('title',{id:'drawing-title'}).textContent='Input dimensional drawing';
-mk('desc',{id:'drawing-desc'}).textContent='Native input architecture, optional icon and measured end action, focus ring, number stepper and variable tables.';
-function valueSlot(w,k,icon,action,variant='default',actionWidth=24){
- const pad=variant==='underline'?0:12;
- const endInset=variant==='underline'?0:5;
+mk('desc',{id:'drawing-desc'}).textContent='Medium and small inputs drawn at the same scale, with icon boxes, value lines, trailing actions, focus ring, number stepper and dimensions for both sizes.';
+const sizes={
+ md:{height:34,radius:8,padding:12,icon:16,inset:5,line:20},
+ sm:{height:30,radius:6,padding:10,icon:14,inset:3,line:16},
+};
+function valueSlot(w,k,icon,action,variant='default',actionWidth=24,size=sizes.md){
+ const pad=variant==='underline'?0:size.padding;
+ const endInset=variant==='underline'?0:size.inset;
  const border=variant==='default'?1:0;
- const left=(pad+(icon?24:0)+border)*k;
+ const left=(pad+(icon?size.icon+8:0)+border)*k;
  const right=((action?actionWidth+8+endInset:pad)+border)*k;
  return {pad,endInset,left,width:w-left-right};
 }
-function field(x,y,w=500,k=1,{icon=true,action=true,variant='default',valueLabel='VALUE SLOT · FLEX'}={}){
- const h=34*k;
- const {pad,endInset,left,width}=valueSlot(w,k,icon,action,variant);
- if(variant==='underline')line(x,y+h,x+w,y+h,'obj');else rr(x,y,w,h,8*k,variant==='plain'?'ph':'obj');
- if(icon)cross(x+pad*k,y+9*k,16*k,16*k);
- rr(x+left,y+7*k,width,20*k,0,'slot');slotLabel(x+left,y,width,h,valueLabel);
+function field(x,y,w=500,k=1,{icon=true,action=true,variant='default',valueLabel='VALUE SLOT · FLEX',size=sizes.md}={}){
+ const h=size.height*k;
+ const {pad,endInset,left,width}=valueSlot(w,k,icon,action,variant,24,size);
+ if(variant==='underline')line(x,y+h,x+w,y+h,'obj');else rr(x,y,w,h,size.radius*k,variant==='plain'?'ph':'obj');
+ if(icon)cross(x+pad*k,y+(size.height-size.icon)*k/2,size.icon*k,size.icon*k);
+ const lineY=y+(size.height-size.line-(variant==='underline'?1:0))*k/2;
+ rr(x+left,lineY,width,size.line*k,0,'slot');slotLabel(x+left,lineY,width,size.line*k,valueLabel);
  if(action){
-  const ax=x+w-(24+endInset)*k;
+  const ax=x+w-(24+endInset)*k, ay=y+(size.height-24)*k/2;
   const radius=variant==='underline'?6:3; // The sample icon-xs action keeps its own R5 in underline.
-  rr(ax,y+5*k,24*k,24*k,radius*k,'hug');
-  cross(ax+5*k,y+10*k,14*k,14*k);
+  rr(ax,ay,24*k,24*k,radius*k,'hug');
+  cross(ax+5*k,ay+5*k,14*k,14*k);
  }
  return {x,y,w,h};
 }
 const sheet=sv; sv=mk('g',{id:'assembled-plan'},sheet);
-// PLAN: width is a proportional schematic; fixed vertical and inset geometry is enlarged 2:1.
-at(2.5,.02,.6);title(850,58,'PLAN · INPUT WITH OPTIONAL SLOTS','SCALE 2:1 · W IS FILL / SCHEMATIC');
+// Both plans use the same parent width, scale and 24px icon action.
+at(2.5,.02,.6);title(850,58,'PLAN · MEDIUM AND SMALL INPUT','SCALE 2:1 · BOXED · SAME SCHEMATIC WIDTH');
 const px=575,py=175,planWidth=285,planScale=2;at(0,.08,1);field(px,py,planWidth*planScale,planScale);at(1.2,.025,.5);
 const projectedValue=valueSlot(planWidth,1,true,true);
 const valueCenter=px+(projectedValue.left+projectedValue.width/2)*planScale;
 line(px-18,py+34,valueCenter-60,py+34,'cl');line(valueCenter+60,py+34,px+588,py+34,'cl');
-dimH(px,px+570,114,py,py,'W · FILL');nb(px-14,114,1);dimV(py,py+68,px-32,px,px,'H1');
-dimH(px,px+24,145,py,py+18,'S1',{dx:-8});dimH(px+24,px+56,145,py+18,py+18,'I1');dimH(px+56,px+74,145,py+18,py+14,'S2+B',{dx:8});
-dimH(px+74,px+494,318,py+68,py+68,'FLEX');dimH(px+494,px+512,318,py+68,py+58,'S2+B',{dx:-6,dy:15});dimH(px+512,px+560,318,py+58,py+58,'WA');dimH(px+560,px+570,318,py+58,py+68,'S3',{dx:12,dy:15});
-rad(px+570,py,16,'tr','R1',25);nb(px+590,py+45,2);
+dimH(px,px+570,105,py,py,'W · FILL');nb(px-17,94,1);
+function planDimensions(y,size,label){
+ const k=planScale, end=px+planWidth*k, dimY=y-25;
+ const iconX=px+size.padding*k, iconEnd=iconX+size.icon*k, iconY=y+(size.height-size.icon)*k/2;
+ const {left,width}=valueSlot(planWidth*k,k,true,true,'default',24,size);
+ const actionEnd=end-size.inset*k, actionX=actionEnd-24*k, actionY=y+size.inset*k;
+ tx(px-52,y+size.height*k/2+4,label,'vt',{'text-anchor':'end'});
+ dimV(y,y+size.height*k,px-30,px,px,'H1');
+ dimH(px,iconX,dimY,y,iconY,'S1',{dx:-10});
+ dimH(iconX,iconEnd,dimY,iconY,iconY,'I1');
+ dimH(iconEnd,px+left,dimY,iconY,y+14,'S2+B',{dx:10});
+ dimH(px+left+width,actionX,dimY,y+14,actionY,'S2+B',{dx:-10});
+ dimH(actionX,actionEnd,dimY,actionY,actionY,'WA');
+ dimH(actionEnd,end,dimY,actionY,y,'S3',{dx:15});
+ rad(end,y,size.radius*k,'tr','R1',18);
+}
+planDimensions(py,sizes.md,'MD · DEFAULT');nb(px+595,py+45,2);
 rr(px,py+80,570,39,0,'slot');slotLabel(px,py+80,570,39,'DESCRIPTION SLOT · FILL · WRAPS');dimV(py+68,py+80,px-32,px,px,'S4',{side:'l'});nb(px-15,py+99,3);
-at(2,.02,.5);lines(600,346,['PS = S1 + I1 + S2 = 36; TEXT EDGE ADDS B.', 'PE = WA + S2 + S3 = WA + 13; TEXT EDGE ADDS B.', 'ACTION WIDTH IS MEASURED; WA = 24 IS THE INITIAL FALLBACK.'],'dt',18);
+at(2.6,.01,.5);
+const smallY=343;
+field(px,smallY,planWidth*planScale,planScale,{size:sizes.sm});
+planDimensions(smallY,sizes.sm,'SM');
+// The icon-xs button paints a 24px face and owns a centred 40px square.
+const targetX=px+(planWidth-sizes.sm.inset-24-8)*planScale, targetY=smallY-10;
+rr(targetX,targetY,80,80,0,'env');
+callout(targetX+80,targetY+55,targetX+96,targetY+66,'T2');
 sv=sheet;
 // Notes and exact uniform ring envelope.
 at(7.6,.015,.45);tx(50,58,'NOTES:','nth');
@@ -165,9 +200,9 @@ for(const [label,z,x,y] of layerData){const g=mk('g',{transform:'matrix(.9,.19,-
  mk('polyline',{points:`160,${labelY} ${endX},${labelY} ${endX},${endY}`,class:'lead'});
  tx(153,labelY+4,label,'dts',{'text-anchor':'end'});at(4.0,.03,.65);
 }
-at(7.9,.02,.45);lines(74,980,['SOURCE AUDIT · INPUT.TSX / INPUT.VARIANTS.TS / INPUT-COUNT.TSX', 'GLOBALS.CSS: ROOT 16; TEXT-SM 13 / 20; DURATION-SLOW 300 ms.', 'FILE CHOOSER: INNER HEIGHT; S1 GAP TO THE FILENAME.', 'ORIGINAL BROWSER MEASUREMENTS · 2026-11-14.'],'source',16);
+at(7.9,.02,.45);lines(74,967,['SOURCE · INPUT.TSX / INPUT.VARIANTS.TS / GLOBALS.CSS', 'ORIGINAL MD MEASUREMENTS · 2026-11-14', 'MD / SM BROWSER COMPARISON · 2026-12-04', 'ROOT 16 PX · DEFAULT SPACING · LIGHT THEME'],'source',16);
 // Corner construction A, concentric outer edge and action.
-at(8,.01,.5);{const X=730,W=380;title(X+W/2,436,'INPUT COMPOSITIONS · ACCESSORIES AND FILE','SCALE 1:1 · BOXED · H1 = 34');
+at(8,.01,.5);{const X=730,W=380;title(X+W/2,436,'INPUT COMPOSITIONS · ACCESSORIES AND FILE','SCALE 1:1 · MD · BOXED');
  const glyph=(x,y,s,paths)=>{const g=mk('g',{transform:'translate('+x+','+y+') scale('+s+')'});for(const d of paths)mk('path',{d,class:'thin',style:'fill:none;stroke-width:1.8'},g);};
  const box=(y,tag)=>{rr(X,y,W,34,8,'obj');tx(X-12,y+21,tag,'dts',{'text-anchor':'end'});};
  const accessoryValue=(y,icon,action,actionWidth=24)=>{
@@ -194,20 +229,36 @@ at(8,.01,.5);{const X=730,W=380;title(X+W/2,436,'INPUT COMPOSITIONS · ACCESSORI
  y=626;box(y,'FILE · NATIVE');
  rr(X+13,y+1,118,32,0,'hug');slotLabel(X+13,y+1,118,32,'CHOOSER · HUG');
  rr(X+143,y+7,W-156,20,0,'slot');slotLabel(X+143,y+7,W-156,20,'FILENAME SLOT · FLEX','l');
- dimH(X+131,X+143,y-3,null,null,'S1',{dy:-1});}
+ dimH(X+131,X+143,y-3,null,null,'S8',{dy:-1});}
 // Three structural variants and states, source dimensions only.
-nb(1082,790,5);title(870,682,'VARIANTS / STATE FOOTPRINT','SCALE 1:1 · W SCHEMATIC');
+nb(1082,790,5);title(870,682,'VARIANTS / STATE FOOTPRINT','SCALE 1:1 · MD ABOVE · SM UNDERLINE WITH ACTION BELOW');
 for(const [i,v] of ['default','plain','underline'].entries()){const y=716+i*62;field(670,y,350,1,{icon:true,action:false,variant:v});tx(640,y+21,v,'dts',{'text-anchor':'end'});dimV(y,y+34,1050,1020,1020,'H1',{side:'r'});}
 const ux=670,uy=902,uw=350;
-field(ux,uy,uw,1,{icon:false,action:true,variant:'underline'});
-tx(640,uy+21,'UNDERLINE + ACTION','dts',{'text-anchor':'end'});
-dimH(ux+uw-32,ux+uw-24,uy-8,uy+7,uy+5,'S2',{dx:-16});
-dimH(ux+uw-24,ux+uw,uy-8,uy+5,uy+5,'WA',{dx:10});
-rad(ux+uw,uy+29,6,'br','R5',17);
-lines(634,967,['PLAIN: B = 0; UNDERLINE: BOTTOM B = 1, FIELD R = 0.', 'UNDERLINE: PS = I1 + S2 = 24 WITH ICON; PE = WA + S2 WITH ACTION.', 'ACTION IS FLUSH AT THE END; ITS CORNER RADIUS COMES FROM THE CALLER.'],'dts',17);
+field(ux,uy,uw,1,{icon:true,action:true,variant:'underline',size:sizes.sm});
+tx(640,uy+19,'SM · UNDERLINE','dts',{'text-anchor':'end'});
+dimH(ux,ux+22,uy-8,uy+8,uy+6.5,'PS');
+dimH(ux+uw-32,ux+uw-24,uy-8,uy+6.5,uy+3,'S2',{dx:-16});
+dimH(ux+uw-24,ux+uw,uy-8,uy+3,uy+3,'WA',{dx:10});
+rad(ux+uw,uy+27,6,'br','R5',17);
+lines(634,967,['PLAIN HAS NO BORDER. UNDERLINE HAS A SQUARE CORNER AND A BOTTOM RULE.', 'UNDERLINE ICON: PS = I1 + S2. END ACTION: PE = WA + S2.', 'THE UNDERLINE ACTION SITS FLUSH AND KEEPS ITS OWN RADIUS.'],'dts',17);
 // Number stepper detail under tables.
-at(8.2,.015,.45);nb(1280,866,4);title(1438,764,'NUMBER STEPPER','SCALE 3:1 · END ACTION REPLACEMENT');
-const nx=1335,ny=815;rr(nx-40,ny,206,102,24,'obj');rr(nx+76,ny+9,84,42,18,'slot');rr(nx+76,ny+51,84,42,18,'slot');stepperChevron(nx+100,ny+12,36,'up');stepperChevron(nx+100,ny+54,36,'down');dimH(nx+76,nx+160,ny-18,ny+9,ny+9,'Z1');dimV(ny+9,ny+51,nx+190,nx+160,nx+160,'H3',{side:'r'});dimH(nx+70,nx+166,ny+126,ny+102,ny+102,'S6');
+at(8.2,.01,.45);title(1438,764,'NUMBER STEPPER · END DETAIL','SCALE 3:1 · LEADING SIDE CROPPED');
+for(const [x,size,label] of [[1210,sizes.md,'MD'],[1450,sizes.sm,'SM']]){
+ const y=817, k=3, w=126, h=size.height*k, r=size.radius*k;
+ const stepHeight=14*k, top=y+(h-2*stepHeight)/2, left=x+w-30*k;
+ mk('path',{d:`M${x} ${y}h${w-r}a${r} ${r} 0 0 1 ${r} ${r}v${h-2*r}a${r} ${r} 0 0 1 -${r} ${r}H${x}`,class:'obj'});
+ line(x,y+2,x,y+h-2,'ph');
+ for(const [i,direction] of ['up','down'].entries()){
+  const rowY=top+i*stepHeight;
+  rr(left,rowY,28*k,stepHeight,6*k,'slot');
+  stepperChevron(left+8*k,rowY+k,12*k,direction);
+ }
+ tx(x,y-13,label,'vt');
+ dimH(left,left+28*k,y-14,null,null,'Z1');
+ dimV(top,top+stepHeight,x+w+16,left+28*k,left+28*k,'H3',{side:'r'});
+ dimH(x+w-32*k,x+w,y+h+16,y+h,y+h,'S6',{below:true});
+}
+nb(1404,864,4);
 // Separate caller-owned slot, illustrated directly below the field and end-aligned.
 at(8.55,.014,.4);{
   const x=1200,y=984,w=103,step=117;
@@ -232,12 +283,41 @@ at(8.55,.014,.4);{
 // Tables.
 at(8.1,.001,.35);let yy=70,xx=1258;
 yy=table(xx,yy,'SIZE / SPACING',[
- ['W','field width','FILL; caller-defined'],['H1','field height','34'],['B','boxed border','1'],['S1','inline padding','12 (underline: 0)'],['S2','icon / action gap','8'],['S3','action inset','5 (underline: 0)'],['S4','description margin','6'],['S5','block padding','4 (file: 0)'],['I1','leading SVG box','16'],['WA','end action width','measured; fallback 24'],['H2','shown action height','24 (caller-provided)'],['I3','shown action icon','14 (demo; caller-provided)'],['PS','start padding','S1 + I1 + S2 = 36'],['PE','end padding','WA + S2 + S3 = WA + 13'],['S6','number end rail','32'],['Z1','stepper width','28'],['H3','stepper button height','14'],['I2','stepper icon','12'],['S7','number pad-end','40']]);
+ ['W','field width','FILL · caller-defined'],
+ ['H1','field height','34','30'],
+ ['B','boxed border','1'],
+ ['S1','inline pad / icon inset','12 · underline 0','10 · underline 0'],
+ ['I1','leading SVG box','16','14'],
+ ['S2','icon / action gap','8 · boxed text edge adds B'],
+ ['S3','action end inset','5 · underline 0','3 · underline 0'],
+ ['WA','end action width','Measured · fallback 24'],
+ ['H2','shown action height','24 · caller-provided'],
+ ['I3','shown action icon','14 · caller-provided'],
+ ['PS','icon: S1 + I1 + S2','36 · underline 24','32 · underline 22'],
+ ['PE','action: WA + S2 + S3','WA + 13','WA + 11'],
+ ['S4','description margin','6'],
+ ['S5','block padding','4 · file 0'],
+ ['S8','chooser / filename gap','12'],
+ ['S6','number end rail','32'],
+ ['Z1','stepper width','28'],
+ ['H3','stepper height','14'],
+ ['I2','stepper SVG box','12'],
+ ['S7','number end padding','40']]);
 yy=table(xx,yy,'RADII / TYPE / MOTION',[
- ['R1','field radius','8 (underline: 0)'],['R2','boxed action radius','R1 − S3 = 3'],['R3','inner border radius','R1 − B = 7'],['R4','stepper radius','6'],['R5','underline action radius','Caller-defined; 6 in icon-xs sample'],['F1','field text / line','13 / 20'],['F2','description / line','12 / 19.5'],['D1','field state duration','300 ms; reduced: 1 ms']]);
+ ['R1','field radius','8 · underline 0','6 · underline 0'],
+ ['R2','action radius: R1 − S3','8 − 5 = 3','6 − 3 = 3'],
+ ['R3','inner radius: R1 − B','8 − 1 = 7','6 − 1 = 5'],
+ ['R4','stepper radius','6'],
+ ['R5','underline action radius','Caller-defined · icon-xs sample 6'],
+ ['F1','field type / line box','13 / 20','12 / 16'],
+ ['F2','description / line','12 / 19.5'],
+ ['D1','field state duration','300 ms · reduced motion 1 ms']]);
 yy=table(xx,yy,'Envelope · offset / blur / spread',[
- ['SH','Focus ring','0 / 0 / 3'],['E','Focus outset','3 per side'],['T1','Field hit area','W × 34'],['T2','Extra hit area','None on the field'],['V1','viewport margin','Caller-defined'],['MH','description max-h','No built-in cap'],['L1','label gap','Caller sets label gap']]);
-window.drawingAudit={fieldHeight:34,radius:8,actionInset:5,sourceDate:'2026-11-14'};
+ ['SH','boxed focus ring','0 / 0 / 3'],['E','focus outset','3 per side'],
+ ['T1','native field box','W × 34','W × 30'],
+ ['T2','icon-xs action target','40 × 40 · takes clicks over the field'],
+ ['V1','viewport margin','Caller-defined'],['MH','description max-h','No built-in cap'],['L1','label gap','Caller-defined']]);
+window.drawingAudit={fieldHeight:34,radius:8,actionInset:5,sourceDate:'2026-11-14',sizes,comparisonDate:'2026-12-04'};
 })();
 </script>
 <script>
