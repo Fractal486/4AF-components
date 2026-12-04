@@ -3,7 +3,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 export const fieldWrapperVariants = cva("block w-full min-w-0");
 export const fieldDescriptionVariants = cva("mt-1.5 block text-xs leading-relaxed text-muted-foreground");
 export const inputCountVariants = cva(
-  "text-xs text-muted-foreground tabular-nums data-[state=near]:text-foreground data-[state=limit]:text-destructive",
+  "text-xs text-muted-foreground tabular-nums data-[state=near]:text-warning-700 dark:data-[state=near]:text-warning-400 data-[state=limit]:text-destructive",
 );
 
 /**

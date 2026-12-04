@@ -5,6 +5,7 @@ import { useEffect, useId, useRef, type ComponentProps, type KeyboardEvent, type
 import { cn } from "@/registry/lib/cn";
 import { useMergedRefs } from "@/registry/lib/refs";
 import { fieldDescriptionVariants, fieldWrapperVariants, inputVariants, type InputVariants } from "@/registry/ui/ui/input.variants";
+import { ScrollArea } from "@/registry/ui/scroll-area/scroll-area";
 import { clampRows, useTextareaAutosize } from "./textarea-autosize";
 import { textareaVariants } from "./textarea.variants";
 
@@ -20,6 +21,9 @@ import { textareaVariants } from "./textarea.variants";
  * ours, so it's turned off (`resize-none`) and replaced with a grip that drags the height
  * itself — pointer-captured, so the drag keeps tracking past the textarea's edge, and
  * `touch-none` so a touch-drag resizes rather than scrolls the page.
+ *
+ * The textarea is Scroll Area's viewport: it still scrolls itself, natively, and Scroll Area
+ * hides the browser's scrollbar and draws its own over the field's edge.
  */
 
 const MIN_HEIGHT = 64;
@@ -112,34 +116,45 @@ export function Textarea({
     grip.addEventListener("lostpointercapture", onEnd);
   };
 
+  const field = (
+    <BaseInput
+      {...(props as unknown as ComponentProps<typeof BaseInput>)}
+      render={<textarea rows={minimumRows} />}
+      onValueChange={onValueChange}
+      onKeyDown={(event) => {
+        const keyEvent = event as unknown as KeyboardEvent<HTMLTextAreaElement>;
+        onKeyDown?.(keyEvent);
+        if (submitOnShortcut && !keyEvent.defaultPrevented && keyEvent.key === "Enter"
+          && (keyEvent.metaKey || keyEvent.ctrlKey) && !keyEvent.nativeEvent.isComposing
+          && keyEvent.keyCode !== 229 && keyEvent.currentTarget.form) {
+          keyEvent.preventDefault();
+          keyEvent.currentTarget.form.requestSubmit();
+        }
+      }}
+      data-variant={variant}
+      data-tone={tone ?? "neutral"}
+      data-autoresize={autoResize ? "" : undefined}
+      disabled={disabled}
+      aria-describedby={[describedBy, hasDescription ? descriptionId : undefined].filter(Boolean).join(" ") || undefined}
+    />
+  );
+
   const control = (
-    <div className="relative w-full [&:has(>textarea:disabled)>button]:hidden" data-slot="textarea">
-      <BaseInput
-        {...(props as unknown as ComponentProps<typeof BaseInput>)}
-        ref={mergedRef}
-        render={<textarea rows={minimumRows} />}
-        onValueChange={onValueChange}
-        onKeyDown={(event) => {
-          const keyEvent = event as unknown as KeyboardEvent<HTMLTextAreaElement>;
-          onKeyDown?.(keyEvent);
-          if (submitOnShortcut && !keyEvent.defaultPrevented && keyEvent.key === "Enter"
-            && (keyEvent.metaKey || keyEvent.ctrlKey) && !keyEvent.nativeEvent.isComposing
-            && keyEvent.keyCode !== 229 && keyEvent.currentTarget.form) {
-            keyEvent.preventDefault();
-            keyEvent.currentTarget.form.requestSubmit();
-          }
-        }}
-        data-variant={variant}
-        data-tone={tone ?? "neutral"}
-        data-autoresize={autoResize ? "" : undefined}
-        disabled={disabled}
-        className={cn(
+    <div className="relative w-full [&:has(textarea:disabled)>button]:hidden" data-slot="textarea">
+      <ScrollArea
+        // No fade: the textarea is the viewport, so a mask would fade its own border. The root
+        // must not clip the field's focus ring, and leaves focus to the field's own treatment.
+        fade={false}
+        className="overflow-visible has-[>:focus-visible]:outline-none"
+        viewportRef={mergedRef as unknown as Ref<HTMLDivElement>}
+        viewportClassName={cn(
           inputVariants({ variant, tone: tone ?? "neutral" }),
           // Height reflows the form when auto-growing. Manual mode reserves grip space.
           textareaVariants({ autoResize, grip: showGrip }),
           className,
         )}
-        aria-describedby={[describedBy, hasDescription ? descriptionId : undefined].filter(Boolean).join(" ") || undefined}
+        // A viewport with nothing to scroll leaves the tab order; a text field never does.
+        viewportProps={{ render: field, tabIndex: props.tabIndex ?? 0 }}
       />
       {showGrip && (
         <button

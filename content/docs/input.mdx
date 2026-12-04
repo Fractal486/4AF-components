@@ -143,7 +143,7 @@ counting in UTF-16 code units, so some emoji occupy more than one unit.
 | --- | --- | --- |
 | `length` | Required | Current character count. |
 | `maxLength` | — | Optional limit; `null` or omitted shows only the count. |
-| `threshold` | 10% of the limit, rounded up, at most 20 | Remaining characters at which the counter becomes emphasized and starts announcing. `0` announces only at or over the limit. |
+| `threshold` | 10% of the limit, rounded up, at most 20 | Remaining characters at which the counter turns amber (warning ink) and starts announcing. `0` announces only at or over the limit. |
 | `announcement` | English remaining/limit message | `(remaining: number) => string` for custom or translated screen-reader text. Negative values mean over the limit; returning an empty string silences it. |
 
 The counter carries `data-slot="input-count"` and `data-state="near"` or `"limit"` as applicable.

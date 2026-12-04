@@ -10,7 +10,8 @@ description: An auto-growing multiline field with row limits, form integration, 
 **Main export:** `Textarea`
 
 A Base UI field control rendering a native textarea, matching Input's appearance. It grows
-with its content by default, between 3 and 10 rows, then scrolls internally.
+with its content by default, between 3 and 10 rows, then scrolls internally with Scroll
+Area's scrollbar.
 
 | Prop | Values | Default |
 | --- | --- | --- |
@@ -57,6 +58,10 @@ Start resizing with the primary mouse button, touch, or pen. Other mouse buttons
 The drag ends on pointer release, cancellation, or lost capture, and is cleaned up if the
 field unmounts, becomes disabled, or has resizing turned off.
 
+The textarea is Scroll Area's viewport: it scrolls natively, with the browser's scrollbar hidden
+and Scroll Area's drawn over its edge. It stays in the tab order whether or not it overflows.
+Scroll Area installs with Textarea.
+
 ## Form integration and validation
 
 Inside Base UI `Field.Root`, the textarea inherits the field name and disabled state, connects
@@ -73,6 +78,31 @@ and Base UI's `data-invalid` use the same treatment. Plain remains borderless.
 Use `value` with `onChange` or `onValueChange` for controlled text, or `defaultValue` for
 uncontrolled text. `ref` still targets the native textarea. Native props and event handlers
 continue to work, including an external form association through `form`.
+
+## Character limit
+
+Textarea has no limit of its own; compose one from these parts.
+
+- `maxLength` is the native hard limit: the field stops accepting characters at it.
+- `InputCount`, exported from `@/components/ui/input`, shows the count. Pass it the current
+  `length` and the `maxLength`, give it an `id`, and add that `id` to the textarea's
+  `aria-describedby`. It turns amber and is announced near the limit, and turns red at the
+  limit and over it. Installing Input installs it.
+- For a soft limit that allows going over, leave `maxLength` off and keep `InputCount`. While
+  the length exceeds the limit, set `Field.Root invalid` so the field takes its error border, and
+  show a `Field.Error` such as "7 characters over the limit" on the left of the row the count
+  ends.
+
+```tsx
+const [length, setLength] = useState(0);
+
+<Textarea
+  maxLength={200}
+  aria-describedby="notes-count"
+  onChange={(event) => setLength(event.currentTarget.value.length)}
+/>
+<InputCount id="notes-count" length={length} maxLength={200} />
+```
 
 ## Submit shortcut
 

@@ -20,7 +20,8 @@ describe("Textarea", () => {
     const textarea = screen.getByRole("textbox", { name: "Notes" });
     expect(textarea).toHaveAccessibleDescription("Notes are required. Add some context.");
     const grip = screen.getByRole("button", { name: "Resize" });
-    expect(grip.parentElement).toBe(textarea.parentElement);
+    expect(grip.parentElement).toHaveAttribute("data-slot", "textarea");
+    expect(grip.parentElement).toContainElement(textarea);
     expect(grip.parentElement).not.toContainElement(screen.getByText("Add some context."));
   });
 
@@ -148,5 +149,15 @@ describe("Textarea", () => {
     expect(releasePointerCapture).toHaveBeenCalledWith(7);
     fireEvent.pointerMove(grip, { pointerId: 7, clientY: 190 });
     expect(textarea).toHaveStyle({ height: "150px" });
+  });
+});
+
+describe("Textarea scrolling", () => {
+  it("is Scroll Area's viewport and stays in the tab order with nothing to scroll", () => {
+    render(<Textarea aria-label="Notes" />);
+    const textarea = screen.getByRole("textbox", { name: "Notes" });
+    expect(textarea.tagName).toBe("TEXTAREA");
+    expect(textarea.closest('[data-slot="scroll-area"], [role="presentation"]')).not.toBeNull();
+    expect(textarea).toHaveAttribute("tabindex", "0");
   });
 });
