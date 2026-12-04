@@ -138,16 +138,23 @@ export default function SiteSearchDialog(props: SharedProps) {
       {/* The library's glass panel material. `bg-(--surface-glass)` replaces Fumadocs'
           `bg-fd-popover` through its class merge, and the active row takes the glass hover
           tone, as the library's own glass panels do. */}
-      <SearchDialogContent className="material-glass bg-(--surface-glass) [&_[aria-selected=true]]:bg-(--muted-glass)">
-        <SearchDialogHeader>
-          <SearchDialogIcon />
-          <SearchDialogInput />
+      {/* On phones the panel shrinks to the screen: a little lower, a tighter header, and a
+          16px field, the smallest that phones don't zoom into on focus. */}
+      <SearchDialogContent className="material-glass bg-(--surface-glass) max-sm:top-[18dvh] [&_[aria-selected=true]]:bg-(--muted-glass)">
+        <SearchDialogHeader className="max-sm:gap-1.5 max-sm:px-2.5 max-sm:py-2">
+          <SearchDialogIcon className="max-sm:size-4" />
+          <SearchDialogInput className="max-sm:text-base" />
           {refreshing ? <ClassicLoader size="sm" className="text-muted-foreground" /> : null}
-          <SearchDialogClose />
+          {/* A phone has no Escape key to name. */}
+          <SearchDialogClose className="max-sm:font-sans">
+            <span className="sm:hidden">Cancel</span>
+            <span className="max-sm:hidden">ESC</span>
+          </SearchDialogClose>
         </SearchDialogHeader>
         {/* The library's scrollbar: Fumadocs' list grows to its full height inside, and this
-            caps it at Fumadocs' 460px. The list's animated height still drives the panel's. */}
-        <ScrollArea className="max-h-[460px]" viewportProps={{ tabIndex: -1 }}>
+            caps it at Fumadocs' 460px, or on phones at 40% of the screen, clear of the keyboard.
+            The list's animated height still drives the panel's. */}
+        <ScrollArea className="max-h-[460px] max-sm:max-h-[40dvh]" viewportProps={{ tabIndex: -1 }}>
           <SearchDialogList
             items={items.all}
             Empty={() => search.isLoading ? (
