@@ -21,7 +21,7 @@ import {
   ContextMenuTrigger,
 } from "@/registry/ui/context-menu/context-menu";
 
-type Sky = "pixel" | "ascii";
+export type Sky = "pixel" | "ascii";
 
 const SKIES = { pixel: "Pixel Horizon", ascii: "ASCII Horizon" } as const;
 
@@ -102,6 +102,13 @@ function useCopyHorizon(root: HTMLElement | null) {
   return horizon;
 }
 
+/** A sky's starting values with another of its palettes, when `palette` names one. */
+function withPalette<Values extends PixelValues | AsciiValues>(start: Values, palette: string | false | undefined): Values {
+  const options: readonly string[] =
+    "cellSize" in start ? pixelHorizonEntry.controls.palette.options : asciiHorizonEntry.controls.palette.options;
+  return palette && options.includes(palette) ? { ...start, palette } : start;
+}
+
 /** Each background's sidebar icon. */
 const SKY_ICONS = {
   pixel: <NavIcon href="/docs/pixel-horizon" />,
@@ -115,13 +122,25 @@ const title = (option: string) => option.charAt(0).toUpperCase() + option.slice(
  * palette and ASCII Horizon's characters. Both skies stay mounted; the
  * one out of view is paused and hidden. Switching crossfades through a blur.
  */
-export function HeroSky({ className, children }: { className?: string; children: ReactNode }) {
-  const [sky, setSky] = useState<Sky>("pixel");
+export function HeroSky({
+  className,
+  children,
+  initialSky = "pixel",
+  initialPalette,
+}: {
+  className?: string;
+  children: ReactNode;
+  /** The sky shown first; the sharing-image page (`/og-preview`) picks it from its address. */
+  initialSky?: Sky;
+  /** That sky's palette, when it is one of its options. */
+  initialPalette?: string;
+}) {
+  const [sky, setSky] = useState<Sky>(initialSky);
   const [incoming, setIncoming] = useState<Sky | null>(null);
   // Bumping a sky's mount count remounts it, which plays its intro from the start.
   const [mounts, setMounts] = useState<Record<Sky, number>>({ pixel: 0, ascii: 0 });
-  const [pixel, setPixel] = useState<PixelValues>(PIXEL_START);
-  const [ascii, setAscii] = useState<AsciiValues>(ASCII_START);
+  const [pixel, setPixel] = useState<PixelValues>(() => withPalette(PIXEL_START, initialSky === "pixel" && initialPalette));
+  const [ascii, setAscii] = useState<AsciiValues>(() => withPalette(ASCII_START, initialSky === "ascii" && initialPalette));
   // The menu portals into the hero's dark scope, so it keeps the hero's theme.
   const [portal, setPortal] = useState<HTMLDivElement | null>(null);
   const layers = useRef<Partial<Record<Sky, HTMLDivElement | null>>>({});
