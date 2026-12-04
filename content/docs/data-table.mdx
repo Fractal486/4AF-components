@@ -92,7 +92,9 @@ A custom footer should follow `table.getVisibleLeafColumns()` so hiding a column
 `DataTableSearch` accepts Input props except its model-owned value/change-value props. It
 searches all searchable columns, returns to the first page, and supports a clear button and Escape.
 Use `column="columnId"` to filter one column. `placeholder` defaults to `"Search…"`,
-`aria-label` to `"Search table"`, and `clearLabel` to `"Clear search"`.
+`aria-label` to `"Search table"`, and `clearLabel` to `"Clear search"`. Its Input `size` defaults to
+the table's size, as do the filter and view controls, so the toolbar matches the rows: 30px at
+`sm`, 34px at `md`.
 
 ### DataTableFilter
 
@@ -105,6 +107,8 @@ visible label names the trigger.
 | --- | --- | --- |
 | `column` | — | Column id to filter. |
 | `options` | The column's distinct values | `{ value: string; label?: ReactNode }[]`. |
+| `size` | The table's size | `"xs" \| "sm" \| "md"`. |
+| `variant` | `"outline-ghost"` | Sort trigger variant, matching the view control. |
 | `label` | Column label | Trigger prefix and accessible name. |
 | `clearLabel` | `"Clear"` | Clear footer text. |
 
@@ -120,7 +124,8 @@ or footers, since the table instance remains stable as its store changes.
 
 A multiple Select on `SelectSortTrigger` listing the hideable columns. The panel stays open after
 each change and prevents hiding the last visible column. Sort trigger props are forwarded:
-`label` defaults to `"View"`, `icon` to a sliders glyph, and `showValue` to `false`.
+`label` defaults to `"View"`, `icon` to a sliders glyph, `showValue` to `false`, and `variant` to
+`"outline-ghost"`. `size` defaults to the table's size.
 `groupLabel` defaults to `"Columns"`, and `getLabel(column)` can customize each column's name.
 
 ### DataTablePagination
@@ -132,7 +137,8 @@ each change and prevents hiding the last visible column. Sort trigger props are 
 | `labels` | English labels | Override `rowsPerPage`, `firstPage`, `previousPage`, `nextPage`, and `lastPage`. |
 | `formatSelection` | Selected of total rows | `(selected, total) => ReactNode`; counts filtered rows across pages. |
 | `formatRows` | Total rows | `(total) => ReactNode`. |
-| `formatPage` | Page X of Y, or Page X when unknown | `(page, count) => ReactNode`; page is one-based and count is `-1` when unknown. |
+| `formatPage` | `X / Y`, or `X` when unknown | `(page, count) => ReactNode`, shown between the previous and next buttons; page is one-based and count is `-1` when unknown. |
+| `formatPageLabel` | Page X of Y, or Page X when unknown | `(page, count) => string`, announced to screen readers in place of the visible text. |
 
 Native div props are forwarded. Page controls disable at the boundaries and during loading.
 The four icon buttons share the horizontal space between them at the midpoint. With the

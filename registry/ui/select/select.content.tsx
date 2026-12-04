@@ -517,7 +517,9 @@ export function SelectContent({
               <SelectSeparator className="mx-0 my-0 w-full shrink-0" />
               {/* One button fills the row, as the clear always has; several share it
                   evenly, so a two-action footer reads as a pair rather than as a list. */}
-              <div ref={footerRef} className="flex shrink-0 gap-1 p-1">
+              {/* Clipped: an `xs` Button's 40px hit area reaches past the footer, and the
+                  popup, which scrolls, would show a native scrollbar for those 4px. */}
+              <div ref={footerRef} className="flex shrink-0 gap-1 overflow-clip p-1">
                 {footerRow.map((action, index) => {
                   const key = action.activeKey ?? selectFooterAction(index);
                   return (

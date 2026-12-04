@@ -118,18 +118,41 @@ export const tableRowVariants = cva([
 ]);
 
 /**
- * The hover wash for a row you can act on — DataTable's. No transition: a row wash is feedback
- * about where the cursor *is*, and easing it in makes the pointer arrive before the answer
- * does, which reads as lag rather than polish.
+ * The hover for a row you can act on — DataTable's: the row becomes a pill. Its cells take a
+ * wash at about the contrast of the rules between rows (`--table-row-hover`, painted by the
+ * cells rather than the row, since only cells can round), the end cells round it off, and the
+ * rules above and below it drop out, so the filled shape is the row's edge instead of the lines.
+ * The rules give way only beside the pill: a faint wash with the lines gone read as the lines
+ * vanishing, not as a highlighted row.
  *
- * `not-data-[selected]` rather than trusting source order: a hover rule and a data-attribute
- * rule have identical specificity, so which won a selected-and-hovered row would come down to
- * whatever order Tailwind emitted them in. Scoping the hover out of the selected case settles
- * it in the class list instead.
+ * "Hovered" is scoped in the selector: not selected (which has its own fill), and not a loading
+ * or empty placeholder. Scoped there rather than trusting source order, since a hover rule and a
+ * data-attribute rule have identical specificity. The rule above belongs to the previous row,
+ * which drops it through `:has(+ tr:hover…)`. Every class is written out in full: Tailwind finds
+ * them by scanning this file's text, so a class assembled from parts never gets generated.
+ *
+ * No transition: a row wash is feedback about where the cursor *is*, and easing it in makes the
+ * pointer arrive before the answer does, which reads as lag rather than polish.
  */
-export const tableInteractiveRowVariants = cva(
-  "hover:not-data-[selected]:[--table-row-bg:color-mix(in_oklab,black_1%,var(--table-bg))] dark:hover:not-data-[selected]:[--table-row-bg:color-mix(in_oklab,white_1%,var(--table-bg))]",
-);
+export const tableInteractiveRowVariants = cva([
+  "[&:hover:not([data-selected],[data-slot=table-skeleton-row],[data-slot=table-empty-row])]:[--table-row-hover:color-mix(in_oklab,black_4%,var(--table-bg))]",
+  "dark:[&:hover:not([data-selected],[data-slot=table-skeleton-row],[data-slot=table-empty-row])]:[--table-row-hover:color-mix(in_oklab,white_6%,var(--table-bg))]",
+  "[&:hover:not([data-selected],[data-slot=table-skeleton-row],[data-slot=table-empty-row])]:[&>:first-child]:rounded-s-md",
+  "[&:hover:not([data-selected],[data-slot=table-skeleton-row],[data-slot=table-empty-row])]:[&>:last-child]:rounded-e-md",
+  "[&:hover:not([data-selected],[data-slot=table-skeleton-row],[data-slot=table-empty-row])]:[&>*]:border-b-transparent",
+  "[&:has(+tr:hover:not([data-selected],[data-slot=table-skeleton-row],[data-slot=table-empty-row]))]:[&>*]:border-b-transparent",
+  // A pinned end cell stays square and opaque in the row's own fill, and draws the pill's
+  // rounded end on a layer behind its content: a rounded sticky cell would let the cells
+  // scrolling under it show through its cut corners, which read as a square end.
+  "[&:hover:not([data-selected],[data-slot=table-skeleton-row],[data-slot=table-empty-row])]:[&>[data-pinned]:is(:first-child,:last-child)]:rounded-none",
+  "[&:hover:not([data-selected],[data-slot=table-skeleton-row],[data-slot=table-empty-row])]:[&>[data-pinned]:is(:first-child,:last-child)]:bg-(--table-row-bg)",
+  "[&:hover:not([data-selected],[data-slot=table-skeleton-row],[data-slot=table-empty-row])]:[&>[data-pinned]:is(:first-child,:last-child)]:before:absolute",
+  "[&:hover:not([data-selected],[data-slot=table-skeleton-row],[data-slot=table-empty-row])]:[&>[data-pinned]:is(:first-child,:last-child)]:before:inset-0",
+  "[&:hover:not([data-selected],[data-slot=table-skeleton-row],[data-slot=table-empty-row])]:[&>[data-pinned]:is(:first-child,:last-child)]:before:-z-10",
+  "[&:hover:not([data-selected],[data-slot=table-skeleton-row],[data-slot=table-empty-row])]:[&>[data-pinned]:is(:first-child,:last-child)]:before:bg-(--table-row-hover)",
+  "[&:hover:not([data-selected],[data-slot=table-skeleton-row],[data-slot=table-empty-row])]:[&>[data-pinned]:first-child]:before:rounded-s-md",
+  "[&:hover:not([data-selected],[data-slot=table-skeleton-row],[data-slot=table-empty-row])]:[&>[data-pinned]:last-child]:before:rounded-e-md",
+]);
 
 /**
  * Every rule inside the table is a **separator**: 1px at 60% of the `border` token, there to be
@@ -206,7 +229,8 @@ export const tableHeadVariants = cva(
   },
 );
 
-export const tableCellVariants = cva(["border-border/60 align-middle text-foreground"], {
+// `--table-row-hover` is only set on a hovered interactive row; elsewhere the fill is empty.
+export const tableCellVariants = cva(["border-border/60 bg-(--table-row-hover) align-middle text-foreground"], {
   variants: {
     /**
      * `md` is the comfortable reading table, not a spacious one. At 48px it put 14px above and
@@ -247,13 +271,14 @@ export const tableCellVariants = cva(["border-border/60 align-middle text-foregr
  */
 /** Sticky placement for a pinned cell; the offset is the caller's or the measured one. */
 const PINNED_CELL = [
-  "data-[pinned]:sticky data-[pinned]:z-20 data-[pinned]:bg-(--table-row-bg)",
+  // Opaque, with the hover's wash when its row has one.
+  "data-[pinned]:sticky data-[pinned]:z-20 data-[pinned]:bg-[var(--table-row-hover,var(--table-row-bg))]",
   "data-[pinned=start]:start-[var(--table-pin-offset,var(--table-auto-pin-offset,0px))] data-[pinned=end]:end-[var(--table-pin-offset,var(--table-auto-pin-offset,0px))]",
   "data-[pinned]:has-focus-visible:z-25",
 ];
 
 /** Gutter cells pin with the data column beside them, so a pinned edge keeps its checkbox or menu. */
-export const tableGutterCellVariants = cva(["w-px border-border/60 align-middle", ...PINNED_CELL], {
+export const tableGutterCellVariants = cva(["w-px border-border/60 bg-(--table-row-hover) align-middle", ...PINNED_CELL], {
   variants: {
     /** The rule under the cell, matching the data cells beside it, in the header or the body. */
     horizontal: {

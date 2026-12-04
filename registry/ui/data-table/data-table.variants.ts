@@ -121,6 +121,9 @@ export const dataTableRowActionsTriggerVariants = cva([
   "text-muted-foreground transition-[color] duration-(--duration-fast) ease-out",
   "hover:text-foreground focus-visible:text-foreground",
   "data-[popup-open]:text-foreground",
+  // Button's 40px hit area is taller than an `sm` row (36px): in the last row it reached
+  // past the table and made the scroll container scroll by 2px. Capped at the row's height.
+  "after:max-h-9",
 ]);
 
 export const dataTableRootVariants = cva("flex w-full min-w-0 flex-col gap-3");
@@ -133,5 +136,8 @@ export const dataTablePaginationControlsVariants = cva("flex flex-wrap items-cen
 export const dataTablePaginationButtonsVariants = cva(
   "flex items-center gap-1 [&>button]:after:w-[calc(100%+var(--spacing))]",
 );
+// The position between the previous and next arrows; a minimum width keeps the arrows still
+// as the page number gains a digit.
+export const dataTablePageVariants = cva("min-w-12 px-1 text-center text-foreground tabular-nums");
 
 export const dataTableCheckboxSkeletonVariants = cva("size-4 shrink-0 rounded-[4px]");

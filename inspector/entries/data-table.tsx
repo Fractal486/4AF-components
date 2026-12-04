@@ -24,6 +24,18 @@ const RELEASES = [
   { id: "4.1.0", version: "4.1.0", channel: "stable", downloads: 31_044, published: "9 Jan" },
   { id: "4.1.0-beta.2", version: "4.1.0-beta.2", channel: "preview", downloads: 610, published: "2 Jan" },
   { id: "4.0.7", version: "4.0.7", channel: "stable", downloads: 22_118, published: "14 Dec" },
+  { id: "4.0.6", version: "4.0.6", channel: "stable", downloads: 11_870, published: "30 Nov" },
+  { id: "4.0.5", version: "4.0.5", channel: "stable", downloads: 16_433, published: "17 Nov" },
+  { id: "4.0.4", version: "4.0.4", channel: "stable", downloads: 8_092, published: "3 Nov" },
+  { id: "4.0.3", version: "4.0.3", channel: "stable", downloads: 19_756, published: "20 Oct" },
+  { id: "4.0.2", version: "4.0.2", channel: "stable", downloads: 12_341, published: "6 Oct" },
+  { id: "4.0.1", version: "4.0.1", channel: "stable", downloads: 24_985, published: "22 Sep" },
+  { id: "4.0.0", version: "4.0.0", channel: "stable", downloads: 41_207, published: "8 Sep" },
+  { id: "4.0.0-rc.2", version: "4.0.0-rc.2", channel: "preview", downloads: 1_284, published: "1 Sep" },
+  { id: "4.0.0-rc.1", version: "4.0.0-rc.1", channel: "preview", downloads: 873, published: "25 Aug" },
+  { id: "4.0.0-beta.3", version: "4.0.0-beta.3", channel: "preview", downloads: 512, published: "18 Aug" },
+  { id: "3.9.4", version: "3.9.4", channel: "stable", downloads: 28_660, published: "4 Aug" },
+  { id: "3.9.3", version: "3.9.3", channel: "stable", downloads: 15_019, published: "21 Jul" },
 ] as const;
 
 
@@ -96,7 +108,9 @@ function DataTableDemo({ size, wrap, pinned, search, filters, visibility, pagina
     enableRowSelection: (row) => row.id !== DISABLED_ROW,
   });
   return <div className="w-full max-w-xl self-start">
-    <DataTable table={table} size={size} wrap={wrap} className={pinned ? "min-w-3xl" : undefined}
+    {/* Capped at about ten rows: larger pages scroll under the pinned header instead of
+        running the demo off the canvas. */}
+    <DataTable table={table} size={size} wrap={wrap} className={pinned ? "min-w-3xl" : undefined} wrapperClassName="max-h-72"
       selectable={selectable} selectionBar={selectionBar} actionColumn={actionColumn}
       outline={lines.includes("outline")} horizontalLines={lines.includes("horizontal")} verticalLines={lines.includes("vertical")}
       loading={loading}

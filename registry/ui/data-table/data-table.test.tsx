@@ -433,10 +433,16 @@ describe("DataTable", () => {
     expect(container.querySelector('thead [data-slot="skeleton"]')).toHaveAttribute("aria-hidden", "true");
   });
 
-  it("washes its body rows on hover, which the base table's rows don't", () => {
+  it("turns a hovered body row into a pill, which the base table's rows don't", () => {
     render(<People selectable />);
     const row = screen.getByText("Ada Lovelace").closest("tr")!;
-    expect(row.className).toContain("hover:not-data-[selected]:[--table-row-bg:color-mix(in_oklab,black_1%,var(--table-bg))]");
+    const hovered = "[&:hover:not([data-selected],[data-slot=table-skeleton-row],[data-slot=table-empty-row])]";
+    expect(row.className).toContain(`${hovered}:[--table-row-hover:color-mix(in_oklab,black_4%,var(--table-bg))]`);
+    expect(row.className).toContain(`${hovered}:[&>:first-child]:rounded-s-md`);
+    expect(row.className).toContain(`${hovered}:[&>*]:border-b-transparent`);
+    // The row above gives up its rule too.
+    expect(row.className).toContain("[&:has(+tr:hover:not([data-selected],[data-slot=table-skeleton-row],[data-slot=table-empty-row]))]:[&>*]:border-b-transparent");
+    expect(screen.getByText("Ada Lovelace").closest("td")!.className).toContain("bg-(--table-row-hover)");
   });
 
   it("draws no vertical rule beside either gutter column", () => {

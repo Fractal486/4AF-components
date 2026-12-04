@@ -6,11 +6,11 @@ import { cn } from "@/registry/lib/cn";
 import { useMergedRefs } from "@/registry/lib/refs";
 import { Button } from "@/registry/ui/button/button";
 import { Input, type InputProps } from "@/registry/ui/input/input";
-import { Select, SelectContent, SelectGroup, SelectGroupLabel, SelectItem, SelectSortTrigger, SelectTrigger, SelectValue, type SelectSortTriggerProps } from "@/registry/ui/select/select";
+import { Select, SelectContent, SelectGroup, SelectGroupLabel, SelectItem, SelectSortTrigger, SelectTrigger, SelectValue, type SelectSize, type SelectSortTriggerProps } from "@/registry/ui/select/select";
 import { columnLabel, useDataTableContext, useDataTableOptions } from "./data-table.model";
 import {
   dataTableToolbarVariants, dataTablePaginationVariants, dataTablePaginationControlsVariants,
-  dataTablePaginationButtonsVariants, dataTableSearchVariants,
+  dataTablePaginationButtonsVariants, dataTablePageVariants, dataTableSearchVariants,
 } from "./data-table.variants";
 
 export function DataTableToolbar({ className, ...props }: ComponentProps<"div">) {
@@ -25,9 +25,10 @@ export function DataTableSearch(props: DataTableSearchProps) {
   const table = useDataTableContext();
   return <table.Subscribe selector={(state) => [state.globalFilter, state.columnFilters]}>{() => <SearchField {...props} />}</table.Subscribe>;
 }
-function SearchField({ column, clearLabel = "Clear search", placeholder = "Search…", "aria-label": label = "Search table", onChange, onKeyDown, disabled, className, ref, ...props }: DataTableSearchProps) {
+function SearchField({ column, clearLabel = "Clear search", placeholder = "Search…", "aria-label": label = "Search table", size, onChange, onKeyDown, disabled, className, ref, ...props }: DataTableSearchProps) {
   const table = useDataTableContext();
-  const { loading } = useDataTableOptions();
+  // The toolbar follows the table's size, so an `sm` table gets 30px controls throughout.
+  const { size: tableSize, loading } = useDataTableOptions();
   const inputRef = useRef<HTMLInputElement | null>(null);
   const mergedRef = useMergedRefs(inputRef, ref);
   const value = String((column ? table.getColumn(column)?.getFilterValue() : table.state.globalFilter) ?? "");
@@ -36,7 +37,7 @@ function SearchField({ column, clearLabel = "Clear search", placeholder = "Searc
     else table.setGlobalFilter(value);
     table.setPageIndex(0);
   };
-  return <div data-slot="data-table-search" className={dataTableSearchVariants()}><Input ref={mergedRef} type="search" className={className}
+  return <div data-slot="data-table-search" className={dataTableSearchVariants()}><Input ref={mergedRef} type="search" size={size ?? tableSize ?? "sm"} className={className}
     placeholder={placeholder} aria-label={label} disabled={disabled || loading} value={value} startIcon={<Search />}
     endAction={value ? <Button size="icon-xs" variant="plain" aria-label={clearLabel} disabled={disabled || loading}
       onClick={() => { change(""); inputRef.current?.focus(); }}><X /></Button> : undefined}
@@ -47,6 +48,8 @@ function SearchField({ column, clearLabel = "Clear search", placeholder = "Searc
     }} {...props} /></div>;
 }
 export interface DataTableViewOptionsProps extends SelectSortTriggerProps {
+  /** The control's size. Defaults to the table's, like the rest of the toolbar. */
+  size?: SelectSize;
   groupLabel?: string;
   getLabel?: (column: ReturnType<ReturnType<typeof useDataTableContext>["getAllLeafColumns"]>[number]) => ReactNode;
 }
@@ -55,17 +58,17 @@ export function DataTableViewOptions(props: DataTableViewOptionsProps) {
   return <table.Subscribe selector={(state) => state.columnVisibility}>{() => <ViewOptions {...props} />}</table.Subscribe>;
 }
 /** A multiple Select over the hideable columns; the last visible column cannot be unchecked. */
-function ViewOptions({ label = "View", groupLabel = "Columns", getLabel = columnLabel, icon = <SlidersHorizontal />, showValue = false, disabled, ...props }: DataTableViewOptionsProps) {
+function ViewOptions({ label = "View", groupLabel = "Columns", getLabel = columnLabel, icon = <SlidersHorizontal />, showValue = false, variant = "outline-ghost", size, disabled, ...props }: DataTableViewOptionsProps) {
   const table = useDataTableContext();
-  const { size = "sm", loading } = useDataTableOptions();
+  const { size: tableSize, loading } = useDataTableOptions();
   const columns = table.getAllLeafColumns().filter((column) => column.getCanHide());
   const shown = columns.filter((column) => column.getIsVisible()).map((column) => column.id);
   const visible = table.getVisibleLeafColumns().length;
-  return <Select<string, true> multiple size={size ?? undefined} value={shown} disabled={disabled || loading || !columns.length}
+  return <Select<string, true> multiple size={size ?? tableSize ?? "sm"} value={shown} disabled={disabled || loading || !columns.length}
     items={columns.map((column) => ({ value: column.id, label: getLabel(column) }))}
     onValueChange={(ids) => { const next = new Set(ids); columns.forEach((column) => column.toggleVisibility(next.has(column.id))); }}>
     {/* A combobox is not named by its contents, so the visible label names it. */}
-    <SelectSortTrigger label={label} icon={icon} showValue={showValue} aria-label={typeof label === "string" ? label : undefined} {...props} />
+    <SelectSortTrigger label={label} icon={icon} showValue={showValue} variant={variant} aria-label={typeof label === "string" ? label : undefined} {...props} />
     <SelectContent align="end" data-slot="data-table-view-options">
       <SelectGroup><SelectGroupLabel>{groupLabel}</SelectGroupLabel>
         {columns.map((column) => <SelectItem key={column.id} value={column.id}
@@ -79,6 +82,8 @@ export interface DataTableFilterOption {
   label?: ReactNode;
 }
 export interface DataTableFilterProps extends SelectSortTriggerProps {
+  /** The control's size. Defaults to the table's, like the rest of the toolbar. */
+  size?: SelectSize;
   /** The column to filter. */
   column: string;
   /** Omit to list the column's distinct values. */
@@ -90,19 +95,19 @@ export function DataTableFilter(props: DataTableFilterProps) {
   return <table.Subscribe selector={(state) => state.columnFilters}>{() => <Filter {...props} />}</table.Subscribe>;
 }
 /** A multiple Select on the sort/filter trigger; the column keeps rows matching any checked value. */
-function Filter({ column: id, options: provided, label, clearLabel, disabled, ...props }: DataTableFilterProps) {
+function Filter({ column: id, options: provided, label, clearLabel, size, variant = "outline-ghost", disabled, ...props }: DataTableFilterProps) {
   const table = useDataTableContext();
-  const { size = "sm", loading } = useDataTableOptions();
+  const { size: tableSize, loading } = useDataTableOptions();
   const column = table.getColumn(id);
   const name = label ?? (column ? columnLabel(column) : id);
   const raw = column?.getFilterValue();
   const selected = Array.isArray(raw) ? raw.map(String) : [];
   const options: readonly DataTableFilterOption[] = provided ?? [...new Set(table.getCoreRowModel().rows.map((row) => String(row.getValue(id) ?? "")))]
     .filter(Boolean).sort().map((value) => ({ value }));
-  return <Select<string, true> multiple size={size ?? undefined} value={selected} disabled={disabled || loading || !column}
+  return <Select<string, true> multiple size={size ?? tableSize ?? "sm"} value={selected} disabled={disabled || loading || !column}
     items={options.map((option) => ({ value: option.value, label: option.label ?? option.value }))}
     onValueChange={(values) => { column?.setFilterValue(values?.length ? values : undefined); table.setPageIndex(0); }}>
-    <SelectSortTrigger label={name} aria-label={typeof name === "string" ? name : undefined} {...props} />
+    <SelectSortTrigger label={name} variant={variant} aria-label={typeof name === "string" ? name : undefined} {...props} />
     <SelectContent clearable clearLabel={clearLabel} data-slot="data-table-filter">
       {options.map((option) => <SelectItem key={option.value} value={option.value}>{option.label ?? option.value}</SelectItem>)}
     </SelectContent>
@@ -114,7 +119,10 @@ export interface DataTablePaginationProps extends ComponentProps<"div"> {
   labels?: Partial<{ rowsPerPage: string; firstPage: string; previousPage: string; nextPage: string; lastPage: string }>;
   formatSelection?: (selected: number, total: number) => ReactNode;
   formatRows?: (total: number) => ReactNode;
+  /** The visible position between the arrows. */
   formatPage?: (page: number, count: number) => ReactNode;
+  /** The position as announced to screen readers, which would read the slash aloud. */
+  formatPageLabel?: (page: number, count: number) => string;
 }
 const PAGE_SIZES = [10, 20, 50, 100];
 const LABELS = { rowsPerPage: "Rows per page", firstPage: "First page", previousPage: "Previous page", nextPage: "Next page", lastPage: "Last page" };
@@ -122,7 +130,7 @@ export function DataTablePagination(props: DataTablePaginationProps) {
   const table = useDataTableContext();
   return <table.Subscribe selector={(state) => [state.pagination, state.rowSelection, state.globalFilter, state.columnFilters]}>{() => <Pagination {...props} />}</table.Subscribe>;
 }
-function Pagination({ pageSizes = PAGE_SIZES, showSelection, labels: overrides, formatSelection = (selected, total) => selected + " of " + total + " rows selected", formatRows = (total) => total + " rows", formatPage = (page, count) => "Page " + page + (count < 0 ? "" : " of " + count), className, ...props }: DataTablePaginationProps) {
+function Pagination({ pageSizes = PAGE_SIZES, showSelection, labels: overrides, formatSelection = (selected, total) => selected + " of " + total + " rows selected", formatRows = (total) => total + " rows", formatPage = (page, count) => count < 0 ? page : <>{page} <span className="text-muted-foreground">/</span> {count}</>, formatPageLabel = (page, count) => "Page " + page + (count < 0 ? "" : " of " + count), className, ...props }: DataTablePaginationProps) {
   const table = useDataTableContext();
   const { size = "sm", selectable, loading } = useDataTableOptions();
   const labels = { ...LABELS, ...overrides };
@@ -139,10 +147,13 @@ function Pagination({ pageSizes = PAGE_SIZES, showSelection, labels: overrides, 
         <SelectTrigger aria-label={labels.rowsPerPage} label={labels.rowsPerPage} variant="plain"><SelectValue /></SelectTrigger>
         <SelectContent>{sizes.map((size) => <SelectItem key={size} value={size}>{size}</SelectItem>)}</SelectContent>
       </Select>
-      <span aria-live="polite" aria-atomic>{formatPage(pageIndex + 1, count)}</span>
       <span className={dataTablePaginationButtonsVariants()}>
         <Button variant="plain" size="icon-xs" aria-label={labels.firstPage} disabled={loading || !table.getCanPreviousPage()} onClick={() => table.firstPage()}><ChevronsLeft className="rtl:rotate-180" /></Button>
         <Button variant="plain" size="icon-xs" aria-label={labels.previousPage} disabled={loading || !table.getCanPreviousPage()} onClick={() => table.previousPage()}><ChevronLeft className="rtl:rotate-180" /></Button>
+        <span data-slot="data-table-page" className={dataTablePageVariants()}>
+          <span aria-hidden>{formatPage(pageIndex + 1, count)}</span>
+          <span className="sr-only" aria-live="polite" aria-atomic>{formatPageLabel(pageIndex + 1, count)}</span>
+        </span>
         <Button variant="plain" size="icon-xs" aria-label={labels.nextPage} disabled={loading || !table.getCanNextPage()} onClick={() => table.nextPage()}><ChevronRight className="rtl:rotate-180" /></Button>
         <Button variant="plain" size="icon-xs" aria-label={labels.lastPage} disabled={loading || count < 0 || !table.getCanNextPage()} onClick={() => table.lastPage()}><ChevronsRight className="rtl:rotate-180" /></Button>
       </span>

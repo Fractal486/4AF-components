@@ -133,7 +133,9 @@ Every rule inside the table — between rows, under the header, above the footer
 columns — is 1px at 60% of the `border` token. The outline is 1px at the full token.
 
 The header and footer rows have a 36px minimum height at both sizes. Rows have no hover highlight;
-`data-table` adds one to its rows, which can be selected and acted on.
+`data-table` adds one to its rows, which can be selected and acted on: a hovered row that isn't
+selected fills at about the rules' contrast, with rounded ends, and the rules above and below it
+are hidden. Cells paint that fill from `--table-row-hover`.
 
 A vertical rule belongs to the leading edge of the cell that starts the column, which is how a
 column declines its own rule: `data-table`'s checkbox and actions columns draw none.
