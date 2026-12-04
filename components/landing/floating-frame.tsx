@@ -76,8 +76,8 @@ export function FloatingFrame({ children, className }: { children: ReactNode; cl
   return (
     <div
       className={cn(
+        // No shadow of its own: the caller lifts it in the page's theme.
         "relative isolate overflow-hidden",
-        "shadow-[0_2px_4px_-1px_oklch(0_0_0/0.35),0_12px_24px_-8px_oklch(0_0_0/0.45),0_40px_80px_-24px_oklch(0_0_0/0.6)]",
         className,
       )}
     >

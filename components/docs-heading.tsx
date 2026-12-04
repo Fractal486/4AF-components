@@ -22,6 +22,7 @@ export function DocsHeading({ as: Tag = "h2", id, className, children, ...props 
         icon={<LinkIcon />}
         size="xs"
         variant="ghost"
+        greenOnSuccess={false}
         labels={{ copy: "Copy section link", copied: "Section link copied", failed: "Couldn't copy section link" }}
         value={() => {
           const url = new URL(window.location.href);

@@ -6,6 +6,7 @@ import { AgentsCodePre } from "@/components/agents-code-pre";
 import { getMDXComponents } from "@/components/mdx";
 import { InlineLink } from "@/components/inline-link";
 import { ArticleColumn } from "@/components/site/article-column";
+import { Link as LinkIcon } from "lucide-react";
 import { ComponentDrawing } from "@/components/site/component-drawing";
 import { ComponentPlayground } from "@/components/site/component-playground";
 import { componentDrawing } from "@/lib/drawings";
@@ -17,7 +18,6 @@ import { siblings } from "@/lib/site-nav";
 import { source } from "@/lib/source";
 import { ARCHIVED_SKILL_CATALOG, HOSTED_SKILL_CATALOG, HOSTED_SKILL_PATH, pageAlternates, publicInstallCommand, SITE_URL } from "@/lib/site";
 import { CopyButton } from "@/registry/ui/copy-button/copy-button";
-import { Link as LinkIcon } from "lucide-react";
 import { playgroundDemos } from "@/stories/demo-names";
 
 interface DocsPageProps {
@@ -95,9 +95,10 @@ export default async function Page({ params }: DocsPageProps) {
                 size="sm"
                 iconPosition="start"
                 swapLabel={false}
+                greenOnSuccess={false}
                 className="cursor-default"
               >
-                Copy link
+                Copy .md link
               </CopyButton>
               <InlineLink
                 href={`${page.url}.md`}
@@ -134,7 +135,7 @@ export default async function Page({ params }: DocsPageProps) {
                 href={previous.href}
                 className="flex flex-col gap-1 rounded-lg p-3 outline-none transition-[background-color] duration-(--duration-fast) hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
               >
-                <span className="flex items-center gap-1 font-mono text-2xs text-subtle-foreground">
+                <span className="flex items-center gap-1 text-2xs text-subtle-foreground">
                   <ArrowLeft className="size-3" aria-hidden />
                   Previous
                 </span>
@@ -148,7 +149,7 @@ export default async function Page({ params }: DocsPageProps) {
                 href={next.href}
                 className="flex flex-col items-end gap-1 rounded-lg p-3 text-right outline-none transition-[background-color] duration-(--duration-fast) hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
               >
-                <span className="flex items-center gap-1 font-mono text-2xs text-subtle-foreground">
+                <span className="flex items-center gap-1 text-2xs text-subtle-foreground">
                   Next
                   <ArrowRight className="size-3" aria-hidden />
                 </span>

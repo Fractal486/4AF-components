@@ -38,7 +38,7 @@ export function ComponentCatalog() {
           <h2 id={categoryId(category.name)} className="mb-3 text-xl font-semibold text-foreground">
             {category.name}
           </h2>
-          <Table className="min-w-[760px] [&_thead]:bg-surface [&_thead_th]:border-b-0" stickyHeader={false}>
+          <Table className="min-w-[760px]" outline verticalLines stickyHeader={false}>
               <TableHeader>
                 <TableRow>
                   <TableHead className="w-40">
@@ -58,12 +58,12 @@ export function ComponentCatalog() {
                     <TableCell className="align-top">
                       <InlineLink
                         href={`/docs/${component.name}`}
-                        className="font-mono text-xs font-medium"
+                        className="text-xs font-medium"
                       >
                         {component.name}
                       </InlineLink>
                     </TableCell>
-                    <TableCell className="align-top font-mono text-xs leading-5">
+                    <TableCell className="align-top text-xs leading-5">
                       {component.mainApi}
                     </TableCell>
                     <TableCell className="align-top leading-5 text-muted-foreground">

@@ -15,7 +15,7 @@ export function CopyLine({ value, className, children }: { value: string; classN
       size="sm"
       pressScale={false}
       swapLabel={false}
-      className={cn("hero-copy-line h-auto w-fit max-w-full gap-2 p-0 text-left font-mono text-xs leading-6 font-normal text-muted-foreground", className)}
+      className={cn("hero-copy-line h-auto w-fit max-w-full gap-2 p-0 text-left text-xs leading-6 font-normal text-muted-foreground", className)}
     >
       <span className="min-w-0 wrap-anywhere whitespace-normal">{children ?? value}</span>
     </CopyButton>

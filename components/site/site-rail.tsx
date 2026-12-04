@@ -581,7 +581,7 @@ function RailFooter({ repository }: { repository: string }) {
         </Button>
         <Link
           href={LICENSE_HREF}
-          className="rounded-xs font-mono text-2xs text-subtle-foreground outline-none transition-[color] duration-(--duration-fast) ease-out hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+          className="rounded-xs text-2xs text-subtle-foreground outline-none transition-[color] duration-(--duration-fast) ease-out hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
         >
           MIT-0
         </Link>

@@ -12,8 +12,12 @@ export const CATALOG_ARTWORK_SIZE = "aspect-[4/3] sm:aspect-[16/9]";
  */
 export function ComponentField() {
   return (
-    <FloatingFrame className="dark not-prose my-8 w-full rounded-none bg-background text-start">
-      <HeroBackdrop className="pointer-events-none" artworkClassName={CATALOG_ARTWORK_SIZE} />
-    </FloatingFrame>
+    // The lift sits outside the frame's `dark` scope, so it follows the page's theme: a soft
+    // drop on a light page rather than the dark theme's deep black.
+    <div className="not-prose my-8 w-full shadow-overlay-drop">
+      <FloatingFrame className="dark w-full rounded-none bg-background text-start">
+        <HeroBackdrop className="pointer-events-none" artworkClassName={CATALOG_ARTWORK_SIZE} />
+      </FloatingFrame>
+    </div>
   );
 }

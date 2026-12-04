@@ -7,7 +7,6 @@ import { ComponentReference } from "@/components/component-reference";
 import { DocsCodePre } from "@/components/docs-code-block";
 import { DocsHeading } from "@/components/docs-heading";
 import { InlineLink } from "@/components/inline-link";
-import { cn } from "@/registry/lib/cn";
 import {
   Table,
   TableBody,
@@ -19,12 +18,13 @@ import {
   TableRow,
 } from "@/registry/ui/table/table";
 
-function DocsTable({ className, ...props }: ComponentProps<"table">) {
+function DocsTable(props: ComponentProps<"table">) {
   return (
     <Table
       {...props}
-      className={cn("[&_thead]:bg-surface [&_thead_th]:bg-surface [&_thead_th]:border-b-0", className)}
       wrap
+      outline
+      verticalLines
       stickyHeader={false}
       wrapperClassName="not-prose my-6"
     />

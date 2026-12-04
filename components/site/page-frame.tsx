@@ -29,9 +29,8 @@ export function PageFrame({
   children: ReactNode;
 }) {
   return (
-    // Column gap only: a row gap would open space between the content and the footer. Without
-    // a rail there is one column, or the footer would take the rail's place beside the content.
-    <div className={cn(toc.length > 0 && PAGE_FRAME_COLUMNS)}>
+    // Keep the reading column the same width even when the page has no table of contents.
+    <div className={PAGE_FRAME_COLUMNS}>
       {mobileToc && toc.length > 0 ? <MobileToc items={toc} /> : null}
       <div className={PAGE_FRAME_CONTENT}>{children}</div>
       {toc.length > 0 ? (
@@ -47,9 +46,7 @@ export function PageFrame({
           />
         </div>
       ) : null}
-      {/* After the rail in source order, so grid placement puts it in the second row of the
-          first column, under the content. */}
-      {footer}
+      {footer != null ? <div className="xl:col-start-1">{footer}</div> : null}
     </div>
   );
 }

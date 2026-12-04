@@ -5,6 +5,7 @@ import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import { InlineLink } from "@/components/inline-link";
 import type { ComponentDrawing as Drawing, FilmBorder } from "@/lib/drawings";
 import { cn } from "@/registry/lib/cn";
+import { LoadingIndicator } from "@/registry/lib/loader";
 import { prefersReducedMotion, subscribeReducedMotion } from "@/registry/lib/reduced-motion";
 import { Dialog, DialogBackdrop, DialogPortal, DialogTitle, DialogTrigger } from "@/registry/ui/dialog/dialog";
 import { lightboxZoomVariants } from "@/registry/ui/lightbox/lightbox.variants";
@@ -218,6 +219,13 @@ function Film({ src, border: [x, y, width, height], svg }: { src: string; border
   return (
     <>
       {playback === "failed" && <SheetPreview svg={svg} />}
+      {/* The film loads only once it is in view; until its first frame plays, a loader holds
+          the empty sheet. */}
+      {playback === "waiting" && (
+        <span className="absolute inset-0 grid place-items-center">
+          <LoadingIndicator className="size-5 text-muted-foreground" />
+        </span>
+      )}
       <noscript><SheetPreview svg={svg} /></noscript>
       <video
         ref={ref}

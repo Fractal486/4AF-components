@@ -75,7 +75,7 @@ export function DocsCodeBlock({
           ) : (
             <span className="contents [&_svg]:size-3.5">{icon}</span>
           )}
-          <figcaption className="flex-1 truncate font-mono">{title}</figcaption>
+          <figcaption className="flex-1 truncate">{title}</figcaption>
           {copyable ? <CodeActions /> : null}
         </div>
       ) : null}

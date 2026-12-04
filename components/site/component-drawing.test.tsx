@@ -173,3 +173,14 @@ it("pans a zoomed sheet vertically to both edges of its dialog", async () => {
   expect(sheet.style.translate).toBe("0px -300px");
   fireEvent.pointerUp(control, { pointerId: 1 });
 });
+
+it("holds a loader over the drawing until its film starts playing", () => {
+  const { container } = render(<ComponentDrawing {...drawing} />);
+  const video = container.querySelector("video")!;
+  expect(container.querySelector('[data-slot="loader"]')).toBeInTheDocument();
+
+  intersections.get(video.closest("button")!)!(true);
+  expect(container.querySelector('[data-slot="loader"]')).toBeInTheDocument();
+  fireEvent.playing(video);
+  expect(container.querySelector('[data-slot="loader"]')).toBeNull();
+});

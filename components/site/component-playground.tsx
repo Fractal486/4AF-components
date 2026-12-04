@@ -118,7 +118,8 @@ export function ComponentPlayground({ demos, ...props }: ComponentPlaygroundProp
  * Lines of source and the other components an install brings with it, behind an info icon.
  * A popover that also opens on hover: a hover card never opens from a tap, and this is the
  * only place the page shows these facts.
- * The card's left edge is pinned to `edgeRef`'s: the tabs from `lg`, the title row below it.
+ * The card's left edge sits at `edgeRef`'s: the tabs from `lg`, the title row below it. It is
+ * centred on the icon and then shifted there, so it still grows out of the icon.
  */
 function ComponentInfo({
   title,
@@ -130,12 +131,11 @@ function ComponentInfo({
   edgeRef: RefObject<HTMLElement | null>;
 }) {
   const triggerRef = useRef<HTMLButtonElement>(null);
-  const alignOffset = () => {
+  const alignOffset = ({ positioner }: { positioner: { width: number } }) => {
     const edge = edgeRef.current?.getBoundingClientRect().left;
-    const icon = triggerRef.current?.getBoundingClientRect().left;
-    return edge === undefined || icon === undefined ? 0 : edge - icon;
+    const icon = triggerRef.current?.getBoundingClientRect();
+    return edge === undefined || icon === undefined ? 0 : edge - (icon.left + icon.width / 2) + positioner.width / 2;
   };
-
   return (
     <Popover>
       <PopoverTrigger
@@ -153,7 +153,7 @@ function ComponentInfo({
       >
         <Info className="size-3.5" aria-hidden />
       </PopoverTrigger>
-      <PopoverContent side="bottom" align="start" sideOffset={14} positionerProps={{ alignOffset }} className="w-auto max-w-80 min-w-64 p-4">
+      <PopoverContent side="bottom" align="center" sideOffset={14} positionerProps={{ alignOffset }} className="w-auto max-w-80 min-w-64 p-4">
         <dl
           data-slot="component-info"
           className="grid grid-cols-[auto_minmax(0,1fr)] items-baseline gap-x-4 gap-y-2 text-sm text-pretty text-muted-foreground"
@@ -225,7 +225,7 @@ function PlaygroundFrame({
   const demo = useComponentDemo(demoName);
   // From `lg` the docs scroll inside the frame, so the window never does; below it, the page.
   const docsRef = useRef<HTMLDivElement>(null);
-  // The left edges the info card is pinned to: the title row below `lg`, the tabs from it.
+  // The left edges the info card lines up with: the title row below `lg`, the tabs from it.
   const titleRowRef = useRef<HTMLDivElement>(null);
   const tabsRowRef = useRef<HTMLDivElement>(null);
   const desktop = useDesktop();
@@ -288,7 +288,7 @@ function PlaygroundFrame({
               greenOnSuccess={false}
               className="min-w-0 cursor-default lg:grow"
             >
-              Copy link
+              Copy .md link
             </CopyButton>
             <CopyButton
               value={installCommand}
