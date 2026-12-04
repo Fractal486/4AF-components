@@ -12,11 +12,12 @@ description: A form field with validation, helper text, icons, and optional acti
 A Base UI input with default, plain, and underline structures; neutral or accent focus; invalid
 and disabled states; an optional leading icon and trailing action; and custom number steppers.
 
-`variant` defaults to `default` and `tone` to `neutral`. Native input props and Base UI's value
-APIs are forwarded. `autoComplete` defaults to `"off"`; pass another value to enable it.
+`size` defaults to `md`, `variant` to `default`, and `tone` to `neutral`. Native input props and
+Base UI's value APIs are forwarded, except the native `size` attribute. `autoComplete` defaults to `"off"`; pass another value to enable it.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| `size` | `"sm" \| "md"` | `"md"` | Field height, matching Button and Select: `md` is 34px with an 8px radius and 14px text, `sm` is 30px with a 6px radius and 12px text. The leading icon (16px or 14px) and the trailing action's inset follow it. Exposed as `data-size`. |
 | `wrapperClassName` | `string` | — | Layout classes for the outermost wrapper, including width, margins, and flex sizing. `className` and `ref` still target the native input. |
 | `description` | `ReactNode` | — | Supporting content below the field. Automatically linked with `aria-describedby`, preserving any caller-provided description or error IDs. Adds a wrapper; `className` and `ref` still target the input. Pass `null` to hide the content while retaining the wrapper. |
 | `type` | Native input type | `"text"` | Includes `"date"` and `"time"` for native date/time entry, and `"file"` for the browser's file chooser. Date values use `YYYY-MM-DD`; time values use `HH:mm` or `HH:mm:ss` when seconds are enabled through `step`. |
@@ -118,8 +119,8 @@ import { ActionButton } from "@/components/ui/action-button";
 
 ## Sizing
 
-The default field is 34px high with the medium control's 8px radius, matching the medium Button
-and Select controls. The underline variant remains square. Use `className` when a field needs a
+The default `md` field is 34px high with an 8px radius; `sm` is 30px with a 6px radius. Each
+matches Button and Select at the same size. The underline variant remains square. Use `className` when a field needs a
 deliberately different height.
 
 Use `wrapperClassName` for layout constraints, for example

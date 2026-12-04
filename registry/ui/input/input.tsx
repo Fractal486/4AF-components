@@ -15,8 +15,9 @@ export { InputCount, type InputCountProps } from "./input-count";
  * controlled/uncontrolled value APIs. This wrapper only adds the 4AF visual contract,
  * data attributes. Autocomplete is off by default and can be overridden.
  */
+// The native `size` (a width in characters) gives way to the field's height scale.
 export interface InputProps
-  extends Omit<ComponentProps<typeof BaseInput>, "className">,
+  extends Omit<ComponentProps<typeof BaseInput>, "className" | "size">,
     InputVariants {
   className?: string | ((state: InputState) => string | undefined);
   /** Layout classes for the outer wrapper; className and ref still target the input. */
@@ -42,6 +43,7 @@ export interface InputProps
 export function Input({
   className,
   wrapperClassName,
+  size = "md",
   variant = "default",
   tone = "neutral",
   type,
@@ -56,7 +58,9 @@ export function Input({
 }: InputProps) {
   const resolvedVariant = variant ?? "default";
   const resolvedTone = tone ?? "neutral";
-  const baseClassName = inputVariants({ variant: resolvedVariant, tone: resolvedTone });
+  const resolvedSize = size ?? "md";
+  const small = resolvedSize === "sm";
+  const baseClassName = inputVariants({ size: resolvedSize, variant: resolvedVariant, tone: resolvedTone });
   const isNumber = type === "number";
   const hasStartIcon = startIcon != null && startIcon !== false;
   const hasEndAction = endAction != null && endAction !== false && !isNumber && type !== "file";
@@ -128,6 +132,7 @@ export function Input({
       type={type}
       autoComplete="off"
       data-slot="input"
+      data-size={resolvedSize}
       data-variant={resolvedVariant}
       data-tone={resolvedTone}
       data-number-stepper={isNumber || undefined}
@@ -166,11 +171,13 @@ export function Input({
           aria-hidden="true"
           data-slot="input-icon"
           data-disabled={disabled ? "" : undefined}
-          // `start-3` on the boxed variants matches the field's own `px-3`; `underline`
-          // drops its padding, so the glyph goes flush with the text it leads.
+          // The inset matches the field's own padding (`px-3`, or `px-2.5` at `sm`, where the
+          // glyph is 14px); `underline` drops its padding, so the glyph goes flush with the
+          // text it leads.
           className={cn(
-            "pointer-events-none absolute inset-y-0 start-3 flex items-center text-muted-foreground",
-            "transition-[color,opacity] duration-(--duration-fast) ease-out [&_svg]:size-4",
+            "pointer-events-none absolute inset-y-0 flex items-center text-muted-foreground",
+            "transition-[color,opacity] duration-(--duration-fast) ease-out",
+            small ? "start-2.5 [&_svg]:size-3.5" : "start-3 [&_svg]:size-4",
             "data-[disabled]:opacity-50",
             resolvedVariant === "underline" && "start-0",
           )}
@@ -184,12 +191,13 @@ export function Input({
           data-slot="input-action"
           data-disabled={disabled ? "" : undefined}
           // A 24px button centred in the 34px field leaves a 5px inset, so `end-[5px]` keeps
-          // it even on all three sides and its radius is the field's 8px minus that inset.
+          // it even on all three sides and its radius is the field's 8px minus that inset. At
+          // `sm` the 30px field leaves 3px, against a 6px radius: the same 3px corner.
           // An `xs` Button is also 24px high, so a labelled one gets the same geometry.
           // `underline` has no box to be concentric with, so the button keeps its own radius.
           className={cn(
             "absolute inset-y-0 flex items-center",
-            resolvedVariant === "underline" ? "end-0" : "end-[5px] *:rounded-[3px]",
+            resolvedVariant === "underline" ? "end-0" : cn(small ? "end-[3px]" : "end-[5px]", "*:rounded-[3px]"),
           )}
         >
           {endAction}

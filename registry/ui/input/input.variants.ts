@@ -13,7 +13,8 @@ export const inputCountVariants = cva(
  */
 export const inputVariants = cva(
   [
-    "flex h-[34px] w-full min-w-0 rounded-[8px] bg-transparent px-3 py-1 text-sm",
+    // Height, radius, padding and type come from `size`.
+    "flex w-full min-w-0 bg-transparent py-1",
     "text-foreground placeholder:text-muted-foreground data-[file-empty]:text-muted-foreground",
     // A leading icon is absolutely positioned over the field, so the text has to step
     // aside for it: the icon's own inset (12px) plus its 16px box plus an 8px gap.
@@ -41,6 +42,15 @@ export const inputVariants = cva(
   ],
   {
     variants: {
+      /**
+       * The field's height, matching Button and Select at the same size: `md` 34px with an 8px
+       * radius, `sm` 30px with a 6px radius. The leading icon, trailing action and text insets
+       * scale with it; see the compounds below.
+       */
+      size: {
+        sm: "h-[30px] rounded-[6px] px-2.5 text-xs file:text-xs",
+        md: "h-[34px] rounded-[8px] px-3 text-sm",
+      },
       // Structure: how the field is bordered. Focus *colour* is a separate axis
       // (`tone`) so either border shape can wear either focus colour.
       variant: {
@@ -62,6 +72,19 @@ export const inputVariants = cva(
       },
     },
     compoundVariants: [
+      {
+        // `sm` on a boxed field: a 14px icon at the field's 10px padding plus the 8px gap, and
+        // a 24px action at a 3px inset (centred in 30px) plus the same 8px.
+        variant: ["default", "plain"],
+        size: "sm",
+        class: "data-[icon-start]:ps-8 data-[action-end]:pe-[calc(var(--input-action-width,24px)+11px)]",
+      },
+      {
+        // `sm` underline: no padding to clear, only the 14px glyph and its gap.
+        variant: "underline",
+        size: "sm",
+        class: "data-[icon-start]:ps-[22px]",
+      },
       {
         // The invalid ring, boxed variant only — matches `accent`'s 3px ring but red.
         // `shadow-none` clears the neutral tone's grey focus shadow so only the red reads.
@@ -95,7 +118,7 @@ export const inputVariants = cva(
       },
       { variant: "underline", tone: "accent", class: "focus:border-b-ring group-focus-within/input:border-b-ring" },
     ],
-    defaultVariants: { variant: "default", tone: "neutral" },
+    defaultVariants: { size: "md", variant: "default", tone: "neutral" },
   },
 );
 

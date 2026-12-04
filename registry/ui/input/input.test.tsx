@@ -5,6 +5,20 @@ import { createRef, useState } from "react";
 import { Input } from "./input";
 
 describe("Input", () => {
+  it("sizes the field, its icon, and its action at sm and defaults to md", () => {
+    const { rerender, container } = render(<Input aria-label="Query" />);
+    const input = screen.getByRole("textbox");
+    expect(input).toHaveAttribute("data-size", "md");
+    expect(input).toHaveClass("h-[34px]", "rounded-[8px]", "text-sm");
+
+    rerender(<Input aria-label="Query" size="sm" startIcon={<svg />} endAction={<button>Clear</button>} />);
+    expect(input).toHaveAttribute("data-size", "sm");
+    expect(input).toHaveClass("h-[30px]", "rounded-[6px]", "px-2.5", "text-xs", "data-[icon-start]:ps-8");
+    expect(input).not.toHaveClass("h-[34px]", "data-[icon-start]:ps-9");
+    expect(container.querySelector('[data-slot="input-icon"]')).toHaveClass("start-2.5", "[&_svg]:size-3.5");
+    expect(container.querySelector('[data-slot="input-action"]')).toHaveClass("end-[3px]");
+  });
+
   it.each([undefined, null, "Helper"])("sizes the outer wrapper while preserving the input when actions change (description=%s)", (description) => {
     const ref = createRef<HTMLInputElement>();
     const props = { ref, description, wrapperClassName: "ml-auto w-48 max-w-full shrink-0", className: "text-right", defaultValue: "Ada", "aria-label": "Name" };

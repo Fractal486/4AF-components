@@ -41,7 +41,7 @@ component keeps its own element. Content slots and render callbacks for data are
 | Install name and docs | Choose it for | Swap prop |
 | --- | --- | --- |
 | [`field`](https://4af.selfsimilar.dev/docs/field.md) | A label, description, and error around any form control; marks required controls with `*` or optional ones with "(optional)", read from the control's `required`. Also server error lists, a validity status mark, horizontal Switch/Checkbox rows, and fieldsets and groups that set the marker convention once. | `render` on Field, FieldSet, Legend, Label, Description, and Error. |
-| [`input`](https://4af.selfsimilar.dev/docs/input.md) | Text or number entry with automatic native validation styling, `InputCount`, optional leading icons, and a trailing action button. | `render` on Input; InputCount has a fixed element. |
+| [`input`](https://4af.selfsimilar.dev/docs/input.md) | Text or number entry in `sm` (30px) and `md` (34px) sizes, with automatic native validation styling, `InputCount`, optional leading icons, and a trailing action button. | `render` on Input; InputCount has a fixed element. |
 | [`textarea`](https://4af.selfsimilar.dev/docs/textarea.md) | Auto-growing multiline entry with row limits, Base UI Field integration, native validation styling, and optional submit shortcuts. | None; the textarea element is fixed. |
 | [`switch`](https://4af.selfsimilar.dev/docs/switch.md) | An on/off setting with dragging, optimistic async saves, shared loaders, on/off marks, and custom rendering. | `render`. |
 | [`checkbox`](https://4af.selfsimilar.dev/docs/checkbox.md) | Boolean or indeterminate selection; CheckboxGroup shares values with select-all parents and controlled nested groups. | `render` on Checkbox and CheckboxGroup. |

@@ -7,6 +7,7 @@ import { Input, InputCount } from "@/registry/ui/input/input";
 import { bool, defineEntry, select, withIcons } from "../schema";
 import { INPUT_TYPE_ICONS, STATE_ICONS } from "../setting-icons";
 
+const SIZES = ["sm", "md"] as const;
 const VARIANTS = ["default", "plain", "underline"] as const;
 const TONES = ["neutral", "accent"] as const;
 const TYPES = ["text", "email", "password", "search", "url", "number", "date", "time", "file"] as const;
@@ -15,6 +16,7 @@ export const inputEntry = defineEntry({
   slug: "input",
   name: "Input",
   controls: {
+    size: select(SIZES, "md"),
     variant: select(VARIANTS, "default"),
     tone: select(TONES, "neutral", "Focus tone"),
     type: withIcons(select(TYPES, "text"), INPUT_TYPE_ICONS),
@@ -25,7 +27,7 @@ export const inputEntry = defineEntry({
     count: bool(false, "Character counter", (values) => !["text", "email", "password", "search", "url"].includes(values.type as string)),
     state: withIcons(select(["default", "disabled", "invalid"], "default", "State"), STATE_ICONS),
   },
-  render({ variant, tone, type, multiple, startIcon, endAction, description, count, state }) {
+  render({ size, variant, tone, type, multiple, startIcon, endAction, description, count, state }) {
     const disabled = state === "disabled";
     const invalid = state === "invalid";
     return (
@@ -33,6 +35,7 @@ export const inputEntry = defineEntry({
         <InputPreview
           key={type}
           count={count && ["text", "email", "password", "search", "url"].includes(type)}
+          size={size}
           variant={variant}
           tone={tone}
           type={type}
