@@ -51,6 +51,7 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
 .dot{fill:var(--ink)}
 .th{font:600 9.5px var(--f);fill:var(--ink);letter-spacing:.05em;text-transform:uppercase}
 .tc{font:400 10px var(--f);fill:var(--ink);text-transform:none}
+.tc,.th{text-rendering:geometricPrecision}
 .tbk{font:400 7px var(--f);fill:var(--ink2);letter-spacing:.04em;text-transform:uppercase}
 .tbt{font:700 15px var(--f);fill:var(--ink)}
 .tbv{font:400 17px var(--f);fill:var(--ink);letter-spacing:.06em}
@@ -78,7 +79,7 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
 <header class="tb">
  <div class="big"><div><div class="lbl">UI component · dimensional drawing</div><h1>Date picker</h1></div><div class="v scope">Trigger, calendar, alternate picker, placement and layers.<br>Single, multiple and range selection share one month.</div></div>
  <div><div class="lbl">Dwg no.</div><div class="v">UI-DATE-001</div></div>
- <div><div class="lbl">Rev</div><div class="v">G · 2026-12-01</div></div>
+ <div><div class="lbl">Rev</div><div class="v">H · 2026-12-04</div></div>
  <div><div class="lbl">Sheets</div><div class="v">1 of 1</div></div>
  <div><div class="lbl">Units</div><div class="v">CSS px · root 16 px</div></div>
  <div><div class="lbl">Scale</div><div class="v">As noted · do not scale</div></div>
@@ -87,7 +88,7 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
  <div class="figs"><div><div class="lbl">W · panel width</div><div class="v">wg + 2·s1 + 2·b</div></div><div><div class="lbl">Z1 · day cell</div><div class="v">34</div></div><div><div class="lbl">Z2 · visible mark</div><div class="v">z1 − 2·s5 = 30</div></div><div><div class="lbl">H8 · trigger</div><div class="v">24 / 30 / 34</div></div><div><div class="lbl">H6 · illustrated height</div><div class="v">115 + 37·n</div><div class="lbl">Weekdays + actions shown</div></div><div><div class="lbl">S7 · anchor gap</div><div class="v">6</div></div><div><div class="lbl">R1 · panel radius</div><div class="v">7</div></div></div>
 </header>
 <div class="scroll"><svg id="sheet" viewBox="0 0 1700 1060" role="img" aria-labelledby="drawing-title drawing-desc"></svg></div>
-<footer class="foot"><span>2026-12-01 &nbsp;|&nbsp; UI component reference</span><span>Date picker, architecture &nbsp;|&nbsp; 1</span></footer>
+<footer class="foot"><span>2026-12-04 &nbsp;|&nbsp; UI component reference</span><span>Date picker, architecture &nbsp;|&nbsp; 1</span></footer>
 </main>
 <script>
 (()=>{
@@ -116,8 +117,22 @@ function table(x,y,ttl,rows){const ws=[40,88,96],rh=16;tx(x,y-8,ttl,'vt');
  const all=[['Code','Variable','Value']].concat(rows);all.forEach((r,i)=>{let cx2=x;r.forEach((c,j)=>{mk('rect',{x:cx2,y:y+i*rh,width:ws[j],height:rh,class:'thin'});tx(cx2+(j?ws[j]/2:6),y+i*rh+11.5,c,i?'tc':'th',{'text-anchor':j?'middle':'start'});cx2+=ws[j]})});return y+all.length*rh+36}
 function detailRef(cx,cy,r,lbl,lx,ly){mk('circle',{cx:cx,cy:cy,r:r,class:'ph'});const a=Math.atan2(ly-cy,lx-cx);mk('line',{x1:cx+r*Math.cos(a),y1:cy+r*Math.sin(a),x2:lx,y2:ly,class:'lead'});tx(lx+(lx<cx?-4:4),ly+4,lbl,'dts',{'text-anchor':lx<cx?'end':'start'})}
 
-// Slightly wider tables accommodate the source formulas without abbreviating them.
-table=function(x,y,ttl,rows){const ws=[47,125,208],rh=16;tx(x,y-9,ttl,'vt');const all=[['Code','Variable','Value / formula']].concat(rows);all.forEach((r,i)=>{let xx=x;r.forEach((c,j)=>{mk('rect',{x:xx,y:y+i*rh,width:ws[j],height:rh,class:'thin'});tx(xx+6,y+i*rh+11.5,c,i?'tc':'th');xx+=ws[j]})});return y+all.length*rh+29};
+const tableGap=24;
+table=function(x,y,title,rows){
+  const widths=[56,125,208], rowHeight=15;
+  tx(x,y-8,title,'vt');
+  const entries=[['Code','Variable','Value / formula'],...rows];
+  entries.forEach((row,i)=>{
+    const top=y+i*rowHeight;
+    let left=x;
+    row.forEach((value,j)=>{
+      mk('rect',{x:left,y:top,width:widths[j],height:rowHeight,class:'thin'});
+      tx(left+6,top+11,value,i?'tc':'th');
+      left+=widths[j];
+    });
+  });
+  return y+entries.length*rowHeight+tableGap;
+};
 function line(x1,y1,x2,y2,c='thin',p){return mk('line',{x1,y1,x2,y2,class:c},p)}
 function calendarIcon(x,y,size){
   const icon=mk('g',{class:'calendar-icon',transform:`translate(${x} ${y}) scale(${size/24})`});
@@ -344,7 +359,7 @@ callout(1009,960,1127,950,'S7',1);callout(987,987,1127,986,'V1',1);
 lines(984,1030,['MW CAPS WIDTH; MH CAPS HEIGHT.'],'dts');
 
 // Source-backed variables. The complete formulas also form the numerical audit.
-let yy=70;const xx=1270;
+let yy=58;const xx=1270;
 yy=table(xx,yy,'SPACING',[
  ['B','panel / field border','1 (plain field: 0)'],
  ['S1','calendar side / top','6'],['S2','calendar bottom','12'],['S3','caption → grid','12'],
@@ -379,7 +394,7 @@ yy=table(xx,yy,'VIEWPORT / KEEP-OUT',[
  ['MH','panel max-height','available height; else 100dvh−2·V2']
 ]);
 // Store accessible provenance without external assets or network dependencies.
-window.drawingAudit={width:252,cell:34,mark:30,panelForRows:n=>115+37*n,tableBottom:yy-29,sourceDate:'2026-11-14',specimenDate:'2026-12-01',revision:'G',reservedDocsLink:{x:1500,y:990,width:150,height:45}};
+window.drawingAudit={width:252,cell:34,mark:30,panelForRows:n=>115+37*n,tableBottom:yy-tableGap,sourceDate:'2026-11-14',specimenDate:'2026-12-01',revision:'H',reservedDocsLink:{x:1500,y:990,width:150,height:45}};
 })();
 </script>
 </body></html>

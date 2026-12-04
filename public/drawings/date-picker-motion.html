@@ -117,8 +117,22 @@ kit.scene('date-picker', {
     function detailRef(cx, cy, r, lbl, lx, ly) { mk('circle', { cx: cx, cy: cy, r: r, class: 'ph' }); const a = Math.atan2(ly - cy, lx - cx); mk('line', { x1: cx + r * Math.cos(a), y1: cy + r * Math.sin(a), x2: lx, y2: ly, class: 'lead' }); tx(lx + (lx < cx ? -4 : 4), ly + 4, lbl, 'dts', { 'text-anchor': lx < cx ? 'end' : 'start' }); }
     function table(x, y, ttl, rows) { const ws = [40, 88, 96], rh = 16; tx(x, y - 8, ttl, 'vt'); [['Code', 'Variable', 'Value']].concat(rows).forEach((r, i) => { let c2 = x; r.forEach((c, j) => { mk('rect', { x: c2, y: y + i * rh, width: ws[j], height: rh, class: 'thin' }); tx(c2 + (j ? ws[j] / 2 : 6), y + i * rh + 11.5, c, i ? 'tc' : 'th', { 'text-anchor': j ? 'middle' : 'start' }); c2 += ws[j]; }); }); return y + (rows.length + 1) * rh + 36; }
     function notes(list) { tx(50, 58, 'Notes:', 'nth'); tx(112, 58, '(unless otherwise specified)', 'nt'); list.forEach(([n, t], i) => { const y = 88 + i * 24; nb(56, y - 4, n); tx(72, y, t, 'nt'); }); }
-// Slightly wider tables accommodate the source formulas without abbreviating them.
-table=function(x,y,ttl,rows){const ws=[47,125,208],rh=16;tx(x,y-9,ttl,'vt');const all=[['Code','Variable','Value / formula']].concat(rows);all.forEach((r,i)=>{let xx=x;r.forEach((c,j)=>{mk('rect',{x:xx,y:y+i*rh,width:ws[j],height:rh,class:'thin'});tx(xx+6,y+i*rh+11.5,c,i?'tc':'th');xx+=ws[j]})});return y+all.length*rh+29};
+const tableGap=24;
+table=function(x,y,title,rows){
+  const widths=[56,125,208], rowHeight=15;
+  tx(x,y-8,title,'vt');
+  const entries=[['Code','Variable','Value / formula'],...rows];
+  entries.forEach((row,i)=>{
+    const top=y+i*rowHeight;
+    let left=x;
+    row.forEach((value,j)=>{
+      mk('rect',{x:left,y:top,width:widths[j],height:rowHeight,class:'thin'});
+      tx(left+6,top+11,value,i?'tc':'th');
+      left+=widths[j];
+    });
+  });
+  return y+entries.length*rowHeight+tableGap;
+};
 function line(x1,y1,x2,y2,c='thin',p){return mk('line',{x1,y1,x2,y2,class:c},p)}
 function calendarIcon(x,y,size){
   const icon=mk('g',{class:'calendar-icon',transform:`translate(${x} ${y}) scale(${size/24})`});
@@ -355,7 +369,7 @@ lines(984,1030,['MW CAPS WIDTH; MH CAPS HEIGHT.'],'dts');
 
 sv=svg;at(8.1,0,1.1);rr(20,20,1660,1020,16,'border');at(8.4,.035,.4);at(8.45,.0015,.35);
 // Source-backed variables. The complete formulas also form the numerical audit.
-let yy=70;const xx=1270;
+let yy=58;const xx=1270;
 yy=table(xx,yy,'SPACING',[
  ['B','panel / field border','1 (plain field: 0)'],
  ['S1','calendar side / top','6'],['S2','calendar bottom','12'],['S3','caption → grid','12'],
@@ -425,7 +439,7 @@ at(8.9,.002,.35);yy=table(xx,yy,'VIEWPORT / KEEP-OUT',[
   SC.init(kit);
   window.R = t => SC.render(Math.max(0,Math.min(11,Number(t)||0)), kit);
   window.renderAt = window.R;
-  window.sceneMetadata={duration:11,width:1920,height:1080,fps:60,frames:660,revision:'G'};
+  window.sceneMetadata={duration:11,width:1920,height:1080,fps:60,frames:660,revision:'H'};
 </script>
 <script src="motion-player.js"></script>
 </body>

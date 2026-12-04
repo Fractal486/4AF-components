@@ -711,6 +711,18 @@
   }
 }
 
+/* With the icon at the end, the first morph holds the label in both copy states. */
+.docs-code-copy [data-slot="action-button-group"] > :first-child {
+  opacity: 0.7;
+  transition: opacity var(--duration-fast) ease-out;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .docs-code-copy:not(:hover, :focus-visible) [data-slot="action-button-group"] > :first-child {
+    opacity: 0;
+  }
+}
+
 .docs-passage-match {
   padding: 0.12em 0.3em;
   border-radius: 0.3em;

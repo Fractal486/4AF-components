@@ -69,8 +69,6 @@ function readFragment() {
 /** The demo's box, listed first in the stacked layout's contents so the page can return to it. */
 const DEMO_SECTION_ID = "demo";
 
-const LABEL = "text-2xs text-subtle-foreground";
-
 interface PageLink {
   title: string;
   href: string;
@@ -90,6 +88,7 @@ export interface ComponentPlaygroundProps {
   markdownUrl: string;
   /** Source size and the other components it installs, from the registry. */
   stats?: ComponentStats;
+  drawing?: ReactNode;
   /** The rendered documentation. */
   children: ReactNode;
 }
@@ -213,6 +212,7 @@ function PlaygroundFrame({
   installCommand,
   markdownUrl,
   stats,
+  drawing,
   children,
 }: ComponentPlaygroundProps & {
   demoName: PlaygroundDemo["name"];
@@ -490,6 +490,7 @@ function PlaygroundFrame({
             viewportClassName="relative lg:pt-12 lg:[&_[id]]:scroll-mt-18"
           >
             <div className="prose mx-auto w-full max-w-[44rem] px-5 pt-6 pb-16 sm:px-10 lg:pt-0 lg:pb-24">
+              {!desktop && drawing}
               {children}
             </div>
           </ScrollArea>
@@ -513,19 +514,21 @@ function PlaygroundFrame({
             <p className="text-sm text-subtle-foreground">This demo has no settings.</p>
           ) : null}
         </ScrollArea>
-        {view === "docs" ? (
-          // The contents list scrolls on its own, without a scrollbar, keeping its active entry
-          // in view.
-          <div className="flex min-h-0 min-w-0 flex-col px-5 pt-6 pb-10 max-lg:hidden sm:px-10 lg:col-start-2 lg:row-start-2 lg:border-l lg:px-5 lg:pt-1">
-            {toc.length > 0 ? (
+        {desktop ? (
+          <div className={cn(
+            "flex min-h-0 min-w-0 flex-col overflow-y-auto border-l px-5 pt-1 pb-10 max-lg:hidden lg:col-start-2 lg:row-start-2",
+            view !== "docs" && "hidden",
+          )}>
+            {drawing}
+            {view === "docs" && toc.length > 0 ? (
               <>
-                <p className={cn(LABEL, "mb-3")}>On this page</p>
+                <p className="mb-3 text-2xs text-subtle-foreground">On this page</p>
                 <TableOfContents
                   aria-label="On this page"
                   variant="single"
                   items={toc}
                   rootRef={docsRef}
-                  className="min-h-0 flex-1"
+                  className="min-h-24 flex-1"
                 />
               </>
             ) : null}

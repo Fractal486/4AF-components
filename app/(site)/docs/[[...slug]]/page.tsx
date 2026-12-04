@@ -64,8 +64,8 @@ export default async function Page({ params }: DocsPageProps) {
         markdownUrl={`${SITE_URL}${page.url}.md`}
         icon={hasNavIcon(page.url) ? <NavIcon href={page.url} className="size-5 text-muted-foreground" /> : undefined}
         stats={componentStats(slug[0]!)}
+        drawing={drawing ? <ComponentDrawing title={page.data.title} {...drawing} /> : null}
       >
-        {drawing ? <ComponentDrawing title={page.data.title} {...drawing} /> : null}
         <SearchPassage path={page.url} />
         <MdxContent components={getMDXComponents()} />
       </ComponentPlayground>

@@ -58,7 +58,7 @@ export function ComponentDrawing({ title, svg, sheetUrl, filmUrl, filmBorder }: 
     >
       <DialogTrigger
         aria-label={`Open the ${title} drawing`}
-        className="not-prose isolate mb-10 grid aspect-[1700/1060] w-full cursor-zoom-in place-items-center overflow-hidden rounded-[3px] bg-background outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="not-prose isolate mb-10 grid aspect-[1700/1060] w-full shrink-0 cursor-zoom-in place-items-center overflow-hidden rounded-[3px] bg-background outline-none focus-visible:ring-2 focus-visible:ring-ring lg:mb-5"
       >
         <span
           ref={previewRef}
