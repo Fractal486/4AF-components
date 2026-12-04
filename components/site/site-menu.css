@@ -172,6 +172,11 @@ a:is(:hover, :active) > [data-menu-label] {
   visibility: hidden;
 }
 
+/* Under a pinned heading it hides outright, and shows again the frame it clears one. */
+[data-menu-dot][data-under-heading] {
+  visibility: hidden !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   [data-menu-label] {
     transition: none;

@@ -38,15 +38,23 @@ function maskUnderHeadings(nav: HTMLElement) {
     const under = heading.getBoundingClientRect().bottom - bodyBox.top;
     body.style.maskImage = `linear-gradient(to bottom, transparent ${under - 4}px, black ${under + 8}px)`;
   }
+  hideDotUnderHeadings(nav);
+}
 
-  // The dot sits outside the sections, so it hides outright once it reaches a pinned heading.
+/**
+ * The dot sits outside the sections, so it hides outright while it is under a pinned heading.
+ * Checked on scroll, and on every frame of a flight, so a dot hidden there shows again as soon
+ * as it flies clear.
+ */
+function hideDotUnderHeadings(nav: HTMLElement) {
   const dot = nav.querySelector<HTMLElement>("[data-menu-dot]");
-  if (dot) {
-    const pinned = Array.from(nav.querySelectorAll("h2"), (heading) => heading.getBoundingClientRect())
-      .filter((box) => box.top <= navTop + 1)
-      .reduce((bottom, box) => Math.max(bottom, box.bottom), -Infinity);
-    dot.style.opacity = nav.scrollTop > 0 && dot.getBoundingClientRect().top < pinned ? "0" : "";
-  }
+  if (!dot) return;
+  const navTop = nav.getBoundingClientRect().top;
+  const pinned = Array.from(nav.querySelectorAll("h2"), (heading) => heading.getBoundingClientRect())
+    .filter((box) => box.top <= navTop + 1)
+    .reduce((bottom, box) => Math.max(bottom, box.bottom), -Infinity);
+  // An attribute, not opacity: the entrance fades opacity, which would ease the dot back in.
+  dot.toggleAttribute("data-under-heading", nav.scrollTop > 0 && dot.getBoundingClientRect().top < pinned);
 }
 
 /**
@@ -117,6 +125,7 @@ export function MenuNav({
   const scrollRef = useRef<HTMLElement>(null);
   const dotRef = useRef<HTMLSpanElement>(null);
   const flight = useRef<Animation | null>(null);
+  const followFrame = useRef(0);
   const timers = useRef<number[]>([]);
   // The row that wears the current-page look. It leads the address while the dot is flying.
   const [active, setActive] = useState<string | null>(pathname);
@@ -150,6 +159,7 @@ export function MenuNav({
       nav.removeEventListener("scroll", onScroll);
       pending.forEach(clearTimeout);
       flight.current?.cancel();
+      cancelAnimationFrame(followFrame.current);
     };
     // Once per opening: the address changes mid-flight, and must not scroll the list then.
   }, []);
@@ -206,7 +216,16 @@ export function MenuNav({
         background: `color-mix(in oklch, ${fromColor}, ${color} ${Math.round(t * 100)}%)`,
       });
     }
-    flight.current = dot.animate(frames, { duration });
+    const animation = dot.animate(frames, { duration });
+    flight.current = animation;
+    const follow = () => {
+      hideDotUnderHeadings(nav);
+      if (flight.current === animation && animation.playState === "running") {
+        followFrame.current = requestAnimationFrame(follow);
+      }
+    };
+    cancelAnimationFrame(followFrame.current);
+    follow();
     // The label makes room ahead of the dot: its 260ms slide starts early enough to be nearly
     // done when the dot touches down, so the dot never passes over the letters.
     timers.current.push(
