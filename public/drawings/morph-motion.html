@@ -15,6 +15,7 @@
 .dw-cam { position:absolute; left:0; top:0; width:1900px; height:1060px; transform-origin:0 0 }
 .dw-svg { position:absolute; left:0; top:0; overflow:visible; --u:1 }
 .dw-svg text { font-family:var(--sans, system-ui, sans-serif); text-transform:uppercase }
+.dw-svg .glyph{font-size:19px;font-weight:500;fill:var(--main)}
 .dw-svg .border { fill:none; stroke:var(--main); stroke-width:1.2 }
 .dw-svg .obj { fill:var(--ground); stroke:var(--main); stroke-width:calc(1.6px * var(--u)); stroke-linejoin:round }
 .dw-svg .well { fill:color-mix(in srgb, var(--second) 5%, var(--ground)); stroke:var(--main); stroke-width:calc(1px * var(--u)) }
@@ -67,7 +68,8 @@ const DW_CAM = [
  {t:0,cx:870,cy:232,z:4.4},{t:2.3,cx:875,cy:234,z:4.22},
  {t:4.2,cx:885,cy:300,z:1.9},{t:5.4,cx:730,cy:510,z:1.5},{t:6.2,cx:510,cy:768,z:1.85},
  {t:7.2,cx:510,cy:768,z:1.85},{t:7.8,cx:515,cy:770,z:1.8},
- {t:9.2,cx:850,cy:530,z:.998},{t:13,cx:850,cy:530,z:.988}];
+ {t:9.1,cx:625,cy:531,z:1.55},{t:10.6,cx:625,cy:531,z:1.55},
+ {t:11.85,cx:850,cy:530,z:.998},{t:13,cx:850,cy:530,z:.988}];
 kit.scene('morph', {
   init(kit) {
     kit.css('.dw-svg .dt{text-transform:none;font-size:11px;fill:var(--main);paint-order:stroke;stroke:var(--ground);stroke-width:4px;stroke-linejoin:round}' +
@@ -132,10 +134,10 @@ at(.65,.04,.65);r(75,0,150,H,'slot','ACTIVE SLOT · HUG');
 at(2.5,.035,.6);dimH(X(0),X(300),Y(-40),Y(0),Y(0),'W1 = max(wi)');dimV(Y(0),Y(H),X(-28),X(0),X(0),'H1');
 at(2.75,.035,.55);dimH(X(0),X(75),Y(100),Y(H),Y(H),'S1');dimH(X(75),X(225),Y(100),Y(H),Y(H),'Wa · HUG');dimH(X(225),X(300),Y(100),Y(H),Y(H),'S1');
 at(2.3,.035,.5);callout(X(295),Y(8),X(255),Y(-16),'GRID CELL 1 / 1',-1);nb(X(315),Y(50),1);nb(X(68),Y(32),2);
-at(2.65,.025,.5);detailRef(X(225),Y(70),15,'DETAIL C',X(257),Y(84));title(X(150),Y(140),'Plan · widest sizing','Proportional schematic · centered slots; bounds are not a border');
+at(3.55,.025,.5);title(X(150),58,'Plan view','Widest sizing · proportional schematic');
 endPlan();
 // Current mode: hidden sizers leave the grid flow and report intrinsic border-box inline size.
-at(8.25,.018,.45);const CX=650,CY=500;
+at(8.25,.018,.45);const CX=650,CY=790;
 rr(CX+45,CY,180,78,0,'slot');slotLabel(CX+45,CY,180,78,'ACTIVE SLOT · HUG');
 rr(CX+45,CY-62,180,28,0,'slot');slotLabel(CX+45,CY-62,180,28,'ACTIVE SIZER · LIFTED');
 line(CX+45,CY-34,CX+45,CY,'ph');line(CX+225,CY-34,CX+225,CY,'ph');
@@ -146,49 +148,87 @@ callout(CX+45,CY-62,CX+70,CY-82,'TOP 0 · LEFT 0',1);nb(CX+288,CY+12,3);
 title(CX+135,CY+145,'Current sizing','Measured width · sync presence for swap');
 lines(CX,CY+182,['RESIZEOBSERVER → UNTRANSFORMED INLINE SIZE','OLD WIDTH HELD UNTIL NEW KEY IS MEASURED.','HEIGHT FOLLOWS THE IN-FLOW CONTENT.', 'NO OBSERVER: NATURAL WIDTH, NO WIDTH TRANSITION.']);
 // Fixed mode: known caller geometry, no hidden measurement copies.
-at(8.45,.025,.45);const FX=1010,FY=480,FK=4;rr(FX,FY,20*FK,20*FK,0,'ph');cross(FX,FY,20*FK,20*FK);dimH(FX,FX+80,FY-23,FY,FY,'Z1');dimV(FY,FY+80,FX+104,FX+80,FX+80,'Z1',{side:'r'});nb(FX+100,FY+98,4);title(FX+40,FY+136,'Fixed sizing','Scale 4:1 · demo icon slot');lines(FX-25,FY+176,['NO SIZERS / NO OBSERVER','CALLER DEFINES THE BOX.','OVERFLOW IS VISIBLE.']);
-// Characteristic pose detail: no invented decorative container.
-at(8.6,.016,.5);const QX=690,QY=825;
-const poses=[{x:QX,s:.25,t:'INITIAL',sub:'K0 · O0 · F0'},{x:QX+185,s:1,t:'ANIMATE',sub:'K1 · O1 · F1'},{x:QX+370,s:.25,t:'EXIT',sub:'K0 · O0 · F0'}];
-poses.forEach(p=>{rr(p.x-40,QY-40,80,80,0,'ph');const v=80*p.s;cross(p.x-v/2,QY-v/2,v,v);line(p.x-48,QY,p.x+48,QY,'cl');line(p.x,QY-48,p.x,QY+48,'cl');tx(p.x,QY+64,p.t,'vt',{'text-anchor':'middle'});tx(p.x,QY+82,p.sub,'dts',{'text-anchor':'middle'})});
-line(QX+55,QY,QX+130,QY,'lead');line(QX+240,QY,QX+315,QY,'lead');
-nb(1190,QY,5);title(875,960,'Detail C · whole-item swap','Default effect · hidden poses shown as construction lines');
-lines(655,995,['CLEAN SPRING: D1 · NO OVERSHOOT · FIRST PAINT DOES NOT ANIMATE.','REDUCED MOTION: CONTENT DURATION 0; WIDTH D2 COLLAPSES TO 1 ms.']);
-// A persistent character layer uses the same sizing rules as the default item swap.
-at(8.3,.014,.45);
-title(272,350,'Character effect · text items','One persistent text element · schematic glyph slots');
-const oldY=399,newY=479,firstX=180,pitch=74,slotW=62,slotH=30;
-for(const [row,y] of [oldY,newY].entries()){
- tx(firstX-18,y+20,row===0?'OLD':'NEW','dts',{'text-anchor':'end'});
- for(let i=0;i<3;i++){
-  const x=firstX+i*pitch;
-  const shared=row===0?i>0:i<2;
-  rr(x,y,slotW,slotH,0,shared?'hug':'slot');
-  slotLabel(x,y,slotW,slotH,shared?'SHARED':row===0?'LEAVES':'ENTERS');
- }
+at(8.45,.025,.45);const FX=1010,FY=775,FK=4;rr(FX,FY,20*FK,20*FK,0,'ph');cross(FX,FY,20*FK,20*FK);dimH(FX,FX+80,FY-23,FY,FY,'Z1');dimV(FY,FY+80,FX+104,FX+80,FX+80,'Z1',{side:'r'});nb(FX+100,FY+98,4);title(FX+40,FY+136,'Fixed sizing','Scale 4:1 · demo icon slot');lines(FX-25,FY+176,['NO SIZERS / NO OBSERVER','CALLER DEFINES THE BOX.','OVERFLOW IS VISIBLE.']);
+// Compare one symbolic label change using the same two settled states in every column.
+at(8.0,.003,.4);
+title(646,382,'Label effect','Before and after · schematic glyph positions');
+for (const x of [454,823]) line(x,429,x,653,'ext');
+tx(55,490,'BEFORE','dts');
+tx(55,555,'AFTER','dts');
+tx(55,602,'IN FLIGHT','dts');
+tx(55,616,'DETAIL','dts');
+
+const glyphPitch = 24;
+const centered = {'text-anchor':'middle'};
+function glyphRow(cx, baseline, letters, whole) {
+  const first = cx - (letters.length-1)*glyphPitch/2;
+  if (whole) rr(first-15,baseline-21,(letters.length-1)*glyphPitch+30,29,0,'thin');
+  for (const [i,letter] of [...letters].entries()) {
+    tx(first+i*glyphPitch,baseline,letter,'glyph',centered);
+  }
 }
-for(let i=1;i<=2;i++){
- const x=firstX+i*pitch+slotW/2;
- line(x,oldY+slotH+3,x-pitch,newY-3,'lead');
+function arrowBetween(x1,y1,x2,y2) {
+  mk('line',{x1,y1,x2,y2,class:'lead','marker-end':A});
 }
-lines(70,540,['SHARED CHARACTERS MOVE; OTHER CHARACTERS FADE.',
- 'TEXT CHANGES USE D3 WITH C1 EASING.',
- 'ANY JSX ITEM SELECTS THE WHOLE-ITEM SWAP.',
- 'REDUCED MOTION OR MISSING WEB ANIMATIONS SHOWS THE NEW TEXT IMMEDIATELY.']);
+function detailGlyphs(x,y,label,scale,opacity,softness) {
+  const group = mk('g',{transform:'translate('+x+' '+y+') scale('+scale+')',opacity});
+  if (softness) group.style.filter='blur('+softness+'px)';
+  tx(0,0,label,'glyph',centered,group);
+}
+const effects = [
+  {name:'Swap', cx:284, scope:'Whole label · scale and blur', detail:['The entire label fades, scales and blurs.','Both labels share a center during the swap.']},
+  {name:'Chars', cx:639, scope:'Shared letters slide · changed letters fade', detail:['ABCD slides left. XY fades out as UV fades in.','Changing letters also scale slightly.']},
+  {name:'Blur', cx:1008, scope:'Changed letters · staggered rise and blur', detail:['ABCD slides left. X and Y rise and blur away.','U and V rise into focus one after the other.']}
+];
+for (const [index,effect] of effects.entries()) {
+  at(8.1+index*.12,.003,.4);
+  const {name,cx,scope,detail}=effect;
+  const whole=name==='Swap';
+  title(cx,438,name,scope);
+  glyphRow(cx,491,'XYABCD',whole);
+  glyphRow(cx,555,'ABCDUV',whole);
+  if (whole) {
+    arrowBetween(cx,503,cx,529);
+    nb(cx+98,485,5);
+    detailGlyphs(cx-61,602,'XYABCD',.55,.46,1.1);
+    detailGlyphs(cx+61,602,'ABCDUV',.83,.77,.65);
+  } else {
+    for(let i=0;i<4;i++) {
+      const newX=cx+(i-2.5)*glyphPitch;
+      arrowBetween(newX+2*glyphPitch,498,newX,536);
+    }
+    const rising=name==='Blur';
+    for (const [i,letter] of [...'XYUV'].entries()) {
+      const leaving=i<2;
+      const x=cx+(leaving?-61:61)+(i%2-.5)*glyphPitch;
+      const phase=rising?(i%2===0?.75:.25):.5;
+      const visibility=leaving?1-phase:phase;
+      const y=602+(rising?(leaving?-1:1)*(1-visibility)*15:0);
+      detailGlyphs(x,y,letter,rising?1:.975,.2+.65*visibility,rising?1.8*(1-visibility):0);
+    }
+    if (rising) for(const x of [cx-95,cx+28]) arrowBetween(x,608,x,587);
+  }
+  tx(cx-61,622,'LEAVING','dts',centered);
+  tx(cx+61,622,'ARRIVING','dts',centered);
+  detail.forEach((s,i)=>tx(cx,644+i*16,s,'dt',centered));
+}
 // Notes.
 at(8.12,.003,.35);tx(50,58,'NOTES:','nth');tx(112,58,'(UNLESS OTHERWISE SPECIFIED)','nt');
-const ns=[['One cell reserves the widest / tallest item.','Center both axes; whitespace does not wrap.'],['Hidden sizers remain in layout for widest.','Aria-hidden; pointer events disabled.'],['Current: sizers are absolute, max-content.','Visible states share the moving center.'],['Fixed: caller supplies Wf and Hf.','Only swap retains the outgoing item.'],['Swap animates opacity, scale and blur.','No animation on initial mount.'],['Layer separation is schematic, not z-index.','A single widest item needs no sizer.']];
+const ns=[['One cell reserves the widest / tallest item.','Center both axes; whitespace does not wrap.'],['Hidden sizers remain in layout for widest.','Aria-hidden; pointer events disabled.'],['Current: sizers are absolute, max-content.','Visible states share the moving center.'],['Fixed: caller supplies Wf and Hf.','Only swap retains the outgoing item.'],['Any JSX item selects the whole-item swap.','Reduced motion shows the new item immediately.'],['Layer separation is schematic, not z-index.','A single widest item needs no sizer.']];
 ns.forEach((ls,i)=>{let y=88+i*36;const n=[1, 2, 3, 4, 5, 0][i];if(n)nb(56,y-4,n);lines(n?72:50,y,ls,'nt',14)});
 // Variables, source-derived values, and explicitly unknown caller geometry.
 at(8.4,.001,.32);let ty=table(1240,80,'Sizing · proportional schematics',[
 ['wi','item width','Content-sized'],['hi','item height','Content-sized'],['Wa','active width','Content-sized'],['W1','widest width','max(wi)'],['H1','widest height','max(hi)'],['W2','current width','Wa after measurement'],['Wf','fixed width','Caller-defined'],['Hf','fixed height','Caller-defined'],['S1','center offset','(W1−Wa)÷2'],['Z1','demo fixed size','20; caller size-5'],['S2','demo sibling gap','8; caller gap-2']]);
 ty=table(1240,ty,'Box treatment · component defaults',[
 ['S0','padding / gap','0 / normal (no gap added)'],['B','border width','0'],['R1','border radius','0'],['E1','shadow envelope','none; no shadow'],['V1','overflow','visible; no clipping supplied'],['T1','Interaction','Set by caller']]);
-ty=table(1240,ty,'Swap poses and effect timing',[
-['K0','initial / exit scale','0.25'],['K1','visible scale','1'],['O0','initial / exit opacity','0%'],['O1','visible opacity','100%'],['F0','initial / exit blur','4px'],['F1','visible blur','0px'],['D1','swap spring','visual duration 180 ms · bounce 0'],['D2','width duration','--duration-base = 200 ms'],['C1','ease-out','cubic-bezier(.16,1,.3,1)'],['D3','character duration','450 ms · JS slower preset']]);
+ty=table(1240,ty,'Effect variables',[
+['K0','Swap · initial / exit scale','0.25'],['K1','Swap · visible scale','1'],['O0','Swap · initial / exit opacity','0%'],['O1','Swap · visible opacity','100%'],['F0','Swap · initial / exit blur','4px'],['F1','Swap · visible blur','0px'],['D1','swap spring','visual duration 180 ms · bounce 0'],['D2','width duration','--duration-base = 200 ms'],['C1','ease-out','cubic-bezier(.16,1,.3,1)'],['D3','Chars duration','450 ms · C1 easing'],
+['F2','Blur · changed glyph','0.1em at arrival start / exit end'],
+['Y2','Blur · vertical offset','+0.35em on entry / −0.35em on exit'],
+['D4','Blur · stagger','15% per step; 30% total spread cap']]);
 ty=table(1240,ty,'Swap presence and shared sizing',[
 ['P1','swap · widest / fixed','popLayout; retained exit'],['P2','swap · current','sync; grid area 1 / 1'],['M1','size measurement','borderBoxSize.inlineSize'],['M2','entry fallback','offsetWidth if border-box data absent'],['L1','loader sizer','wrapper only; loader unmounted']]);
-lines(1240,ty+3,['SOURCE: REGISTRY/UI/MORPH/MORPH.TSX','TIMING: REGISTRY/LIB/MOTION.TS','WIDTH TOKENS: APP/GLOBALS.CSS','DEMO MEASURED 2026-11-14 · ROOT 16 PX','DEMO: 20PX ICON; 18PX / ≈26PX TEXT.']);
+lines(1240,ty+3,['SOURCE: REGISTRY/UI/MORPH/MORPH.TSX','GLYPH EFFECTS: MORPH.TEXT-DIFF.TS', 'TIMING: REGISTRY/LIB/MOTION.TS','WIDTH TOKENS: APP/GLOBALS.CSS','DEMO MEASURED 2026-11-14 · ROOT 16 PX','DEMO: 20PX ICON; 18PX / ≈26PX TEXT.']);
 // Exploded grid stack: hidden reserve geometry and visible slot in the same grid cell.
 const sc=1.1,TX=300,TY=825,gap=48,ia=.94*sc,ib=.17*sc,ic=-.34*sc,id=.47*sc;
 const P=(x,y,z)=>[TX+ia*x+ic*y,TY+ib*x+id*y-z];
