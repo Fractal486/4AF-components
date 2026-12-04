@@ -660,3 +660,86 @@ export function NavIcon({ href, className = "size-4" }: { href: string; classNam
     </svg>
   );
 }
+
+/** The nav's sections, each drawn for the section rather than borrowed from one of its pages. */
+const SECTION_ICONS: Record<string, ReactNode> = {
+  // An open book.
+  Reference: (
+    <>
+      <path d="M8 4.25C6.5 3 4.5 2.5 1.5 2.5v10c3 0 5 .5 6.5 1.75Z" {...FILLED} />
+      <path d="M8 4.25C9.5 3 11.5 2.5 14.5 2.5v10c-3 0-5 .5-6.5 1.75Z" />
+      <path d="M8 4.25v10" />
+    </>
+  ),
+  // A button under the pointer.
+  Actions: (
+    <>
+      <rect x="1.5" y="3.5" width="13" height="8" rx="2" {...TONE} />
+      <path d="M8 11.5H3.5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1.5" />
+      <path d="M4.5 7.5h4.5" />
+      <path d="m10 9 4.75 1.75-2 .75-.75 2.25Z" fill="currentColor" />
+    </>
+  ),
+  // A text field over a checked box.
+  "Fields and selection": (
+    <>
+      <rect x="1.5" y="1.5" width="13" height="5.5" rx="1.5" />
+      <path d="M4 4.25h5" {...FAINT} />
+      <rect x="1.5" y="9" width="5.5" height="5.5" rx="1.5" {...FILLED} />
+      <path d="m3 11.75 1.25 1.25 1.5-2.25" />
+      <path d="M9.5 11.75h4" {...FAINT} />
+    </>
+  ),
+  // A progress bar, part way.
+  "Feedback and status": (
+    <>
+      <rect x="1.5" y="5.5" width="13" height="5" rx="2.5" />
+      <rect x="3" y="7" width="6.5" height="2" rx="1" {...SOLID} />
+    </>
+  ),
+  // A window with its sidebar.
+  "Navigation and layout": (
+    <>
+      <path d="M1.5 4.5a2 2 0 0 1 2-2h3v11h-3a2 2 0 0 1-2-2Z" {...TONE} />
+      <rect x="1.5" y="2.5" width="13" height="11" rx="2" />
+      <path d="M6.5 2.5v11" />
+      <path d="M9 6h3M9 8.5h2" {...FAINT} />
+    </>
+  ),
+  // A popover over its trigger.
+  "Overlays and menus": (
+    <>
+      <rect x="1.5" y="1.5" width="13" height="8" rx="2" {...FILLED} />
+      <path d="M4.5 4.5h7" />
+      <path d="M4.5 7h4" {...FAINT} />
+      <rect x="5" y="11.5" width="6" height="3" rx="1.5" />
+    </>
+  ),
+  // A horizon under a sun.
+  Backgrounds: (
+    <>
+      <path d="M1.5 9.5h13v2a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2Z" {...TONE} />
+      <rect x="1.5" y="2.5" width="13" height="11" rx="2" />
+      <path d="M1.5 9.5h13" />
+      <circle cx="10.5" cy="6" r="1.5" {...SOLID} />
+    </>
+  ),
+};
+
+/** A nav section's icon, by its label; a section without a drawing of its own takes the plain page. */
+export function SectionIcon({ section, className = "size-4" }: { section: string; className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.25}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+      className={cn("shrink-0", className)}
+    >
+      {SECTION_ICONS[section] ?? PAGE}
+    </svg>
+  );
+}

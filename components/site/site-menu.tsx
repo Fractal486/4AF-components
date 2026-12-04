@@ -1,0 +1,72 @@
+"use client";
+
+import { Dialog as BaseDialog } from "@base-ui/react/dialog";
+import type { CSSProperties, MouseEvent, ReactNode } from "react";
+import { cn } from "@/registry/lib/cn";
+import "./site-menu.css";
+
+/** 8px on the right edge up to 16px under the links; `--band` is measured from the right. */
+const BLUR_BANDS = Array.from({ length: 8 }, (_, band) => ({
+  "--blur": `${(8 * 2 ** (band / 7)).toFixed(1)}px`,
+  "--band": `${band * 12.5}%`,
+}) as CSSProperties);
+
+/** The first row's wait, then how much longer each visible row waits than the one above it. */
+const STAGGER_START_MS = 60;
+const STAGGER_MS = 12;
+const STAGGER_MAX = 18;
+
+/**
+ * Numbers the visible parts top-down as the menu opens, for the staggered entrance; parts
+ * below the fold take no delay, so none waits on rows nobody sees.
+ */
+function numberReveals(popup: HTMLElement | null) {
+  if (!popup) return;
+  let index = 0;
+  for (const part of popup.querySelectorAll<HTMLElement>("[data-reveal]")) {
+    const { top, bottom } = part.getBoundingClientRect();
+    const visible = bottom > 0 && top < window.innerHeight;
+    part.style.setProperty("--reveal-delay", `${visible ? STAGGER_START_MS + Math.min(index++, STAGGER_MAX) * STAGGER_MS : 0}ms`);
+  }
+}
+
+/**
+ * The site's phone menu: full screen, with no panel of its own.
+ * The page behind blurs and takes the background's tint, both strongest on the left, and the
+ * parts drift in over it.
+ * Tapping anywhere but a link or button closes it, as do Escape and every link.
+ * `overlay` takes the dark tokens, for the landing hero's sky.
+ */
+export function SiteMenu({
+  children,
+  onDismiss,
+  overlay = false,
+}: {
+  children: ReactNode;
+  onDismiss: () => void;
+  overlay?: boolean;
+}) {
+  const dismissOnEmpty = (event: MouseEvent<HTMLDivElement>) => {
+    if (!(event.target as Element).closest("a, button")) onDismiss();
+  };
+
+  return (
+    <BaseDialog.Portal>
+      <BaseDialog.Backdrop data-site-menu-backdrop="" className={cn("fixed inset-0 z-40", overlay && "dark")}>
+        {BLUR_BANDS.map((style, band) => (
+          <div key={band} aria-hidden data-site-menu-blur="" style={style} />
+        ))}
+        <div aria-hidden data-site-menu-tint="" />
+      </BaseDialog.Backdrop>
+      <BaseDialog.Popup
+        ref={numberReveals}
+        data-site-menu=""
+        onClick={dismissOnEmpty}
+        // Its exit (site-menu.css) is also what Base UI waits on to unmount.
+        className={cn("fixed inset-0 z-50 flex flex-col text-foreground outline-none", overlay && "dark")}
+      >
+        {children}
+      </BaseDialog.Popup>
+    </BaseDialog.Portal>
+  );
+}

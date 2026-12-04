@@ -1,0 +1,183 @@
+/* The phone menu (site-menu.tsx): no sheet. The page blurs
+   progressively, strongest under the links on the left, and the rows drift in over it.
+
+   The blur: eight overlapping bands. Each owns a 12.5% slice starting at `--band`, measured
+   from the right edge, and ramps over its neighbours' slices, so the blur steps up smoothly
+   toward the links; the outer bands ramp off-screen and stay solid to the edges. 8px at the
+   right edge, so the progression ends on half blur rather than none, up to 16px. The blur
+   itself opens from nothing: fading the bands' opacity instead would only thin one blur.
+   Timings are set here, not from the motion tokens; reduced motion is handled at the end. */
+[data-site-menu-blur] {
+  position: absolute;
+  inset: 0;
+  mask-image: linear-gradient(
+    to left,
+    transparent calc(var(--band) - 12.5%),
+    black var(--band),
+    black calc(var(--band) + 12.5%),
+    transparent calc(var(--band) + 25%)
+  );
+  backdrop-filter: blur(var(--blur));
+  transition: backdrop-filter 400ms ease-out;
+}
+
+[data-site-menu-tint] {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    color-mix(in oklab, var(--background) 85%, transparent),
+    color-mix(in oklab, var(--background) 50%, transparent) 45%,
+    transparent
+  );
+  transition: opacity 400ms ease-out;
+}
+
+[data-site-menu-backdrop]:is([data-starting-style], [data-ending-style]) [data-site-menu-blur] {
+  backdrop-filter: blur(0);
+}
+
+[data-site-menu-backdrop]:is([data-starting-style], [data-ending-style]) [data-site-menu-tint] {
+  opacity: 0;
+}
+
+[data-site-menu-backdrop][data-ending-style] :is([data-site-menu-blur], [data-site-menu-tint]) {
+  transition-duration: 250ms;
+}
+
+/* Rows step in top-down: each fades in, sharpens from a blur, and drifts in from the left,
+   a little after the one above it (`--reveal-delay`, set in script as the menu opens, so
+   rows below the fold take none). Rows keep their own hover colour transition, undelayed. */
+[data-site-menu] [data-reveal] {
+  transition:
+    opacity 450ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    filter 450ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    translate 450ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    color 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-site-menu][data-starting-style] [data-reveal] {
+  opacity: 0;
+  filter: blur(6px);
+  translate: -24px 0;
+}
+
+/* Leaving, the whole menu goes at once, quicker than it came in. */
+[data-site-menu] {
+  transition-property: opacity, translate, filter;
+  transition-duration: 250ms;
+  transition-timing-function: ease-in;
+}
+
+[data-site-menu][data-ending-style] {
+  opacity: 0;
+  translate: -12px 0;
+  filter: blur(4px);
+}
+
+/* The list's own greys, neutral rather than the site's warm ramp: headings and the current
+   page in the ink, the rest muted. */
+[data-menu-nav] {
+  --menu-ink: oklch(0.205 0 0);
+  --menu-muted: oklch(0.5 0 0);
+}
+
+.dark [data-menu-nav],
+[data-menu-nav]:where(.dark *) {
+  --menu-ink: oklch(0.945 0 0);
+  --menu-muted: oklch(0.6 0 0);
+}
+
+/* Reduced motion keeps the fades and drops the drift, the blur, and the stagger. */
+@media (prefers-reduced-motion: reduce) {
+  [data-site-menu] [data-reveal],
+  [data-site-menu] {
+    translate: none !important;
+    filter: none !important;
+    transition-delay: 0ms !important;
+  }
+}
+
+/* The current page (menu-nav.tsx). Each label is painted by a two-tone gradient clipped to the
+   text: the ink on the left, the resting grey on the right, with a soft seam. The current
+   page's label slides right to make room for the dot and shows the ink; when the dot lands on
+   a new one, its section's hue runs across the word from the first letter to the last, then
+   settles back to the ink. Both colours are registered so they can ease and animate. */
+@property --menu-label-ink {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: black;
+}
+
+@property --menu-label-base {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: gray;
+}
+
+[data-menu-label] {
+  --menu-label-base: var(--menu-muted);
+  --menu-label-ink: var(--menu-ink);
+  display: inline-block;
+  color: transparent;
+  background: linear-gradient(90deg, var(--menu-label-ink) 0 42%, var(--menu-label-base) 58% 100%) 100% 0 / 240% 100% no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  transition:
+    translate 260ms cubic-bezier(0.3, 0.7, 0.4, 1),
+    --menu-label-base 200ms ease;
+}
+
+a:is(:hover, :active) > [data-menu-label] {
+  --menu-label-base: var(--menu-ink);
+}
+
+[data-menu-active] > [data-menu-label] {
+  --menu-label-base: var(--menu-ink);
+  translate: 12px 0;
+  background-position: 0 0;
+}
+
+[data-menu-landed] > [data-menu-label] {
+  animation: menu-label-sweep 760ms forwards;
+}
+
+@keyframes menu-label-sweep {
+  0% {
+    background-position: 100% 0;
+    --menu-label-ink: var(--hue);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1);
+  }
+  60% {
+    background-position: 0 0;
+    --menu-label-ink: var(--hue);
+    animation-timing-function: ease-out;
+  }
+  100% {
+    background-position: 0 0;
+    --menu-label-ink: var(--menu-ink);
+  }
+}
+
+/* Positioned in script, in the list's scrolling coordinates; hidden until it has a row. */
+[data-menu-dot] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 4px;
+  margin: -2px 0 0 -2px;
+  border-radius: 50%;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-menu-label] {
+    transition: none;
+  }
+
+  [data-menu-landed] > [data-menu-label] {
+    animation: none;
+  }
+}

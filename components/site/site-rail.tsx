@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Search } from "lucide-react";
+import { ChevronDown, Search, X } from "lucide-react";
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { useSearchContext } from "fumadocs-ui/contexts/search";
 import { ThemeSwitch } from "fumadocs-ui/layouts/shared/slots/theme-switch";
@@ -19,13 +19,14 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/registry/ui/collapsible/collapsible";
-import { Sheet, SheetTitle, SheetTrigger } from "@/registry/ui/sheet/sheet";
-import { DrawerNav } from "./drawer-nav";
+import { Sheet, SheetClose, SheetTitle, SheetTrigger } from "@/registry/ui/sheet/sheet";
+import { MenuNav } from "./menu-nav";
+import { cosineFalloff } from "./falloff";
 import { BlueprintCard, createBlueprintHandle, type BlueprintHandle } from "./blueprint-card";
 import { GitHubMark } from "./github-mark";
 import { SidebarIcon } from "./sidebar-icon";
 import { ThemeToggle } from "./theme-toggle";
-import { SiteNavigationContent } from "./site-navigation-content";
+import { SiteMenu } from "./site-menu";
 import "./rail-overlay.css";
 
 const FOCUS = "outline-none focus-visible:ring-2 focus-visible:ring-ring";
@@ -50,31 +51,42 @@ function Brand({ onNavigate, iconOnly = false }: { onNavigate?: () => void; icon
 }
 
 /**
- * `onOpen` runs first, so the drawer can close before the search dialog takes focus. `compact`
- * is the same outlined button without the placeholder, sized to its icon and shortcut.
+ * `onOpen` runs first, so the menu can close before the search dialog takes focus. `compact`
+ * is the same outlined button without the placeholder, sized to its icon and shortcut; `touch`
+ * sizes it to its icon and the word instead, for phones, which have no keyboard to show.
  */
-function SearchField({ onOpen, compact = false }: { onOpen?: () => void; compact?: boolean }) {
+function SearchField({
+  onOpen,
+  compact = false,
+  touch = false,
+}: {
+  onOpen?: () => void;
+  compact?: boolean;
+  touch?: boolean;
+}) {
   const { setOpenSearch, hotKey } = useSearchContext();
   return (
     <Button
       type="button"
       variant="outline-ghost"
       size="sm"
-      aria-label={compact ? "Search" : undefined}
+      aria-label={compact && !touch ? "Search" : undefined}
       onClick={() => {
         onOpen?.();
         setOpenSearch(true);
       }}
       className={cn(
         "h-7 cursor-default px-2.5 text-subtle-foreground hover:text-muted-foreground",
-        compact ? "w-fit gap-2" : "w-full justify-start",
+        compact || touch ? "w-fit gap-2" : "w-full justify-start",
       )}
     >
       <Search className="size-3.5" aria-hidden />
-      {compact ? null : "Search"}
-      <Kbd className={compact ? undefined : "ms-auto"}>
-        {hotKey.map((key, index) => <span key={index}>{key.display}</span>)}
-      </Kbd>
+      {compact && !touch ? null : "Search"}
+      {touch ? null : (
+        <Kbd className={compact ? undefined : "ms-auto"}>
+          {hotKey.map((key, index) => <span key={index}>{key.display}</span>)}
+        </Kbd>
+      )}
     </Button>
   );
 }
@@ -595,20 +607,6 @@ function MenuIcon({ open }: { open: boolean }) {
   );
 }
 
-/**
- * A gradient that holds `peak` up to `from`, then falls to nothing at `to` along a raised
- * cosine, which is flat at both ends: a ramp with a kink at either end shows as a line.
- */
-function cosineFalloff(color: (alpha: number) => string, peak: number, from: string, to: string) {
-  const steps = 12;
-  const stops = Array.from({ length: steps + 1 }, (_, step) => {
-    const t = step / steps;
-    const alpha = (peak * (1 + Math.cos(Math.PI * t))) / 2;
-    return `${color(alpha)} calc(${from} + (${to} - ${from}) * ${t})`;
-  });
-  return `linear-gradient(to right, ${color(peak)} 0, ${stops.join(", ")})`;
-}
-
 /** The blur: full under the rail, gone before the hero's text, which must stay sharp. */
 const RAIL_BLUR_MASK = cosineFalloff((alpha) => `rgb(0 0 0 / ${alpha.toFixed(3)})`, 1, "15rem", "30rem");
 /**
@@ -740,7 +738,7 @@ function OverlayRail({ nav }: { nav: NavGroup[] }) {
 /**
  * The one sidebar of the site. At `lg` it is a full-height column; below it, a top bar: the
  * menu, then at the far end the rail's footer (GitHub and a theme toggle) and the logo.
- * The menu opens the brand, search, and navigation in a drawer from the left.
+ * The menu opens the brand, search, and navigation over the page, which blurs behind them.
  */
 export function SiteRail({
   nav,
@@ -753,6 +751,7 @@ export function SiteRail({
   overlay?: boolean;
 }) {
   const menuActions = useRef<BaseDialog.Root.Actions | null>(null);
+  const closeMenu = () => menuActions.current?.close();
 
   return (
     <>
@@ -791,22 +790,29 @@ export function SiteRail({
               </Button>
             }
           />
-          <SiteNavigationContent>
+          <SiteMenu overlay={overlay} onDismiss={closeMenu}>
             <SheetTitle className="sr-only">Navigation</SheetTitle>
-            {/* The desktop rail's header, so the drawer reads as the same sidebar. */}
-            <div className="flex flex-col gap-5 px-5 pt-5 pb-5">
-              <Brand onNavigate={() => menuActions.current?.close()} />
-              {/* Out to the rows' edges, which sit 8px wider than the header's padding. */}
-              <div className="-mx-2">
-                <SearchField onOpen={() => menuActions.current?.close()} />
+            {/* The bar again, over the blur: the close button in the trigger's place, then the
+                rail's search, which drifts in with the links. */}
+            <div className="flex h-14 shrink-0 items-center gap-2 px-3">
+              <SheetClose
+                render={
+                  <Button
+                    variant="ghost"
+                    size="icon-sm"
+                    aria-label="Close navigation"
+                    className="text-muted-foreground will-change-auto hover:bg-transparent hover:text-foreground [&_svg]:size-4"
+                  >
+                    <X aria-hidden />
+                  </Button>
+                }
+              />
+              <div data-reveal="">
+                <SearchField touch onOpen={closeMenu} />
               </div>
             </div>
-            <DrawerNav
-              nav={nav}
-              onNavigate={() => menuActions.current?.close()}
-              className="px-1 pb-6"
-            />
-          </SiteNavigationContent>
+            <MenuNav nav={nav} onNavigate={closeMenu} />
+          </SiteMenu>
         </Sheet>
         {/* A page's contents menu, portalled in by `MobileToc`; it also pushes the rest to the end. */}
         <div data-slot="site-header-toc" className="flex min-w-0 flex-1" />
