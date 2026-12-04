@@ -78,7 +78,7 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
 <header class="tb">
  <div class="big"><div><div class="lbl">UI component · dimensional drawing</div><h1>Scroll area</h1></div><div class="v scope">Native viewport, overlay rails, edge masks and focus.<br>Vertical, horizontal and both-axis composition.</div></div>
  <div><div class="lbl">Dwg no.</div><div class="v">UI-SCROLL-001</div></div>
- <div><div class="lbl">Rev</div><div class="v">F · 2026-12-01</div></div>
+ <div><div class="lbl">Rev</div><div class="v">G · 2026-12-04</div></div>
  <div><div class="lbl">Sheets</div><div class="v">1 of 1</div></div>
  <div><div class="lbl">Units</div><div class="v">CSS px · root 16 px</div></div>
  <div><div class="lbl">Scale</div><div class="v">As noted · do not scale</div></div>
@@ -87,7 +87,7 @@ h1{font-size:44px;font-weight:400;letter-spacing:.1em;line-height:1.1;text-trans
  <div class="figs"><div><div class="lbl">T1 · track thickness</div><div class="v">10</div></div><div><div class="lbl">W1 · rail / thumb</div><div class="v">t1 − s1 − s2 = 5</div></div><div><div class="lbl">S1 · inner pad</div><div class="v">2</div></div><div><div class="lbl">S2 · edge pad</div><div class="v">3</div></div><div><div class="lbl">F1 · fade cap</div><div class="v">1.75rem = 28</div></div><div><div class="lbl">R1 · pill radius</div><div class="v">w1 ÷ 2 = 2.5</div></div><div><div class="lbl">S3 · top inset</div><div class="v">0 default</div></div></div>
 </header>
 <div class="scroll"><svg id="sheet" viewBox="0 0 1700 1060" role="img"></svg></div>
-<footer class="foot"><span>2026-12-01 &nbsp;|&nbsp; UI component reference</span><span>Scroll area, architecture &nbsp;|&nbsp; 1</span></footer>
+<footer class="foot"><span>2026-12-04 &nbsp;|&nbsp; UI component reference</span><span>Scroll area, architecture &nbsp;|&nbsp; 1</span></footer>
 </main>
 <script>
 (()=>{
@@ -236,7 +236,6 @@ yy=table(1280,yy,'Caller + runtime dimensions',[
 yy=table(1280,yy,'Visibility timing',[
  ['D1','auto reveal','--duration-fast = 150 ms'],['D2','auto disappear','--duration-slow = 300 ms'],['RM','reduced motion','D1 / D2 = 1 ms'],['D4','scroll linger','500 ms after the last scroll']]);
 tx(1280,yy+10,'SOURCE REGISTER','vt');lines(1280,yy+35,['registry/ui/scroll-area/', '  scroll-area.tsx · composition / resize', '  scroll-area.variants.ts · geometry', 'app/globals.css · motion / spacing', 'inspector/entries/scroll-area.tsx · demo'],'source',19);lines(1280,yy+157,['NOMINAL PIXELS ASSUME 16PX ROOT FONT.', 'CHROMIUM · DOCS DEMO · MEASURED 2026-12-01.', 'BASE UI SCROLL AREA VIEWPORT · 16 PX THUMB MIN.'],'dts',18);
-at(9.3,.02,.4);line(50,990,1650,990,'thin');tx(50,1015,'UI-SCROLL-001 · SCROLL AREA · ARCHITECTURE','dts');tx(1650,1015,'ONE SHEET · SOURCE GEOMETRY / CALLER SCHEMATICS','dts',{'text-anchor':'end'});
 
 const ia=.5828,ib=.1054,ic=-.2108,id=.2914,TX=310,TY=830;
 const P=(x,y,z)=>[TX+ia*x+ic*y,TY+ib*x+id*y-z];
