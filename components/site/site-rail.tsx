@@ -737,7 +737,8 @@ function OverlayRail({ nav }: { nav: NavGroup[] }) {
 
 /**
  * The one sidebar of the site. At `lg` it is a full-height column; below it, a top bar: the
- * menu, then at the far end the rail's footer (GitHub and a theme toggle) and the logo.
+ * menu, then at the far end the rail's footer (GitHub and a theme toggle, except on the
+ * landing) and the logo.
  * The menu opens the brand, search, and navigation over the page, which blurs behind them.
  */
 export function SiteRail({
@@ -779,34 +780,40 @@ export function SiteRail({
             render={
               <Button
                 variant="ghost"
-                size="icon-sm"
-                aria-label="Open navigation"
+                size={overlay ? "sm" : "icon-sm"}
+                aria-label={overlay ? undefined : "Open navigation"}
                 aria-keyshortcuts="Control+B"
                 // A popup trigger has no press scale, so it needs no standing layer; on one,
                 // Chrome draws the icon a fraction of a pixel below the bar's centre.
-                className={"text-muted-foreground will-change-auto hover:text-foreground [&_svg]:size-4"}
+                // Labelled, it keeps the icon where the icon-only button centres it: 7px in.
+                className={cn("text-muted-foreground will-change-auto hover:text-foreground [&_svg]:size-4", overlay && "data-[icon-start]:ps-[7px]")}
               >
+                {/* The landing has the bar to itself, so its button names what it opens. */}
                 <SidebarIcon />
+                {overlay ? "Menu" : null}
               </Button>
             }
           />
           <SiteMenu overlay={overlay} onDismiss={closeMenu}>
             <SheetTitle className="sr-only">Navigation</SheetTitle>
             {/* The bar again, over the blur: the close button in the trigger's place, then the
-                rail's search, which drifts in with the links. */}
+                rail's search, both drifting in with the links. */}
             <div className="flex h-14 shrink-0 items-center gap-2 px-3">
-              <SheetClose
-                render={
-                  <Button
-                    variant="ghost"
-                    size="icon-sm"
-                    aria-label="Close navigation"
-                    className="text-muted-foreground will-change-auto hover:bg-transparent hover:text-foreground [&_svg]:size-4"
-                  >
-                    <X aria-hidden />
-                  </Button>
-                }
-              />
+              {/* Wrapped, so the entrance's transition doesn't replace the button's own. */}
+              <div data-reveal="">
+                <SheetClose
+                  render={
+                    <Button
+                      variant="ghost"
+                      size="icon-sm"
+                      aria-label="Close navigation"
+                      className="text-muted-foreground will-change-auto hover:bg-transparent hover:text-foreground [&_svg]:size-4"
+                    >
+                      <X aria-hidden />
+                    </Button>
+                  }
+                />
+              </div>
               <div data-reveal="">
                 <SearchField touch onOpen={closeMenu} />
               </div>
@@ -816,15 +823,22 @@ export function SiteRail({
         </Sheet>
         {/* A page's contents menu, portalled in by `MobileToc`; it also pushes the rest to the end. */}
         <div data-slot="site-header-toc" className="flex min-w-0 flex-1" />
-        {/* The rail's footer, moved up into the bar's far end beside the logo. */}
-        <Button asChild variant="ghost" size="icon-sm" className="text-muted-foreground hover:text-foreground">
-          <a href={repository} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-            <GitHubMark />
-          </a>
-        </Button>
-        <ThemeToggle />
-        <span aria-hidden className="text-border">|</span>
-        <Brand iconOnly />
+        {/* The rail's footer, moved up into the bar's far end beside the logo. The landing
+            leaves it out: its hero is dark in both themes, so the toggle would change nothing
+            in view, and the hero has its own GitHub button. */}
+        {overlay ? null : (
+          <>
+            <Button asChild variant="ghost" size="icon-sm" className="text-muted-foreground hover:text-foreground">
+              <a href={repository} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                <GitHubMark />
+              </a>
+            </Button>
+            <ThemeToggle />
+            <span aria-hidden className="text-border">|</span>
+          </>
+        )}
+        {/* With the footer gone, the landing has room for the name beside the logo. */}
+        <Brand iconOnly={!overlay} />
       </div>
     </>
   );
