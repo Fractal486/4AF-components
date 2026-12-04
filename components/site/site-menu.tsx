@@ -18,16 +18,20 @@ const STAGGER_MAX = 18;
 
 /**
  * Numbers the visible parts top-down as the menu opens, for the staggered entrance; parts
- * below the fold take no delay, so none waits on rows nobody sees.
+ * below the fold take no delay, so none waits on rows nobody sees. The current page's dot
+ * takes no turn of its own: it arrives with its row.
  */
 function numberReveals(popup: HTMLElement | null) {
   if (!popup) return;
   let index = 0;
-  for (const part of popup.querySelectorAll<HTMLElement>("[data-reveal]")) {
+  for (const part of popup.querySelectorAll<HTMLElement>("[data-reveal]:not([data-menu-dot])")) {
     const { top, bottom } = part.getBoundingClientRect();
     const visible = bottom > 0 && top < window.innerHeight;
     part.style.setProperty("--reveal-delay", `${visible ? STAGGER_START_MS + Math.min(index++, STAGGER_MAX) * STAGGER_MS : 0}ms`);
   }
+  const dot = popup.querySelector<HTMLElement>("[data-menu-dot]");
+  const row = popup.querySelector<HTMLElement>("[data-menu-active]");
+  if (dot && row) dot.style.setProperty("--reveal-delay", row.style.getPropertyValue("--reveal-delay"));
 }
 
 /**

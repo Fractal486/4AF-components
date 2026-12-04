@@ -236,7 +236,9 @@ export function MenuNav({
             <SectionIcon section={group.label!} className="mb-px size-[13px] text-(--hue)" />
             {group.label}
           </h2>
-          <div data-menu-section-body="" className="mt-1 flex flex-col items-start self-stretch">
+          {/* Out over the list's left padding: the mask that hides rows under the pinned heading
+              also crops to this box, and the rows drift in from that padding. */}
+          <div data-menu-section-body="" className="mt-1 -ms-5 flex flex-col items-start self-stretch ps-5">
             {group.items.map((item) => (
               <Link
                 key={item.href}

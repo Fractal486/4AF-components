@@ -779,7 +779,8 @@ export function SiteRail({
           <SheetTrigger
             render={
               <Button
-                variant="ghost"
+                // Over the landing's sky it is bare text: no fill on hover, only the colour.
+                variant={overlay ? "plain" : "ghost"}
                 size={overlay ? "sm" : "icon-sm"}
                 aria-label={overlay ? undefined : "Open navigation"}
                 aria-keyshortcuts="Control+B"
