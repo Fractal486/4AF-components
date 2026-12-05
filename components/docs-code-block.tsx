@@ -17,11 +17,9 @@ function CodeActions({ className }: HTMLAttributes<HTMLDivElement>) {
     >
       <CopyButton
         size="xs"
-        variant="plain"
-        iconPosition="end"
-        labelEffect="characters"
+        variant="ghost"
         pressScale={false}
-        className="docs-code-copy gap-1.5 text-muted-foreground hover:text-white [&_svg]:size-[13px]"
+        className="[&_svg]:size-[13px]"
         value={() => {
           const pre = ref.current?.closest("figure")?.querySelector("pre");
           if (!pre) throw new Error("Code block content is unavailable.");
@@ -30,9 +28,7 @@ function CodeActions({ className }: HTMLAttributes<HTMLDivElement>) {
           copy.querySelectorAll(".nd-copy-ignore").forEach((node) => node.replaceWith("\n"));
           return copy.textContent ?? "";
         }}
-      >
-        Copy
-      </CopyButton>
+      />
     </div>
   );
 }
