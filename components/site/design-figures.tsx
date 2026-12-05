@@ -3,6 +3,7 @@ import { cn } from "@/registry/lib/cn";
 import dataTableDrawing from "../../content/anatomy/data-table.json";
 import { DataTableAnatomy } from "./data-table-anatomy";
 import { LoaderAnatomy } from "./loader-anatomy";
+import { BlueprintGrid } from "./blueprint-grid";
 import { Figure, Label } from "./figure";
 
 /**
@@ -158,6 +159,7 @@ function MotionFigure() {
 }
 
 const figures = {
+  blueprints: BlueprintGrid,
   "loader-anatomy": LoaderAnatomy,
   "data-table": () => <DataTableAnatomy drawing={dataTableDrawing} />,
   type: TypeFigure,

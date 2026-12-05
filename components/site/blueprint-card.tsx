@@ -12,7 +12,7 @@ export const createBlueprintHandle = () => BaseTooltip.createHandle<string>();
 /** Blueprint SVG text by URL, fetched once per page load. */
 const sources = new Map<string, Promise<string>>();
 
-function loadBlueprint(url: string, priority: RequestPriority = "auto") {
+export function loadBlueprint(url: string, priority: RequestPriority = "auto") {
   let source = sources.get(url);
   if (!source) {
     source = fetch(url, { priority }).then((response) => {
