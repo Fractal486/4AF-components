@@ -11,32 +11,12 @@ import {
   useDataTable, useDataTableContext, createDataTableColumns, type DataTableColumnMeta,
 } from "@/registry/ui/data-table/data-table";
 import { DropdownMenuItem, DropdownMenuSeparator } from "@/registry/ui/dropdown-menu/dropdown-menu";
+import { RELEASES } from "./release-records";
 import { bool, defineEntry, multi, select, withIcons } from "../schema";
 import { TABLE_STATE_ICONS } from "../setting-icons";
 
 const SIZES = ["sm", "md"] as const;
-const RELEASES = [
-  { id: "4.2.0", version: "4.2.0", channel: "stable", downloads: 18_204, published: "12 Mar" },
-  { id: "4.2.0-rc.1", version: "4.2.0-rc.1", channel: "preview", downloads: 942, published: "5 Mar" },
-  { id: "4.1.3", version: "4.1.3", channel: "stable", downloads: 26_781, published: "18 Feb" },
-  { id: "4.1.2", version: "4.1.2", channel: "stable", downloads: 9_310, published: "2 Feb" },
-  { id: "4.1.1", version: "4.1.1", channel: "stable", downloads: 14_502, published: "21 Jan" },
-  { id: "4.1.0", version: "4.1.0", channel: "stable", downloads: 31_044, published: "9 Jan" },
-  { id: "4.1.0-beta.2", version: "4.1.0-beta.2", channel: "preview", downloads: 610, published: "2 Jan" },
-  { id: "4.0.7", version: "4.0.7", channel: "stable", downloads: 22_118, published: "14 Dec" },
-  { id: "4.0.6", version: "4.0.6", channel: "stable", downloads: 11_870, published: "30 Nov" },
-  { id: "4.0.5", version: "4.0.5", channel: "stable", downloads: 16_433, published: "17 Nov" },
-  { id: "4.0.4", version: "4.0.4", channel: "stable", downloads: 8_092, published: "3 Nov" },
-  { id: "4.0.3", version: "4.0.3", channel: "stable", downloads: 19_756, published: "20 Oct" },
-  { id: "4.0.2", version: "4.0.2", channel: "stable", downloads: 12_341, published: "6 Oct" },
-  { id: "4.0.1", version: "4.0.1", channel: "stable", downloads: 24_985, published: "22 Sep" },
-  { id: "4.0.0", version: "4.0.0", channel: "stable", downloads: 41_207, published: "8 Sep" },
-  { id: "4.0.0-rc.2", version: "4.0.0-rc.2", channel: "preview", downloads: 1_284, published: "1 Sep" },
-  { id: "4.0.0-rc.1", version: "4.0.0-rc.1", channel: "preview", downloads: 873, published: "25 Aug" },
-  { id: "4.0.0-beta.3", version: "4.0.0-beta.3", channel: "preview", downloads: 512, published: "18 Aug" },
-  { id: "3.9.4", version: "3.9.4", channel: "stable", downloads: 28_660, published: "4 Aug" },
-  { id: "3.9.3", version: "3.9.3", channel: "stable", downloads: 15_019, published: "21 Jul" },
-] as const;
+
 
 
 const NUMBER = new Intl.NumberFormat("en-GB");

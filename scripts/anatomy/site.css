@@ -1,0 +1,26 @@
+
+.iso{
+  --anatomy-page:oklch(0.100 0 0);--anatomy-card:oklch(0.100 0 0);--anatomy-paper:oklch(0.100 0 0);
+  --anatomy-text:oklch(0.716 0.01 70);--anatomy-strong:oklch(0.985 0.002 70);--anatomy-muted:oklch(0.582 0.011 70);
+  --anatomy-face:oklch(0.178 0 0);--anatomy-top:oklch(0.178 0 0);
+  --anatomy-shade-0:oklch(0.120 0 0);--anatomy-shade-1:oklch(0.135 0 0);--anatomy-shade-2:oklch(0.150 0 0);--anatomy-shade-3:oklch(0.165 0 0);
+  --anatomy-hi:oklch(0.968 0.004 70);--anatomy-mid:oklch(0.582 0.011 70);--anatomy-lo:oklch(0.396 0.009 70);--anatomy-faint:oklch(0.285 0 0);
+  --anatomy-lit:oklch(0.968 0.004 70);--anatomy-lit-top:oklch(0.968 0.004 70);--anatomy-lit-shade:oklch(0.874 0.008 70);
+  --anatomy-blue:oklch(0.623 0.214 259.815);--anatomy-dot:oklch(0.716 0.01 70);
+  --anatomy-sel-ink:oklch(0.155 0.006 70);
+  --anatomy-mono:"Geist Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:oklch(0.985 0.002 70);--anatomy-card:oklch(0.985 0.002 70);--anatomy-paper:oklch(0.985 0.002 70);
+  --anatomy-text:oklch(0.472 0.01 70);--anatomy-strong:oklch(0.155 0.006 70);--anatomy-muted:oklch(0.582 0.011 70);
+  --anatomy-face:oklch(1 0 0);--anatomy-top:oklch(1 0 0);
+  --anatomy-shade-0:oklch(0.900 0.006 70);--anatomy-shade-1:oklch(0.925 0.005 70);--anatomy-shade-2:oklch(0.950 0.004 70);--anatomy-shade-3:oklch(0.968 0.004 70);
+  --anatomy-hi:oklch(0.155 0.006 70);--anatomy-mid:oklch(0.582 0.011 70);--anatomy-lo:oklch(0.716 0.01 70);--anatomy-faint:oklch(0.874 0.008 70);
+  --anatomy-lit:oklch(0.216 0.007 70);--anatomy-lit-top:oklch(0.216 0.007 70);--anatomy-lit-shade:oklch(0.155 0.006 70);
+  --anatomy-blue:oklch(0.623 0.214 259.815);--anatomy-dot:oklch(0.472 0.01 70);
+  --anatomy-sel-ink:oklch(0.985 0.002 70);
+}
+.iso-plate{box-shadow:0 0 0 1px var(--anatomy-faint)}
+.iso-face-text[data-tone="sel"]{fill:var(--anatomy-sel-ink)}
+.iso-line[data-tone="blue"]{stroke-opacity:.8}
+.iso-line.dd-centre{stroke-dasharray:10 2.5 1.5 2.5}

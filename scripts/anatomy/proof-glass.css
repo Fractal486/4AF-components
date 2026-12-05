@@ -1,0 +1,21 @@
+.proof-pane{--pane-ink:oklch(.15 .003 260);--film-alpha:.85;--face-alpha:.45}
+[data-layer="0"]{
+  --anatomy-top:oklch(.12 0 0);--anatomy-shade-0:black;--anatomy-shade-1:oklch(.08 0 0);
+  --anatomy-shade-2:oklch(.1 0 0);--anatomy-shade-3:oklch(.11 0 0);
+}
+[data-theme="light"] .proof-pane{
+  --film-alpha:.90;
+  --anatomy-text:oklch(.92 .003 70);--anatomy-strong:white;
+  --anatomy-mid:oklch(.83 .004 70);--anatomy-muted:oklch(.77 .004 70);--anatomy-lit:white;
+}
+[data-theme="light"] .proof-pane .callout{--anatomy-text:oklch(.472 .01 70);--anatomy-muted:oklch(.582 .011 70)}
+.frost{width:100%;height:100%;border-radius:2px;pointer-events:none;
+  backdrop-filter:blur(var(--frost-blur,4px)) saturate(.35);
+  background:linear-gradient(145deg,rgba(170,178,188,.045),transparent 65%),rgb(9 10 12 / var(--film-alpha))}
+.film{fill:none;stroke:var(--anatomy-lo);stroke-opacity:.72;stroke-width:.5;pointer-events:none}
+/* The kit backs each solid with an opaque silhouette. Let the top face alone
+   tint the pane so the registration marks on the sheet below show through. */
+.proof-pane .iso-fill{fill-opacity:0}
+.proof-pane .iso-top{fill:var(--pane-ink);fill-opacity:var(--face-alpha)}
+.proof-pane .iso-shade{fill:var(--pane-ink);fill-opacity:.36}
+.proof-pane .iso-edge{stroke-opacity:.7}

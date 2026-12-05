@@ -1,10 +1,11 @@
 import { Button } from "@/registry/ui/button/button";
 import { cn } from "@/registry/lib/cn";
+import dataTableDrawing from "../../content/anatomy/data-table.json";
+import { DataTableAnatomy } from "./data-table-anatomy";
 import { Figure, Label } from "./figure";
 
 /**
- * Live illustrations for the Design System reference page. Each one is drawn from the theme's
- * own tokens, so it follows the site's theme switch and stays true when a token changes.
+ * Live illustrations for the reference pages.
  */
 
 /* Type scale ------------------------------------------------------------------------------- */
@@ -156,6 +157,7 @@ function MotionFigure() {
 }
 
 const figures = {
+  "data-table": () => <DataTableAnatomy drawing={dataTableDrawing} />,
   type: TypeFigure,
   radii: RadiiFigure,
   controls: ControlsFigure,
