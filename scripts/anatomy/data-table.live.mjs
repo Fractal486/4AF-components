@@ -31,7 +31,9 @@ export function mount(root, { records, width, height, rulerOffset, pins, center,
   const esc = s => String(s).replaceAll("&","&amp;").replaceAll('"',"&quot;").replaceAll("<","&lt;").replaceAll(">","&gt;");
   const box = (x,y,w,h,cls,r=0) => `<rect class="${cls}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/>`;
   const text = (x,y,value,cls="",align="start") => `<text class="ink ${cls}" x="${x}" y="${y}" text-anchor="${align}" dominant-baseline="central">${esc(value)}</text>`;
-  const glass = (x,y,w,h) => `<foreignObject class="material" pointer-events="none" x="${x}" y="${y}" width="${w}" height="${h}"><div xmlns="http://www.w3.org/1999/xhtml" class="frost"></div></foreignObject>`;
+  // Plain SVG, not a backdrop-filtered foreignObject: WebKit drops the isometric transform on
+  // foreignObject content and paints its backdrop black. The panes are near-opaque anyway.
+  const glass = (x,y,w,h) => `<rect class="frost" x="${x}" y="${y}" width="${w}" height="${h}" rx="2"/>`;
   const glyphs = {
     down:"M-4 -1l4 4 4-4", sort:"M-3 -2l3-3 3 3M-3 2l3 3 3-3", up:"M-4 2l4-4 4 4",
     first:"M-4 -5v10M4 -5l-5 5 5 5",prev:"M2 -5l-5 5 5 5",next:"M-2 -5l5 5-5 5",
@@ -130,7 +132,6 @@ export function mount(root, { records, width, height, rulerOffset, pins, center,
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   function draw() {
     proof.setAttribute("transform", "translate(" + (centerX-center[0])*(1-spread) + " " + (330-center[1])*(1-spread) + ")");
-    proof.style.setProperty("--frost-blur", (0.25 + 3.75 * spread) + "px");
     sheets.forEach((g, i) => {
       g.setAttribute("transform", "translate(0 " + (-spread*i*lift*rise) + ")");
       callouts[i].style.opacity = String(Math.max(0, Math.min(1, (spread-0.3)/0.5)));

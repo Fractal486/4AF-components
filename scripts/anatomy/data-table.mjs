@@ -65,8 +65,7 @@ function viewport() {
 }
 function carrier(z) {
   const bounds = `x="${film.x}" y="${film.y}" width="${film.w}" height="${film.d}"`;
-  const backing = z === 1 ? `<foreignObject ${bounds} pointer-events="none" aria-hidden="true">
-    <div xmlns="http://www.w3.org/1999/xhtml" class="frost"></div></foreignObject>` : "";
+  const backing = z === 1 ? `<rect class="frost" ${bounds} rx="2"/>` : "";
   return plane(0, 0, z, backing + `<rect class="film" ${bounds} rx="2"/>`) + targets(z);
 }
 function face(i) {
