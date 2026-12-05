@@ -726,6 +726,25 @@ const SECTION_ICONS: Record<string, ReactNode> = {
   ),
 };
 
+/**
+ * Each section takes a hue, in turn, as `--hue`: muted enough to sit in the grey interface.
+ * Its heading's icon wears it (the icons' 30% fills soften it further), and so do the phone
+ * menu's dot and the colour sweep over the current page's label in both navigations.
+ */
+const SECTION_HUES = [
+  "[--hue:var(--color-blue-600)] dark:[--hue:var(--color-blue-400)]",
+  "[--hue:var(--color-rose-600)] dark:[--hue:var(--color-rose-400)]",
+  "[--hue:var(--color-amber-600)] dark:[--hue:var(--color-amber-400)]",
+  "[--hue:var(--color-violet-600)] dark:[--hue:var(--color-violet-400)]",
+  "[--hue:var(--color-emerald-600)] dark:[--hue:var(--color-emerald-400)]",
+  "[--hue:var(--color-cyan-600)] dark:[--hue:var(--color-cyan-400)]",
+  "[--hue:var(--color-orange-600)] dark:[--hue:var(--color-orange-400)]",
+];
+
+export function sectionHue(index: number) {
+  return SECTION_HUES[index % SECTION_HUES.length];
+}
+
 /** A nav section's icon, by its label; a section without a drawing of its own takes the plain page. */
 export function SectionIcon({ section, className = "size-4" }: { section: string; className?: string }) {
   return (

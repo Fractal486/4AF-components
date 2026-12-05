@@ -24,7 +24,9 @@ export async function getLLMText(page: (typeof source)["$inferPage"]) {
   const processed = expandComponentMdx(
     hosted.replaceAll("<ComponentCount />", String(componentCount))
       .replaceAll("<ComponentCatalog />", componentCatalogMarkdown())
-      .replace(/<ComponentField \/>\s*/g, ""),
+      .replace(/<ComponentField \/>\s*/g, "")
+      .replace(/<Swatch color="[^"]*" \/>\s*/g, "")
+      .replace(/<Dim>(.*?)<\/Dim>/g, "($1)"),
   );
 
   const description = page.data.description ? `\n\n${page.data.description}` : "";

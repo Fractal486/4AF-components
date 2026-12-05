@@ -21,6 +21,7 @@ import {
 } from "@/registry/ui/collapsible/collapsible";
 import { Sheet, SheetClose, SheetTitle, SheetTrigger } from "@/registry/ui/sheet/sheet";
 import { MenuNav } from "./menu-nav";
+import { SectionIcon, sectionHue } from "./nav-icons";
 import { cosineFalloff } from "./falloff";
 import { BlueprintCard, createBlueprintHandle, type BlueprintHandle } from "./blueprint-card";
 import { GitHubMark } from "./github-mark";
@@ -304,7 +305,7 @@ function NavLink({
         FOCUS,
       )}
     >
-      <RailRow rule={RULE_PX.item}>{item.title}</RailRow>
+      <RailRow rule={RULE_PX.item}><span data-rail-label="">{item.title}</span></RailRow>
     </Link>
   );
 
@@ -505,14 +506,13 @@ function RailNav({
         }}
       >
         <div ref={contentRef} className="flex flex-col">
-        {nav.map((group) =>
-          group.label ? (
+        {nav.filter((group) => group.label).map((group, index) => (
             <Collapsible
               key={group.label}
               defaultOpen
               data-group={group.label}
               data-rail-group=""
-              className="grid"
+              className={cn("grid", sectionHue(index))}
               onOpenChange={(open) => {
                 if (!open) keepAnchored(group.label!);
                 // The rows the lens spans change; re-measure once the panel has updated.
@@ -525,13 +525,14 @@ function RailNav({
                 chevron={false}
                 data-rail-row=""
                 data-rail-heading=""
-                className="sticky top-0 z-10 col-start-1 row-start-1 m-0 flex h-7 self-start cursor-default rounded-xs p-0 text-2xs leading-none font-normal text-subtle-foreground focus-visible:ring-offset-0 data-[panel-open]:text-subtle-foreground transition-[color] duration-(--duration-slow) ease-out data-lit:text-foreground data-lit:data-[panel-open]:text-foreground [&_svg]:size-3"
+                className="sticky top-0 z-10 col-start-1 row-start-1 m-0 flex h-7 self-start cursor-default rounded-xs p-0 text-2xs leading-none font-normal text-subtle-foreground focus-visible:ring-offset-0 data-[panel-open]:text-subtle-foreground transition-[color] duration-(--duration-slow) ease-out data-lit:text-foreground data-lit:data-[panel-open]:text-foreground"
               >
                 <span className="flex items-center gap-1">
+                  <SectionIcon section={group.label!} className="me-0.5 mb-px size-[13px] text-(--hue)" />
                   {group.label}
                   <ChevronDown
                     aria-hidden
-                    className="-rotate-90 [transition:rotate_var(--duration-base)_var(--ease-out),opacity_var(--duration-slow)_var(--ease-out)] group-data-[panel-open]/collapsible-trigger:rotate-0 group-data-[panel-open]/collapsible-trigger:opacity-0 group-data-[lit]/collapsible-trigger:opacity-50 group-data-[panel-open]/collapsible-trigger:group-data-[lit]/collapsible-trigger:opacity-50"
+                    className="size-3 -rotate-90 [transition:rotate_var(--duration-base)_var(--ease-out),opacity_var(--duration-slow)_var(--ease-out)] group-data-[panel-open]/collapsible-trigger:rotate-0 group-data-[panel-open]/collapsible-trigger:opacity-0 group-data-[lit]/collapsible-trigger:opacity-50 group-data-[panel-open]/collapsible-trigger:group-data-[lit]/collapsible-trigger:opacity-50"
                   />
                 </span>
               </CollapsibleTrigger>
@@ -558,10 +559,7 @@ function RailNav({
                 )}
               </div>
             </Collapsible>
-          ) : // The unlabelled lead group is only the overview, which the brand above
-              // already links to; alone above the first heading it read as a stray rule.
-              null,
-        )}
+        ))}
         </div>
       </nav>
       <BlueprintCard handle={blueprints} urls={blueprintUrls} />

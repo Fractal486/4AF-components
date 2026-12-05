@@ -142,6 +142,39 @@ a:is(:hover, :active) > [data-menu-label] {
   animation: menu-label-sweep 760ms forwards;
 }
 
+@property --rail-sweep-edge {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: -4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-rail-row][aria-current="page"] [data-rail-label] {
+    --menu-label-ink: transparent;
+    animation: rail-sweep calc(var(--duration-fast) + var(--duration-slower)) linear;
+    background-image: linear-gradient(
+      90deg,
+      transparent calc(var(--rail-sweep-edge) - 100%),
+      var(--menu-label-ink) calc(var(--rail-sweep-edge) - min(48px, 50%)),
+      var(--menu-label-ink) calc(var(--rail-sweep-edge) - 4px),
+      transparent calc(var(--rail-sweep-edge) + 4px)
+    );
+    color: transparent;
+    background-color: var(--foreground);
+    background-clip: text;
+  }
+}
+
+@keyframes rail-sweep {
+  from { --rail-sweep-edge: -4px; --menu-label-ink: var(--hue); }
+  65% {
+    --rail-sweep-edge: calc(100% + 4px);
+    --menu-label-ink: var(--hue);
+    animation-timing-function: ease-out;
+  }
+  to { --rail-sweep-edge: calc(100% + 4px); --menu-label-ink: transparent; }
+}
+
 @keyframes menu-label-sweep {
   0% {
     background-position: 100% 0;

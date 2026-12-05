@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useLayoutEffect, useRef, useState, type MouseEvent } from "react";
 import type { NavGroup } from "@/lib/site-nav";
 import { cn } from "@/registry/lib/cn";
-import { SectionIcon } from "./nav-icons";
+import { SectionIcon, sectionHue } from "./nav-icons";
 
 const FOCUS = "outline-none focus-visible:ring-[1.5px] focus-visible:ring-inset focus-visible:ring-ring/60";
 /** The list still scrolls by touch and keyboard; it just draws no scrollbar. */
@@ -56,21 +56,6 @@ function hideDotUnderHeadings(nav: HTMLElement) {
   // An attribute, not opacity: the entrance fades opacity, which would ease the dot back in.
   dot.toggleAttribute("data-under-heading", nav.scrollTop > 0 && dot.getBoundingClientRect().top < pinned);
 }
-
-/**
- * Each section takes a hue, in turn, as `--hue`: muted enough to sit in the grey interface.
- * Its heading's icon wears it (the icons' 30% fills soften it further), and so do the dot and
- * the colour sweep when the current page is one of its rows.
- */
-const SECTION_HUES = [
-  "[--hue:var(--color-blue-600)] dark:[--hue:var(--color-blue-400)]",
-  "[--hue:var(--color-rose-600)] dark:[--hue:var(--color-rose-400)]",
-  "[--hue:var(--color-amber-600)] dark:[--hue:var(--color-amber-400)]",
-  "[--hue:var(--color-violet-600)] dark:[--hue:var(--color-violet-400)]",
-  "[--hue:var(--color-emerald-600)] dark:[--hue:var(--color-emerald-400)]",
-  "[--hue:var(--color-cyan-600)] dark:[--hue:var(--color-cyan-400)]",
-  "[--hue:var(--color-orange-600)] dark:[--hue:var(--color-orange-400)]",
-];
 
 type Point = { x: number; y: number };
 
@@ -249,7 +234,7 @@ export function MenuNav({
         <section
           key={group.label}
           aria-label={group.label}
-          className={cn("flex flex-col items-start not-first-of-type:mt-5", SECTION_HUES[index % SECTION_HUES.length])}
+          className={cn("flex flex-col items-start not-first-of-type:mt-5", sectionHue(index))}
         >
           <h2 data-reveal="" className="sticky top-0 z-10 flex items-center gap-1.5 py-1 font-normal text-(--menu-ink)">
             <SectionIcon section={group.label!} className="mb-px size-[13px] text-(--hue)" />
