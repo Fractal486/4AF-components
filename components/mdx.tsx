@@ -5,6 +5,7 @@ import { ComponentCatalog, ComponentCount } from "@/components/component-catalog
 import { ComponentField } from "@/components/site/component-field";
 import { ComponentReference } from "@/components/component-reference";
 import { Dim, Swatch } from "@/components/site/color-swatch";
+import { DesignFigure } from "@/components/site/design-figures";
 import { DocsCodePre } from "@/components/docs-code-block";
 import { DocsHeading } from "@/components/docs-heading";
 import { InlineLink } from "@/components/inline-link";
@@ -55,6 +56,7 @@ export function getMDXComponents(components?: MDXComponents) {
     ComponentCount,
     ComponentField,
     ComponentReference,
+    DesignFigure,
     Dim,
     Swatch,
     ...components,

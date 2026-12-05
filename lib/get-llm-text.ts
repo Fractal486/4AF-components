@@ -25,6 +25,7 @@ export async function getLLMText(page: (typeof source)["$inferPage"]) {
     hosted.replaceAll("<ComponentCount />", String(componentCount))
       .replaceAll("<ComponentCatalog />", componentCatalogMarkdown())
       .replace(/<ComponentField \/>\s*/g, "")
+      .replace(/<DesignFigure name="[\w-]+" \/>\s*/g, "")
       .replace(/<Swatch color="[^"]*" \/>\s*/g, "")
       .replace(/<Dim>(.*?)<\/Dim>/g, "($1)"),
   );

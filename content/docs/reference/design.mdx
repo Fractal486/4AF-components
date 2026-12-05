@@ -50,6 +50,8 @@ The documentation site loads Geist Sans for the interface and Geist Mono for cod
 examples, keyboard hints, and small technical labels. The registry theme supplies type sizes
 and spacing, but does not install those fonts or set the consumer's font families.
 
+<DesignFigure name="type" />
+
 The scale: 11px technical labels, 12px compact text, 13px default UI, 15px body copy, then
 18px, 22px, 28px, and 36px headings. Larger sizes tighten their leading and tracking; body copy
 gets more. Numbers that update in place use tabular figures so the text around them doesn't
@@ -63,6 +65,8 @@ radius plus the padding between them, so a 14px shell with 4px of padding holds 
 Controls are compact by default. Icons remain geometrically centered inside their boxes;
 leading and trailing icons beside text receive optical spacing through component attributes
 rather than one-off margins.
+
+<DesignFigure name="controls" />
 
 Button controls share a 24px/30px/34px/38px scale for `xs`/`sm`/`md`/`lg`; component-specific
 objects such as badges, checkboxes, radios, sliders, and table density keep their own geometry.
@@ -97,6 +101,8 @@ floating annotations. Override that token to tune both surfaces together.
 
 In dark mode, most drop shadows are replaced by faint light rings, since shadows barely show on
 near-black. Real borders are kept for dividers and table cells.
+
+<DesignFigure name="elevation" />
 
 ## Component styling
 
@@ -138,3 +144,5 @@ own timing. Runtime CSS overrides do not change JavaScript animations. Under red
 token-based CSS transitions collapse to
 1ms so lifecycle events still fire, and Motion transitions run with zero duration. Classic and
 Matrix loaders keep their cycle timing; ASCII slows its cycle by 2.5×. None collapses into a strobe.
+
+<DesignFigure name="motion" />
