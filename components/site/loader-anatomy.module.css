@@ -1,0 +1,36 @@
+.figure {
+  color: var(--muted-foreground);
+}
+.figure svg { display: block; width: 100%; }
+.wire { fill: none; stroke: currentColor; stroke-width: .8; }
+.annotation { visibility: hidden; pointer-events: none; }
+.sheet:hover .annotation, .figure:not(:has(.sheet:hover)) .sheet:focus-visible .annotation { visibility: visible; }
+.annotation path {
+  fill: none; stroke: currentColor; stroke-width: .7;
+  transform-box: fill-box; transform-origin: right center; transform: scaleX(0);
+  transition: transform var(--duration-base) var(--ease-out);
+}
+.annotation circle { fill: var(--ring); opacity: 0; transition: opacity var(--duration-fast); }
+.annotation text {
+  fill: currentColor; font: 10px var(--font-mono), monospace;
+  opacity: 0; transform: translateX(4px);
+  transition: opacity var(--duration-fast), transform var(--duration-base) var(--ease-out);
+}
+.sheet:hover, .figure:not(:has(.sheet:hover)) .sheet:focus-visible {
+  & .annotation circle { opacity: 1; }
+  & .annotation path { transform: scaleX(1); }
+  & .annotation text { opacity: 1; transform: translateX(0); transition-delay: calc(var(--duration-base) / 2); }
+}
+.print { fill: currentColor; }
+.rest { fill: var(--foreground); opacity: .16; }
+.frame, .scan, .bar { fill: var(--foreground); }
+.frame { animation: braille .8s steps(1, end) infinite; }
+@keyframes braille { 0% { opacity: 1; } 10%, 100% { opacity: 0; } }
+.scan { animation: var(--animate-matrix-pulse); --matrix-cycle: 1.2s; }
+.bar { animation: trail 1.2s linear infinite; }
+@keyframes trail { from { opacity: 1; } to { opacity: .15; } }
+.names { display: grid; padding-inline: 6.964%; grid-template-columns: repeat(3, 1fr); text-align: center; font: 12px var(--font-mono), monospace; }
+@media (prefers-reduced-motion: reduce) {
+  .annotation > * { transition: none; }
+  .frame, .scan, .bar { animation-play-state: paused; }
+}
