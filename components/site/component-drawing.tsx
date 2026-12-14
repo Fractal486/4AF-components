@@ -199,14 +199,10 @@ function SheetLink({ href }: { href: string }) {
   );
 }
 
-/**
- * Plays once, the first time it is visible: the docs sit behind a tab, or below the demo.
- * Once it ends, the vector sheet takes over: the 960 × 540 film is soft at rest, and its
- * closing frame lines up with the sheet, so the film just fades off it.
- */
+/** Plays once, the first time it is visible: the docs sit behind a tab, or below the demo. */
 function Film({ src, border: [x, y, width, height], svg }: { src: string; border: FilmBorder; svg: string }) {
   const ref = useRef<HTMLVideoElement>(null);
-  const [playback, setPlayback] = useState<"waiting" | "playing" | "ended" | "failed">("waiting");
+  const [playback, setPlayback] = useState<"waiting" | "playing" | "failed">("waiting");
 
   useEffect(() => {
     const video = ref.current;
@@ -224,7 +220,7 @@ function Film({ src, border: [x, y, width, height], svg }: { src: string; border
   // Scale and position the complete video so its measured closing border fills the parent.
   return (
     <>
-      {(playback === "failed" || playback === "ended") && <SheetPreview svg={svg} />}
+      {playback === "failed" && <SheetPreview svg={svg} />}
       {/* The film loads only once it is in view; until its first frame plays, a loader holds
           the empty sheet. */}
       {playback === "waiting" && (
@@ -240,9 +236,8 @@ function Film({ src, border: [x, y, width, height], svg }: { src: string; border
         playsInline
         preload="none"
         onPlaying={() => setPlayback("playing")}
-        onEnded={() => setPlayback("ended")}
         onError={() => setPlayback("failed")}
-        className={cn("absolute block max-w-none object-fill mix-blend-multiply dark:mix-blend-screen dark:invert", playback !== "playing" && "opacity-0", playback === "ended" && "transition-[opacity] duration-(--duration-slow) ease-out")}
+        className={cn("absolute block max-w-none object-fill mix-blend-multiply dark:mix-blend-screen dark:invert", playback !== "playing" && "opacity-0")}
         style={{
           left: `${(-x / width) * 100}%`,
           top: `${(-y / height) * 100}%`,

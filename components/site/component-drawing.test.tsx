@@ -191,15 +191,3 @@ it("holds a loader over the drawing until its film starts playing", () => {
   fireEvent.playing(video);
   expect(container.querySelector('[data-slot="loader"]')).toBeNull();
 });
-
-it("hands over to the sharp vector sheet when the film ends", () => {
-  const { container } = render(<ComponentDrawing {...drawing} />);
-  const video = container.querySelector("video")!;
-  intersections.get(video.closest("button")!)!(true);
-  fireEvent.playing(video);
-  expect(screen.queryByRole("img", { name: "Button dimensional drawing" })).toBeNull();
-
-  fireEvent.ended(video);
-  expect(screen.getByRole("img", { name: "Button dimensional drawing" })).toBeInTheDocument();
-  expect(video).toHaveClass("opacity-0", "transition-[opacity]");
-});
