@@ -211,7 +211,7 @@ export function MenuNav({
     };
     cancelAnimationFrame(followFrame.current);
     follow();
-    // The label makes room ahead of the dot: its 260ms slide starts early enough to be nearly
+    // The label makes room ahead of the dot: its slide starts early enough to be nearly
     // done when the dot touches down, so the dot never passes over the letters.
     timers.current.push(
       window.setTimeout(land, Math.max(0, duration - LABEL_LEAD_MS)),

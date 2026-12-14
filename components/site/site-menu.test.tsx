@@ -22,7 +22,7 @@ function Navigation() {
 }
 
 describe("site menu", () => {
-  it("covers the screen and staggers its parts", async () => {
+  it("covers the screen with three progressive blur bands and staggers its parts", async () => {
     const user = userEvent.setup();
     render(<Navigation />);
     await user.click(screen.getByRole("button", { name: "Open navigation" }));
@@ -30,6 +30,11 @@ describe("site menu", () => {
 
     expect(menu).toHaveClass("fixed", "inset-0");
     expect(menu).toHaveAttribute("data-site-menu");
+    const bands = document.querySelectorAll<HTMLElement>("[data-site-menu-backdrop] [data-site-menu-blur]");
+    expect(bands).toHaveLength(3);
+    const radii = Array.from(bands, (band) => parseFloat(band.style.getPropertyValue("--blur")));
+    expect(radii[0]).toBeLessThan(radii[1]!);
+    expect(radii[1]).toBeLessThan(radii[2]!);
     expect(screen.getByRole("button", { name: "Navigate" }).style.getPropertyValue("--reveal-delay")).toMatch(/ms$/);
   });
 

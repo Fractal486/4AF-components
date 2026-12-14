@@ -1,24 +1,23 @@
-/* The phone menu (site-menu.tsx): no sheet. The page blurs
-   progressively, strongest under the links on the left, and the rows drift in over it.
+/* The labels slide into place at the same pace as the menu and backdrop exit. */
+[data-site-menu],
+[data-site-menu-backdrop] {
+  --menu-short: calc((var(--duration-base) + var(--duration-slow)) / 2);
+}
 
-   The blur: eight overlapping bands. Each owns a 12.5% slice starting at `--band`, measured
-   from the right edge, and ramps over its neighbours' slices, so the blur steps up smoothly
-   toward the links; the outer bands ramp off-screen and stay solid to the edges. 8px at the
-   right edge, so the progression ends on half blur rather than none, up to 16px. The blur
-   itself opens from nothing: fading the bands' opacity instead would only thin one blur.
-   Timings are set here, not from the motion tokens; reduced motion is handled at the end. */
+/* Each band covers a third of the screen and fades across the neighbouring thirds.
+   The outer masks extend beyond the viewport so the blur stays solid at both edges. */
 [data-site-menu-blur] {
   position: absolute;
   inset: 0;
   mask-image: linear-gradient(
     to left,
-    transparent calc(var(--band) - 12.5%),
+    transparent calc(var(--band) - var(--band-width)),
     black var(--band),
-    black calc(var(--band) + 12.5%),
-    transparent calc(var(--band) + 25%)
+    black calc(var(--band) + var(--band-width)),
+    transparent calc(var(--band) + 2 * var(--band-width))
   );
   backdrop-filter: blur(var(--blur));
-  transition: backdrop-filter 400ms ease-out;
+  transition: backdrop-filter var(--duration-slower) ease-out;
 }
 
 [data-site-menu-tint] {
@@ -30,11 +29,14 @@
     color-mix(in oklab, var(--background) 50%, transparent) 45%,
     transparent
   );
-  transition: opacity 400ms ease-out;
+  transition: opacity var(--duration-slower) ease-out;
 }
 
-[data-site-menu-backdrop]:is([data-starting-style], [data-ending-style]) [data-site-menu-blur] {
-  backdrop-filter: blur(0);
+/* Reduced motion keeps the backdrop at its final blur throughout. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-site-menu-backdrop]:is([data-starting-style], [data-ending-style]) [data-site-menu-blur] {
+    backdrop-filter: blur(0);
+  }
 }
 
 [data-site-menu-backdrop]:is([data-starting-style], [data-ending-style]) [data-site-menu-tint] {
@@ -42,18 +44,19 @@
 }
 
 [data-site-menu-backdrop][data-ending-style] :is([data-site-menu-blur], [data-site-menu-tint]) {
-  transition-duration: 250ms;
+  transition-duration: var(--menu-short);
 }
 
 /* Rows step in top-down: each fades in, sharpens from a blur, and drifts in from the left,
    a little after the one above it (`--reveal-delay`, set in script as the menu opens, so
    rows below the fold take none). Rows keep their own hover colour transition, undelayed. */
 [data-site-menu] [data-reveal] {
+  --reveal-timing: var(--duration-slower) cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
   transition:
-    opacity 450ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
-    filter 450ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
-    translate 450ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
-    color 200ms cubic-bezier(0.4, 0, 0.2, 1);
+    opacity var(--reveal-timing),
+    filter var(--reveal-timing),
+    translate var(--reveal-timing),
+    color var(--duration-base) cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 [data-site-menu][data-starting-style] [data-reveal] {
@@ -65,7 +68,7 @@
 /* Leaving, the whole menu goes at once, quicker than it came in. */
 [data-site-menu] {
   transition-property: opacity, translate, filter;
-  transition-duration: 250ms;
+  transition-duration: var(--menu-short);
   transition-timing-function: ease-in;
 }
 
@@ -88,13 +91,13 @@
   --menu-muted: oklch(0.6 0 0);
 }
 
-/* Reduced motion keeps the fades and drops the drift, the blur, and the stagger. */
+/* The duration tokens collapse the fades. Remove the drift, blur and stagger too. */
 @media (prefers-reduced-motion: reduce) {
   [data-site-menu] [data-reveal],
   [data-site-menu] {
     translate: none !important;
     filter: none !important;
-    transition-delay: 0ms !important;
+    transition-delay: initial !important;
   }
 }
 
@@ -124,8 +127,8 @@
   -webkit-background-clip: text;
   background-clip: text;
   transition:
-    translate 260ms cubic-bezier(0.3, 0.7, 0.4, 1),
-    --menu-label-base 200ms ease;
+    translate var(--menu-short) cubic-bezier(0.3, 0.7, 0.4, 1),
+    --menu-label-base var(--duration-base) ease;
 }
 
 a:is(:hover, :active) > [data-menu-label] {
@@ -139,7 +142,7 @@ a:is(:hover, :active) > [data-menu-label] {
 }
 
 [data-menu-landed] > [data-menu-label] {
-  animation: menu-label-sweep 760ms forwards;
+  animation: menu-label-sweep calc(var(--duration-slow) + var(--duration-slower)) forwards;
 }
 
 @property --rail-sweep-edge {

@@ -5,10 +5,11 @@ import type { CSSProperties, MouseEvent, ReactNode } from "react";
 import { cn } from "@/registry/lib/cn";
 import "./site-menu.css";
 
-/** 8px on the right edge up to 16px under the links; `--band` is measured from the right. */
-const BLUR_BANDS = Array.from({ length: 8 }, (_, band) => ({
-  "--blur": `${(8 * 2 ** (band / 7)).toFixed(1)}px`,
-  "--band": `${band * 12.5}%`,
+/** Blur radii from the right edge toward the links. Each mask overlaps its neighbours. */
+const BLUR_BANDS = [9, 11, 16].map((radius, index, bands) => ({
+  "--blur": `${radius}px`,
+  "--band": `${index * 100 / bands.length}%`,
+  "--band-width": `${100 / bands.length}%`,
 }) as CSSProperties);
 
 /** The first row's wait, then how much longer each visible row waits than the one above it. */
