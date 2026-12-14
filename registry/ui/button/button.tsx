@@ -15,9 +15,8 @@ import {
   useState,
 } from "react";
 import { cn } from "@/registry/lib/cn";
-import { PRESS_SCALE, spring } from "@/registry/lib/motion";
+import { morphVariants, PRESS_SCALE, spring } from "@/registry/lib/motion";
 import { LoadingIndicator } from "@/registry/lib/loader";
-import { morphVariants } from "@/registry/ui/morph/morph";
 import { useSlotChild } from "@/registry/lib/slot";
 import { buttonVariants, type ButtonVariants } from "./button.variants";
 

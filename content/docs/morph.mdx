@@ -59,12 +59,18 @@ showing text. Under `"characters"` the letters take `--duration-slower` (450ms) 
 `--ease-out` curve, mirrored from the JavaScript motion presets; `"blur"` moves on its own
 spring. Under reduced motion, or without the Web Animations API, the text changes instantly.
 
-Under both text effects one element stays mounted and its letters are rewritten, so a change
+The install includes the text engine. Bundlers that support code splitting load it only
+when a text-only Morph uses `"characters"` or `"blur"` and animation is available. The
+current label stays visible as plain text while the module loads. Whole-item swaps and
+JSX fallbacks skip the download.
+
+Once loaded, one element stays mounted for both text effects and its letters are rewritten, so a change
 of text under an unchanged `activeKey` also animates. A changed `activeKey` whose text is the same does
 not animate. Components that expose this choice call it `labelEffect`: Action Button
 (`"characters"` by default), Copy Button, Action Toggle, Delete Button, Badge, the Dropdown and
 Context Menu action rows, and Command Palette action items (`"swap"` by default).
 
-`morphVariants` exports the `initial` / `animate` / `exit` poses for content that has to stay
+Morph re-exports `morphVariants` from the shared motion utility. It supplies the
+`initial` / `animate` / `exit` poses for content that has to stay
 mounted while hidden, such as Action Button's icon-only pending label, which still names the
 button. It then leaves and returns with the same motion as a keyed swap.

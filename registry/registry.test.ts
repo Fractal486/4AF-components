@@ -209,6 +209,9 @@ describe("registry", () => {
       visit(root);
       return closure;
     };
+    // Button shares the swap poses with Morph but must not install its letter engine.
+    expect(closureFor(items.get("button")!)).not.toContain("morph");
+
     const packageName = (specifier: string) =>
       specifier.startsWith("@") ? specifier.split("/").slice(0, 2).join("/") : specifier.split("/")[0]!;
     const missing: string[] = [];

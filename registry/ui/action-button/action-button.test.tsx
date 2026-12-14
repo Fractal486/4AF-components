@@ -8,6 +8,17 @@ afterEach(() => {
 });
 
 describe("ActionButton", () => {
+  it("uses the plain swap when no status label can change the wording", () => {
+    const { rerender } = render(<ActionButton action={() => {}}>Save</ActionButton>);
+    // The glyph has its own Morph; the label's is the one holding the text.
+    const label = () => Array.from(screen.getByRole("button").querySelectorAll('[data-slot="morph"]'))
+      .find((morph) => morph.textContent?.includes("Save"));
+    expect(label()).toHaveAttribute("data-effect", "swap");
+
+    rerender(<ActionButton action={() => {}} labels={{ pending: "Saving" }}>Save</ActionButton>);
+    expect(label()).toHaveAttribute("data-effect", "characters");
+  });
+
   it("keeps keyboard focus while pending and blocks repeat activation", async () => {
     const user = userEvent.setup();
     const action = vi.fn(() => new Promise<void>(() => {}));

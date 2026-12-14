@@ -429,7 +429,7 @@ import { Morph } from "@/components/ui/morph";
   items={{ idle: <Copy />, done: <Check /> }}
 />
 
-// Text items can morph letter by letter; shared letters slide into place.
+// This text effect loads the letter animation engine on demand.
 <Morph
   effect="characters"
   activeKey={saving ? "saving" : "idle"}

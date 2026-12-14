@@ -2,8 +2,38 @@
 
 /** React binding for the engine: `TextMorph` and `useTextMorph`. */
 import React from "react";
+import { duration, ease } from "@/registry/lib/motion";
+import { blur, classic, scale } from "./morph.text-diff";
 import { DEFAULT_AS, MorphController, type TextMorphOptions } from "./morph.text-engine";
 
+/** The `--ease-out` token as a CSS timing function, since the text engine takes CSS easing. */
+const CHARACTER_EASE = `cubic-bezier(${ease.out.join(", ")})`;
+
+/**
+ * The text engine's plugin sets, built once. `"characters"` adds a slight grow to the default
+ * set; `"blur"` brings its own spring, so it ignores the duration and ease.
+ */
+const TEXT_PLUGINS = {
+  characters: [classic(), scale()],
+  blur: [blur()],
+} as const;
+
+export default function LetterEffect({ effect, className, children }: {
+  effect: keyof typeof TEXT_PLUGINS;
+  className: string;
+  children: string;
+}) {
+  return (
+    <TextMorph
+      className={className}
+      duration={duration.slower * 1000}
+      ease={CHARACTER_EASE}
+      plugins={TEXT_PLUGINS[effect]}
+    >
+      {children}
+    </TextMorph>
+  );
+}
 
 export type TextMorphProps = Omit<TextMorphOptions, "element"> & {
   children: React.ReactNode;

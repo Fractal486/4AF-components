@@ -121,7 +121,8 @@ for row summaries and accepts `pageCount: -1` while the page count is unknown.
 Kbd and KbdGroup share the kbd install. Command Palette, Dropdown Menu, and Sidebar install and reuse it;
 Command Palette retains its existing Kbd re-export for compatibility.
 
-Loading controls accept a `loader` node or inherit `LoaderProvider`. Morph's hidden sizing
+Loading controls accept a `loader` node or inherit `LoaderProvider`. Button uses the shared `morphVariants`
+poses for its loading swap and installs without Morph. Morph's hidden sizing
 copies reserve that slot without mounting its indicator, so idle controls do not run loader timers.
 
 Use the host component's parts instead of rebuilding their state handling:
@@ -154,7 +155,7 @@ include the component name: for example, `.context.ts` means `select.context.ts`
 
 | Component | Public entry point | Internal siblings |
 | --- | --- | --- |
-| `morph` | `morph.tsx`: `Morph`, `morphVariants` | `morph.text.tsx`: React `TextMorph` for the `"characters"` and `"blur"` effects; `.text-engine.ts`, `.text-animate.ts`, `.text-diff.ts`, `.text-shared.ts`: the text-morph engine |
+| `morph` | `morph.tsx`: `Morph` and re-exported `morphVariants` from the shared motion utility | `morph.text.tsx`: lazy-loaded `LetterEffect` and `TextMorph` for `"characters"` and `"blur"` on text only; `.text-engine.ts`, `.text-animate.ts`, `.text-diff.ts`, `.text-shared.ts`: the text-morph engine |
 | `kbd` | `kbd.tsx`: `Kbd`, `KbdGroup` | `.keys.ts`: parsing and platform labels; `.variants.ts` |
 | `number-animation` | `number-animation.tsx`: `NumberAnimation` | `.css`: rolling geometry, blur, and soft edges; `.variants.ts` |
 | `badge` | `badge.tsx`: `Badge`, icons provider, and re-exported parts | `.parts.tsx`: close, dot, count; `.presence.tsx`: visibility animation; `.motion.ts`, `.variants.ts` |

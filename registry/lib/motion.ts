@@ -78,6 +78,13 @@ export const spring = {
   chevron: { type: "spring", duration: duration.chevron, bounce: 0 },
 } as const;
 
+/** Shared by whole-item swaps and loading labels that must stay mounted for accessibility. */
+export const morphVariants = {
+  initial: { opacity: 0, scale: 0.25, filter: "blur(4px)" },
+  animate: { opacity: 1, scale: 1, filter: "blur(0px)" },
+  exit: { opacity: 0, scale: 0.25, filter: "blur(4px)" },
+} as const;
+
 /** Shared retained-overlay poses. Directional sheets reuse the exit timing. */
 export const overlayEnter = { opacity: 0, scale: 0.96, filter: "blur(4px)" } as const;
 export const overlayVisible = { opacity: 1, scale: 1, filter: "blur(0px)" } as const;

@@ -34,7 +34,8 @@ The `link` variant uses a `border-strong` underline that transitions to the text
 hover, matching documentation links. Its underline offset is 4px.
 
 `loading` blocks interaction without changing the button's size or dropping keyboard focus.
-The label and the loader swap with [Morph](/docs/morph)'s animation, in both directions.
+The label and loader use the same swap animation as [Morph](/docs/morph) in both directions.
+Button gets the poses from the shared motion utility, so installing Button skips Morph and its text engine.
 The button stays focusable with `aria-disabled="true"` and `aria-busy="true"`; repeated clicks,
 Enter, and Space do not activate it. An explicit `disabled` prop still disables the native
 button unless you opt into Base UI's `focusableWhenDisabled` behavior.

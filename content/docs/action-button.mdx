@@ -108,5 +108,6 @@ the wording changes, so "Deploy" → "Deploying" adds four letters rather than r
 `labelEffect="blur"` does the same while changed letters rise into focus, and
 `labelEffect="swap"` replaces the whole label instead. If any label is JSX, the button swaps the
 complete label either way. See [Morph's effects](/docs/morph#api). Pass `labels={{ pending: "Saving" }}` when the word should
-change, and leave it out when only the glyph should move. With `pendingMode="icon"`,
+change, and leave it out when only the glyph should move. With no `pending`, `success`, or `error`
+label the wording never changes, so the label uses `"swap"` and Morph's text engine is never loaded. With `pendingMode="icon"`,
 `labels.pending` is not shown.

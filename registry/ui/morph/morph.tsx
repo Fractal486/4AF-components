@@ -1,41 +1,16 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion, type Variants } from "motion/react";
-import { useLayoutEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
-import { TextMorph } from "./morph.text";
-import { blur, classic, scale } from "./morph.text-diff";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { Fragment, lazy, Suspense, useLayoutEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import { cn } from "@/registry/lib/cn";
-import { duration, ease, spring } from "@/registry/lib/motion";
+import { morphVariants, spring } from "@/registry/lib/motion";
 import { LoaderSizerContext } from "@/registry/lib/loader";
 import { useMergedRefs } from "@/registry/lib/refs";
 
-/**
- * Swaps one piece of content for another, animating the change.
- *
- * Not icon-specific: the animation doesn't care whether it's moving an `<svg>` or the
- * word "Following". Copy → check, play → pause, "Follow" → "Following".
- *
- * Morph uses AnimatePresence to retain outgoing content through its exit. Base UI
- * popups can use CSS exits through their presence lifecycle.
- *
- *   <Morph activeKey={copied ? "done" : "idle"}
- *          items={{ idle: <CopyIcon />, done: <CheckIcon /> }} />
- *
- * `effect="characters"` morphs text letter by letter instead, through the text engine: characters the
- * two strings share slide into their new positions, and the rest fade. "Save" → "Saving"
- * keeps its first four letters. `effect="blur"` is its variant where the changed letters
- * rise into focus and blur away upwards, one after another. Both only apply when every item
- * is text, so a JSX item falls back to the whole-item swap rather than losing its markup.
- *
- * The poses are exported for content that cannot change key because it must stay mounted —
- * a hidden label that still names its button — so it can leave and return in the same
- * motion as a swap, by animating between `animate` and `exit`.
- */
-export const morphVariants: Variants = {
-  initial: { opacity: 0, scale: 0.25, filter: "blur(4px)" },
-  animate: { opacity: 1, scale: 1, filter: "blur(0px)" },
-  exit: { opacity: 0, scale: 0.25, filter: "blur(4px)" },
-};
+const LetterEffect = lazy(() => import("./morph.text"));
+
+// Preserve the public import for callers that animate a persistent label.
+export { morphVariants };
 
 /**
  * How an item change animates. `"swap"` blurs and scales the whole item out and the next
@@ -91,23 +66,29 @@ function textOf(node: TextItem): string {
   return String(node);
 }
 
-/** The text engine animates with the Web Animations API; without it (jsdom, old engines) it sets text. */
+/** Render plain text on the server and in browsers without the Web Animations API. */
 function canAnimateText() {
   return typeof Element !== "undefined" && typeof Element.prototype.animate === "function";
 }
 
-/** The `--ease-out` token as a CSS timing function, since the text engine takes CSS easing. */
-const CHARACTER_EASE = `cubic-bezier(${ease.out.join(", ")})`;
-
 /**
- * The text engine's plugin sets, built once. `"characters"` adds a slight grow to the default
- * set; `"blur"` brings its own spring, so it ignores the duration and ease.
+ * Swaps one piece of content for another, animating the change.
+ *
+ * Not icon-specific: the animation doesn't care whether it's moving an `<svg>` or the
+ * word "Following". Copy → check, play → pause, "Follow" → "Following".
+ *
+ * Morph uses AnimatePresence to retain outgoing content through its exit. Base UI
+ * popups can use CSS exits through their presence lifecycle.
+ *
+ *   <Morph activeKey={copied ? "done" : "idle"}
+ *          items={{ idle: <CopyIcon />, done: <CheckIcon /> }} />
+ *
+ * `effect="characters"` morphs text letter by letter instead, through the text engine: characters the
+ * two strings share slide into their new positions, and the rest fade. "Save" → "Saving"
+ * keeps its first four letters. `effect="blur"` is its variant where the changed letters
+ * rise into focus and blur away upwards, one after another. Both only apply when every item
+ * is text, so a JSX item falls back to the whole-item swap rather than losing its markup.
  */
-const TEXT_PLUGINS = {
-  characters: [classic(), scale()],
-  blur: [blur()],
-} as const;
-
 export function Morph<K extends string>({
   activeKey,
   items,
@@ -128,23 +109,30 @@ export function Morph<K extends string>({
   const keys = Object.keys(items) as K[];
   const current = sizing === "current";
   const textEffect = effect !== "swap" && keys.every((key) => isText(items[key])) ? effect : null;
-  const characters = textEffect != null;
   const resolvedEffect = textEffect ?? "swap";
 
-  // Under `"characters"` one element stays mounted and the text engine rewrites its letters, so
-  // there is no outgoing item to retain and AnimatePresence has nothing to do.
-  const characterMorph = (inCell: boolean) => (
-    <TextMorph
-      className={cn("inline-block whitespace-nowrap", inCell && "[grid-area:1/1]")}
-      duration={duration.slower * 1000}
-      ease={CHARACTER_EASE}
-      plugins={TEXT_PLUGINS[textEffect ?? "characters"]}
-      // Motion's reduced-motion read, so both effects follow the same preference.
-      disabled={!!reduceMotion || !canAnimateText()}
-    >
-      {textOf(items[activeKey] as TextItem)}
-    </TextMorph>
-  );
+  // Keep the label visible and in the same grid cell while the letter engine loads.
+  function characterMorph(inCell: boolean) {
+    if (!textEffect) return null;
+    const text = textOf(items[activeKey] as TextItem);
+    const textClass = cn("inline-block whitespace-nowrap", inCell && "[grid-area:1/1]");
+    // Match TextMorph's initial HTML on hydration, including explicit line breaks.
+    const plain = (
+      <span className={textClass}>
+        {text.includes("\n") ? text.split("\n").map((line, index) => (
+          <Fragment key={index}>{index > 0 && <br />}{line}</Fragment>
+        )) : text}
+      </span>
+    );
+    return (
+      <Suspense fallback={plain}>
+        {reduceMotion || !canAnimateText() ? plain : (
+          <LetterEffect effect={textEffect} className={textClass}>{text}</LetterEffect>
+        )}
+      </Suspense>
+    );
+  }
+
   const { box, width } = useItemWidths(keys, activeKey, current);
   const mergedRef = useMergedRefs(box, ref);
 
@@ -174,7 +162,7 @@ export function Morph<K extends string>({
         data-effect={resolvedEffect}
         className={cn("relative inline-grid place-items-center", className)}
       >
-        {characters ? characterMorph(false) : <AnimatePresence mode="popLayout" initial={false}>
+        {characterMorph(false) ?? <AnimatePresence mode="popLayout" initial={false}>
           <motion.span
             key={activeKey}
             className="inline-grid place-items-center whitespace-nowrap"
@@ -247,7 +235,7 @@ export function Morph<K extends string>({
           popLayout pin it out of flow at the offset it left from. Pinned, it stays put
           while the box resizes around it and drifts off-centre from the incoming item;
           in the cell, both stay centred on the same moving box. */}
-      {characters ? characterMorph(true) : <AnimatePresence mode={current ? "sync" : "popLayout"} initial={false}>
+      {characterMorph(true) ?? <AnimatePresence mode={current ? "sync" : "popLayout"} initial={false}>
         <motion.span
           key={activeKey}
           className="inline-grid place-items-center [grid-area:1/1] whitespace-nowrap"

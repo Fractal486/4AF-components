@@ -4,12 +4,12 @@ import { TriangleAlert } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
 import { cn } from "@/registry/lib/cn";
-import { spring } from "@/registry/lib/motion";
+import { morphVariants, spring } from "@/registry/lib/motion";
 import { useAction, type ActionStatus, type ActionRevertAfter } from "@/registry/lib/use-action";
 import { CheckMark } from "@/registry/lib/check-mark";
 import { LoadingIndicator } from "@/registry/lib/loader";
 import { Button, type ButtonProps } from "@/registry/ui/button/button";
-import { Morph, morphVariants, type MorphEffect } from "@/registry/ui/morph/morph";
+import { Morph, type MorphEffect } from "@/registry/ui/morph/morph";
 
 export type { ActionStatus, ActionRevertAfter };
 
@@ -137,6 +137,9 @@ export function ActionButton({
   // box.
   const override = status === "idle" || pendingIconOnly ? undefined : resolvedLabels[status];
   const labelKey = pendingIconOnly ? "idle" : override == null ? "idle" : status;
+  // With no status label the wording never changes, so a letter effect would only download
+  // Morph's text engine for nothing.
+  const labelChanges = labels?.pending != null || labels?.success != null || labels?.error != null;
   const sharedIcon = typeof icon === "function";
   const glyphKey = pendingIconOnly || (sharedIcon && status === "success") ? "idle" : status;
   const fit = sizing === "current";
@@ -247,7 +250,7 @@ export function ActionButton({
               <Morph
                 activeKey={labelKey}
                 sizing={sizing}
-                effect={labelEffect}
+                effect={labelChanges ? labelEffect : "swap"}
                 items={{
                   idle: children,
                   pending: labels?.pending,

@@ -77,7 +77,8 @@ exit timings are documented separately. CSS overrides do not change JavaScript
 animations, so reduced motion is handled separately in both.
 
 `registry/lib/motion.ts` mirrors all five duration tokens, including `slower` and `chevron`,
-and exports `spring.chevron` plus shared overlay poses. Dialog, Alert Dialog, and Command
+and exports `spring.chevron`, `morphVariants` for content swaps, and shared overlay poses.
+Button uses `morphVariants` directly so it can install without Morph. Dialog, Alert Dialog, and Command
 Palette share those poses; Sheet keeps its directional travel with the same base exit
 duration. Overlay backdrops enter with `duration.slow` and leave with `duration.fast`.
 A test checks the JavaScript defaults against the CSS tokens.
