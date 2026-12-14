@@ -4,10 +4,11 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Search, X } from "lucide-react";
-import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useSearchContext } from "fumadocs-ui/contexts/search";
 import { ThemeSwitch } from "fumadocs-ui/layouts/shared/slots/theme-switch";
 import type { Dialog as BaseDialog } from "@base-ui/react/dialog";
+import { Popover } from "@base-ui/react/popover";
 import { Tooltip as BaseTooltip } from "@base-ui/react/tooltip";
 import type { NavGroup, NavItem } from "@/lib/site-nav";
 import { LICENSE_HREF } from "@/lib/site";
@@ -110,101 +111,71 @@ const REACH_PX = 24;
 const RULE_PX = { item: 24, minor: 16 };
 const LABEL_GAP_PX = 10;
 /** A row is three tracks of the ruler: its rule, then two minor ticks. */
-const TRACK_PX = 28 / 3;
+const ITEM_TRACKS = 3;
+const TRACK_PX = 28 / ITEM_TRACKS;
 /**
  * A heading takes a track more above and below its label, so the space around it keeps the
  * ruler's rhythm: a minor tick above, the label's own track (no rule), then three minors.
  */
 const HEADING_TRACKS = 5;
-const tracksOf = (row: Element) =>
-  row.hasAttribute("data-rail-heading") ? HEADING_TRACKS : row.hasAttribute("data-rail-end") ? 1 : 3;
-/**
- * The three ticks either side of a heading's label fade toward it, nearest first, so the
- * label sits in a soft break in the ruler rather than a hard one.
- */
-const HEADING_FADE = [0.25, 0.5, 0.75];
 
 // A heading and its scrolling ticks share their section's ruler values and entrance delay.
 function rulerStyle(row: HTMLElement) {
   return row.hasAttribute("data-rail-heading") && row.parentElement ? row.parentElement.style : row.style;
 }
 
-/**
- * Writes the lens onto the rows as custom properties: `--lens-r{n}` is how far the rule
- * on the row's nth track reaches (0–1), `--lens-c{n}` how much accent it takes. Distance
- * is counted in ticks, so the minor ticks fall off along the same curve as the rules.
- */
-function focusLens(nav: HTMLElement, hovered: Element | null) {
-  const rows = Array.from(nav.querySelectorAll<HTMLElement>("[data-rail-row], [data-rail-end]")).filter(
-    (row) => !row.closest('[data-slot="collapsible-panel"][data-closed]'),
-  );
-  const current = nav.querySelector("[aria-current=page]");
-  // A heading has no rule to centre on, so hovering one lights its label and nothing else.
-  const center =
-    hovered && !hovered.hasAttribute("data-rail-heading")
-      ? rows.indexOf(hovered as HTMLElement)
-      : -1;
-  // The lens stays inside the hovered row's section: rows across a heading are untouched.
-  const section = rows[center]?.closest("[data-rail-group]");
+interface LensRow {
+  start: number;
+  tracks: number;
+  group: Element;
+  firstGroup: Element | undefined;
+  style: CSSStyleDeclaration;
+  active: boolean;
+}
 
-  // Where each row's first track falls along the ruler, counted in tracks.
-  const starts: number[] = [];
-  rows.reduce((start, row) => (starts.push(start), start + tracksOf(row)), 0);
-  const centerTrack = starts[center] ?? 0;
+// Cache the ruler geometry when the navigation or a disclosure changes. A heading's
+// first tick continues the previous group's ruler above the label.
+function collectRows(nav: HTMLElement) {
+  const rows = new Map<Element, LensRow>();
+  let start = 0;
+  let previous: Element | undefined;
+  for (const row of nav.querySelectorAll<HTMLElement>("[data-rail-row], [data-rail-end]")) {
+    if (row.closest('[data-slot="collapsible-panel"][data-closed]')) continue;
+    const group = row.closest("[data-rail-group]")!;
+    const heading = row.hasAttribute("data-rail-heading");
+    const tracks = heading ? HEADING_TRACKS : row.hasAttribute("data-rail-end") ? 1 : ITEM_TRACKS;
+    rows.set(row, {
+      start, tracks, group, firstGroup: heading ? previous : group,
+      style: rulerStyle(row), active: true,
+    });
+    start += tracks;
+    previous = group;
+  }
+  return rows;
+}
 
-  rows.forEach((row, index) => {
-    const lit = row === hovered;
-    const isHeading = row.hasAttribute("data-rail-heading");
-    const style = rulerStyle(row);
-    const inSection = (candidate: Element | undefined) =>
-      section !== undefined && candidate?.closest("[data-rail-group]") === section;
-    for (let tick = 0; tick < tracksOf(row); tick++) {
-      // A heading's first tick is the space above its label, and continues the ruler down
-      // from the section before; the lens reaches it from that side only.
-      const owner = isHeading && tick === 0 ? rows[index - 1] : row;
-      const distance = inSection(owner)
-        ? Math.abs((starts[index] ?? 0) + tick - centerTrack)
-        : Infinity;
-      const reach =
-        tick === 0 && row === current ? 1 : (LENS_REACH[distance] ?? 0);
-      const marked = tick === 0 && !isHeading && (lit || row === current);
-      style.setProperty(`--lens-r${tick}`, String(reach));
-      // The accent fades evenly, tick by tick, and more gently than the length, so the far
-      // ticks, which barely lengthen, still read as part of the lens.
+/** One pass over cached rows. Only the new lens and its previous footprint need writes. */
+function focusLens(rows: Map<Element, LensRow>, hovered: Element | null) {
+  const target = hovered && rows.get(hovered);
+  // A heading lights its label without extending any rules.
+  const center = target?.tracks === ITEM_TRACKS ? target : null;
+  for (const [element, row] of rows) {
+    const lit = element === hovered;
+    const offset = center ? row.start - center.start : Infinity;
+    const inReach = offset < LENS_REACH.length && offset + row.tracks - 1 > -LENS_REACH.length;
+    const active = lit || (center !== null && inReach &&
+      (row.group === center.group || row.firstGroup === center.group));
+    if (!active && !row.active) continue;
+    row.active = active;
+    element.toggleAttribute("data-lit", lit);
+    for (let tick = 0; tick < row.tracks; tick++) {
+      const owner = tick === 0 ? row.firstGroup : row.group;
+      const distance = center && owner === center.group ? Math.abs(offset + tick) : Infinity;
+      // Tint falls off more gently than length, so even the short ticks read as part of the lens.
       const tint = Math.max(0, 1 - distance / LENS_REACH.length);
-      style.setProperty(`--lens-c${tick}`, String(marked ? 1 : tint));
+      row.style.setProperty(`--lens-r${tick}`, String(LENS_REACH[distance] ?? 0));
+      row.style.setProperty(`--lens-c${tick}`, String(tint));
     }
-    row.toggleAttribute("data-lit", lit);
-  });
-
-  // Fade the ticks around each heading's label: the space track above it and the previous
-  // row's two minors, then the three minors below it.
-  const fade = (row: HTMLElement, tick: number, opacity: number) =>
-    rulerStyle(row).setProperty(`--lens-o${tick}`, String(opacity));
-  for (const row of rows) for (let tick = 0; tick < tracksOf(row); tick++) fade(row, tick, 1);
-  rows.forEach((row, index) => {
-    if (!row.hasAttribute("data-rail-heading")) return;
-    const [near, middle, far] = HEADING_FADE as [number, number, number];
-    const previous = rows[index - 1];
-    if (previous && !previous.hasAttribute("data-rail-heading")) {
-      fade(previous, 1, far);
-      fade(previous, 2, middle);
-    }
-    fade(row, 0, near);
-    fade(row, 2, near);
-    fade(row, 3, middle);
-    fade(row, 4, far);
-  });
-  // The ruler's end fades the same way: the last row's two minors, then the closing tick.
-  const end = rows.at(-1);
-  if (end?.hasAttribute("data-rail-end")) {
-    const [near, middle, far] = HEADING_FADE as [number, number, number];
-    const previous = rows.at(-2);
-    if (previous && !previous.hasAttribute("data-rail-heading")) {
-      fade(previous, 1, far);
-      fade(previous, 2, middle);
-    }
-    fade(end, 0, near);
   }
 }
 
@@ -220,14 +191,14 @@ const lensDuration = (tick: number) =>
 function Rule({ tick, rest, color }: { tick: number; rest: number; color: string }) {
   return (
     <span
-      className="h-px rounded-full transition-[clip-path,background-color,opacity] ease-out"
+      data-rail-tick={tick}
+      className="h-px rounded-full transition-[clip-path,background-color] ease-out"
       style={{
         // Drawn at full length and revealed by `clip-path`, as in TableOfContentsLines:
         // scaling a hairline resamples it and it thickens mid-transition.
         width: rest + REACH_PX,
         clipPath: `inset(0 calc((1 - var(--lens-r${tick}, 0)) * ${REACH_PX}px) 0 0)`,
         transitionDuration: lensDuration(tick),
-        opacity: `var(--lens-o${tick}, 1)`,
         backgroundColor: `color-mix(in oklab, var(--color-foreground) calc(var(--lens-c${tick}, 0) * 100%), ${color})`,
       }}
     />
@@ -240,7 +211,7 @@ function Rule({ tick, rest, color }: { tick: number; rest: number; color: string
  */
 function RailRow({ rule, children }: { rule?: number; children?: ReactNode }) {
   const heading = rule === undefined;
-  const tracks = heading ? HEADING_TRACKS : 3;
+  const tracks = heading ? HEADING_TRACKS : ITEM_TRACKS;
   const grid = { gridTemplateRows: `repeat(${tracks}, minmax(0, 1fr))` };
   const minor = (tick: number) => (
     <Rule key={tick} tick={tick} rest={RULE_PX.minor} color="var(--color-border)" />
@@ -338,16 +309,24 @@ function RailNav({
   const contentRef = useRef<HTMLDivElement>(null);
   /** The row the pointer or keyboard is on; `null` leaves only the current page marked. */
   const lensTarget = useRef<Element | null>(null);
+  const rows = useRef(new Map<Element, LensRow>());
   const [blueprints] = useState(createBlueprintHandle);
   const blueprintUrls = useMemo(
     () => nav.flatMap((group) => group.items.flatMap((item) => item.blueprint ?? [])),
     [nav],
   );
 
+  const refreshRows = () => {
+    if (!ref.current) return;
+    rows.current = collectRows(ref.current);
+    if (lensTarget.current && !rows.current.has(lensTarget.current)) lensTarget.current = null;
+    focusLens(rows.current, lensTarget.current);
+  };
+
   const aimLens = (row: Element | null) => {
     if (row === lensTarget.current) return;
     lensTarget.current = row;
-    if (ref.current) focusLens(ref.current, row);
+    focusLens(rows.current, row);
   };
 
   /** Where a mouse or pen last was over the rail; `null` once it leaves. */
@@ -371,10 +350,7 @@ function RailNav({
         if (!at) return;
         const under = document.elementFromPoint(at.x, at.y);
         const row = under && list.contains(under) ? under.closest("[data-rail-row]") : null;
-        if (row !== lensTarget.current) {
-          lensTarget.current = row;
-          focusLens(list, row);
-        }
+        aimLens(row);
         if (!blueprints.isOpen) return;
         // Blueprint rows are the links that are tooltip triggers, which carry Base UI's id.
         if (row instanceof HTMLAnchorElement && row.id) blueprints.open(row.id);
@@ -388,9 +364,7 @@ function RailNav({
     };
   }, [blueprints]);
 
-  useEffect(() => {
-    if (ref.current) focusLens(ref.current, lensTarget.current);
-  }, [nav, pathname]);
+  useEffect(refreshRows, [nav]);
 
   /**
    * Collapsing a group near the bottom of a scrolled rail leaves the list shorter than its
@@ -516,9 +490,7 @@ function RailNav({
               onOpenChange={(open) => {
                 if (!open) keepAnchored(group.label!);
                 // The rows the lens spans change; re-measure once the panel has updated.
-                requestAnimationFrame(() => {
-                  if (ref.current) focusLens(ref.current, lensTarget.current);
-                });
+                requestAnimationFrame(refreshRows);
               }}
             >
               <CollapsibleTrigger
@@ -630,9 +602,7 @@ const ENTER_QUICKEN = 0.97;
 function OverlayRail({ nav }: { nav: NavGroup[] }) {
   const [open, setOpen] = useState(false);
   const { open: searchOpen } = useSearchContext();
-  const panelId = useId();
-  const railRef = useRef<HTMLElement>(null);
-  const buttonRef = useRef<HTMLButtonElement>(null);
+  const [rail, setRail] = useState<HTMLElement | null>(null);
 
   // Number the parts top-down for the entrance's stagger, as they sit on screen when it opens:
   // every visible row steps in after the one above it. Rows scrolled out of the list, above
@@ -644,7 +614,7 @@ function OverlayRail({ nav }: { nav: NavGroup[] }) {
     // Reduced motion collapses the durations; the delays go too, so everything arrives at once.
     const still = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches === true;
     let next = 0;
-    railRef.current
+    rail
       ?.querySelectorAll<HTMLElement>("[data-rail-enter], [data-rail-row], [data-rail-end]")
       .forEach((part) => {
         const rect = part.getBoundingClientRect();
@@ -657,30 +627,9 @@ function OverlayRail({ nav }: { nav: NavGroup[] }) {
       });
   };
 
-  useEffect(() => {
-    if (!open || searchOpen) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.defaultPrevented || !buttonRef.current?.getClientRects().length) return;
-      if (event.key === "Escape") {
-        setOpen(false);
-        buttonRef.current.focus();
-      }
-    };
-    const onClick = (event: MouseEvent) => {
-      const rail = railRef.current;
-      if (rail && !event.composedPath().includes(rail)) setOpen(false);
-    };
-    document.addEventListener("click", onClick, true);
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("click", onClick, true);
-      document.removeEventListener("keydown", onKey);
-    };
-  }, [open, searchOpen]);
-
   return (
     <aside
-      ref={railRef}
+      ref={setRail}
       data-rail-overlay=""
       data-open={open ? "" : undefined}
       className="dark relative isolate flex h-full flex-col text-foreground max-lg:hidden"
@@ -698,37 +647,52 @@ function OverlayRail({ nav }: { nav: NavGroup[] }) {
         className="pointer-events-none absolute inset-y-0 start-0 -z-10 w-screen"
         style={{ backgroundImage: RAIL_DIM }}
       />
-      <div className="flex items-center gap-2 px-4 pt-4 pb-5 [&>*]:pointer-events-auto">
-        <Button
-          ref={buttonRef}
-          variant="ghost"
-          size="icon-sm"
-          pressScale={false}
-          aria-expanded={open}
-          aria-controls={panelId}
-          aria-keyshortcuts="Control+B"
-          aria-label={open ? "Close navigation" : "Open navigation"}
-          onClick={() => {
-            if (!open) numberParts();
-            setOpen((current) => !current);
-          }}
-          // Bare lines over the hero: the colour answers hover, no fill behind them.
-          className="text-muted-foreground hover:bg-transparent hover:text-foreground aria-expanded:bg-transparent [&_svg]:size-5"
-        >
-          <MenuIcon open={open} />
-        </Button>
-        <div data-rail-enter="" inert={!open} className="me-auto">
-          <SearchField compact onOpen={() => setOpen(false)} />
-        </div>
-        <Brand onNavigate={() => setOpen(false)} />
-      </div>
-      <div
-        id={panelId}
-        inert={!open}
-        className={cn("flex min-h-0 w-[17rem] flex-1 flex-col", open && "pointer-events-auto")}
+      <Popover.Root
+        modal={false}
+        open={open}
+        onOpenChange={(next, details) => {
+          // Search can close before the same Escape reaches the popover.
+          if (searchOpen || (details.reason === "escape-key" && details.event.defaultPrevented)) {
+            details.cancel();
+            return;
+          }
+          if (next) numberParts();
+          setOpen(next);
+        }}
       >
-        <RailNav nav={nav} className="px-6 pb-8" />
-      </div>
+        <div className="relative z-10 flex items-center justify-between px-4 pt-4 pb-5 [&>*]:pointer-events-auto">
+          <Popover.Trigger
+            aria-keyshortcuts="Control+B"
+            aria-label={open ? "Close navigation" : "Open navigation"}
+            render={
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                pressScale={false}
+                className="text-muted-foreground hover:bg-transparent hover:text-foreground data-[popup-trigger]:aria-expanded:bg-transparent data-[popup-trigger]:aria-expanded:text-muted-foreground data-[popup-trigger]:aria-expanded:hover:text-foreground [&_svg]:size-5"
+              />
+            }
+          >
+            <MenuIcon open={open} />
+          </Popover.Trigger>
+          <Brand onNavigate={() => setOpen(false)} />
+        </div>
+        {/* Keep the inert ruler measurable for the stagger and preserve its scroll position.
+            The rail sets the bounds, so the positioner needs no floating layout box. */}
+        <Popover.Portal container={rail} keepMounted>
+          <Popover.Positioner hidden={false} inert={!open} className="contents" disableAnchorTracking>
+            <Popover.Popup
+              aria-label="Navigation"
+              className="absolute inset-y-0 start-0 flex w-[17rem] flex-col outline-none data-open:pointer-events-auto"
+            >
+              <div data-rail-enter="" className="ms-[calc(1.5rem+30px)] mt-4 mb-5 flex h-[30px] shrink-0 items-center self-start">
+                <SearchField compact onOpen={() => setOpen(false)} />
+              </div>
+              <RailNav nav={nav} className="px-6 pb-8" />
+            </Popover.Popup>
+          </Popover.Positioner>
+        </Popover.Portal>
+      </Popover.Root>
     </aside>
   );
 }

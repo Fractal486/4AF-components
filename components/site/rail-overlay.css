@@ -1,3 +1,27 @@
+/* Keep the current link's rule and label extended independently of the hover lens. */
+[data-rail-row][aria-current="page"] > span {
+  --lens-r0: 1;
+  --lens-c0: 1;
+}
+
+/* The last link's two minor ticks lead into the next heading or the closing tick.
+   The three ticks below a heading fade back out in the opposite order. */
+[data-rail-heading-ticks] [data-rail-tick="0"],
+[data-rail-heading-ticks] [data-rail-tick="2"],
+[data-rail-end] [data-rail-tick] {
+  opacity: 0.25;
+}
+
+[data-rail-heading-ticks] [data-rail-tick="3"],
+[data-rail-row]:last-child [data-rail-tick="2"] {
+  opacity: 0.5;
+}
+
+[data-rail-heading-ticks] [data-rail-tick="4"],
+[data-rail-row]:last-child [data-rail-tick="1"] {
+  opacity: 0.75;
+}
+
 /* The landing page's floating rail (site-rail.tsx, `OverlayRail`).
 
    Opening brings the parts in top-down: each fades in, sharpens from a blur, and slides a
