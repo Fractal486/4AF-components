@@ -101,7 +101,7 @@ it.each(cases)("keeps an open $name open while dragging across the canvas", asyn
   const target = surface();
   fireEvent.pointerDown(target, { button: 0, clientX: 10, clientY: 10 });
   fireEvent.pointerMove(target, { clientX: 80, clientY: 60 });
-  expect(overlay()).toBeInTheDocument();
+  await waitFor(() => expect(overlay()).toBeInTheDocument());
   fireEvent.pointerUp(target, { clientX: 80, clientY: 60 });
   fireEvent.click(target, { detail: 1 });
 
@@ -145,7 +145,7 @@ it("opens a hover panel while the selection covers its trigger, and closes it af
   await waitFor(() => expect(screen.queryByText("Deploys to production")).not.toBeInTheDocument());
 });
 
-it("starts on a demo's empty layout space, but not on its surfaces, text, or controls", () => {
+it("starts on a demo's empty layout space, but not on its surfaces, text, or controls", async () => {
   render(
     <Harness>
       <div data-testid="wrapper" style={{ display: "flex", padding: 40 }}>
@@ -158,19 +158,20 @@ it("starts on a demo's empty layout space, but not on its surfaces, text, or con
     </Harness>,
   );
   vi.spyOn(canvas(), "getBoundingClientRect").mockReturnValue(new DOMRect(0, 0, 200, 200));
-  const drag = (target: Element) => {
+  const drag = async (target: Element) => {
     fireEvent.pointerDown(target, { button: 0, clientX: 10, clientY: 10 });
     fireEvent.pointerMove(target, { clientX: 80, clientY: 60 });
+    await vi.dynamicImportSettled();
     // A finished drag's layer may still be fading; a live one is fully opaque.
     const started = (overlay() as HTMLElement | null)?.style.opacity === "1";
     fireEvent.pointerUp(target, { clientX: 80, clientY: 60 });
     return started;
   };
 
-  expect(drag(screen.getByTestId("wrapper"))).toBe(true);
-  expect(drag(screen.getByTestId("inner"))).toBe(false);
-  expect(drag(screen.getByTestId("text"))).toBe(false);
-  expect(drag(screen.getByRole("button", { name: "Action" }))).toBe(false);
+  expect(await drag(screen.getByTestId("wrapper"))).toBe(true);
+  expect(await drag(screen.getByTestId("inner"))).toBe(false);
+  expect(await drag(screen.getByTestId("text"))).toBe(false);
+  expect(await drag(screen.getByRole("button", { name: "Action" }))).toBe(false);
 });
 
 it("ends a text edit in the demo on a plain click elsewhere, as a real press would", async () => {
@@ -193,13 +194,62 @@ describe("touch", () => {
   const live = () => (overlay() as HTMLElement | null)?.style.opacity === "1";
 
   beforeEach(() => vi.useFakeTimers());
-  afterEach(() => vi.useRealTimers());
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+  });
 
-  it("measures from a press held still, without blocking the press itself", () => {
+  it.each(["release", "cancel", "Escape", "blur", "unmount"])(
+    "registers a blocking touchmove only for a held measurement until %s",
+    (end) => {
+      const listen = vi.spyOn(window, "addEventListener");
+      const moves = () => listen.mock.calls.filter(([name]) => name === "touchmove");
+      const { unmount } = render(<Harness />);
+      expect(moves()).toHaveLength(0);
+      fireEvent.pointerDown(canvas(), touch);
+      act(() => vi.advanceTimersByTime(349));
+      expect(moves()).toHaveLength(0);
+      act(() => vi.advanceTimersByTime(1));
+      expect(moves()).toHaveLength(1);
+      const options = moves()[0]![2] as AddEventListenerOptions;
+      expect(options.passive).toBe(false);
+      expect(options.signal?.aborted).toBe(false);
+      fireEvent.pointerUp(canvas(), { ...touch, pointerId: 8 });
+      expect(options.signal?.aborted).toBe(false);
+
+      if (end === "release") fireEvent.pointerUp(canvas(), touch);
+      if (end === "cancel") fireEvent.pointerCancel(canvas(), touch);
+      if (end === "Escape") fireEvent.keyDown(window, { key: "Escape" });
+      if (end === "blur") fireEvent.blur(window);
+      if (end === "unmount") unmount();
+      expect(options.signal?.aborted).toBe(true);
+      expect(fireEvent.touchMove(window)).toBe(true);
+    },
+  );
+
+  it("never adds a blocking listener for a swipe, a tap or a mouse drag", async () => {
+    const listen = vi.spyOn(window, "addEventListener");
+    render(<Harness />);
+    fireEvent.pointerDown(canvas(), touch);
+    fireEvent.pointerMove(canvas(), { ...touch, clientY: 40 });
+    fireEvent.pointerUp(canvas(), touch);
+    fireEvent.pointerDown(canvas(), touch);
+    fireEvent.pointerUp(canvas(), touch);
+    fireEvent.pointerDown(canvas(), { button: 0, clientX: 10 });
+    fireEvent.pointerMove(canvas(), { clientX: 70 });
+    fireEvent.pointerUp(canvas(), { clientX: 70 });
+    await vi.dynamicImportSettled();
+    act(() => vi.advanceTimersByTime(400));
+    expect(overlay()).toBeNull();
+    expect(listen.mock.calls.some(([name]) => name === "touchmove")).toBe(false);
+  });
+
+  it("measures from a press held still, without blocking the press itself", async () => {
     render(<Harness />);
     vi.spyOn(canvas(), "getBoundingClientRect").mockReturnValue(new DOMRect(0, 0, 200, 200));
     const down = fireEvent.pointerDown(canvas(), { ...touch, clientX: 10, clientY: 10 });
     expect(down).toBe(true);
+    await vi.dynamicImportSettled();
     expect(live()).toBe(false);
 
     act(() => vi.advanceTimersByTime(400));
@@ -232,7 +282,7 @@ describe("touch", () => {
   });
 });
 
-it("starts a selection on a painted backdrop, but not on the text over it", () => {
+it("starts a selection on a painted backdrop, but not on the text over it", async () => {
   render(
     <Harness>
       <div data-testid="backdrop" data-measure-backdrop="" style={{ backgroundImage: "linear-gradient(red, blue)" }}>
@@ -250,6 +300,6 @@ it("starts a selection on a painted backdrop, but not on the text over it", () =
   const backdrop = screen.getByTestId("backdrop");
   fireEvent.pointerDown(backdrop, { button: 0, clientX: 10, clientY: 10 });
   fireEvent.pointerMove(backdrop, { clientX: 80, clientY: 60 });
-  expect(overlay()).toBeInTheDocument();
+  await waitFor(() => expect(overlay()).toBeInTheDocument());
   fireEvent.pointerUp(backdrop, { clientX: 80, clientY: 60 });
 });
