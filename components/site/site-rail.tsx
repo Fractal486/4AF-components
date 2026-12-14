@@ -31,6 +31,8 @@ import { GitHubMark } from "./github-mark";
 import { SidebarIcon } from "./sidebar-icon";
 import { ThemeToggle } from "./theme-toggle";
 import { SiteMenu } from "./site-menu";
+import { useSwipe } from "./use-swipe";
+import { useMediaQuery } from "@/registry/lib/use-media-query";
 import "./rail-overlay.css";
 
 const FOCUS = "outline-none focus-visible:ring-2 focus-visible:ring-ring";
@@ -685,6 +687,16 @@ export function SiteRail({
 }) {
   const menuActions = useRef<BaseDialog.Root.Actions | null>(null);
   const closeMenu = () => menuActions.current?.close();
+  const menuTrigger = useRef<HTMLButtonElement>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+  // Below `lg`, where the bar's menu replaces the rail: a swipe right anywhere opens it, and a
+  // swipe left closes it. Opening goes through the trigger, so focus returns to it on close.
+  const phone = useMediaQuery("(max-width: 1023.98px)", false);
+  useSwipe(menuOpen ? "left" : phone ? "right" : null, () => {
+    if (menuOpen) closeMenu();
+    // Another dialog (search, a demo's drawer) keeps its own gestures.
+    else if (!document.querySelector("[role=dialog][data-open], [role=alertdialog][data-open]")) menuTrigger.current?.click();
+  });
 
   return (
     <>
@@ -707,10 +719,11 @@ export function SiteRail({
       {/* Over the landing hero the bar has no surface of its own: the sky runs up behind it,
           so it takes the hero's dark tokens. */}
       <div className={cn("flex h-14 items-center gap-2 px-3 lg:hidden", overlay && "dark text-foreground")}>
-        <Sheet actionsRef={menuActions}>
+        <Sheet actionsRef={menuActions} onOpenChange={(open, details) => { if (!details.isCanceled) setMenuOpen(open); }}>
           <SheetTrigger
             render={
               <Button
+                ref={menuTrigger}
                 // Over the landing's sky it is bare text: no fill on hover, only the colour.
                 variant={overlay ? "plain" : "ghost"}
                 size={overlay ? "sm" : "icon-sm"}
