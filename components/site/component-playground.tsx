@@ -69,6 +69,75 @@ function readFragment() {
 /** The demo's box, listed first in the stacked layout's contents so the page can return to it. */
 const DEMO_SECTION_ID = "demo";
 
+// Space for each page's default settings while its entry downloads, so the phone layout
+// doesn't shift when they arrive. Selects (and multiselects) are 30px, inline numbers 1.5rem,
+// checkboxes (and ranges) 1.25rem, with gap-3 between rows. A test checks every entry
+// against the demo's schema.
+function settingsHeight(selects: number, numbers: number, checkboxes: number) {
+  const gaps = selects + numbers + checkboxes - 1;
+  return `calc(${selects * 30}px + ${numbers * 1.5 + checkboxes * 1.25 + gaps * 0.75}rem)`;
+}
+
+const INITIAL_SETTINGS_HEIGHT: Partial<Record<PlaygroundDemo["name"], string>> = {
+  "action-button": settingsHeight(8, 0, 2),
+  "action-toggle": settingsHeight(7, 0, 1),
+  alert: settingsHeight(3, 0, 2),
+  "alert-dialog": settingsHeight(1, 0, 3),
+  "ascii-horizon": settingsHeight(2, 7, 2),
+  "matrix-loader": settingsHeight(5, 0, 1),
+  "classic-loader": settingsHeight(2, 1, 0),
+  badge: settingsHeight(10, 0, 2),
+  "number-animation": settingsHeight(2, 0, 0),
+  breadcrumb: settingsHeight(3, 0, 1),
+  button: settingsHeight(6, 0, 0),
+  "button-group": settingsHeight(6, 0, 1),
+  checkbox: settingsHeight(2, 0, 0),
+  collapsible: settingsHeight(3, 0, 1),
+  "command-palette": settingsHeight(2, 0, 2),
+  "context-menu": settingsHeight(2, 0, 2),
+  "copy-button": settingsHeight(5, 0, 3),
+  "date-picker": settingsHeight(5, 0, 2),
+  "delete-button": settingsHeight(6, 0, 0),
+  dialog: settingsHeight(1, 0, 5),
+  "dropdown-menu": settingsHeight(4, 0, 3),
+  empty: settingsHeight(2, 0, 2),
+  field: settingsHeight(4, 0, 3),
+  "halftone-horizon": settingsHeight(2, 10, 2),
+  "pixel-horizon": settingsHeight(1, 8, 2),
+  "hover-card": settingsHeight(2, 0, 4),
+  lightbox: settingsHeight(1, 0, 1),
+  input: settingsHeight(6, 0, 4),
+  kbd: settingsHeight(3, 0, 1),
+  menubar: settingsHeight(5, 0, 1),
+  morph: settingsHeight(2, 0, 1),
+  popover: settingsHeight(2, 0, 3),
+  progress: settingsHeight(3, 1, 3),
+  radio: settingsHeight(2, 0, 0),
+  select: settingsHeight(4, 0, 7),
+  "select-aligned": settingsHeight(3, 0, 5),
+  "select-search": settingsHeight(4, 0, 5),
+  "selection-toolbar": settingsHeight(2, 0, 2),
+  "scroll-area": settingsHeight(2, 0, 1),
+  separator: settingsHeight(3, 0, 0),
+  sheet: settingsHeight(2, 0, 1),
+  sidebar: settingsHeight(4, 0, 4),
+  "sidebar-layout": settingsHeight(5, 0, 3),
+  slider: settingsHeight(4, 1, 6),
+  "scrub-slider": settingsHeight(5, 0, 2),
+  switch: settingsHeight(3, 0, 1),
+  "data-table": settingsHeight(5, 0, 6),
+  table: settingsHeight(4, 0, 5),
+  "table-of-contents": settingsHeight(2, 0, 1),
+  "table-of-contents-lines": settingsHeight(1, 0, 1),
+  tabs: settingsHeight(4, 0, 3),
+  "scramble-text": settingsHeight(0, 1, 0),
+  "blur-text": settingsHeight(1, 0, 0),
+  "text-shimmer": settingsHeight(2, 1, 0),
+  textarea: settingsHeight(4, 0, 4),
+  toggle: settingsHeight(4, 0, 0),
+  tooltip: settingsHeight(3, 0, 2),
+};
+
 interface PageLink {
   title: string;
   href: string;
@@ -192,9 +261,9 @@ function subscribeToDesktop(listener: () => void) {
   return () => query.removeEventListener("change", listener);
 }
 
-/** Below `lg` the variants are a select in a row of their own: the rail would cover the demo and its popups. */
+/** Start with the drawing in the stacked article. On desktop that article starts hidden. */
 function useDesktop() {
-  return useSyncExternalStore(subscribeToDesktop, () => window.matchMedia(DESKTOP).matches, () => true);
+  return useSyncExternalStore(subscribeToDesktop, () => window.matchMedia(DESKTOP).matches, () => false);
 }
 
 function PlaygroundFrame({
@@ -230,7 +299,7 @@ function PlaygroundFrame({
   const tabsRowRef = useRef<HTMLDivElement>(null);
   const desktop = useDesktop();
   const fullView = desktop && expanded && view === "preview";
-  const variantRow = demos.length > 1 && !desktop;
+  const hasVariants = demos.length > 1;
 
   // Opening the docs at a heading: the docs were hidden when the browser or router tried to
   // scroll, so scroll once they are shown.
@@ -394,10 +463,12 @@ function PlaygroundFrame({
               view === "docs" && "lg:hidden",
             )}
           >
-            {/* Below `lg` the variants take a row of their own, above the demo. */}
-            {variantRow ? (
-              <div className={cn("flex h-11 shrink-0 items-center justify-center", demo.replayable ? "px-12" : "px-2")}>
+            {/* Both controls share demoName. CSS reserves the phone row before hydration. */}
+            {hasVariants ? (
+              <div className={cn("flex h-11 shrink-0 items-center justify-center lg:hidden", demo.replayable ? "px-12" : "px-2")}>
                 <Select<PlaygroundDemo["name"]>
+                  // Close the portalled list and release its scroll lock when the trigger hides.
+                  key={desktop ? "desktop" : "mobile"}
                   value={demoName}
                   onValueChange={(next) => {
                     if (next !== null) onDemoChange(next);
@@ -430,8 +501,8 @@ function PlaygroundFrame({
               viewportClassName="*:h-full"
             >
               <div className="relative h-full min-h-full">
-                {demos.length > 1 && !variantRow && (
-                  <div role="group" aria-label="Variants" className="absolute top-1/2 left-2 z-10 flex w-28 -translate-y-1/2 flex-col items-stretch">
+                {hasVariants && (
+                  <div role="group" aria-label="Variants" className="absolute top-1/2 left-2 z-10 flex w-28 -translate-y-1/2 flex-col items-stretch max-lg:hidden">
                     <p className="mb-2.5 pr-2 text-2xs text-subtle-foreground">Variants</p>
                     <div className="relative flex flex-col items-stretch">
                       <span aria-hidden className="pointer-events-none absolute top-0 left-0 flex h-[30px] items-center text-foreground transition-[translate] duration-(--duration-slow) ease-out"
@@ -452,13 +523,14 @@ function PlaygroundFrame({
                 <DemoCanvas demo={demo} />
               </div>
             </ScrollArea>
-            {hasDemoSettings(demo) || demos.length > 1 ? (
+            {hasDemoSettings(demo) || hasVariants || (demo.status === "loading" && INITIAL_SETTINGS_HEIGHT[demoName]) ? (
               <div className="mx-auto w-full max-w-[400px] px-3 pt-2 pb-5 lg:hidden">
                 <PlaygroundSettings
                   title={title}
                   demo={demo}
                   demoName={demoName}
                   idPrefix="playground-box"
+                  loadingHeight={INITIAL_SETTINGS_HEIGHT[demoName]}
                 />
               </div>
             ) : null}
@@ -469,7 +541,7 @@ function PlaygroundFrame({
                 variant="ghost"
                 size="icon-sm"
                 aria-label={`Replay ${title} animation`}
-                className={cn("absolute right-2 z-10 lg:hidden", variantRow ? "top-[7px]" : "top-2")}
+                className={cn("absolute right-2 z-10 lg:hidden", hasVariants ? "top-[7px]" : "top-2")}
                 onClick={demo.replay}
               >
                 <RotateCcw />
@@ -510,7 +582,7 @@ function PlaygroundFrame({
             demoName={demoName}
             idPrefix="playground"
           />
-          {demo.status === "ready" && !hasDemoSettings(demo) && demos.length < 2 ? (
+          {demo.status === "ready" && !hasDemoSettings(demo) && !hasVariants ? (
             <p className="text-sm text-subtle-foreground">This demo has no settings.</p>
           ) : null}
         </ScrollArea>
@@ -552,14 +624,20 @@ function PlaygroundSettings({
   demo,
   demoName,
   idPrefix,
+  loadingHeight,
 }: {
   title: string;
   demo: ReturnType<typeof useComponentDemo>;
   demoName: PlaygroundDemo["name"];
   idPrefix: string;
+  loadingHeight?: string;
 }) {
   return (
-    <section aria-label={`${title} settings`} className="@container flex flex-col gap-3">
+    <section
+      aria-label={`${title} settings`}
+      className="@container flex flex-col gap-3"
+      style={demo.status === "loading" ? { height: loadingHeight } : undefined}
+    >
       <DemoSettings demo={demo} idPrefix={`${idPrefix}-${demoName}`} />
     </section>
   );
