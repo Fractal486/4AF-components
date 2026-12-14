@@ -19,6 +19,10 @@ notes, and install/usage examples. The links below open the same owning document
 
 The catalog contains 59 installable UI items.
 
+Select, Slider, and Scrub Slider install the shared `change-details` helper automatically.
+Alert Dialog's footer uses internal Base UI composite primitives for two-axis navigation and
+Home/End. Check the import and keyboard behavior when upgrading Base UI.
+
 Swap props apply only to the named parts, not automatically to every export in an install.
 `render` uses Base UI composition; `asChild` uses the local Slot helper. "None" means the
 component keeps its own element. Content slots and render callbacks for data are separate APIs.

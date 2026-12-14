@@ -467,6 +467,18 @@
       ]
     },
     {
+      "name": "change-details",
+      "description": "Cancellable value changes for Select, Slider, and Scrub Slider.",
+      "type": "registry:lib",
+      "files": [
+        {
+          "path": "registry/lib/change-details.ts",
+          "type": "registry:lib",
+          "target": "@lib/change-details.ts"
+        }
+      ]
+    },
+    {
       "name": "move-focus-outside",
       "description": "Focus handoff when inline content closes, with optional related-control preference.",
       "dependencies": [
@@ -1164,7 +1176,8 @@
         "https://4af.selfsimilar.dev/r/motion.json",
         "https://4af.selfsimilar.dev/r/tooltip.json",
         "https://4af.selfsimilar.dev/r/number-animation.json",
-        "https://4af.selfsimilar.dev/r/numbers.json"
+        "https://4af.selfsimilar.dev/r/numbers.json",
+        "https://4af.selfsimilar.dev/r/change-details.json"
       ],
       "files": [
         {
@@ -1202,7 +1215,8 @@
       "registryDependencies": [
         "https://4af.selfsimilar.dev/r/4af-theme.json",
         "https://4af.selfsimilar.dev/r/cn.json",
-        "https://4af.selfsimilar.dev/r/numbers.json"
+        "https://4af.selfsimilar.dev/r/numbers.json",
+        "https://4af.selfsimilar.dev/r/change-details.json"
       ],
       "files": [
         {
@@ -1669,7 +1683,8 @@
         "https://4af.selfsimilar.dev/r/button.json",
         "https://4af.selfsimilar.dev/r/input.json",
         "https://4af.selfsimilar.dev/r/scroll-area.json",
-        "https://4af.selfsimilar.dev/r/check-mark.json"
+        "https://4af.selfsimilar.dev/r/check-mark.json",
+        "https://4af.selfsimilar.dev/r/change-details.json"
       ],
       "files": [
         {

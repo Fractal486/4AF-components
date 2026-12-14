@@ -1,5 +1,7 @@
 "use client";
 
+// Toolbar supports one axis and lacks Home/End. Check this internal import and the
+// footer keyboard tests when upgrading Base UI.
 import { CompositeItem, CompositeRoot, type CompositeMetadata } from "@base-ui/react/internals/composite";
 import { DirectionProvider } from "@base-ui/react/direction-provider";
 import { Children, createContext, useContext, useMemo, useState, useSyncExternalStore, type ComponentProps, type ReactElement, type ReactNode } from "react";

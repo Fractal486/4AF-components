@@ -240,6 +240,11 @@ describe("registry", () => {
             continue;
           }
           const specifier = statement.moduleSpecifier.text;
+          if (/^@base-ui\/react\/internals\//.test(specifier)) {
+            expect(file.path).toBe("registry/ui/alert-dialog/alert-dialog.footer.tsx");
+            expect(specifier).toMatch(/\/composite$/);
+            expect(item.dependencies).toContain("@base-ui/react");
+          }
           const sourcePath = resolveSource(specifier, file.path);
           if (sourcePath) {
             if (!availableFiles.has(sourcePath)) {

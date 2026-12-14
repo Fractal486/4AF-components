@@ -41,8 +41,8 @@ span. Morph's measured `current` width takes precedence over a caller's `style.w
 Only the two letter effects load the text engine. Button uses the shared `morphVariants`
 poses for loading feedback and installs without Morph. Components with changing labels expose the effect as
 `labelEffect`; Action Button and Copy Button default to `"characters"`, the rest to `"swap"`.
-Shared `reduced-motion`, `numbers`, and `move-focus-outside` helpers install transitively;
-their roles are listed in the [shared foundation](content/docs/reference/engineering.mdx#shared-foundation).
+The [shared foundation](content/docs/reference/engineering.mdx#shared-foundation) lists the helpers
+that install transitively, including `change-details` for Select, Slider, and Scrub Slider.
 
 For keyboard hints, use [Kbd and KbdGroup](content/docs/kbd.mdx#api), with platform-aware key labels, sequences, shared sizing, and context-aware colors. Command Palette, Dropdown Menu shortcuts, and Sidebar share it; Command Palette preserves its existing re-export.
 

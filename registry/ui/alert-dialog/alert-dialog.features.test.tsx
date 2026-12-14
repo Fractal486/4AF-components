@@ -147,6 +147,8 @@ describe("Alert Dialog confirmation features", () => {
     await user.keyboard("{ArrowLeft}");await waitFor(() => expect(screen.getByRole("button", { name: "Cancel" })).toHaveFocus());
     await user.keyboard("{ArrowRight}");await waitFor(() => expect(screen.getByRole("button", { name: "Save" })).toHaveFocus());
     await user.keyboard("{Home}");await waitFor(() => expect(screen.getByRole("button", { name: "Cancel" })).toHaveFocus());
+    await user.keyboard("{End}");await waitFor(() => expect(screen.getByRole("button", { name: "Save" })).toHaveFocus());
+    await user.keyboard("{ArrowUp}");await waitFor(() => expect(screen.getByRole("button", { name: "More" })).toHaveFocus());
   });
 
   it("renders customizable decorative media inside the shared header", () => {

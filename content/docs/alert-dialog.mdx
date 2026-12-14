@@ -65,6 +65,10 @@ remaining inside the dialog. Cancel, Action, and Close participate automatically
 footer controls with `AlertDialogFooterItem`. On phones, DOM order matches the reversed visual
 button stack. `dir="rtl"` on the content, popup, or footer reverses horizontal navigation.
 
+The footer uses Base UI's internal composite primitives because Toolbar supports only one
+arrow-key axis and lacks Home/End navigation. The registry leaves Base UI unversioned.
+Check the footer import and keyboard behavior when upgrading Base UI.
+
 ## Shared Dialog parts
 
 Alert Dialog installs [Dialog](/docs/dialog) as a registry dependency and reuses its portal,

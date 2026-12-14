@@ -2,10 +2,7 @@
 
 import { Slider as BaseSlider } from "@base-ui/react/slider";
 import { useDirection } from "@base-ui/react/direction-provider";
-import {
-  createChangeEventDetails,
-  createGenericEventDetails,
-} from "@base-ui/react/internals/createBaseUIEventDetails";
+import { createChangeDetails } from "@/registry/lib/change-details";
 import {
   useEffect,
   useId,
@@ -294,8 +291,8 @@ export function ScrubSlider({
   /** Applies a value from the pointer. Returns false when the change was canceled. */
   const change = (next: number, state: DragState, reason: "drag" | "track-press") => {
     if (next === valueRef.current) return true;
-    const details = createChangeEventDetails(reason, state.event, state.target, {
-      activeThumbIndex: 0,
+    const details = createChangeDetails({
+      reason, event: state.event, trigger: state.target, activeThumbIndex: 0,
     });
     onValueChange?.(next, details);
     if (details.isCanceled) return false;
@@ -461,7 +458,7 @@ export function ScrubSlider({
     setScrolling(false);
     setHead(null);
     if (commit && valueRef.current !== state.start) {
-      onValueCommitted?.(valueRef.current, createGenericEventDetails("drag", event.nativeEvent));
+      onValueCommitted?.(valueRef.current, { reason: "drag", event: event.nativeEvent });
     }
   };
 
@@ -486,14 +483,14 @@ export function ScrubSlider({
   /** Sets and commits a value from the editor or a stepper, which change it in one go. */
   const applyValue = (next: number, event: Event, trigger?: Element) => {
     if (next === valueRef.current) return;
-    const details = createChangeEventDetails("none", event, trigger, { activeThumbIndex: 0 });
+    const details = createChangeDetails({ reason: "none", event, trigger, activeThumbIndex: 0 });
     onValueChange?.(next, details);
     if (details.isCanceled) return;
     if (!controlled) {
       valueRef.current = next;
       setInternal(next);
     }
-    onValueCommitted?.(next, createGenericEventDetails("none", event));
+    onValueCommitted?.(next, { reason: "none", event });
   };
 
   /** One step down or up from a chevron. */

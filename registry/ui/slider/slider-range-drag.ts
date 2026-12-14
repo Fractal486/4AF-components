@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type RefObject } from "react";
 import type { Slider as BaseSlider } from "@base-ui/react/slider";
+import { createChangeDetails } from "@/registry/lib/change-details";
 
 type Range = readonly [number, number];
 type Gesture = {
@@ -27,11 +28,7 @@ export function shiftSliderRange(values: Range, delta: number, min: number, max:
 }
 
 function changeDetails(reason: "drag" | "track-press", event: PointerEvent, trigger: Element): BaseSlider.Root.ChangeEventDetails {
-  return {
-    reason, event, trigger, activeThumbIndex: -1, isCanceled: false, isPropagationAllowed: false,
-    cancel() { this.isCanceled = true; },
-    allowPropagation() { this.isPropagationAllowed = true; },
-  };
+  return createChangeDetails({ reason, event, trigger, activeThumbIndex: -1 });
 }
 
 export function useSliderRangeDrag({ enabled, controlRef, values, min, max, step, minStepsBetweenValues, vertical, rtl, inset,

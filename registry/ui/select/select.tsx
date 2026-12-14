@@ -1,7 +1,7 @@
 "use client";
 
 import { Select as BaseSelect } from "@base-ui/react/select";
-import { createChangeEventDetails } from "@base-ui/react/internals/createBaseUIEventDetails";
+import { createChangeDetails } from "@/registry/lib/change-details";
 import { useCallback, useMemo, useRef, useState, type ComponentProps, type MouseEvent, type ReactNode } from "react";
 import { SelectContext, SelectActiveItemContext, SelectSearchContext } from "./select.context";
 import type { SelectSize } from "./select.shared";
@@ -363,7 +363,9 @@ export function Select<Value, Multiple extends boolean | undefined = false>({
     const empty = (multiple ? ([] as Value[]) : null) as Value | Value[] | null;
     // Select has no clear-press reason. Use its programmatic-change reason, retaining the
     // originating click and the same cancellation contract as ordinary option changes.
-    const details = createChangeEventDetails("none", event?.nativeEvent, event?.currentTarget);
+    const details = createChangeDetails({
+      reason: "none", event: event?.nativeEvent ?? new Event("base-ui"), trigger: event?.currentTarget,
+    });
     handleValueChange(empty as never, details);
   }, [handleValueChange, multiple]);
 

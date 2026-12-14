@@ -3,7 +3,7 @@
 import { clamp } from "@/registry/lib/numbers";
 import { Slider as BaseSlider } from "@base-ui/react/slider";
 import { useDirection } from "@base-ui/react/direction-provider";
-import { createChangeEventDetails, createGenericEventDetails } from "@base-ui/react/internals/createBaseUIEventDetails";
+import { createChangeDetails } from "@/registry/lib/change-details";
 import {
   animate,
   motion,
@@ -801,19 +801,13 @@ export function Slider({
 
   const handleValueChange = (
     next: number | readonly number[],
-    details?: BaseSlider.Root.ChangeEventDetails,
+    details: BaseSlider.Root.ChangeEventDetails,
   ) => {
-    const eventDetails: BaseSlider.Root.ChangeEventDetails = details ?? {
-      reason: "none", event: new Event("change"), trigger: controlRef.current ?? undefined,
-      activeThumbIndex: -1, isCanceled: false, isPropagationAllowed: false,
-      cancel() { this.isCanceled = true; },
-      allowPropagation() { this.isPropagationAllowed = true; },
-    };
     // With both range thumbs on one value, the press can't tell which was meant — it picks
     // by distance, and the two are equally close — but Base UI resolves it from the drag's
     // direction. Hand the grab (its stretch, its tooltip) to the thumb that is actually moving.
-    const moving = details?.activeThumbIndex;
-    if (details?.reason === "drag" && (moving === 0 || moving === 1) && moving !== draggingIndex) {
+    const moving = details.activeThumbIndex;
+    if (details.reason === "drag" && (moving === 0 || moving === 1) && moving !== draggingIndex) {
       activeThumbIndexRef.current = moving;
       setDraggingIndex(moving);
     }
@@ -823,19 +817,19 @@ export function Slider({
     if (isRange) {
       (onValueChange as ((value: SliderRange, details: BaseSlider.Root.ChangeEventDetails) => void) | undefined)?.(
         nextValue as SliderRange,
-        eventDetails,
+        details,
       );
     } else {
       (onValueChange as ((value: number, details: BaseSlider.Root.ChangeEventDetails) => void) | undefined)?.(
         nextValue as number,
-        eventDetails,
+        details,
       );
     }
-    if (eventDetails.isCanceled) return false;
+    if (details.isCanceled) return false;
     if (!controlled) setInternal(nextValue);
     const nextThumbs = Array.isArray(nextValue) ? nextValue : [nextValue, nextValue];
-    follow(0, toVisualPercent(nextThumbs[0]), details?.reason);
-    follow(1, toVisualPercent(nextThumbs[1]), details?.reason);
+    follow(0, toVisualPercent(nextThumbs[0]), details.reason);
+    follow(1, toVisualPercent(nextThumbs[1]), details.reason);
     return true;
   };
 
@@ -853,11 +847,11 @@ export function Slider({
     const next = isRange
       ? index === 0 ? [Math.min(typed, high), high] : [low, Math.max(typed, low)]
       : typed;
-    const details = createChangeEventDetails("none", event, controlRef.current ?? undefined, {
-      activeThumbIndex: index,
+    const details = createChangeDetails({
+      reason: "none", event, trigger: controlRef.current ?? undefined, activeThumbIndex: index,
     });
     if (handleValueChange(next, details)) {
-      onValueCommitted?.(next, createGenericEventDetails("none", event));
+      onValueCommitted?.(next, { reason: "none", event });
     }
   };
   const renderValue = (className: string) => {
