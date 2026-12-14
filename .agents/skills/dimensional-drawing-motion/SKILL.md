@@ -53,7 +53,7 @@ Total ~11 s. Keep films 8–15 s.
    Seek the encoded close-up when its first label becomes legible. Keep the whole label inside the frame or delay the lettering until the pullback. An empty child slot retains its transparent face through the lift so readers can follow the layer underneath it.
 6. Render (Motion export, or `render.mjs`).
 
-Give the standalone film page a descriptive `<title>`, set its document language, and use the sheet’s local font stack. In this repository, expose the scene's seek function as `window.R` and load the shared `motion-player.css` and `motion-player.js`. The player fits the stage, handles replay and keyboard seeking, and starts on the closing sheet for reduced motion. The `?render` URL preserves the intrinsic stage for encoding. Use the headless adapter’s `--url` option for a checked-in HTML scene, then remeasure its final border.
+Give the standalone film page a descriptive `<title>`, set its document language, and use the sheet’s local font stack. In this repository, expose the scene's seek function as `window.R` and load the shared `motion-player.css` and `motion-player.js`. The player fits the stage, handles replay and keyboard seeking, and starts on the closing sheet for reduced motion. The `?render` URL preserves the intrinsic stage for encoding. Use the headless adapter’s `--url` option for a checked-in HTML scene. Render the Git LFS master to `masters/drawings/<slug>-motion.mp4`, then run `pnpm films:build <slug>` to encode and measure the public preview.
 
 ## Style rules for motion
 

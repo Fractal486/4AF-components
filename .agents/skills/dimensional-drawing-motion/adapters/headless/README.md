@@ -48,6 +48,10 @@ With the site running locally, pass its motion HTML URL to capture the checked-i
 ```bash
 node .agents/skills/dimensional-drawing-motion/adapters/headless/render.mjs \
   --url http://localhost:3000/drawings/button-motion.html \
-  --out public/drawings/button-motion.mp4
-node scripts/measure-films.mjs
+  --out masters/drawings/button-motion.mp4
+pnpm films:build button
 ```
+
+Enable Git LFS before adding masters. `.lfsconfig` skips masters on clone, so fetch an existing
+one with `git lfs pull --include="masters/drawings/button-motion.mp4" --exclude=""`. The second command encodes the public 960 × 540
+preview and updates the closing borders. Commit the master, preview and measurements together.

@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -33,6 +34,20 @@ for (const file of documents) {
   assert.match((await read(slug ? `${url}.html` : "index.html")).toString(), /<html/, `HTML missing: ${url}`);
 }
 await read("404.html");
+
+// The build can run with only LFS pointers. Every master must have a real, versioned preview.
+const films = async (directory) => (await readdir(directory)).filter((name) => name.endsWith("-motion.mp4")).sort();
+const previews = await films(path.join(output, "drawings"));
+assert.deepEqual(previews, await films(path.join(root, "masters/drawings")));
+const borders = JSON.parse(await readFile(path.join(root, "content/drawings/films.json"), "utf8"));
+assert.deepEqual(previews, Object.keys(borders).map((slug) => `${slug}-motion.mp4`).sort());
+for (const file of previews) {
+  const bytes = await read(`drawings/${file}`);
+  assert.equal(bytes.toString("ascii", 4, 8), "ftyp", `Invalid preview: ${file}`);
+  const hash = createHash("sha1").update(bytes).digest("hex").slice(0, 10);
+  const slug = file.replace(/-motion\.mp4$/, "");
+  assert.ok((await read(`docs/${slug}.html`)).includes(`/drawings/${file}?v=${hash}`), `Unversioned or stale preview: ${file}`);
+}
 
 // Follow links in the published agent docs, where the archive's references/ folder
 // and the site's MDX components aren't available to a Markdown reader.
@@ -132,6 +147,7 @@ if (preview) {
     ["/docs/reference/agent-skill/skill.md", "text/markdown"],
     ["/api/search", "application/json"], ["/api/agent-skill/download", "application/zip"],
     ["/llms.txt", "text/plain"], ["/r/button.json", "application/json"],
+    ["/drawings/button.html", "text/html"],
   ]) {
     const response = await fetch(new URL(url, preview));
     assert.equal(response.status, 200, url);
@@ -154,6 +170,13 @@ if (preview) {
     assert.equal(response.headers.get("cache-control"), "public, max-age=31536000, immutable", url);
     assertSecurityHeaders(response, url);
   }
+  const film = (await read("docs/button.html")).toString().match(/\/drawings\/button-motion\.mp4\?v=[a-f0-9]+/)?.[0];
+  assert.ok(film, "Missing Button preview URL");
+  const video = await fetch(new URL(film, preview), { method: "HEAD" });
+  assert.equal(video.status, 200, film);
+  assert.equal(video.headers.get("content-type"), "video/mp4", film);
+  assert.equal(video.headers.get("cache-control"), "public, max-age=31536000, immutable", film);
+  assertSecurityHeaders(video, film);
   const redirect = await fetch(new URL("/docs", preview), { redirect: "manual" });
   assert.equal(redirect.status, 302);
   assert.equal(new URL(redirect.headers.get("location"), preview).pathname, "/");

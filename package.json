@@ -24,6 +24,7 @@
     "skills:check": "node scripts/sync-skills.mjs --check",
     "postinstall": "pnpm skills:sync",
     "drawings:build": "node scripts/build-drawings.mjs",
+    "films:build": "node scripts/encode-films.mjs",
     "og:build": "node scripts/build-og-image.mjs",
     "og:gif": "node scripts/build-og-gif.mjs"
   },

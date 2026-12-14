@@ -57,6 +57,13 @@ it("replaces the server-rendered film with the sheet after reduced-motion hydrat
   expect(container.querySelector("video")).toBeNull();
 });
 
+it("fits the measured closing border of a 960 × 540 preview to the drawing", () => {
+  const { container } = render(<ComponentDrawing {...drawing} filmBorder={[80, 20, 800, 500]} />);
+  expect(container.querySelector("video")).toHaveStyle({
+    left: "-10%", top: "-4%", width: "120%", height: "108%",
+  });
+});
+
 it("attaches the film URL and plays only on first visibility, including after a source change", () => {
   const { container, rerender } = render(<ComponentDrawing {...drawing} />);
   const first = container.querySelector("video")!;
@@ -183,4 +190,16 @@ it("holds a loader over the drawing until its film starts playing", () => {
   expect(container.querySelector('[data-slot="loader"]')).toBeInTheDocument();
   fireEvent.playing(video);
   expect(container.querySelector('[data-slot="loader"]')).toBeNull();
+});
+
+it("hands over to the sharp vector sheet when the film ends", () => {
+  const { container } = render(<ComponentDrawing {...drawing} />);
+  const video = container.querySelector("video")!;
+  intersections.get(video.closest("button")!)!(true);
+  fireEvent.playing(video);
+  expect(screen.queryByRole("img", { name: "Button dimensional drawing" })).toBeNull();
+
+  fireEvent.ended(video);
+  expect(screen.getByRole("img", { name: "Button dimensional drawing" })).toBeInTheDocument();
+  expect(video).toHaveClass("opacity-0", "transition-[opacity]");
 });

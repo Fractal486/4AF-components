@@ -1,16 +1,17 @@
 // Record the visible sheet's [x, y, width, height] on the exact frame held after playback.
-// Run `node scripts/measure-films.mjs` after rendering a film (requires ffmpeg).
+// Run by pnpm films:build, or separately with node scripts/measure-films.mjs.
 import { execFileSync } from "node:child_process";
 import { readdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { FILM_WIDTH as W, FILM_HEIGHT as H } from "../lib/film-size.ts";
 
 const dir = "public/drawings";
-const W = 1920, H = 1080, INK = 225;
+const INK = 225;
 const boxes = {};
 function closingBorder(file) {
   const frame = execFileSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-sseof", "-0.1", "-i", path.join(dir, file), "-vf", "reverse",
-    "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "gray", "-s", `${W}x${H}`, "pipe:"], { maxBuffer: W * H * 2 });
-  if (frame.length !== W * H) throw new Error(`Missing final frame for ${file}`);
+    "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "gray", "pipe:"], { maxBuffer: W * H * 4 });
+  if (frame.length !== W * H) throw new Error(`Expected a ${W}x${H} final frame for ${file}`);
   // A row or column counts once it holds a few dark pixels, so compression noise is ignored.
   const cols = new Uint32Array(W), rows = new Uint32Array(H);
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (frame[y * W + x] < INK) { cols[x]++; rows[y]++; }

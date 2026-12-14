@@ -54,6 +54,7 @@ pnpm lint                # Check code conventions and portability
 pnpm test                # Run component and registry tests
 pnpm registry:validate   # Validate registry.json and its files
 pnpm registry:build      # Generate install files in public/r (served at /r/*.json)
+pnpm films:build button  # Encode one drawing preview and update closing borders
 pnpm build               # Export the complete site to out/ (stop pnpm dev first)
 pnpm start               # Preview out/ with Cloudflare Workers at localhost:8787
 pnpm test:export         # Verify exported docs, registry, search, and skill ZIP
@@ -68,6 +69,19 @@ pnpm skills:check        # Verify the skills link target
 
 See the [benchmark workflow](benchmarks/README.md) for browser setup, repeatable measurements,
 and comparison reports.
+
+## Drawing films
+
+The site plays 960 × 540 previews from `public/drawings/`. Full-size 1920 × 1080 masters
+live in `masters/drawings/` under Git LFS. A normal site build uses only the checked-in
+previews and measurements. `.lfsconfig` excludes the masters from every clone and pull, so
+builds and ordinary checkouts never download them.
+
+To edit films, install Git LFS and FFmpeg with libx264, then run `git lfs install --local`
+and `git lfs pull --include="masters/drawings/*" --exclude=""` (or name one master). Follow the [rendering instructions](.agents/skills/dimensional-drawing-motion/adapters/headless/README.md#rendering-a-repository-drawing)
+to update a master. Run `pnpm films:build button` for one preview or `pnpm films:build`
+for all of them. The command also measures the closing sheet in every preview. Commit
+the master, preview and `content/drawings/films.json` together.
 
 ## Local agent skills
 
@@ -84,7 +98,8 @@ index; the skill ZIP, Markdown documents, and registry files are produced during
 Workers serves the exported files directly; no Worker script is needed. `public/_headers` preserves the search and download
 content types, and `public/_redirects` sends `/docs` to the homepage.
 
-Hashed `/_next/static/*` assets are cached for one year with `immutable`. HTML, registry JSON,
+Hashed `/_next/static/*` assets and `/drawings/*.mp4` previews are cached for one year
+with `immutable`. Film URLs include a content hash in `?v=`. HTML, registry JSON,
 Markdown, and `/llms.txt` retain revalidation. All static responses disable MIME sniffing,
 use a strict-origin referrer policy, and prevent framing through `frame-ancestors 'none'`.
 

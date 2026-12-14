@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import { InlineLink } from "@/components/inline-link";
 import type { ComponentDrawing as Drawing, FilmBorder } from "@/lib/drawings";
+import { FILM_HEIGHT, FILM_WIDTH } from "@/lib/film-size";
 import { cn } from "@/registry/lib/cn";
 import { LoadingIndicator } from "@/registry/lib/loader";
 import { prefersReducedMotion, subscribeReducedMotion } from "@/registry/lib/reduced-motion";
@@ -15,7 +16,7 @@ interface ComponentDrawingProps extends Drawing {
   title: string;
 }
 
-const DEFAULT_FILM_BORDER: FilmBorder = [138, 34, 1644, 1012];
+const DEFAULT_FILM_BORDER: FilmBorder = [69, 17, 822, 506];
 const SHEET_BORDER = 1660 / 1700;
 // Leave room for the camera to settle before the border reaches its final position.
 const PREVIEW_BORDER = 0.95;
@@ -197,10 +198,14 @@ function SheetLink({ href }: { href: string }) {
   );
 }
 
-/** Plays once, the first time it is visible: the docs sit behind a tab, or below the demo. */
+/**
+ * Plays once, the first time it is visible: the docs sit behind a tab, or below the demo.
+ * Once it ends, the vector sheet takes over: the 960 × 540 film is soft at rest, and its
+ * closing frame lines up with the sheet, so the film just fades off it.
+ */
 function Film({ src, border: [x, y, width, height], svg }: { src: string; border: FilmBorder; svg: string }) {
   const ref = useRef<HTMLVideoElement>(null);
-  const [playback, setPlayback] = useState<"waiting" | "playing" | "failed">("waiting");
+  const [playback, setPlayback] = useState<"waiting" | "playing" | "ended" | "failed">("waiting");
 
   useEffect(() => {
     const video = ref.current;
@@ -218,7 +223,7 @@ function Film({ src, border: [x, y, width, height], svg }: { src: string; border
   // Scale and position the complete video so its measured closing border fills the parent.
   return (
     <>
-      {playback === "failed" && <SheetPreview svg={svg} />}
+      {(playback === "failed" || playback === "ended") && <SheetPreview svg={svg} />}
       {/* The film loads only once it is in view; until its first frame plays, a loader holds
           the empty sheet. */}
       {playback === "waiting" && (
@@ -234,13 +239,14 @@ function Film({ src, border: [x, y, width, height], svg }: { src: string; border
         playsInline
         preload="none"
         onPlaying={() => setPlayback("playing")}
+        onEnded={() => setPlayback("ended")}
         onError={() => setPlayback("failed")}
-        className={cn("absolute block max-w-none object-fill mix-blend-multiply dark:mix-blend-screen dark:invert", playback !== "playing" && "opacity-0")}
+        className={cn("absolute block max-w-none object-fill mix-blend-multiply dark:mix-blend-screen dark:invert", playback !== "playing" && "opacity-0", playback === "ended" && "transition-[opacity] duration-(--duration-slow) ease-out")}
         style={{
           left: `${(-x / width) * 100}%`,
           top: `${(-y / height) * 100}%`,
-          width: `${(1920 / width) * 100}%`,
-          height: `${(1080 / height) * 100}%`,
+          width: `${(FILM_WIDTH / width) * 100}%`,
+          height: `${(FILM_HEIGHT / height) * 100}%`,
         }}
       />
     </>

@@ -1,0 +1,4 @@
+# Builds and ordinary clones need only the public previews. Fetch masters explicitly:
+#   git lfs pull --include="masters/drawings/*" --exclude=""
+[lfs]
+	fetchexclude = masters/**
