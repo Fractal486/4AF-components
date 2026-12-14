@@ -98,7 +98,7 @@ const INITIAL_SETTINGS_HEIGHT: Partial<Record<PlaygroundDemo["name"], string>> =
   collapsible: settingsHeight(3, 0, 1),
   "command-palette": settingsHeight(2, 0, 2),
   "context-menu": settingsHeight(2, 0, 2),
-  "copy-button": settingsHeight(5, 0, 3),
+  "copy-button": settingsHeight(6, 0, 3),
   "date-picker": settingsHeight(5, 0, 2),
   "delete-button": settingsHeight(6, 0, 0),
   dialog: settingsHeight(1, 0, 5),

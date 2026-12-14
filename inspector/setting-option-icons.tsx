@@ -58,6 +58,13 @@ export const SETTING_OPTION_ICONS: Readonly<Record<string, Readonly<Record<strin
   "Pending content": { label: TEXT, icon: BADGE_STATUS_ICONS.loading },
   Width: WIDTH_ICONS,
   "Label sizing": WIDTH_ICONS,
+  // Copy Button's success glyph: the copy icon's squares merging into a circled check, or the
+  // icon handed to Morph and replaced outright by the drawn check. The arrow is thinner, so it
+  // reads as a direction rather than a third shape.
+  "Icon effect": {
+    merge: <Icon><rect x="6" y="1.5" width="8.5" height="8.5" rx="2" {...FAINT} /><circle cx="6.5" cy="9.5" r="5" {...FILLED} /><path d="m4.5 9.5 1.5 1.5 2.5-3" /></Icon>,
+    morph: <Icon><rect x="1.5" y="1.5" width="6.5" height="6.5" rx="1.75" {...FAINT} /><path d="M10.5 1.5h1.5a1 1 0 0 1 1 1v2M11.5 3.5l1.5 1.5L14.5 3.5" {...FAINT} strokeWidth={0.875} /><path d="m5.5 11.25 2.25 2.25 5-5.5" /></Icon>,
+  },
   // Morph's label effects: the whole word replaced, its letters moving one by one, or its
   // changed letters sharpening out of a blur.
   "Label effect": {
