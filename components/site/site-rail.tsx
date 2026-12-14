@@ -22,6 +22,7 @@ import {
 } from "@/registry/ui/collapsible/collapsible";
 import { Sheet, SheetClose, SheetTitle, SheetTrigger } from "@/registry/ui/sheet/sheet";
 import { MenuNav } from "./menu-nav";
+import { rulerStyle, staggerNavigation } from "./navigation-reveal";
 import { SectionIcon, sectionHue } from "./nav-icons";
 import { cosineFalloff } from "./falloff";
 import { BlueprintCard, createBlueprintHandle, type BlueprintHandle } from "./blueprint-card";
@@ -118,11 +119,6 @@ const TRACK_PX = 28 / ITEM_TRACKS;
  * ruler's rhythm: a minor tick above, the label's own track (no rule), then three minors.
  */
 const HEADING_TRACKS = 5;
-
-// A heading and its scrolling ticks share their section's ruler values and entrance delay.
-function rulerStyle(row: HTMLElement) {
-  return row.hasAttribute("data-rail-heading") && row.parentElement ? row.parentElement.style : row.style;
-}
 
 interface LensRow {
   start: number;
@@ -590,10 +586,6 @@ const RAIL_DIM = cosineFalloff(
   "75vw",
 );
 
-/** The entrance stagger: the first gap between rows, and how much each later gap shrinks. */
-const ENTER_GAP = 18;
-const ENTER_QUICKEN = 0.97;
-
 /**
  * The rail floating over the landing page's hero, at `lg`. Closed, it is only the menu button
  * and the brand; open, the search and navigation come in over a blurred backdrop.
@@ -603,29 +595,6 @@ function OverlayRail({ nav }: { nav: NavGroup[] }) {
   const [open, setOpen] = useState(false);
   const { open: searchOpen } = useSearchContext();
   const [rail, setRail] = useState<HTMLElement | null>(null);
-
-  // Number the parts top-down for the entrance's stagger, as they sit on screen when it opens:
-  // every visible row steps in after the one above it. Rows scrolled out of the list, above
-  // or below, take no turn of their own, so the stagger starts at the top of the visible rows
-  // and never waits on rows nobody can see.
-  // The gaps shrink as the rows go down, so the entrance quickens: 18ms after the first row,
-  // each gap 3% shorter than the one before.
-  const numberParts = () => {
-    // Reduced motion collapses the durations; the delays go too, so everything arrives at once.
-    const still = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches === true;
-    let next = 0;
-    rail
-      ?.querySelectorAll<HTMLElement>("[data-rail-enter], [data-rail-row], [data-rail-end]")
-      .forEach((part) => {
-        const rect = part.getBoundingClientRect();
-        const list = part.closest("nav")?.getBoundingClientRect();
-        const shown = rect.bottom > (list?.top ?? 0) && rect.top < Math.min(list?.bottom ?? Infinity, window.innerHeight);
-        const turn = next;
-        if (shown) next++;
-        const delay = still ? 0 : (ENTER_GAP * (1 - ENTER_QUICKEN ** turn)) / (1 - ENTER_QUICKEN);
-        rulerStyle(part).setProperty("--enter-delay", `${delay.toFixed(1)}ms`);
-      });
-  };
 
   return (
     <aside
@@ -656,7 +625,7 @@ function OverlayRail({ nav }: { nav: NavGroup[] }) {
             details.cancel();
             return;
           }
-          if (next) numberParts();
+          if (next) staggerNavigation(rail);
           setOpen(next);
         }}
       >

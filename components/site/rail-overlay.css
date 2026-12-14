@@ -26,8 +26,8 @@
 
    Opening brings the parts in top-down: each fades in, sharpens from a blur, and slides a
    short way in from the left, a little after the one above it, the gaps shrinking as it goes
-   (`--enter-delay`, set in script as it opens).
-   Rows below the fold share the last visible row's turn (numbered in script as it opens), so
+   (`--reveal-delay`, set in script as it opens).
+   Rows below the fold share the next turn after the visible rows, so
    every visible row steps in on its own and none waits on rows offscreen.
 
    Closing doesn't reverse that: everything fades and blurs where it stands, all at once,
@@ -63,9 +63,9 @@
   --rail-reveal-blur: 0px;
   translate: 0 0;
   transition:
-    --rail-reveal-opacity var(--duration-slower) var(--ease-out) var(--enter-delay, 0ms),
-    --rail-reveal-blur var(--duration-slower) var(--ease-out) var(--enter-delay, 0ms),
-    translate var(--duration-slower) var(--ease-out) var(--enter-delay, 0ms),
+    --rail-reveal-opacity var(--duration-slower) var(--ease-out) var(--reveal-delay, 0ms),
+    --rail-reveal-blur var(--duration-slower) var(--ease-out) var(--reveal-delay, 0ms),
+    translate var(--duration-slower) var(--ease-out) var(--reveal-delay, 0ms),
     color var(--duration-slow) var(--ease-out);
 }
 
