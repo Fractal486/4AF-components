@@ -55,9 +55,8 @@ apply only when every item is text: a string, a number, an array of those, or em
 flattened into text. The box carries `data-effect` with the effect that actually applied.
 Sizing works the same under every effect: `widest` still reserves the largest item, `current`
 still animates the box width and sets `data-resizing`, and `fixed` still mounts only the
-showing text. Under `"characters"` the letters take `--duration-slower` (450ms) on the
-`--ease-out` curve, mirrored from the JavaScript motion presets; `"blur"` moves on its own
-spring. Under reduced motion, or without the Web Animations API, the text changes instantly.
+showing text. Under `"characters"` and `"blur"` the letters take `--duration-slower` (450ms)
+on the `--ease-out` curve, mirrored from the JavaScript motion presets. Under reduced motion, or without the Web Animations API, the text changes instantly.
 
 The install includes the text engine. Bundlers that support code splitting load it only
 when a text-only Morph uses `"characters"` or `"blur"` and animation is available. The

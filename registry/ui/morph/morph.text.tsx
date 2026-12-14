@@ -11,7 +11,7 @@ const CHARACTER_EASE = `cubic-bezier(${ease.out.join(", ")})`;
 
 /**
  * The text engine's plugin sets, built once. `"characters"` adds a slight grow to the default
- * set; `"blur"` brings its own spring, so it ignores the duration and ease.
+ * set; `"blur"` brings letters up into focus. Both use Morph's duration and ease.
  */
 const TEXT_PLUGINS = {
   characters: [classic(), scale()],

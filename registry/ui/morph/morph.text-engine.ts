@@ -2,7 +2,7 @@
 import { prefersReducedMotion } from "@/registry/lib/reduced-motion";
 import { ATTR_DEBUG, ATTR_EXITING, ATTR_ID, ATTR_ITEM, ATTR_KIND, ATTR_LINGER, ATTR_MOVING, ATTR_ROOT, ATTR_SLOT, ATTR_SR, ATTR_TEXT, ATTR_WILL_CHANGE, BASE_DEFAULTS, type BaseMorphOptions, DEBUG_CHECK, DEBUG_GUARD, EMPTY_ID, type Segment, VAR_INK_BOTTOM, VAR_INK_TOP } from "./morph.text-shared";
 import { type AnyPlugin, CLASSIC, type Hooks, type Motion, type MotionContext, type RunContext, createIdAllocator, diffSegments, kindOwners, pluginIds, segmentText } from "./morph.text-diff";
-import { type AnimationState, DIGIT_INK, type Frame, type Measures, NO_CLIP, type Placed, type Shaping, type Where, animateEnterOrPersist, animateFrom, animationsOf, cancelAnimations, clearContainerTransition, computeDelta, findNearestAnchor, fontOf, holdAnimations, holdContainerSize, intactRuns, isContainerSettling, joinRuns, layoutSize, ligate, measure, measureBoxes, moverOf, placeDetached, placer, readAnimationState, readDetached, readShaping, reconcileChildren, releaseAnimations, releaseContainerSize, replacedRuns, resizeContainer, resolveEase, resolveExitingAnchors, slotClip, snapshotAnimations, splitWordSpans, stableRuns, trackAnimation, transitionContainerSize } from "./morph.text-animate";
+import { type AnimationState, DIGIT_INK, type EasingFn, type Frame, type Measures, NO_CLIP, type Placed, type Shaping, type Where, animateEnterOrPersist, animateFrom, animationsOf, cancelAnimations, clearContainerTransition, computeDelta, findNearestAnchor, fontOf, holdAnimations, holdContainerSize, intactRuns, isContainerSettling, joinRuns, layoutSize, ligate, measure, measureBoxes, moverOf, placeDetached, placer, readAnimationState, readDetached, readShaping, reconcileChildren, releaseAnimations, releaseContainerSize, replacedRuns, resizeContainer, resolveEase, resolveExitingAnchors, slotClip, snapshotAnimations, splitWordSpans, stableRuns, trackAnimation, transitionContainerSize } from "./morph.text-animate";
 
 export interface TextMorphOptions extends BaseMorphOptions {
   debug?: boolean;
@@ -648,7 +648,9 @@ export class TextMorph {
   private element: HTMLElement;
   // As given, so a later `configure` can change one option and keep the rest.
   private given: Options = {};
-  private options: Omit<Options, "ease"> & { ease?: string } = {};
+  private options: Options = {};
+  /** `ease` as a function, for the container's carried momentum. */
+  private curve: EasingFn | null = null;
 
   private data: HTMLElement | string;
 
@@ -718,18 +720,11 @@ export class TextMorph {
       Object.entries(this.given).filter(([, value]) => value !== undefined),
     ) as Options;
 
-    const { ease: rawEase, ...rest } = {
-      ...DEFAULT_TEXT_MORPH_OPTIONS,
-      ...given,
-      // The author's ease, else the first plugin's that has one.
-      ease:
-        given.ease ??
-        this.plugins.find((plugin) => plugin.ease)?.ease ??
-        DEFAULT_TEXT_MORPH_OPTIONS.ease,
-    };
-    const { ease, duration } = resolveEase(rawEase, rest.duration!);
+    const { ease: rawEase, ...rest } = { ...DEFAULT_TEXT_MORPH_OPTIONS, ...given };
+    const { ease, curve } = resolveEase(rawEase!);
 
-    this.options = { ...rest, ease, duration };
+    this.options = { ...rest, ease };
+    this.curve = curve;
 
     if (this.hasSetup) {
       this.element.toggleAttribute(ATTR_DEBUG, Boolean(this.options.debug));
@@ -1311,6 +1306,7 @@ export class TextMorph {
           size,
           this.options.duration!,
           this.options.ease!,
+          this.curve,
         );
       }
     }
@@ -1493,6 +1489,7 @@ export class TextMorph {
       size.height,
       this.options.duration!,
       this.options.ease!,
+      this.curve,
     );
   }
 

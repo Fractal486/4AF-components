@@ -1,126 +1,21 @@
-/** Easing, springs, FLIP measurement, DOM reconciliation, ligature detection, and the enter/exit/persist animations. */
+/** Easing, FLIP measurement, DOM reconciliation, ligature detection, and the enter/exit/persist animations. */
 import { ATTR_EXITING, ATTR_ID, ATTR_ITEM, ATTR_KIND, ATTR_SLOT, ATTR_SR, ATTR_TEXT, BASE_DEFAULTS, type Segment } from "./morph.text-shared";
 import type { MotionContext, RunContext } from "./morph.text-diff";
-
-/**
- * Evaluating a CSS easing in JS, so an interrupted animation can be asked how
- * fast it was travelling at the moment it was replaced. Only the forms the
- * library can hand out are understood; anything else returns null, and the
- * caller falls back to starting the next animation from rest.
- */
+import { cubicBezier } from "motion";
 
 export type EasingFn = (t: number) => number;
 
-const KEYWORDS: Record<string, [number, number, number, number]> = {
-  linear: [0, 0, 1, 1],
-  ease: [0.25, 0.1, 0.25, 1],
-  "ease-in": [0.42, 0, 1, 1],
-  "ease-out": [0, 0, 0.58, 1],
-  "ease-in-out": [0.42, 0, 0.58, 1],
-};
-
-const axis = (p1: number, p2: number, t: number) => {
-  const u = 1 - t;
-  return 3 * u * u * t * p1 + 3 * u * t * t * p2 + t * t * t;
-};
-
-function cubicBezier(x1: number, y1: number, x2: number, y2: number): EasingFn {
-  return (t) => {
-    if (t <= 0) return 0;
-    if (t >= 1) return 1;
-    let lo = 0;
-    let hi = 1;
-    for (let i = 0; i < 24; i += 1) {
-      const mid = (lo + hi) / 2;
-      if (axis(x1, x2, mid) < t) lo = mid;
-      else hi = mid;
-    }
-    return axis(y1, y2, (lo + hi) / 2);
-  };
-}
-
-/** Positions left out are spread evenly between the nearest given ones. */
-function fillStops(stops: (number | null)[]): number[] {
-  const filled = [...stops];
-  if (filled[0] === null || filled[0] === undefined) filled[0] = 0;
-  if (filled[filled.length - 1] === null) filled[filled.length - 1] = 1;
-
-  for (let i = 1; i < filled.length; i += 1) {
-    if (filled[i] !== null) continue;
-    let next = i;
-    while (filled[next] === null) next += 1;
-    const start = filled[i - 1]!;
-    const step = (filled[next]! - start) / (next - i + 1);
-    for (let j = i; j < next; j += 1) filled[j] = start + step * (j - i + 1);
-  }
-
-  // Monotonic, so a segment can never span backwards.
-  return filled.map((stop, i, all) =>
-    i === 0 ? stop! : Math.max(stop!, all[i - 1]!),
-  ) as number[];
-}
-
-function linearEasing(body: string): EasingFn | null {
-  const values: number[] = [];
-  const stops: (number | null)[] = [];
-
-  for (const part of body.split(",")) {
-    const tokens = part.trim().split(/\s+/).filter(Boolean);
-    const value = Number(tokens[0]);
-    if (!Number.isFinite(value)) return null;
-
-    const percents = tokens.slice(1);
-    if (percents.length > 2) return null;
-    if (percents.length === 0) {
-      values.push(value);
-      stops.push(null);
-      continue;
-    }
-    // Two stops hold the value across the span between them.
-    for (const percent of percents) {
-      if (!percent.endsWith("%")) return null;
-      const stop = Number(percent.slice(0, -1));
-      if (!Number.isFinite(stop)) return null;
-      values.push(value);
-      stops.push(stop / 100);
-    }
-  }
-
-  if (values.length < 2) return null;
-  const positions = fillStops(stops);
-
-  return (t) => {
-    if (t <= positions[0]!) return values[0]!;
-    const last = positions.length - 1;
-    if (t >= positions[last]!) return values[last]!;
-
-    let i = 0;
-    while (i < last && positions[i + 1]! < t) i += 1;
-    const span = positions[i + 1]! - positions[i]!;
-    if (span === 0) return values[i + 1]!;
-    return (
-      values[i]! + ((values[i + 1]! - values[i]!) * (t - positions[i]!)) / span
-    );
-  };
-}
-
-export function parseEasing(ease: string): EasingFn | null {
-  const value = ease.trim().toLowerCase();
-
-  const keyword = KEYWORDS[value];
-  if (keyword) return cubicBezier(...keyword);
-
-  const bezier = /^cubic-bezier\(([^)]*)\)$/.exec(value);
-  if (bezier) {
-    const n = bezier[1]!.split(",").map((part) => Number(part.trim()));
-    if (n.length !== 4 || n.some((v) => !Number.isFinite(v))) return null;
-    return cubicBezier(n[0]!, n[1]!, n[2]!, n[3]!);
-  }
-
-  const linear = /^linear\(([^)]*)\)$/.exec(value);
-  if (linear) return linearEasing(linear[1]!);
-
-  return null;
+/**
+ * An interrupted container animation asks its curve how fast it was travelling when it
+ * was replaced, so the curve travels with the CSS easing as a function. Only
+ * `cubic-bezier()` strings are understood; anything else has no curve, and the next
+ * animation starts from rest.
+ */
+function curveOf(ease: string): EasingFn | null {
+  const bezier = /^cubic-bezier\(([^)]*)\)$/.exec(ease.trim().toLowerCase());
+  const n = bezier?.[1]!.split(",").map((part) => Number(part.trim()));
+  if (!n || n.length !== 4 || n.some((v) => !Number.isFinite(v))) return null;
+  return cubicBezier(n[0]!, n[1]!, n[2]!, n[3]!);
 }
 
 const H = 1e-4;
@@ -131,62 +26,7 @@ export function slopeAt(easing: EasingFn, t: number): number {
   return (easing(a + H) - easing(a)) / H;
 }
 
-export interface SpringParams {
-  stiffness?: number;
-  damping?: number;
-  mass?: number;
-  precision?: number;
-}
-
-export interface SpringResult {
-  easing: string;
-  duration: number;
-}
-
-function springPosition(t: number, omega0: number, zeta: number): number {
-  if (zeta < 1) {
-    const omegaD = omega0 * Math.sqrt(1 - zeta * zeta);
-    return (
-      1 -
-      Math.exp(-zeta * omega0 * t) *
-        (Math.cos(omegaD * t) +
-          ((zeta * omega0) / omegaD) * Math.sin(omegaD * t))
-    );
-  }
-
-  // Overdamped (includes near-critically-damped)
-  const s = Math.sqrt(zeta * zeta - 1);
-  const r1 = -omega0 * (zeta + s);
-  const r2 = -omega0 * (zeta - s);
-  const B = -r1 / (r2 - r1);
-  const A = 1 - B;
-  return 1 - A * Math.exp(r1 * t) - B * Math.exp(r2 * t);
-}
-
-function computeDuration(
-  omega0: number,
-  zeta: number,
-  precision: number,
-): number {
-  const step = 0.001;
-  const maxDuration = 10;
-  let settledSince = 0;
-
-  for (let t = 0; t < maxDuration; t += step) {
-    if (Math.abs(springPosition(t, omega0, zeta) - 1) > precision) {
-      settledSince = 0;
-    } else {
-      settledSince += step;
-      if (settledSince > 0.1) {
-        return Math.ceil((t - settledSince + step) * 1000);
-      }
-    }
-  }
-
-  return Math.ceil(maxDuration * 1000);
-}
-
-// `animate()` throws on an easing the engine can't parse — `linear()` needs Chrome 113 / Safari 17.2.
+// `animate()` throws on an easing the engine can't parse.
 function isSupportedEasing(ease: string): boolean {
   if (typeof CSS === "undefined" || typeof CSS.supports !== "function") {
     return true;
@@ -194,59 +34,9 @@ function isSupportedEasing(ease: string): boolean {
   return CSS.supports("transition-timing-function", ease);
 }
 
-export function resolveEase(
-  ease: string | SpringParams,
-  fallbackDuration: number,
-): { ease: string; duration: number } {
-  const { easing, duration } =
-    typeof ease === "object"
-      ? spring(ease)
-      : { easing: ease, duration: fallbackDuration };
-  return {
-    ease: isSupportedEasing(easing) ? easing : BASE_DEFAULTS.ease,
-    duration,
-  };
-}
-
-const cache = new Map<string, SpringResult>();
-
-export function spring(params?: SpringParams): SpringResult {
-  const {
-    stiffness = 100,
-    damping = 10,
-    mass = 1,
-    precision = 0.001,
-  } = params ?? {};
-
-  const key = `${stiffness}:${damping}:${mass}:${precision}`;
-  const cached = cache.get(key);
-  if (cached) return cached;
-
-  const omega0 = Math.sqrt(stiffness / mass);
-  const zeta = damping / (2 * Math.sqrt(stiffness * mass));
-
-  const duration = computeDuration(omega0, zeta, precision);
-  const numPoints = Math.min(100, Math.max(32, Math.round(duration / 15)));
-
-  const points: string[] = [];
-  for (let i = 0; i < numPoints; i++) {
-    const t = (i / (numPoints - 1)) * (duration / 1000);
-    const value = i === numPoints - 1 ? 1 : springPosition(t, omega0, zeta);
-    points.push(Math.round(value * 10000) / 10000 + "");
-  }
-
-  // Trim trailing "1" values (keep at least 2)
-  while (points.length > 2 && points[points.length - 2] === "1") {
-    points.splice(points.length - 2, 1);
-  }
-
-  const result: SpringResult = {
-    easing: `linear(${points.join(", ")})`,
-    duration,
-  };
-
-  cache.set(key, result);
-  return result;
+export function resolveEase(ease: string): { ease: string; curve: EasingFn | null } {
+  const supported = isSupportedEasing(ease) ? ease : BASE_DEFAULTS.ease;
+  return { ease: supported, curve: curveOf(supported) };
 }
 
 // A share of the morph, never a fixed length — a cap here leaves a character opaque
@@ -647,10 +437,11 @@ export function transitionContainerSize(
   oldHeight: number,
   duration: number,
   ease: string,
+  curve: EasingFn | null,
 ) {
   const resize = releaseContainerSize(element, oldWidth, oldHeight);
   if (resize)
-    resizeContainer(element, resize, layoutSize(element), duration, ease);
+    resizeContainer(element, resize, layoutSize(element), duration, ease, curve);
 }
 
 type ContainerResize = {
@@ -689,8 +480,8 @@ export function resizeContainer(
   { width: newWidth, height: newHeight }: { width: number; height: number },
   duration: number,
   ease: string,
+  base: EasingFn | null,
 ) {
-  const base = parseEasing(ease);
 
   // One per axis: each carries its own momentum, so they need their own curves.
   const width = animateAxis(

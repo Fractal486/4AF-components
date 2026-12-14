@@ -1,6 +1,6 @@
 /** Segmenting and diffing text, and the plugins that say how it moves: the classic set, scale, and blur. */
 import { BASE_DEFAULTS, type Segment, lcsIndices } from "./morph.text-shared";
-import { ARRIVE, type AnimationState, GROUP_MIN, type SpringParams, animateEnterOrPersist, animateExit, animateGroupEnter, animateGroupExit, animateNumberEnter, animateNumberExit, animateNumberPersist } from "./morph.text-animate";
+import { ARRIVE, type AnimationState, GROUP_MIN, animateEnterOrPersist, animateExit, animateGroupEnter, animateGroupExit, animateNumberEnter, animateNumberExit, animateNumberPersist } from "./morph.text-animate";
 
 // A collision makes two segments fight over one element and one silently loses its
 // text, so uniqueness has to hold across the whole value, not per line.
@@ -137,12 +137,7 @@ export function segmentText(
 }
 
 export function graphemes(text: string, locale: Intl.LocalesArgument) {
-  return typeof Intl.Segmenter === "function"
-    ? Array.from(
-        getSegmenter(locale, "grapheme").segment(text),
-        (s) => s.segment,
-      )
-    : Array.from(text);
+  return Array.from(getSegmenter(locale, "grapheme").segment(text), (s) => s.segment);
 }
 
 const segmenters = new Map<string, Intl.Segmenter>();
@@ -161,10 +156,7 @@ function getSegmenter(
 }
 
 // The first Segmenter on a page loads ICU break data (~23 ms at 4× CPU); pay that while idle, not inside an interaction.
-if (
-  typeof requestIdleCallback === "function" &&
-  typeof Intl.Segmenter === "function"
-) {
+if (typeof requestIdleCallback === "function") {
   requestIdleCallback(() => {
     getSegmenter(BASE_DEFAULTS.locale, "word").segment("a");
     getSegmenter(BASE_DEFAULTS.locale, "grapheme").segment("a");
@@ -178,17 +170,13 @@ function segmentLine(
   offset: number,
   alloc: IdAllocator,
 ): Segment[] {
-  if (typeof Intl.Segmenter !== "undefined") {
-    return segmentsFromIntl(
-      getSegmenter(locale, byWord ? "word" : "grapheme")
-        .segment(line)
-        [Symbol.iterator](),
-      offset,
-      alloc,
-    );
-  }
-
-  return segmentsFallback(line, byWord, offset, alloc);
+  return segmentsFromIntl(
+    getSegmenter(locale, byWord ? "word" : "grapheme")
+      .segment(line)
+      [Symbol.iterator](),
+    offset,
+    alloc,
+  );
 }
 
 function segmentsFromIntl(
@@ -219,28 +207,6 @@ function allocSegmentId(
   alloc: IdAllocator,
 ): string {
   return alloc.has(part) ? alloc.take(`${part}-${index}`) : alloc.take(part);
-}
-
-function segmentsFallback(
-  value: string,
-  byWord: boolean,
-  offset: number,
-  alloc: IdAllocator,
-): Segment[] {
-  const parts = byWord ? value.split(" ") : value.split("");
-  const segments: Segment[] = [];
-  let index = offset;
-
-  parts.forEach((part, i) => {
-    if (byWord && i > 0) {
-      segments.push({ id: alloc.take(`space-${index}`), string: "\u00A0" });
-      index += 1;
-    }
-    segments.push({ id: allocSegmentId(part, index, alloc), string: part });
-    index += part.length;
-  });
-
-  return segments;
 }
 
 /** Numeric segments slide instead of fading, and digits and symbols slide opposite ways. */
@@ -1157,8 +1123,6 @@ export type MorphPlugin<State = unknown> = {
   linger?: number;
   /** The farthest, in characters, a word moves and stays the same word; further, it leaves and arrives. */
   maxShift?: number;
-  /** The morph's ease when the author doesn't choose one. */
-  ease?: string | SpringParams;
   /** Draws plain text a box per letter rather than per word, so every letter moves on its own. */
   letters?: boolean;
   /** Whether a value could hold a word this plugin claims. Gates the diff's fast path, and `read` for a plugin that moves only its own kinds. */
@@ -1360,9 +1324,6 @@ export const classic = () => CLASSIC_PLUGIN;
 // Built once: every instance without `plugins` shares it, so wrappers see the same set each render.
 export const CLASSIC: readonly MorphPlugin[] = [CLASSIC_PLUGIN];
 
-// Critically damped: letters overshooting their place drew a visible snap as they came to rest.
-const SPRING = { stiffness: 265, damping: 32.6 };
-
 export type BlurOptions = {
   /** Blur on arrival and exit, as a CSS length. */
   amount?: string;
@@ -1390,7 +1351,6 @@ export function blur({
     ...classic(),
     name: "blur",
     key: `${amount}\u0000${rise}\u0000${stagger}`,
-    ease: SPRING,
     letters: true,
     // A word that would slide across the line blurs out and back in where it lands instead.
     maxShift: 3,

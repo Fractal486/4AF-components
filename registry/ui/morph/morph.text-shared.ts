@@ -1,5 +1,4 @@
 /** Shared attributes, option defaults, LCS, and the reduced-motion listener. */
-import type { SpringParams } from "./morph.text-animate";
 
 export const ATTR_ROOT = "data-morph-root";
 export const ATTR_ITEM = "data-morph-item";
@@ -28,9 +27,8 @@ export type Segment = {
 
 export interface BaseMorphOptions {
   element: HTMLElement;
-  /** Ignored when `ease` is a spring, which settles on its own physics. */
   duration?: number;
-  ease?: string | SpringParams;
+  ease?: string;
   locale?: Intl.LocalesArgument;
   disabled?: boolean;
   respectReducedMotion?: boolean;
