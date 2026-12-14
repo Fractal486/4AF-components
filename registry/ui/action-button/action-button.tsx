@@ -13,9 +13,13 @@ import { Morph, type MorphEffect } from "@/registry/ui/morph/morph";
 
 export type { ActionStatus, ActionRevertAfter };
 
-/** The shared drawn tick, sized by Button's icon rules; it lets the swap land, then strokes. */
+/**
+ * The shared drawn tick, sized by Button's icon rules; it lets the swap land, then strokes.
+ * The delay waits out most of Morph's grow-and-sharpen, so the stroke is seen drawing rather
+ * than being already whole by the time the blur clears.
+ */
 function AnimatedCheck() {
-  return <CheckMark checked appear delay={0.05} className="" data-slot="action-button-check" />;
+  return <CheckMark checked appear delay={0.13} className="" data-slot="action-button-check" />;
 }
 
 export interface ActionButtonProps
