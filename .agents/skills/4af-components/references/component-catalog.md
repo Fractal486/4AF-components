@@ -20,6 +20,7 @@ notes, and install/usage examples. The links below open the same owning document
 The catalog contains 59 installable UI items.
 
 Select, Slider, and Scrub Slider install the shared `change-details` helper automatically.
+Alert Dialog, Sidebar, Matrix Loader, and Number Animation install `use-media-query` automatically.
 Alert Dialog's footer uses internal Base UI composite primitives for two-axis navigation and
 Home/End. Check the import and keyboard behavior when upgrading Base UI.
 

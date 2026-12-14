@@ -160,7 +160,8 @@ pages:
 | `refs` | React 19 callback and object ref composition, including callback cleanup |
 | `slot` | Small local helper for `asChild` composition. `useSlotChild` lives in a separate server-compatible module, so components that render on the server can call it |
 | `motion` | Shared spring and easing presets |
-| `reduced-motion` | Server-safe `prefersReducedMotion` reads and `subscribeReducedMotion` change listeners; accepts an element's owning window |
+| `reduced-motion` | Server-safe `prefersReducedMotion` reads and `subscribeReducedMotion` listeners for an element's owning window, plus the shared `reducedMotionQuery` |
+| `use-media-query` | React subscriptions to breakpoints, display density, and motion preferences with an explicit server value |
 | `numbers` | Inclusive range clamping and computed CSS length parsing shared by sliders and measured panels |
 | `change-details` | Cancellation and propagation controls for Select clears and custom Slider and Scrub Slider edits |
 | `move-focus-outside` | Focus handoff when inline content closes; Badge can prefer related close controls while Alert uses document order |
@@ -183,10 +184,15 @@ and form-reset/unmount invalidation differ from `useAction`'s temporary outcome 
 See [Switch's saving rationale](/docs/switch#why-saving-uses-a-dedicated-helper) before sharing
 this machinery with other value controls.
 
+Use `useMediaQuery(query, serverValue)` for responsive rendering. The first client render
+matches the server. After hydration, the hook follows the query and resubscribes when it
+changes. An optional third argument reads a stable snapshot from the media query list.
+Matrix Loader uses it to read the current pixel ratio after starting at 1× on the server.
+
 Use `prefersReducedMotion()` at the start of imperative animations. Pass
-`element.ownerDocument.defaultView` when animating an element in another document. For live
-React updates, pair `subscribeReducedMotion` with `useSyncExternalStore` and a deterministic
-server snapshot. Existing Motion components continue to use Motion's `useReducedMotion`.
+`element.ownerDocument.defaultView` when animating an element in another document.
+For live updates, use `useMediaQuery(reducedMotionQuery, false)` in React and
+`subscribeReducedMotion` outside React. Motion components use Motion's `useReducedMotion`.
 
 `cn` uses Tailwind Merge 3 for Tailwind 4 utilities, including custom-property forms such as
 `duration-(--duration-fast)` and `w-(--sidebar-width)`. The theme's `shadow-border`,

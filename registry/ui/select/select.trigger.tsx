@@ -7,7 +7,7 @@ import { Select as BaseSelect } from "@base-ui/react/select";
 import { ChevronDown } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { Fragment, useContext, useEffect, type ComponentProps, type ReactNode } from "react";
-import { SelectContext } from "./select.context";
+import { SelectActionsContext, SelectStateContext } from "./select.context";
 import { SelectItemIcon, SIZE } from "./select.shared";
 import {
   selectSortTriggerVariants,
@@ -23,7 +23,7 @@ export function SelectValue({
   render,
   ...props
 }: ComponentProps<typeof BaseSelect.Value>) {
-  const { multiple, iconFor, size } = useContext(SelectContext);
+  const { multiple, iconFor, size } = useContext(SelectStateContext);
 
   if (!multiple) {
     return (
@@ -93,7 +93,8 @@ export function SelectTrigger({
   ref,
   ...props
 }: SelectTriggerProps) {
-  const { open, size, setTriggerSizing, setTriggerNode } = useContext(SelectContext);
+  const { open, size } = useContext(SelectStateContext);
+  const { setTriggerSizing, setTriggerNode } = useContext(SelectActionsContext);
   const triggerRef = useMergedRefs<HTMLButtonElement>(setTriggerNode, ref);
   const reduceMotion = useReducedMotion();
   const resolvedVariant = variant ?? (outline === false ? "plain" : "default");
@@ -181,8 +182,8 @@ export function SelectSortTrigger({
   ref,
   ...props
 }: SelectSortTriggerProps) {
-  const { open, values, labelFor, size, setTriggerSizing, setTriggerNode } =
-    useContext(SelectContext);
+  const { open, values, labelFor, size } = useContext(SelectStateContext);
+  const { setTriggerSizing, setTriggerNode } = useContext(SelectActionsContext);
   const triggerRef = useMergedRefs<HTMLButtonElement>(setTriggerNode, ref);
   const reduceMotion = useReducedMotion();
   const resolvedVariant = variant ?? (outline === false ? "plain" : "default");

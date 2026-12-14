@@ -1,6 +1,7 @@
 "use client"
 
-import { prefersReducedMotion, subscribeReducedMotion } from "@/registry/lib/reduced-motion";
+import { reducedMotionQuery } from "@/registry/lib/reduced-motion"
+import { useMediaQuery } from "@/registry/lib/use-media-query"
 import * as React from "react"
 import { useRender } from "@base-ui/react/use-render"
 import { cn } from "@/registry/lib/cn"
@@ -246,11 +247,7 @@ function NumberAnimation({
 }: NumberAnimationProps) {
   const { chars, glyphs } = formatChars(value, locales, format, prefix, suffix)
   const key = signature(chars)
-  const reducedMotion = React.useSyncExternalStore(
-    subscribeReducedMotion,
-    prefersReducedMotion,
-    () => false
-  )
+  const reducedMotion = useMediaQuery(reducedMotionQuery, false)
   const animate = !reducedMotion && canAnimate()
   const [state, setState] = React.useState(() => ({
     key,

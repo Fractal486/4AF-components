@@ -2,6 +2,7 @@
 
 import { Maximize, Minus, Plus } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { prefersReducedMotion } from "@/registry/lib/reduced-motion";
 import { Button } from "@/registry/ui/button/button";
 import { loadBlueprint } from "./blueprint-card";
 
@@ -193,7 +194,7 @@ export function BlueprintCanvas({ items }: { items: Item[] }) {
       };
       const origin = cardCenter(), initialScale = scale;
       const target = Math.min(maxScale, rect.width / (cellWidth + 2 * gap), rect.height / (cellHeight + 2 * gap));
-      const duration = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 450;
+      const duration = prefersReducedMotion() ? 0 : 450;
       const selected = { blueprint, sequence: ++sequence };
       setSelection({ ...selected, phase: "moving" });
       const started = performance.now();

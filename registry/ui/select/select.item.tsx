@@ -8,13 +8,12 @@ import {
   memo,
   useCallback,
   useContext,
-  useEffect,
   useLayoutEffect,
   useRef,
   type ComponentProps,
   type ReactNode,
 } from "react";
-import { SELECT_CLEAR_ACTION, SelectActiveItemContext, SelectContext, SelectSearchContext, SelectPanelDormantContext, SelectSubItemContext } from "./select.context";
+import { SELECT_CLEAR_ACTION, SelectActionsContext, SelectActiveItemContext, SelectStateContext, SelectSearchContext, SelectPanelDormantContext, SelectSubItemContext } from "./select.context";
 import { SIZE, SelectItemIcon } from "./select.shared";
 import { setForwardedRef } from "./select.utils";
 
@@ -131,19 +130,8 @@ const SelectItemRow = memo(forwardRef<HTMLElement, SelectItemProps & {
   },
   forwardedRef,
 ) {
-  const {
-    multiple,
-    size,
-    registerIcon,
-    unregisterIcon,
-    registerLabel,
-    unregisterLabel,
-    open,
-    panelSearch,
-    setActiveItem,
-    registerOptionText,
-    unregisterOptionText,
-  } = useContext(SelectContext);
+  const { open, multiple, size, panelSearch } = useContext(SelectStateContext);
+  const { setOption, setActiveItem } = useContext(SelectActionsContext);
   const nestedPanelContext = useContext(SelectSubItemContext);
   const nestedPanel = nestedPanelContext !== null;
   const nestedPanelOpen = nestedPanelContext?.open ?? false;
@@ -162,29 +150,20 @@ const SelectItemRow = memo(forwardRef<HTMLElement, SelectItemProps & {
     [forwardedRef, nestedPanelContext, value],
   );
 
-  // Before paint, not after. `SelectContent` derives `noResults` from this registry, so a row
-  // whose searchable text tracks the query — "Create …" over a filtered list — would
-  // otherwise spend one painted frame registered under the previous keystroke, and the
-  // panel would read that as "nothing matches" and swap the list for the empty message.
-  // Once per character typed. The option set is what the panel lays itself out from, so
-  // settling it belongs in the pass before the browser draws.
+  // A live "Create …" row must update its searchable text before paint. Remove only
+  // on unmount or a value change, so fresh but equivalent JSX can be deduplicated.
   useLayoutEffect(() => {
-    registerOptionText(value, optionText, parentValue, disabled, itemNode.current);
-    return () => unregisterOptionText(value);
-  }, [disabled, optionText, parentValue, registerOptionText, unregisterOptionText, value]);
+    setOption(value, "row", {
+      label: children, icon, text: optionText, parentValue, disabled, node: itemNode.current,
+    });
+  }, [children, disabled, icon, optionText, parentValue, setOption, value]);
+  useLayoutEffect(() => () => setOption(value, "row"), [setOption, value]);
+
   const panelActive = open && active;
   // Kept for the arrow keys once the pointer has left, but no longer painted; with a footer
   // button active, no row paints. Nested panels paint by CSS hover and have nothing to keep.
   const rest = useContext(SelectPanelDormantContext);
   const panelDormant = ((rest === "pointer" && panelActive) || rest === "footer") && !nestedPanel;
-
-  // Always register on effect setup, including StrictMode and Activity replays. The
-  // parent's Map setter skips equivalent nodes, so inline JSX can safely re-register.
-  // Keep removal separate: deleting before each write would defeat that deduplication.
-  useEffect(() => {
-    registerIcon(value, icon);
-  }, [icon, registerIcon, value]);
-  useEffect(() => () => { unregisterIcon(value); }, [unregisterIcon, value]);
 
   const bridgeMissingPointerDown = useCallback((target: HTMLElement) => {
     if (bridgingPointerDownRef.current || !target.isConnected) return;
@@ -253,13 +232,6 @@ const SelectItemRow = memo(forwardRef<HTMLElement, SelectItemProps & {
     onClickProp?.(event);
     pointerStartedRef.current = false;
   };
-
-  // As with icons, register on every setup and remove only when the value or lifecycle
-  // changes. A retained ref must not skip registration after an effect cleanup.
-  useEffect(() => {
-    registerLabel(value, children);
-  }, [children, registerLabel, value]);
-  useEffect(() => () => { unregisterLabel(value); }, [unregisterLabel, value]);
 
   if (multiple) {
     return (

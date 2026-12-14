@@ -1,6 +1,8 @@
 "use client";
 
 import { createContext, useContext, type MouseEvent, type ReactNode } from "react";
+import type { SelectSize } from "./select.shared";
+import type { SelectItemEquality, subTriggerMarker } from "./select.utils";
 
 /**
  * Why a panel's rows rest. `pointer`: the pointer has left a panel without a search field; its
@@ -9,18 +11,24 @@ import { createContext, useContext, type MouseEvent, type ReactNode } from "reac
  * including the row Base UI still highlights after focus moved down off it.
  */
 export const SelectPanelDormantContext = createContext<"pointer" | "footer" | false>(false);
-import type { SelectSize } from "./select.shared";
-import type { SelectItemEquality, subTriggerMarker } from "./select.utils";
 
-interface SelectContextValue {
+export interface SelectOption {
+  label?: ReactNode;
+  icon?: ReactNode;
+  text: string;
+  node?: HTMLElement | null;
+  parentValue?: unknown;
+  disabled?: boolean;
+}
+
+// A nested panel declares searchable options even while its portal is unmounted.
+export type SelectOptionSource = "row" | "declaration";
+
+interface SelectState {
   open: boolean;
   multiple: boolean;
   disabled: boolean;
   readOnly: boolean;
-  setOpen: (open: boolean, details?: unknown) => void;
-  setValue: (value: unknown, details?: unknown) => void;
-  registerNestedPanel: (node: HTMLElement | null) => void;
-  isNestedPanelTarget: (target: EventTarget | null) => boolean;
   size: SelectSize;
   /**
    * How the trigger is sized, registered by the trigger: `content` when its width follows
@@ -29,9 +37,6 @@ interface SelectContextValue {
    * own rows rather than following it.
    */
   triggerSizing: "field" | "content";
-  setTriggerSizing: (sizing: "field" | "content") => void;
-  /** Registers the trigger element; `SelectTrigger` and `SelectSortTrigger` call it. */
-  setTriggerNode: (node: HTMLElement | null) => void;
   /**
    * The trigger edge the panel lines up with unless `SelectContent` sets `align`: the one
    * that holds still as the trigger's text changes, measured each time the panel opens.
@@ -41,18 +46,21 @@ interface SelectContextValue {
   /** The current selection, always as an array (one entry for single-select). */
   values: unknown[];
   equals: SelectItemEquality;
-  registerIcon: (value: unknown, icon: ReactNode | undefined) => void;
-  unregisterIcon: (value: unknown) => void;
   iconFor: (value: unknown) => ReactNode | undefined;
-  registerLabel: (value: unknown, label: ReactNode) => void;
-  unregisterLabel: (value: unknown) => void;
   labelFor: (value: unknown) => ReactNode | undefined;
-  firstItem: unknown;
-  registerOptionText: (value: unknown, text: string, parentValue?: unknown, disabled?: boolean, node?: HTMLElement | null) => void;
-  unregisterOptionText: (value: unknown) => void;
-  setActiveItem: (value: unknown) => void;
   panelSearch: boolean;
+}
+
+interface SelectActions {
+  setOpen: (open: boolean, details?: unknown) => void;
+  setValue: (value: unknown, details?: unknown) => void;
+  registerNestedPanel: (node: HTMLElement | null) => void;
+  setTriggerSizing: (sizing: "field" | "content") => void;
+  setTriggerNode: (node: HTMLElement | null) => void;
+  setOption: (value: unknown, source: SelectOptionSource, option?: SelectOption) => void;
+  setActiveItem: (value: unknown) => void;
   setPanelSearch: (enabled: boolean) => void;
+  setSearchQuery: (query: string) => void;
   /** Reset the selection to none (single → null, multiple → empty). */
   clear: (event?: MouseEvent<HTMLButtonElement>) => void;
 }
@@ -67,7 +75,6 @@ interface SelectSearchContextValue {
   /** The row a panel opens on: the selection while the list is whole, else the first row. */
   getOpeningItem: (list: HTMLElement | null) => unknown;
   searchQuery: string;
-  setSearchQuery: (query: string) => void;
 }
 
 // Highlight and filtering change independently of trigger labels, selection, and registration.
@@ -78,38 +85,33 @@ export const SelectSearchContext = createContext<SelectSearchContextValue>({
   hasMatchingDescendant: () => false,
   getOpeningItem: () => undefined,
   searchQuery: "",
-  setSearchQuery: () => {},
 });
 
-export const SelectContext = createContext<SelectContextValue>({
+export const SelectStateContext = createContext<SelectState>({
   open: false,
   multiple: false,
   disabled: false,
   readOnly: false,
+  size: "sm",
+  triggerSizing: "field",
+  panelEdge: "start",
+  values: [],
+  equals: Object.is,
+  iconFor: () => undefined,
+  labelFor: () => undefined,
+  panelSearch: false,
+});
+
+export const SelectActionsContext = createContext<SelectActions>({
   setOpen: () => {},
   setValue: () => {},
   registerNestedPanel: () => {},
-  isNestedPanelTarget: () => false,
-  size: "sm",
-  triggerSizing: "field",
   setTriggerSizing: () => {},
   setTriggerNode: () => {},
-  panelEdge: "start",
-
-  values: [],
-  equals: Object.is,
-  registerIcon: () => {},
-  unregisterIcon: () => {},
-  iconFor: () => undefined,
-  registerLabel: () => {},
-  unregisterLabel: () => {},
-  labelFor: () => undefined,
-  firstItem: undefined,
-  registerOptionText: () => {},
-  unregisterOptionText: () => {},
+  setOption: () => {},
   setActiveItem: () => {},
-  panelSearch: false,
   setPanelSearch: () => {},
+  setSearchQuery: () => {},
   clear: () => {},
 });
 

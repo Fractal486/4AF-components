@@ -1,17 +1,16 @@
-import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { Link as LinkIcon } from "lucide-react";
 import { COMPONENT_CATALOG_URL, componentCatalogToc } from "@/components/component-catalog";
 import { AgentsCodePre } from "@/components/agents-code-pre";
 import { getMDXComponents } from "@/components/mdx";
 import { InlineLink } from "@/components/inline-link";
 import { ArticleColumn } from "@/components/site/article-column";
-import { Link as LinkIcon } from "lucide-react";
 import { ComponentDrawing } from "@/components/site/component-drawing";
 import { ComponentPlayground } from "@/components/site/component-playground";
 import { componentDrawing } from "@/lib/drawings";
 import { NavIcon, hasNavIcon } from "@/components/site/nav-icons";
 import { PageFrame } from "@/components/site/page-frame";
+import { PageNavigation } from "@/components/site/page-navigation";
 import { SearchPassage } from "@/components/site/search-passage";
 import { componentStats } from "@/lib/component-stats";
 import { siblings } from "@/lib/site-nav";
@@ -102,6 +101,7 @@ export default async function Page({ params }: DocsPageProps) {
               </CopyButton>
               <InlineLink
                 href={`${page.url}.md`}
+                prefetch={false}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="View Markdown in a new tab"
@@ -128,36 +128,7 @@ export default async function Page({ params }: DocsPageProps) {
           />
         </div>
 
-        {previous || next ? (
-          <nav aria-label="Pages" className="mt-16 grid grid-cols-2 gap-3 border-t pt-6">
-            {previous ? (
-              <Link
-                href={previous.href}
-                className="flex flex-col gap-1 rounded-lg p-3 outline-none transition-[background-color] duration-(--duration-fast) hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
-              >
-                <span className="flex items-center gap-1 text-2xs text-subtle-foreground">
-                  <ArrowLeft className="size-3" aria-hidden />
-                  Previous
-                </span>
-                <span className="text-sm font-medium">{previous.title}</span>
-              </Link>
-            ) : (
-              <span />
-            )}
-            {next ? (
-              <Link
-                href={next.href}
-                className="flex flex-col items-end gap-1 rounded-lg p-3 text-right outline-none transition-[background-color] duration-(--duration-fast) hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
-              >
-                <span className="flex items-center gap-1 text-2xs text-subtle-foreground">
-                  Next
-                  <ArrowRight className="size-3" aria-hidden />
-                </span>
-                <span className="text-sm font-medium">{next.title}</span>
-              </Link>
-            ) : null}
-          </nav>
-        ) : null}
+        <PageNavigation previous={previous} next={next} className="mt-16" />
       </article>
     </PageFrame>
     </ArticleColumn>

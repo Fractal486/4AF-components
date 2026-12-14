@@ -2,6 +2,7 @@
 
 import { cn } from "@/registry/lib/cn";
 import { useMergedRefs } from "@/registry/lib/refs";
+import { useMediaQuery } from "@/registry/lib/use-media-query";
 import { TooltipProvider } from "@/registry/ui/tooltip/tooltip";
 import {
   useCallback,
@@ -61,27 +62,6 @@ function shortcutOwner(event: KeyboardEvent) {
     .sort(([, a], [, b]) => a.element.compareDocumentPosition(b.element) & Node.DOCUMENT_POSITION_PRECEDING ? 1 : -1)[0]?.[0];
 }
 
-const MOBILE_BREAKPOINT = 768;
-
-/**
- * Starts `false` rather than reading the viewport during render: the server has no
- * viewport, so a guess here would disagree with the first client render and hydration
- * would swap the whole sidebar for a Sheet mid-mount.
- */
-function useIsMobile() {
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    const query = window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT - 1}px)`);
-    const sync = () => setIsMobile(query.matches);
-    sync();
-    query.addEventListener("change", sync);
-    return () => query.removeEventListener("change", sync);
-  }, []);
-
-  return isMobile;
-}
-
 export interface SidebarProviderProps extends ComponentProps<"div"> {
   defaultOpen?: boolean;
   open?: boolean;
@@ -113,7 +93,8 @@ export function SidebarProvider({
   const shortcutScope = useId();
   const wrapperRef = useRef<HTMLDivElement>(null);
   const wrapperRefs = useMergedRefs(wrapperRef, ref);
-  const viewportIsMobile = useIsMobile();
+  // Hydrate the desktop sidebar before switching to the phone sheet.
+  const viewportIsMobile = useMediaQuery("(max-width: 767px)", false);
   const isMobile = mobile ?? viewportIsMobile;
   const [openMobile, setOpenMobile] = useState(false);
   const [uncontrolled, setUncontrolled] = useState(defaultOpen);

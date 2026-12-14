@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useCallback, useState, type ReactNode } from "react";
+import { useMediaQuery } from "@/registry/lib/use-media-query";
 
 /* Wireframe pieces shared by the app-shell demos: outlines, with light bars for text. */
 
@@ -18,13 +19,6 @@ const PHONE_HEIGHT = 844;
 /** The sidebar's own mobile breakpoint. */
 const PHONE_SCREEN = "(max-width: 767px)";
 
-function subscribePhoneScreen(onChange: () => void) {
-  const query = window.matchMedia?.(PHONE_SCREEN);
-  query?.addEventListener("change", onChange);
-  return () => query?.removeEventListener("change", onChange);
-}
-const isPhoneScreen = () => window.matchMedia?.(PHONE_SCREEN).matches === true;
-
 /** Shared desktop window, between the former wide and tall previews, fitted to the canvas. */
 export const DESKTOP_FRAME = "aspect-[3/2] w-[min(100cqw,calc(100cqh*3/2),60rem)]";
 
@@ -40,7 +34,7 @@ const DESKTOP_HEIGHT = 640 / DESKTOP_SCALE;
  * smaller one. `children` fills the window.
  */
 export function DesktopPreview({ mobile, children }: { mobile: boolean; children: ReactNode }) {
-  const phoneScreen = useSyncExternalStore(subscribePhoneScreen, isPhoneScreen, () => false);
+  const phoneScreen = useMediaQuery(PHONE_SCREEN, false);
   const layout = mobile && phoneScreen ? PHONE_LAYOUT : 1;
   const base = mobile ? PHONE_WIDTH : 960;
   const rest = mobile ? 1 / layout : DESKTOP_SCALE;

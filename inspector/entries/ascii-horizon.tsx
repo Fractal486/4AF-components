@@ -1,6 +1,7 @@
 "use client";
 
-import { useSyncExternalStore, type ComponentProps } from "react";
+import type { ComponentProps } from "react";
+import { useMediaQuery } from "@/registry/lib/use-media-query";
 import { AsciiHorizon, ASCII_HORIZON_CHARACTERS, type AsciiHorizonPalette } from "@/registry/ui/ascii-horizon/ascii-horizon";
 import { bool, defineEntry, num, select, withIcons } from "../schema";
 import { ASCII_CHARACTER_ICONS, ASCII_PALETTE_ICONS } from "../setting-icons";
@@ -11,14 +12,8 @@ import { ASCII_CHARACTER_ICONS, ASCII_PALETTE_ICONS } from "../setting-icons";
 const PHONE = "(max-width: 767px)";
 const PHONE_SCALE = 0.75;
 
-function subscribePhone(change: () => void) {
-  const media = window.matchMedia(PHONE);
-  media.addEventListener("change", change);
-  return () => media.removeEventListener("change", change);
-}
-
 export function AsciiDemo({ fontSize = 15, ...props }: ComponentProps<typeof AsciiHorizon>) {
-  const phone = useSyncExternalStore(subscribePhone, () => window.matchMedia(PHONE).matches, () => false);
+  const phone = useMediaQuery(PHONE, false);
   return <AsciiHorizon {...props} fontSize={phone ? fontSize * PHONE_SCALE : fontSize} />;
 }
 

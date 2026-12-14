@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 import { cn } from "@/registry/lib/cn";
+import { prefersReducedMotion } from "@/registry/lib/reduced-motion";
 
 /** How far the contents travel inside the frame at the screen's edge, in px. */
 const TRAVEL = 6;
@@ -23,7 +24,7 @@ export function FloatingFrame({ children, className }: { children: ReactNode; cl
     const el = content.current;
     if (!el) return;
     if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (prefersReducedMotion()) return;
 
     let target = { x: 0, y: 0 };
     const current = { x: 0, y: 0 };

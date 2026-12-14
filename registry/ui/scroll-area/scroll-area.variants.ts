@@ -39,8 +39,10 @@ export const scrollAreaViewportVariants = cva(
       fade: {
         true: [
           "[--scroll-area-fade:1.75rem] [mask-composite:intersect]",
-          "[mask-image:linear-gradient(to_bottom,black_var(--scroll-area-inset-top,0px),transparent_var(--scroll-area-inset-top,0px),black_calc(var(--scroll-area-inset-top,0px)_+_min(var(--scroll-area-overflow-y-start,0px),var(--scroll-area-fade))),black_calc(100%_-_min(var(--scroll-area-overflow-y-end,0px),var(--scroll-area-fade))),transparent),linear-gradient(to_right,transparent,black_min(var(--scroll-area-overflow-x-start,0px),var(--scroll-area-fade)),black_calc(100%_-_min(var(--scroll-area-overflow-x-end,0px),var(--scroll-area-fade))),transparent)]",
-          "rtl:[mask-image:linear-gradient(to_bottom,black_var(--scroll-area-inset-top,0px),transparent_var(--scroll-area-inset-top,0px),black_calc(var(--scroll-area-inset-top,0px)_+_min(var(--scroll-area-overflow-y-start,0px),var(--scroll-area-fade))),black_calc(100%_-_min(var(--scroll-area-overflow-y-end,0px),var(--scroll-area-fade))),transparent),linear-gradient(to_left,transparent,black_min(var(--scroll-area-overflow-x-start,0px),var(--scroll-area-fade)),black_calc(100%_-_min(var(--scroll-area-overflow-x-end,0px),var(--scroll-area-fade))),transparent)]",
+          "[--fade-dir:to_right] rtl:[--fade-dir:to_left]",
+          "[--scroll-area-fade-y:linear-gradient(to_bottom,black_var(--scroll-area-inset-top,0px),transparent_var(--scroll-area-inset-top,0px),black_calc(var(--scroll-area-inset-top,0px)_+_min(var(--scroll-area-overflow-y-start,0px),var(--scroll-area-fade))),black_calc(100%_-_min(var(--scroll-area-overflow-y-end,0px),var(--scroll-area-fade))),transparent)]",
+          "[--scroll-area-fade-x:linear-gradient(var(--fade-dir),transparent,black_min(var(--scroll-area-overflow-x-start,0px),var(--scroll-area-fade)),black_calc(100%_-_min(var(--scroll-area-overflow-x-end,0px),var(--scroll-area-fade))),transparent)]",
+          "[mask-image:var(--scroll-area-fade-y),var(--scroll-area-fade-x)]",
         ],
         false: "",
       },

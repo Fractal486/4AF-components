@@ -1,5 +1,6 @@
 /** The TextMorph engine: plain text at rest, split into fitted boxes only while a morph runs. */
-import { ATTR_DEBUG, ATTR_EXITING, ATTR_ID, ATTR_ITEM, ATTR_KIND, ATTR_LINGER, ATTR_MOVING, ATTR_ROOT, ATTR_SLOT, ATTR_SR, ATTR_TEXT, ATTR_WILL_CHANGE, BASE_DEFAULTS, type BaseMorphOptions, DEBUG_CHECK, DEBUG_GUARD, EMPTY_ID, type ReducedMotionState, type Segment, VAR_INK_BOTTOM, VAR_INK_TOP, createReducedMotionListener } from "./morph.text-shared";
+import { prefersReducedMotion } from "@/registry/lib/reduced-motion";
+import { ATTR_DEBUG, ATTR_EXITING, ATTR_ID, ATTR_ITEM, ATTR_KIND, ATTR_LINGER, ATTR_MOVING, ATTR_ROOT, ATTR_SLOT, ATTR_SR, ATTR_TEXT, ATTR_WILL_CHANGE, BASE_DEFAULTS, type BaseMorphOptions, DEBUG_CHECK, DEBUG_GUARD, EMPTY_ID, type Segment, VAR_INK_BOTTOM, VAR_INK_TOP } from "./morph.text-shared";
 import { type AnyPlugin, CLASSIC, type Hooks, type Motion, type MotionContext, type RunContext, createIdAllocator, diffSegments, kindOwners, pluginIds, segmentText } from "./morph.text-diff";
 import { type AnimationState, DIGIT_INK, type Frame, type Measures, NO_CLIP, type Placed, type Shaping, type Where, animateEnterOrPersist, animateFrom, animationsOf, cancelAnimations, clearContainerTransition, computeDelta, findNearestAnchor, fontOf, holdAnimations, holdContainerSize, intactRuns, isContainerSettling, joinRuns, layoutSize, ligate, measure, measureBoxes, moverOf, placeDetached, placer, readAnimationState, readDetached, readShaping, reconcileChildren, releaseAnimations, releaseContainerSize, replacedRuns, resizeContainer, resolveEase, resolveExitingAnchors, slotClip, snapshotAnimations, splitWordSpans, stableRuns, trackAnimation, transitionContainerSize } from "./morph.text-animate";
 
@@ -661,7 +662,6 @@ export class TextMorph {
   // Runs drawn as one box, by their joined ID: what to split them back into when they change.
   private runParts = new Map<string, Segment[]>();
   private isInitialRender = true;
-  private reducedMotion: ReducedMotionState | null = null;
   private srNode: HTMLElement | null = null;
   // Set at rest: the value as one run of text, laid out by the browser rather than in boxes.
   private textNode: HTMLElement | null = null;
@@ -731,11 +731,6 @@ export class TextMorph {
 
     this.options = { ...rest, ease, duration };
 
-    if (!this.options.respectReducedMotion) {
-      this.reducedMotion?.destroy();
-      this.reducedMotion = null;
-    } else this.reducedMotion ??= createReducedMotionListener();
-
     if (this.hasSetup) {
       this.element.toggleAttribute(ATTR_DEBUG, Boolean(this.options.debug));
       this.element.toggleAttribute(
@@ -772,7 +767,6 @@ export class TextMorph {
     // With the stand-in gone, the text is the only copy left to read.
     this.textNode?.removeAttribute("aria-hidden");
     this.textNode = null;
-    this.reducedMotion?.destroy();
     clearContainerTransition(this.element);
     this.element.getAnimations().forEach((anim) => anim.cancel());
     // Its own rules keep it out of sight, and those go with the last instance.
@@ -797,7 +791,8 @@ export class TextMorph {
 
   private isDisabled(): boolean {
     return Boolean(
-      this.options.disabled || this.reducedMotion?.prefersReducedMotion,
+      this.options.disabled ||
+      (this.options.respectReducedMotion && prefersReducedMotion(this.element.ownerDocument.defaultView)),
     );
   }
 

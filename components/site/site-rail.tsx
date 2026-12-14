@@ -14,6 +14,7 @@ import type { NavGroup, NavItem } from "@/lib/site-nav";
 import { LICENSE_HREF } from "@/lib/site";
 import { Kbd } from "@/registry/ui/kbd/kbd";
 import { cn } from "@/registry/lib/cn";
+import { prefersReducedMotion } from "@/registry/lib/reduced-motion";
 import { Button } from "@/registry/ui/button/button";
 import {
   Collapsible,
@@ -41,12 +42,12 @@ function Brand({ onNavigate, iconOnly = false }: { onNavigate?: () => void; icon
   return (
     <Link href="/" onClick={onNavigate} className={cn("inline-flex h-6 items-center gap-2.5 rounded-xs text-[15px] font-semibold tracking-[-0.01em]", iconOnly && "p-1", FOCUS)}>
       <Image
-        src="/icon.png"
+        src="/brand.webp"
         alt=""
-        width={822}
-        height={724}
+        width={54}
+        height={48}
         unoptimized
-        className="h-4 w-auto shrink-0 invert outline-none dark:invert-0"
+        className="aspect-[822/724] h-4 w-auto shrink-0 invert outline-none dark:invert-0"
       />
       <span className={iconOnly ? "sr-only" : undefined}>4AF Components</span>
     </Link>
@@ -435,7 +436,7 @@ function RailNav({
   // load jumps there; a later navigation glides, unless reduced motion is on.
   const scrolledOnce = useRef(false);
   useEffect(() => {
-    const glide = scrolledOnce.current && !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    const glide = scrolledOnce.current && !prefersReducedMotion();
     scrolledOnce.current = true;
     ref.current
       ?.querySelector("[aria-current=page]")

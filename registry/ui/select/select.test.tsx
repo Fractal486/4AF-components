@@ -1370,6 +1370,8 @@ describe("Base UI Select", () => {
     await waitFor(() => expect(screen.getByRole("option", { name: "Tropical" })).toHaveFocus());
     await user.keyboard("{ArrowRight}");
     const mango = await screen.findByRole("option", { name: "Mango" });
+    // The panel mounts before its animation-frame focus handoff.
+    await waitFor(() => expect(mango).toHaveFocus());
     // The first nested panel to open takes the full animation.
     expect(mango.closest('[data-slot="select-sub-content"]')).not.toHaveAttribute("data-swap");
 
@@ -1677,6 +1679,38 @@ describe("Base UI Select", () => {
 
     await user.click(screen.getByRole("option", { name: "Mango" }));
     await waitFor(() => expect(onValueChange).toHaveBeenLastCalledWith("mango", expect.anything()));
+  });
+
+  it("keeps a closed submenu searchable after its rows unmount and drops removed declarations", async () => {
+    const user = userEvent.setup();
+    const view = (value: string) => (
+      <Select defaultOpen>
+        <SelectTrigger aria-label="Fruit" />
+        <SelectContent searchable>
+          <SelectSub>
+            <SelectSubTrigger>More fruit</SelectSubTrigger>
+            <SelectSubContent keepMounted={false}>
+              <SelectItem value={value}>{value}</SelectItem>
+            </SelectSubContent>
+          </SelectSub>
+        </SelectContent>
+      </Select>
+    );
+    const { rerender } = render(view("Mango"));
+    const search = await screen.findByRole("textbox", { name: "Search options" });
+    await user.type(search, "mango");
+    const trigger = screen.getByRole("option", { name: "More fruit" });
+    await user.click(trigger);
+    const mango = await screen.findByRole("option", { name: "Mango" });
+    await waitFor(() => expect(mango).toHaveFocus());
+    await user.keyboard("{ArrowLeft}");
+    await waitFor(() => expect(mango).not.toBeInTheDocument());
+    expect(trigger).toBeVisible();
+
+    rerender(view("Pear"));
+    expect(await screen.findByText("No results.")).toBeVisible();
+    fireEvent.change(search, { target: { value: "pear" } });
+    expect(screen.getByRole("option", { name: "More fruit" })).toBeVisible();
   });
 
   it("opens panel-search selects on their selected rows", async () => {

@@ -1,6 +1,7 @@
 "use client";
 
-import { useSyncExternalStore, type ComponentProps } from "react";
+import type { ComponentProps } from "react";
+import { useMediaQuery } from "@/registry/lib/use-media-query";
 import { HalftoneHorizon, type HalftoneHorizonPalette } from "@/registry/ui/halftone-horizon/halftone-horizon";
 import { bool, defineEntry, num, select, withIcons } from "../schema";
 import { EDGE_SIDE_ICONS, HALFTONE_PALETTE_ICONS } from "../setting-icons";
@@ -10,14 +11,8 @@ import { EDGE_SIDE_ICONS, HALFTONE_PALETTE_ICONS } from "../setting-icons";
 const PHONE = "(max-width: 767px)";
 const PHONE_SCALE = 0.7;
 
-function subscribePhone(change: () => void) {
-  const media = window.matchMedia(PHONE);
-  media.addEventListener("change", change);
-  return () => media.removeEventListener("change", change);
-}
-
 function HalftoneDemo({ spacing = 7, ...props }: ComponentProps<typeof HalftoneHorizon>) {
-  const phone = useSyncExternalStore(subscribePhone, () => window.matchMedia(PHONE).matches, () => false);
+  const phone = useMediaQuery(PHONE, false);
   return <HalftoneHorizon {...props} spacing={phone ? spacing * PHONE_SCALE : spacing} />;
 }
 

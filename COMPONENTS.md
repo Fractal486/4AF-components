@@ -43,6 +43,8 @@ poses for loading feedback and installs without Morph. Components with changing 
 `labelEffect`; Action Button and Copy Button default to `"characters"`, the rest to `"swap"`.
 The [shared foundation](content/docs/reference/engineering.mdx#shared-foundation) lists the helpers
 that install transitively, including `change-details` for Select, Slider, and Scrub Slider.
+Alert Dialog, Sidebar, Matrix Loader, and Number Animation install `use-media-query` for
+responsive layouts, display density, and motion preferences.
 
 For keyboard hints, use [Kbd and KbdGroup](content/docs/kbd.mdx#api), with platform-aware key labels, sequences, shared sizing, and context-aware colors. Command Palette, Dropdown Menu shortcuts, and Sidebar share it; Command Palette preserves its existing re-export.
 

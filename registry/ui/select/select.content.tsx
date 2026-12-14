@@ -19,7 +19,7 @@ import {
   type MouseEvent,
   type ReactNode,
 } from "react";
-import { SELECT_CLEAR_ACTION, SelectActiveItemContext, SelectContext, SelectSearchContext, SelectPanelDormantContext, SelectSubSiblingsContext, type SelectSubSibling } from "./select.context";
+import { SELECT_CLEAR_ACTION, SelectActionsContext, SelectActiveItemContext, SelectStateContext, SelectSearchContext, SelectPanelDormantContext, SelectSubSiblingsContext, type SelectSubSibling } from "./select.context";
 import { SelectSeparator } from "./select.item";
 import { FADE_EXIT, FADE_HIDDEN, FADE_SHOW, SIZE } from "./select.shared";
 import { focusFooterFromLastRow, focusPanelOption, moveFromFooter, resumeFromActiveRow } from "./select.utils";
@@ -127,18 +127,9 @@ export function SelectContent({
   clearIcon?: ReactNode;
 }) {
   const reduceMotion = useReducedMotion();
-  const {
-    open,
-    setOpen,
-    values,
-    clear,
-    size,
-    setActiveItem,
-    setPanelSearch,
-    triggerSizing,
-    panelEdge,
-  } = useContext(SelectContext);
-  const { hasVisibleItems, getOpeningItem, searchQuery, setSearchQuery } = useContext(SelectSearchContext);
+  const { open, values, size, triggerSizing, panelEdge } = useContext(SelectStateContext);
+  const { setOpen, clear, setActiveItem, setPanelSearch, setSearchQuery } = useContext(SelectActionsContext);
+  const { hasVisibleItems, getOpeningItem, searchQuery } = useContext(SelectSearchContext);
   const activeItem = useContext(SelectActiveItemContext);
   const width = widthProp ?? (triggerSizing === "content" ? "content" : "trigger");
   const align = alignProp ?? panelEdge;

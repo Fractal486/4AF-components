@@ -8,7 +8,9 @@ import { InlineLink } from "@/components/inline-link";
 import { Popover, PopoverContent, PopoverTrigger } from "@/registry/ui/popover/popover";
 import { DEMO_ICONS } from "@/components/site/demo-icons";
 import { MobileToc } from "@/components/site/mobile-toc";
+import { PageNavigation, type PageLink } from "@/components/site/page-navigation";
 import { cn } from "@/registry/lib/cn";
+import { useMediaQuery } from "@/registry/lib/use-media-query";
 import { Button } from "@/registry/ui/button/button";
 import { CopyButton } from "@/registry/ui/copy-button/copy-button";
 import { ScrollArea } from "@/registry/ui/scroll-area/scroll-area";
@@ -138,11 +140,6 @@ const INITIAL_SETTINGS_HEIGHT: Partial<Record<PlaygroundDemo["name"], string>> =
   tooltip: settingsHeight(3, 0, 2),
 };
 
-interface PageLink {
-  title: string;
-  href: string;
-}
-
 export interface ComponentPlaygroundProps {
   title: string;
   /** Drawn before the title: the page's sidebar icon. */
@@ -160,26 +157,6 @@ export interface ComponentPlaygroundProps {
   drawing?: ReactNode;
   /** The rendered documentation. */
   children: ReactNode;
-}
-
-/**
- * A component page: the demo on a canvas, its title, install actions and settings in a panel
- * beside it, and the documentation one tab away. Below `lg` the three stack.
- */
-export function ComponentPlayground({ demos, ...props }: ComponentPlaygroundProps) {
-  const [demoName, setDemoName] = useState(demos[0]!.name);
-  const [expanded, setExpanded] = useState(false);
-
-  return (
-    <PlaygroundFrame
-      {...props}
-      demos={demos}
-      demoName={demoName}
-      onDemoChange={setDemoName}
-      expanded={expanded}
-      onExpandedChange={setExpanded}
-    />
-  );
 }
 
 /**
@@ -255,26 +232,15 @@ function ComponentInfo({
 
 const DESKTOP = "(min-width: 1024px)";
 
-function subscribeToDesktop(listener: () => void) {
-  const query = window.matchMedia(DESKTOP);
-  query.addEventListener("change", listener);
-  return () => query.removeEventListener("change", listener);
-}
-
-/** Start with the drawing in the stacked article. On desktop that article starts hidden. */
-function useDesktop() {
-  return useSyncExternalStore(subscribeToDesktop, () => window.matchMedia(DESKTOP).matches, () => false);
-}
-
-function PlaygroundFrame({
+/**
+ * A component page: the demo on a canvas, its title, install actions and settings in a panel
+ * beside it, and the documentation one tab away. Below `lg` the three stack.
+ */
+export function ComponentPlayground({
   title,
   icon,
   description,
   demos,
-  demoName,
-  onDemoChange,
-  expanded,
-  onExpandedChange,
   previous,
   next,
   toc,
@@ -283,12 +249,9 @@ function PlaygroundFrame({
   stats,
   drawing,
   children,
-}: ComponentPlaygroundProps & {
-  demoName: PlaygroundDemo["name"];
-  onDemoChange: (name: PlaygroundDemo["name"]) => void;
-  expanded: boolean;
-  onExpandedChange: (expanded: boolean) => void;
-}) {
+}: ComponentPlaygroundProps) {
+  const [demoName, setDemoName] = useState(demos[0]!.name);
+  const [expanded, setExpanded] = useState(false);
   const id = useSyncExternalStore(subscribeToHash, readFragment, () => "");
   const view = id && id !== DEMO_SECTION_ID ? "docs" : "preview";
   const demo = useComponentDemo(demoName);
@@ -297,9 +260,16 @@ function PlaygroundFrame({
   // The left edges the info card lines up with: the title row below `lg`, the tabs from it.
   const titleRowRef = useRef<HTMLDivElement>(null);
   const tabsRowRef = useRef<HTMLDivElement>(null);
-  const desktop = useDesktop();
+  // The server starts with the drawing in the stacked article.
+  const desktop = useMediaQuery(DESKTOP, false);
   const fullView = desktop && expanded && view === "preview";
   const hasVariants = demos.length > 1;
+  const loadingHeight = demo.status === "loading" ? INITIAL_SETTINGS_HEIGHT[demoName] : undefined;
+  const settings = (idPrefix: string, height?: string) => (
+    <section aria-label={`${title} settings`} className="@container flex flex-col gap-3" style={{ height }}>
+      <DemoSettings demo={demo} idPrefix={`${idPrefix}-${demoName}`} />
+    </section>
+  );
 
   // Opening the docs at a heading: the docs were hidden when the browser or router tried to
   // scroll, so scroll once they are shown.
@@ -441,7 +411,7 @@ function PlaygroundFrame({
                     aria-label={fullView ? "Exit full view" : "Full view"}
                     aria-pressed={fullView}
                     className="max-lg:hidden"
-                    onClick={() => onExpandedChange(!fullView)}
+                    onClick={() => setExpanded(!fullView)}
                   >
                     {fullView ? <Minimize2 /> : <Maximize2 />}
                   </Button>
@@ -471,7 +441,7 @@ function PlaygroundFrame({
                   key={desktop ? "desktop" : "mobile"}
                   value={demoName}
                   onValueChange={(next) => {
-                    if (next !== null) onDemoChange(next);
+                    if (next !== null) setDemoName(next);
                   }}
                 >
                   <SelectTrigger aria-label="Variant" variant="plain" className="max-w-full">
@@ -513,7 +483,7 @@ function PlaygroundFrame({
                         <Button key={option.name} type="button" variant="plain" size="sm"
                           aria-pressed={demoName === option.name}
                           className="cursor-default justify-start pr-2 pl-4 text-muted-foreground duration-(--duration-slow) hover:text-foreground aria-pressed:text-foreground"
-                          onClick={() => onDemoChange(option.name)}>
+                          onClick={() => setDemoName(option.name)}>
                           {option.label}
                         </Button>
                       ))}
@@ -523,15 +493,9 @@ function PlaygroundFrame({
                 <DemoCanvas demo={demo} />
               </div>
             </ScrollArea>
-            {hasDemoSettings(demo) || hasVariants || (demo.status === "loading" && INITIAL_SETTINGS_HEIGHT[demoName]) ? (
+            {hasDemoSettings(demo) || hasVariants || loadingHeight ? (
               <div className="mx-auto w-full max-w-[400px] px-3 pt-2 pb-5 lg:hidden">
-                <PlaygroundSettings
-                  title={title}
-                  demo={demo}
-                  demoName={demoName}
-                  idPrefix="playground-box"
-                  loadingHeight={INITIAL_SETTINGS_HEIGHT[demoName]}
-                />
+                {settings("playground-box", loadingHeight)}
               </div>
             ) : null}
             {/* Below `lg` the replay control sits on the canvas, since the toolbar is desktop-only. */}
@@ -576,12 +540,7 @@ function PlaygroundFrame({
           )}
           viewportClassName="px-5 pt-1 pb-10"
         >
-          <PlaygroundSettings
-            title={title}
-            demo={demo}
-            demoName={demoName}
-            idPrefix="playground"
-          />
+          {settings("playground")}
           {demo.status === "ready" && !hasDemoSettings(demo) && !hasVariants ? (
             <p className="text-sm text-subtle-foreground">This demo has no settings.</p>
           ) : null}
@@ -607,59 +566,9 @@ function PlaygroundFrame({
           </div>
         ) : null}
 
-        {previous || next ? (
-          <nav aria-label="Pages" className="grid grid-cols-2 gap-3 border-t px-5 pt-6 pb-16 max-lg:order-5 sm:px-10 lg:hidden">
-            {previous ? <PageCard link={previous} direction="previous" /> : <span />}
-            {next ? <PageCard link={next} direction="next" /> : null}
-          </nav>
-        ) : null}
+        <PageNavigation previous={previous} next={next} className="px-5 pb-16 max-lg:order-5 sm:px-10 lg:hidden" />
       </div>
     </div>
-  );
-}
-
-/** Settings appear in the side panel on desktop and below the canvas on mobile. */
-function PlaygroundSettings({
-  title,
-  demo,
-  demoName,
-  idPrefix,
-  loadingHeight,
-}: {
-  title: string;
-  demo: ReturnType<typeof useComponentDemo>;
-  demoName: PlaygroundDemo["name"];
-  idPrefix: string;
-  loadingHeight?: string;
-}) {
-  return (
-    <section
-      aria-label={`${title} settings`}
-      className="@container flex flex-col gap-3"
-      style={demo.status === "loading" ? { height: loadingHeight } : undefined}
-    >
-      <DemoSettings demo={demo} idPrefix={`${idPrefix}-${demoName}`} />
-    </section>
-  );
-}
-/** The narrow layout's neighbouring-page link, at the foot of the page. */
-function PageCard({ link, direction }: { link: PageLink; direction: "previous" | "next" }) {
-  const previous = direction === "previous";
-  return (
-    <Link
-      href={link.href}
-      className={cn(
-        "flex flex-col gap-1 rounded-lg p-3 outline-none transition-[background-color] duration-(--duration-fast) hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring",
-        !previous && "items-end text-right",
-      )}
-    >
-      <span className="flex items-center gap-1 text-2xs text-subtle-foreground">
-        {previous ? <ArrowLeft className="size-3" aria-hidden /> : null}
-        {previous ? "Previous" : "Next"}
-        {previous ? null : <ArrowRight className="size-3" aria-hidden />}
-      </span>
-      <span className="text-sm font-medium">{link.title}</span>
-    </Link>
   );
 }
 

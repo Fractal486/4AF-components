@@ -6,11 +6,11 @@ import {
   useId,
   useMemo,
   useState,
-  useSyncExternalStore,
   type ComponentProps,
   type CSSProperties,
 } from "react";
 import { cn } from "@/registry/lib/cn";
+import { useMediaQuery } from "@/registry/lib/use-media-query";
 import {
   matrixLoaderRestVariants,
   matrixLoaderVariants,
@@ -177,22 +177,7 @@ function fitGrid(size: MatrixLoaderSize, requested: number, dpr: number, gaps: b
   return [...grids].reverse().find((grid) => grid <= wanted) ?? grids[0] ?? 4;
 }
 
-/** The display's pixel ratio, kept current as the window moves between screens or zooms. */
-function subscribeDpr(change: () => void) {
-  const currentResolution = () => window.matchMedia(`(resolution: ${window.devicePixelRatio}dppx)`);
-  let media = currentResolution();
-  const onChange = () => {
-    media.removeEventListener("change", onChange);
-    media = currentResolution();
-    media.addEventListener("change", onChange);
-    change();
-  };
-  media.addEventListener("change", onChange);
-  return () => media.removeEventListener("change", onChange);
-}
-
-
-
+const readDpr = () => typeof window === "undefined" ? 1 : window.devicePixelRatio || 1;
 
 const MIN_GRID = 3;
 const MAX_GRID = 8;
@@ -380,8 +365,8 @@ export const MatrixLoader = forwardRef<HTMLDivElement, MatrixLoaderProps>(
     },
     ref,
   ) {
-    // The server has no display: it lays out for 1×, and the client re-snaps after hydrating.
-    const dpr = useSyncExternalStore(subscribeDpr, () => window.devicePixelRatio || 1, () => 1);
+    // Start at 1× on the server. Each zoom or display change moves the query to the new density.
+    const dpr = useMediaQuery(`(resolution: ${readDpr()}dppx)`, 1, readDpr);
     const requested = Math.min(MAX_GRID, Math.max(MIN_GRID, grid));
     const { n, dot, gap, pad } = useMemo(() => {
       const fitted = fitGrid(size, requested, dpr, gaps);

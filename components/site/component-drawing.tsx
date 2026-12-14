@@ -1,13 +1,14 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import { InlineLink } from "@/components/inline-link";
 import type { ComponentDrawing as Drawing, FilmBorder } from "@/lib/drawings";
 import { FILM_HEIGHT, FILM_WIDTH } from "@/lib/film-size";
 import { cn } from "@/registry/lib/cn";
 import { LoadingIndicator } from "@/registry/lib/loader";
-import { prefersReducedMotion, subscribeReducedMotion } from "@/registry/lib/reduced-motion";
+import { prefersReducedMotion, reducedMotionQuery } from "@/registry/lib/reduced-motion";
+import { useMediaQuery } from "@/registry/lib/use-media-query";
 import { Dialog, DialogBackdrop, DialogPortal, DialogTitle, DialogTrigger } from "@/registry/ui/dialog/dialog";
 import { lightboxZoomVariants } from "@/registry/ui/lightbox/lightbox.variants";
 import { useLightboxZoom } from "@/registry/ui/lightbox/lightbox.zoom";
@@ -24,7 +25,7 @@ const PREVIEW_BORDER = 0.95;
 export function ComponentDrawing({ title, svg, sheetUrl, filmUrl, filmBorder }: ComponentDrawingProps) {
   // Keep the server and hydration markup identical, then follow the device preference.
   // This also swaps the film for its sheet when reduced motion changes while open.
-  const reduceMotion = useSyncExternalStore(subscribeReducedMotion, prefersReducedMotion, () => false);
+  const reduceMotion = useMediaQuery(reducedMotionQuery, false);
   const [previewHidden, setPreviewHidden] = useState(false);
   const [completedFilm, setCompletedFilm] = useState<string>();
   const previewRef = useRef<HTMLSpanElement>(null);

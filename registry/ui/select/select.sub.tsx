@@ -18,7 +18,8 @@ import {
   type ReactNode,
 } from "react";
 import {
-  SelectContext,
+  SelectActionsContext,
+  SelectStateContext,
   SelectSubContext,
   SelectSubItemContext,
   SelectSubSiblingsContext,
@@ -159,7 +160,7 @@ export function SelectSub({
   disabled = false,
   onOpenChange,
 }: SelectSubProps) {
-  const select = useContext(SelectContext);
+  const select = useContext(SelectStateContext);
   const parentPanelOpen = useContext(SelectSubItemContext);
   // Moving from an open nested panel to a sibling's row swaps them with a short, slight
   // animation instead of the full one, as Dropdown Menu's submenus and Menubar's menus do.
@@ -457,7 +458,7 @@ export function SelectSubTrigger({
   closeDelay = 100,
   ...props
 }: SelectSubTriggerProps) {
-  const select = useContext(SelectContext);
+  const select = useContext(SelectStateContext);
   const {
     open: subOpen,
     disabled: subDisabled,
@@ -591,8 +592,8 @@ export function SelectSubContent({
   onKeyDown: onKeyDownProp,
   ...props
 }: SelectSubContentProps) {
-  const select = useContext(SelectContext);
-  const { registerNestedPanel, registerOptionText, unregisterOptionText } = select;
+  const select = useContext(SelectStateContext);
+  const { registerNestedPanel, setOption, setOpen, setValue } = useContext(SelectActionsContext);
   const {
     open: subOpen,
     anchor,
@@ -635,15 +636,15 @@ export function SelectSubContent({
 
   useEffect(() => {
     for (const option of nestedSearchOptions) {
-      registerOptionText(option.value, option.text, triggerValue);
+      setOption(option.value, "declaration", { text: option.text, parentValue: triggerValue });
     }
 
     return () => {
       for (const option of nestedSearchOptions) {
-        unregisterOptionText(option.value);
+        setOption(option.value, "declaration");
       }
     };
-  }, [nestedSearchOptions, registerOptionText, triggerValue, unregisterOptionText]);
+  }, [nestedSearchOptions, setOption, triggerValue]);
 
   useEffect(() => {
     if (!subOpen) return;
@@ -665,7 +666,7 @@ export function SelectSubContent({
     if (!nextOpen) {
       setSubOpen(false, details);
       if (!select.multiple && details.reason === "item-press") {
-        select.setOpen(false, details);
+        setOpen(false, details);
       }
     }
   };
@@ -720,7 +721,7 @@ export function SelectSubContent({
       modal={false}
       readOnly={select.readOnly}
       onOpenChange={handleNestedOpenChange}
-      onValueChange={(nextValue, details) => select.setValue(nextValue, details)}
+      onValueChange={setValue}
     >
       <BaseSelect.Portal {...portalProps}>
         <BaseSelect.Positioner

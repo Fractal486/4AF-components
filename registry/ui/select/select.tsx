@@ -3,7 +3,14 @@
 import { Select as BaseSelect } from "@base-ui/react/select";
 import { createChangeDetails } from "@/registry/lib/change-details";
 import { useCallback, useMemo, useRef, useState, type ComponentProps, type MouseEvent, type ReactNode } from "react";
-import { SelectContext, SelectActiveItemContext, SelectSearchContext } from "./select.context";
+import {
+  SelectActionsContext,
+  SelectActiveItemContext,
+  SelectSearchContext,
+  SelectStateContext,
+  type SelectOption,
+  type SelectOptionSource,
+} from "./select.context";
 import type { SelectSize } from "./select.shared";
 import { getRegisteredItem, isEquivalentNode, selectItemEquality, stillEdge } from "./select.utils";
 
@@ -35,26 +42,15 @@ export {
   type SelectTriggerProps,
 } from "./select.trigger";
 
+type DisplayItem = { value: unknown; label?: ReactNode; icon?: ReactNode };
+type RegisteredOption = Partial<Record<SelectOptionSource, SelectOption>>;
+
 /**
  * A single or multi-select with Base UI keyboard navigation, typeahead, focus management,
  * positioning, form input, and ARIA. The panel scales and blurs in, then fades on close.
  *
  * `multiple` keeps the panel open and switches values and items to count/checkbox forms.
  */
-
-interface SelectOptionInfo {
-  text: string;
-  parentValue: unknown;
-  disabled: boolean;
-}
-
-interface SelectOptionRegistration extends SelectOptionInfo {
-  node: HTMLElement | null;
-  count: number;
-}
-
-type DisplayItem = { value: unknown; label?: ReactNode; icon?: ReactNode };
-
 export interface SelectProps<Value, Multiple extends boolean | undefined = false>
   extends Omit<ComponentProps<typeof BaseSelect.Root<Value, Multiple>>, "children" | "items"> {
   /**
@@ -159,105 +155,48 @@ export function Select<Value, Multiple extends boolean | undefined = false>({
     [isValueControlled, onValueChange],
   );
 
-  const [labels, setLabels] = useState<Map<unknown, ReactNode>>(() => new Map());
-  const registerLabel = useCallback((v: unknown, label: ReactNode) => {
-    setLabels((current) => {
-      if (label == null) {
-        if (!current.has(v)) return current;
-        const next = new Map(current);
-        next.delete(v);
-        return next;
-      }
+  // Keep the mounted row and the submenu's declaration together. Either can disappear
+  // first on close, and updating inline JSX must not restart registration on every render.
+  const [options, setOptions] = useState(() => new Map<unknown, RegisteredOption>());
+  const setOption = useCallback((value: unknown, source: SelectOptionSource, option?: SelectOption) => {
+    setOptions((current) => {
+      const entry = current.get(value);
+      const old = entry?.[source];
+      if (old === option) return current;
+      if (old && option && old.text === option.text && old.node === option.node &&
+        old.disabled === option.disabled && Object.is(old.parentValue, option.parentValue) &&
+        isEquivalentNode(old.label, option.label) && isEquivalentNode(old.icon, option.icon)) return current;
 
-      if (current.has(v) && isEquivalentNode(current.get(v), label)) return current;
-      return new Map(current).set(v, label);
-    });
-  }, []);
-  const unregisterLabel = useCallback((v: unknown) => {
-    setLabels((current) => {
-      if (!current.has(v)) return current;
       const next = new Map(current);
-      next.delete(v);
+      const updated = { ...entry, [source]: option };
+      if (updated.row || updated.declaration) next.set(value, updated);
+      else next.delete(value);
       return next;
     });
   }, []);
+
   // A registered label (from a mounted `SelectItem`) wins; otherwise fall back to the
   // `items` mapping, so a preselected value shows its label before the panel is ever opened.
   const labelFor = useCallback(
     (v: unknown) => {
-      const registered = getRegisteredItem(labels, v, equals);
+      const registered = getRegisteredItem(options, v, equals)?.row?.label;
       if (registered != null) return registered;
       if (Array.isArray(props.items)) return displayItems.find((item) => equals(item.value, v))?.label;
       if (props.items && v != null && Object.hasOwn(props.items, String(v))) {
         return (props.items as Record<string, ReactNode>)[String(v)];
       }
     },
-    [displayItems, equals, labels, props.items],
+    [displayItems, equals, options, props.items],
   );
-  const firstItem = useMemo(() => labels.keys().next().value, [labels]);
-
-  // Top-level items register the text a panel search matches against. Nested item text has its
-  // own registry because closed Base UI portals register their rows after the outer panel opens.
-  const [optionTexts, setOptionTexts] = useState<Map<unknown, SelectOptionRegistration>>(
-    () => new Map(),
+  const iconFor = useCallback(
+    (v: unknown) =>
+      getRegisteredItem(options, v, equals)?.row?.icon ??
+      (v == null
+        ? undefined
+        : (iconForValue?.(v as Value) ?? displayItems.find((item) => equals(item.value, v))?.icon)),
+    [displayItems, equals, iconForValue, options],
   );
-  const [nestedOptionTexts, setNestedOptionTexts] = useState<
-    Map<unknown, SelectOptionRegistration>
-  >(() => new Map());
-  const registerOptionText = useCallback(
-    (v: unknown, text: string, parentValue?: unknown, disabled = false, node: HTMLElement | null = null) => {
-      if (parentValue !== undefined) {
-        setNestedOptionTexts((current) => {
-          const previous = current.get(v);
-          return new Map(current).set(v, {
-            text,
-            parentValue,
-            disabled,
-            node,
-            count: (previous?.count ?? 0) + 1,
-          });
-        });
-        return;
-      }
 
-      setOptionTexts((current) => {
-        const previous = current.get(v);
-        return new Map(current).set(v, {
-          text,
-          parentValue,
-          disabled,
-          node,
-          count: (previous?.count ?? 0) + 1,
-        });
-      });
-    },
-    [],
-  );
-  const unregisterOptionText = useCallback((v: unknown) => {
-    setNestedOptionTexts((current) => {
-      const previous = current.get(v);
-      if (!previous) return current;
-      const next = new Map(current);
-      if (previous.count > 1) {
-        next.set(v, { ...previous, count: previous.count - 1 });
-      } else {
-        next.delete(v);
-      }
-      return next;
-    });
-
-    setOptionTexts((current) => {
-      const previous = current.get(v);
-      if (!previous) return current;
-      const next = new Map(current);
-      if (previous.count > 1) {
-        next.set(v, { ...previous, count: previous.count - 1 });
-      } else {
-        next.delete(v);
-      }
-      return next;
-    });
-  }, []);
   const matchesQuery = useCallback(
     (text: string) => {
       const q = searchQuery.trim().toLocaleLowerCase();
@@ -265,32 +204,29 @@ export function Select<Value, Multiple extends boolean | undefined = false>({
     },
     [searchQuery],
   );
-  const hasMatchingDescendant = useCallback(
-    (parentValue: unknown) => {
-      if (searchQuery.trim() === "" || nestedOptionTexts.size === 0) return false;
-
-      const visited = new Set<unknown>();
-      const findMatch = (ancestor: unknown): boolean => {
-        const allOptions: [unknown, SelectOptionInfo][] = [
-          ...optionTexts,
-          ...nestedOptionTexts,
-        ];
-        for (const [value, option] of allOptions) {
-          if (!Object.is(option.parentValue, ancestor) || visited.has(value)) continue;
-          visited.add(value);
-          if (matchesQuery(option.text) || findMatch(value)) return true;
+  // Walk up from matching children once per query. A flat list has no ancestors to visit.
+  const hasMatchingDescendant = useMemo(() => {
+    const parents = new Set<unknown>();
+    if (searchQuery.trim()) {
+      for (const { row, declaration } of options.values()) {
+        const child = row?.parentValue !== undefined ? row : declaration;
+        if (child?.parentValue === undefined || !matchesQuery(child.text)) continue;
+        let parent: unknown = child.parentValue;
+        while (parent !== undefined && !parents.has(parent)) {
+          parents.add(parent);
+          parent = options.get(parent)?.row?.parentValue;
         }
-        return false;
-      };
+      }
+    }
+    return (value: unknown) => parents.has(value);
+  }, [matchesQuery, options, searchQuery]);
 
-      return findMatch(parentValue);
-    },
-    [matchesQuery, nestedOptionTexts, optionTexts, searchQuery],
-  );
-  // Emptiness depends on text, even before a lazily mounted row has a DOM node.
-  const hasVisibleItems = useMemo(() => [...optionTexts].some(([value, option]) =>
-    option.parentValue === undefined && (matchesQuery(option.text) || hasMatchingDescendant(value)),
-  ), [hasMatchingDescendant, matchesQuery, optionTexts]);
+  const hasVisibleItems = useMemo(() => {
+    for (const [value, { row }] of options) {
+      if (row && row.parentValue === undefined && (matchesQuery(row.text) || hasMatchingDescendant(value))) return true;
+    }
+    return false;
+  }, [hasMatchingDescendant, matchesQuery, options]);
 
   // The row a panel opens on. A select opens on its own answer: the current selection, which
   // is also the row the eye is already looking for. Only once a query narrows the list does
@@ -316,19 +252,22 @@ export function Select<Value, Multiple extends boolean | undefined = false>({
 
   const getOpeningItem = useCallback((list: HTMLElement | null) => {
     if (!list) return undefined;
-    const byNode = new Map([...optionTexts].map(([value, option]) => [option.node, { value, ...option }]));
+    const byNode = new Map<HTMLElement, unknown>();
+    for (const [value, { row }] of options) {
+      if (row?.node && row.parentValue === undefined && !row.disabled &&
+        (matchesQuery(row.text) || hasMatchingDescendant(value))) byNode.set(row.node, value);
+    }
     const candidates = Array.from(list.querySelectorAll<HTMLElement>('[role="option"]'))
-      .map((node) => byNode.get(node))
-      .filter((option) => option && !option.disabled &&
-        (matchesQuery(option.text) || hasMatchingDescendant(option.value)));
+      .filter((node) => byNode.has(node))
+      .map((node) => byNode.get(node));
     if (searchQuery.trim() === "") {
       for (let index = openingValues.length - 1; index >= 0; index -= 1) {
-        const chosen = candidates.find((option) => option && equals(option.value, openingValues[index]));
-        if (chosen) return chosen.value;
+        const chosen = candidates.findIndex((value) => equals(value, openingValues[index]));
+        if (chosen !== -1) return candidates[chosen];
       }
     }
-    return candidates[0]?.value;
-  }, [equals, hasMatchingDescendant, matchesQuery, openingValues, optionTexts, searchQuery]);
+    return candidates[0];
+  }, [equals, hasMatchingDescendant, matchesQuery, openingValues, options, searchQuery]);
   const [activeItem, setActiveItem] = useState<unknown>(undefined);
   const [panelSearch, setPanelSearch] = useState(false);
 
@@ -369,40 +308,6 @@ export function Select<Value, Multiple extends boolean | undefined = false>({
     handleValueChange(empty as never, details);
   }, [handleValueChange, multiple]);
 
-  const [icons, setIcons] = useState<Map<unknown, ReactNode>>(() => new Map());
-  const registerIcon = useCallback((value: unknown, icon: ReactNode | undefined) => {
-    setIcons((current) => {
-      if (icon == null) {
-        if (!current.has(value)) return current;
-        const next = new Map(current);
-        next.delete(value);
-        return next;
-      }
-
-      if (current.has(value) && isEquivalentNode(current.get(value), icon)) return current;
-      return new Map(current).set(value, icon);
-    });
-  }, []);
-  const unregisterIcon = useCallback((value: unknown) => {
-    setIcons((current) => {
-      if (!current.has(value)) return current;
-      const next = new Map(current);
-      next.delete(value);
-      return next;
-    });
-  }, []);
-  // A registered icon (from a mounted `SelectItem`) wins; then a computed one; then the
-  // `items` mapping — the only one of the three that can answer before the panel has
-  // ever been opened.
-  const iconFor = useCallback(
-    (value: unknown) =>
-      getRegisteredItem(icons, value, equals) ??
-      (value == null
-        ? undefined
-        : (iconForValue?.(value as Value) ?? displayItems.find((item) => equals(item.value, value))?.icon)),
-    [displayItems, equals, iconForValue, icons],
-  );
-
   const handleOpenChange = useCallback<
     NonNullable<SelectProps<Value, Multiple>["onOpenChange"]>
   >(
@@ -440,66 +345,61 @@ export function Select<Value, Multiple extends boolean | undefined = false>({
     [handleValueChange],
   );
 
-  const context = useMemo(() => ({
+  const state = useMemo(() => ({
     open: isOpen,
     multiple: Boolean(multiple),
     disabled: Boolean(props.disabled),
     readOnly: Boolean(props.readOnly),
-    setOpen,
-    setValue,
-    registerNestedPanel,
-    isNestedPanelTarget,
     size,
     triggerSizing,
-    setTriggerSizing,
-    setTriggerNode,
     panelEdge,
     values,
     equals,
-    registerIcon,
-    unregisterIcon,
     iconFor,
-    registerLabel,
-    unregisterLabel,
     labelFor,
-    firstItem,
-    registerOptionText,
-    unregisterOptionText,
-    setActiveItem,
     panelSearch,
+  }), [isOpen, multiple, props.disabled, props.readOnly, size, triggerSizing, panelEdge,
+    values, equals, iconFor, labelFor, panelSearch]);
+  const actions = useMemo(() => ({
+    setOpen,
+    setValue,
+    registerNestedPanel,
+    setTriggerSizing,
+    setTriggerNode,
+    setOption,
+    setActiveItem,
     setPanelSearch,
+    setSearchQuery,
     clear,
-  }), [isOpen, multiple, props.disabled, props.readOnly, setOpen, setValue,
-    registerNestedPanel, isNestedPanelTarget, size, triggerSizing, panelEdge, values, equals,
-    registerIcon, unregisterIcon, iconFor, registerLabel, unregisterLabel, labelFor,
-    firstItem, registerOptionText, unregisterOptionText, panelSearch, clear]);
+  }), [setOpen, setValue, registerNestedPanel, setOption, clear]);
   const searchContext = useMemo(() => ({
     matchesQuery,
     hasVisibleItems,
     hasMatchingDescendant,
     getOpeningItem,
     searchQuery,
-    setSearchQuery,
   }), [matchesQuery, hasVisibleItems, hasMatchingDescendant, getOpeningItem, searchQuery]);
 
   return (
-    <SelectContext.Provider value={context}>
-      <SelectSearchContext.Provider value={searchContext}>
-        <SelectActiveItemContext.Provider value={activeItem}>
-          <BaseSelect.Root
-            open={isOpen}
-            onOpenChange={handleOpenChange}
-            defaultOpen={defaultOpen}
-            multiple={multiple}
-            isItemEqualToValue={isItemEqualToValue ? equals : undefined}
-            value={currentValue as never}
-            onValueChange={handleValueChange as never}
-            {...props}
-          >
-            {children}
-          </BaseSelect.Root>
-        </SelectActiveItemContext.Provider>
-      </SelectSearchContext.Provider>
-    </SelectContext.Provider>
+    <SelectActionsContext.Provider value={actions}>
+      <SelectStateContext.Provider value={state}>
+        <SelectSearchContext.Provider value={searchContext}>
+          <SelectActiveItemContext.Provider value={activeItem}>
+            <BaseSelect.Root
+              open={isOpen}
+              onOpenChange={handleOpenChange}
+              defaultOpen={defaultOpen}
+              multiple={multiple}
+              isItemEqualToValue={isItemEqualToValue ? equals : undefined}
+              value={currentValue as never}
+              onValueChange={handleValueChange as never}
+              {...props}
+            >
+              {children}
+            </BaseSelect.Root>
+          </SelectActiveItemContext.Provider>
+        </SelectSearchContext.Provider>
+      </SelectStateContext.Provider>
+    </SelectActionsContext.Provider>
   );
 }

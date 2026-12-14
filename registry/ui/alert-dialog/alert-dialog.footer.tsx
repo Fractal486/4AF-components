@@ -4,8 +4,9 @@
 // footer keyboard tests when upgrading Base UI.
 import { CompositeItem, CompositeRoot, type CompositeMetadata } from "@base-ui/react/internals/composite";
 import { DirectionProvider } from "@base-ui/react/direction-provider";
-import { Children, createContext, useContext, useMemo, useState, useSyncExternalStore, type ComponentProps, type ReactElement, type ReactNode } from "react";
+import { Children, createContext, useContext, useMemo, useState, type ComponentProps, type ReactElement, type ReactNode } from "react";
 import { cn } from "@/registry/lib/cn";
+import { useMediaQuery } from "@/registry/lib/use-media-query";
 import { DialogFooter } from "@/registry/ui/ui/dialog.shared";
 
 const FooterContext = createContext(false);
@@ -13,14 +14,6 @@ export const useAlertDialogFooter = () => useContext(FooterContext);
 export function AlertDialogFooterScope({ children }: { children: ReactNode }) {
   return <FooterContext.Provider value={false}>{children}</FooterContext.Provider>;
 }
-const mobileQuery = "(max-width: 639px)";
-function subscribeMobile(change: () => void) {
-  const query = window.matchMedia(mobileQuery);
-  query.addEventListener("change", change);
-  return () => query.removeEventListener("change", change);
-}
-const mobileSnapshot = () => window.matchMedia(mobileQuery).matches;
-const serverSnapshot = () => false;
 type ItemMetadata = { disabled: boolean; focusableWhenDisabled: boolean };
 
 /** Register another button or link in the footer's Base UI keyboard navigation. */
@@ -37,7 +30,7 @@ export function AlertDialogFooterItem({ children, disabled, focusableWhenDisable
 }
 
 export function AlertDialogFooter({ children, className, ref, dir, ...props }: ComponentProps<"div">) {
-  const mobile = useSyncExternalStore(subscribeMobile, mobileSnapshot, serverSnapshot);
+  const mobile = useMediaQuery("(max-width: 639px)", false);
   const [items, setItems] = useState<Map<Node, CompositeMetadata<ItemMetadata>>>(new Map());
   const disabledIndices = useMemo(() => Array.from(items.values())
     .filter(item => item.disabled && !item.focusableWhenDisabled).map(item => item.index), [items]);

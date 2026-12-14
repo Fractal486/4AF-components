@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ChevronDown } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { duration, spring } from "@/registry/lib/motion";
 import { useTableOfContentsTracking } from "@/registry/lib/table-of-contents-tracking";
+import { useMediaQuery } from "@/registry/lib/use-media-query";
 import { Popover, PopoverContent, PopoverTrigger } from "@/registry/ui/popover/popover";
 import { ScrollArea } from "@/registry/ui/scroll-area/scroll-area";
 import type { TocItem } from "@/registry/ui/table-of-contents/table-of-contents";
@@ -14,13 +15,6 @@ import type { TocItem } from "@/registry/ui/table-of-contents/table-of-contents"
 const HEADER_SLOT = "[data-slot=site-header-toc]";
 const TOP_BAR = "(max-width: 1023px)";
 
-function subscribeTopBar(onChange: () => void) {
-  const query = window.matchMedia(TOP_BAR);
-  query.addEventListener("change", onChange);
-  return () => query.removeEventListener("change", onChange);
-}
-const headerSlot = () => window.matchMedia(TOP_BAR).matches ? document.querySelector<HTMLElement>(HEADER_SLOT) : null;
-
 /**
  * Compact counterpart to the desktop TOC, using the same section tracking. Below `lg` it sits
  * inside the site's top bar, between the navigation button and the bar's far-end controls;
@@ -28,6 +22,11 @@ const headerSlot = () => window.matchMedia(TOP_BAR).matches ? document.querySele
  */
 export function MobileToc({ items }: { items: TocItem[] }) {
   const [open, setOpen] = useState(false);
+  const slot = useMediaQuery(TOP_BAR, null, (media) =>
+    media.matches ? document.querySelector<HTMLElement>(HEADER_SLOT) : null,
+  );
+  const desktop = useMediaQuery("(min-width: 1280px)", false);
+  if (desktop && open) setOpen(false);
   const navigating = useRef(false);
   const { currentId, scrollTargetId, settledTargetId, scrollTo } =
     useTableOfContentsTracking({ items, settle: "pin" });
@@ -38,14 +37,6 @@ export function MobileToc({ items }: { items: TocItem[] }) {
   const reduceMotion = useReducedMotion();
   const current = open ? undefined : items[activeIndex];
   const label = current?.title ?? "On this page";
-  const slot = useSyncExternalStore(subscribeTopBar, headerSlot, () => null);
-
-  useEffect(() => {
-    const desktop = window.matchMedia("(min-width: 1280px)");
-    const closeOnDesktop = () => { if (desktop.matches) setOpen(false); };
-    desktop.addEventListener("change", closeOnDesktop);
-    return () => desktop.removeEventListener("change", closeOnDesktop);
-  }, []);
 
   const bar = (
     <div className={slot ? "flex min-w-0 flex-1" : "sticky top-0 z-20 border-b bg-background/95 backdrop-blur-sm max-lg:hidden xl:hidden"}>

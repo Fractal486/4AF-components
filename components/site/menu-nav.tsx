@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useLayoutEffect, useRef, useState, type MouseEvent } from "react";
 import type { NavGroup } from "@/lib/site-nav";
 import { cn } from "@/registry/lib/cn";
+import { prefersReducedMotion } from "@/registry/lib/reduced-motion";
 import { SectionIcon, sectionHue } from "./nav-icons";
 
 const FOCUS = "outline-none focus-visible:ring-[1.5px] focus-visible:ring-inset focus-visible:ring-ring/60";
@@ -175,7 +176,7 @@ export function MenuNav({
       setActive(href);
       setLanded(href);
     };
-    if (!from || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (!from || prefersReducedMotion()) {
       land();
       return onNavigate?.();
     }

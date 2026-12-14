@@ -18,6 +18,7 @@ import {
   type RefObject,
 } from "react";
 import { cn } from "@/registry/lib/cn";
+import { prefersReducedMotion } from "@/registry/lib/reduced-motion";
 import { useMergedRefs } from "@/registry/lib/refs";
 import { Button } from "@/registry/ui/button/button";
 import { LightboxView, type LightboxItem, type LightboxSize } from "./lightbox.popup";
@@ -240,7 +241,7 @@ function LightboxMultiple({
     const target = index * strip.clientWidth;
     if (Math.abs(strip.scrollLeft - target) < 1) return;
     const instant = strip.closest("[data-lightbox-open]") !== null
-      || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+      || prefersReducedMotion(strip.ownerDocument.defaultView);
     // Until the strip arrives, positions on the way (including the one it leaves from) are not
     // a new choice of photo.
     scrollingTo.current = index;

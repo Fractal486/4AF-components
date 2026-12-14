@@ -34,3 +34,13 @@ The script starts an isolated Vite server using Vitest's installed Vite dependen
 installed Chrome headlessly, checks filtering and browser errors, then closes both. It does
 not use Next's `.next` directory or require a running site. The fixture lives in
 `benchmarks/select-profile/`. Keep the same browser and conditions for comparisons.
+
+## Registry refactor check — 2026-12-14
+
+Select now keeps each mounted row and its closed-submenu declaration in one entry per
+value. The root provides state and actions separately. Highlight and search still have
+their own contexts so changes can reach the small readers without repainting every row.
+
+Three runs before and three after the refactor in Chrome 159.0.8154.58 reproduced the
+same counts with 500 options. Hover made 4 render calls across 2 rows, the all-match
+query made none, and the one-match query made 501 calls across 500 rows.
