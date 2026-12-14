@@ -13,7 +13,7 @@ function delay(element: HTMLElement) {
   return element.style.getPropertyValue("--reveal-delay");
 }
 
-it("measures the rail once before writing delays and only counts rows inside the scrollport", () => {
+it("measures the rail once, only counts rows inside the scrollport, and spaces its turns evenly", () => {
   const rail = document.createElement("aside");
   rail.setAttribute("data-rail-overlay", "");
   rail.innerHTML = `
@@ -44,7 +44,7 @@ it("measures the rail once before writing delays and only counts rows inside the
     expect(read).toHaveBeenCalledBefore(writes);
   }
   expect([search, group, heading, clipped, visible, end].map(delay))
-    .toEqual(["0ms", "18ms", "", "35.5ms", "35.5ms", "52.4ms"]);
+    .toEqual(["0ms", "17.5ms", "", "34.9ms", "34.9ms", "52.4ms"]);
 });
 
 it("batches phone reveals, skips hidden rows and shares the active row's capped delay with its dot", () => {
