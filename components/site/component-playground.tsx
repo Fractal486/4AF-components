@@ -8,6 +8,7 @@ import { InlineLink } from "@/components/inline-link";
 import { Popover, PopoverContent, PopoverTrigger } from "@/registry/ui/popover/popover";
 import { DEMO_ICONS } from "@/components/site/demo-icons";
 import { MobileToc } from "@/components/site/mobile-toc";
+import { DemoToolbarContext } from "@/inspector/toolbar";
 import { PageNavigation, type PageLink } from "@/components/site/page-navigation";
 import { cn } from "@/registry/lib/cn";
 import { useMediaQuery } from "@/registry/lib/use-media-query";
@@ -252,6 +253,9 @@ export function ComponentPlayground({
 }: ComponentPlaygroundProps) {
   const [demoName, setDemoName] = useState(demos[0]!.name);
   const [expanded, setExpanded] = useState(false);
+  /** Where the demo can put a control of its own: the toolbar from `lg`, the canvas corner below. */
+  const [toolbarSlot, setToolbarSlot] = useState<HTMLElement | null>(null);
+  const [canvasSlot, setCanvasSlot] = useState<HTMLElement | null>(null);
   const id = useSyncExternalStore(subscribeToHash, readFragment, () => "");
   const view = id && id !== DEMO_SECTION_ID ? "docs" : "preview";
   const demo = useComponentDemo(demoName);
@@ -387,6 +391,7 @@ export function ComponentPlayground({
               {stats ? <ComponentInfo title={title} stats={stats} edgeRef={tabsRowRef} /> : null}
             </div>
             <div className="flex items-center gap-1">
+              {view === "preview" ? <div ref={setToolbarSlot} className="contents" /> : null}
               {view === "preview" && demo.replayable ? (
                 <Tooltip content="Replay animation" delay={0}>
                   <Button
@@ -490,7 +495,9 @@ export function ComponentPlayground({
                     </div>
                   </div>
                 )}
-                <DemoCanvas demo={demo} />
+                <DemoToolbarContext value={desktop ? toolbarSlot : canvasSlot}>
+                  <DemoCanvas demo={demo} />
+                </DemoToolbarContext>
               </div>
             </ScrollArea>
             {hasDemoSettings(demo) || hasVariants || loadingHeight ? (
@@ -498,19 +505,22 @@ export function ComponentPlayground({
                 {settings("playground-box", loadingHeight)}
               </div>
             ) : null}
-            {/* Below `lg` the replay control sits on the canvas, since the toolbar is desktop-only. */}
-            {demo.replayable ? (
-              <Button
-                type="button"
-                variant="ghost"
-                size="icon-sm"
-                aria-label={`Replay ${title} animation`}
-                className={cn("absolute right-2 z-10 lg:hidden", hasVariants ? "top-[7px]" : "top-2")}
-                onClick={demo.replay}
-              >
-                <RotateCcw />
-              </Button>
-            ) : null}
+            {/* Below `lg` the demo's own control and replay sit on the canvas, since the toolbar
+                is desktop-only. */}
+            <div className={cn("absolute right-2 z-10 flex items-center gap-1 lg:hidden", hasVariants ? "top-[7px]" : "top-2")}>
+              <div ref={setCanvasSlot} className="contents" />
+              {demo.replayable ? (
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon-sm"
+                  aria-label={`Replay ${title} animation`}
+                  onClick={demo.replay}
+                >
+                  <RotateCcw />
+                </Button>
+              ) : null}
+            </div>
           </div>
           {/* From `lg` the docs scroll here, under the toolbar: the viewport starts 3rem down
               so the article opens below it, headings stop clear of it, and the scrollbar starts

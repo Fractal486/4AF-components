@@ -20,10 +20,12 @@ import {
   SidebarRail,
   SidebarRailButton,
   SidebarTrigger,
+  useSidebar,
 } from "@/registry/ui/sidebar/sidebar";
 import { Tooltip } from "@/registry/ui/tooltip/tooltip";
 import { SidebarLayout, useSidebarLayoutRailSlot } from "@/registry/ui/sidebar-layout/sidebar-layout";
 import { bool, defineEntry, onMobile, select, withIcons } from "../schema";
+import { DemoToolbarAction } from "../toolbar";
 import { VIEWPORT_ICONS } from "../setting-icons";
 import { resolveSidebarVariant } from "./sidebar";
 import { DesktopPreview, Line, WireframePage } from "./wireframe";
@@ -141,6 +143,54 @@ const BLUEPRINT = [
   "[&_[data-slot=sidebar-rail-button][data-active]]:bg-transparent [&_[data-slot=sidebar-rail-button][data-active]]:shadow-border",
 ].join(" ");
 
+/** A panel whose divider slides across on each toggle: left while the sidebar is open, right once it's closed. */
+function ToggleIcon({ open }: { open: boolean }) {
+  return (
+    <svg
+      data-state={open ? "open" : "closed"}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className="group/toggle"
+    >
+      <rect x={3} y={3} width={18} height={18} rx={2} />
+      <path
+        d="M9 3v18"
+        className="transition-[translate] duration-(--duration-slow) ease-(--ease-in-out) group-data-[state=closed]/toggle:translate-x-1.5"
+      />
+    </svg>
+  );
+}
+
+/** The playground's own toggle, for when the window's header trigger is hidden or out of reach. */
+function ToolbarToggle() {
+  const { isMobile, open, openMobile, toggleSidebar } = useSidebar();
+  const isOpen = isMobile ? openMobile : open;
+  return (
+    <DemoToolbarAction>
+      <Tooltip content="Toggle sidebar" delay={0}>
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon-sm"
+          aria-label="Toggle the demo's sidebar"
+          aria-expanded={isOpen}
+          // Fainter than the ghost button's resting tone, so it reads as the playground's, not the
+          // demo's. The icon fades as one layer, so its overlapping strokes don't darken.
+          className="[&_svg]:opacity-60 [&_svg]:transition-[opacity] [&_svg]:duration-(--duration-fast) hover:[&_svg]:opacity-100"
+          onClick={toggleSidebar}
+        >
+          <ToggleIcon open={isOpen} />
+        </Button>
+      </Tooltip>
+    </DemoToolbarAction>
+  );
+}
+
 function SidebarLayoutBlueprint({
   layout,
   variant,
@@ -221,6 +271,8 @@ function SidebarLayoutBlueprint({
         >
           <WireframePage />
           {detailRail && <DetailRail />}
+          {/* A sidebar that can't collapse has nothing to toggle, except the mobile drawer. */}
+          {split || mobile || collapsible !== "none" ? <ToolbarToggle /> : null}
         </SidebarLayout>
       </div>
       </DesktopPreview>
